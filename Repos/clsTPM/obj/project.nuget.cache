@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "dgSpecHash": "xWZ+w5N0sZJ1K2T9WNwwQaoEbJp4RYshIHLqeqhxNq9CS/nW4OlhGKj9xgdc51cgSImD6FB0tr9qJLHicrzjuw==",
+  "success": true,
+  "projectFilePath": "D:\\SOURCE\\Repos\\clsTPM\\clsTPM.vbproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\User\\.nuget\\packages\\dapper\\2.0.143\\dapper.2.0.143.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\epplus\\7.0.7\\epplus.7.0.7.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\epplus.interfaces\\6.1.1\\epplus.interfaces.6.1.1.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\epplus.system.drawing\\6.1.1\\epplus.system.drawing.6.1.1.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\excelpackage\\1.0.0\\excelpackage.1.0.0.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\microsoft.io.recyclablememorystream\\3.0.0\\microsoft.io.recyclablememorystream.3.0.0.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\microsoft.reportingservices.reportviewercontrol.webforms\\150.1620.0\\microsoft.reportingservices.reportviewercontrol.webforms.150.1620.0.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\microsoft.sqlserver.types\\14.0.314.76\\microsoft.sqlserver.types.14.0.314.76.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\nlog\\6.0.6\\nlog.6.0.6.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\openaccess.codefirst\\2013.1.219.3\\openaccess.codefirst.2013.1.219.3.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\system.buffers\\4.5.1\\system.buffers.4.5.1.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\system.memory\\4.5.5\\system.memory.4.5.5.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\4.5.3\\system.runtime.compilerservices.unsafe.4.5.3.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\telerik.dataaccess.core\\2018.0.1127.1\\telerik.dataaccess.core.2018.0.1127.1.nupkg.sha512",
+    "C:\\Users\\User\\.nuget\\packages\\telerik.dataaccess.fluent\\2018.0.1127.1\\telerik.dataaccess.fluent.2018.0.1127.1.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Microsoft.ReportingServices.ReportViewerControl.WebForms 150.1620.0 depends on Microsoft.SqlServer.Types (>= 14.0.0) but Microsoft.SqlServer.Types 14.0.0 was not found. An approximate best match of Microsoft.SqlServer.Types 14.0.314.76 was resolved.",
+      "libraryId": "Microsoft.SqlServer.Types",
+      "targetGraphs": [
+        ".NETFramework,Version=v4.7.2",
+        ".NETFramework,Version=v4.7.2/win",
+        ".NETFramework,Version=v4.7.2/win-x64",
+        ".NETFramework,Version=v4.7.2/win-x86"
+      ]
+    }
+  ]
+}

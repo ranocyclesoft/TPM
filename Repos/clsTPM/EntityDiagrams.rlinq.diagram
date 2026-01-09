@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<entityDiagramsDiagram dslVersion="2.0.0.0" absoluteBounds="0, 0, 13.25, 17" name="EntityDiagrams">
+  <DomainModelMoniker name="/QNBKEntities" />
+  <nestedChildShapes>
+    <classShape Id="bc6b7f16-81c0-4e06-8fdc-50ebc764b47d" absoluteBounds="0.75, 0.75, 1.5, 7.3395133463541651" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_Branch" />
+      <nestedChildShapes>
+        <elementListCompartment Id="08b1cb69-ab20-42d4-9017-ce193700c141" absoluteBounds="0.765, 1.2599999999999998, 1.4700000000000002, 6.2107340494791661" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="e7c65eff-95a5-4c09-89f3-84c53132dea4" absoluteBounds="0.765, 7.4807340494791656, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="7c307845-c408-41c6-a4fe-14c225246e47" absoluteBounds="0.765, 7.7401236979166654, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e4c63762-d834-46ea-a609-992329c9ffb5" absoluteBounds="2.75, 0.5, 1.5, 4.262690429687499" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_ServiceCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cac02128-e778-4bb0-bf49-d2aaf2e834bd" absoluteBounds="2.765, 1.01, 1.4700000000000002, 3.1339111328125" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="8650e5e6-5900-47a7-888c-710a4887fc7f" absoluteBounds="2.765, 4.1539111328125, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="1fc20434-e9ee-4b78-abbe-027b87b5d3ef" absoluteBounds="2.765, 4.4133007812499994, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="82ccbd52-154d-432d-933e-c96ac05b7975" absoluteBounds="4.75, 0.5, 1.5, 7.724116210937499" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_Item" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b5e51a4e-0ca8-4d7b-8e4a-16798997304f" absoluteBounds="4.765, 1.01, 1.4700000000000002, 6.5953369140625" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="08759b18-0625-46cd-ac81-674b7483f885" absoluteBounds="4.765, 7.6153369140625, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="c6981661-2946-4c0d-a08d-d52dfe443257" absoluteBounds="4.765, 7.8747265624999994, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4dff9eb6-4e1a-4d5b-8669-2b8c320c39d6" absoluteBounds="2.5, 5.25, 1.75, 5.8011018880208329" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_BudgetHeader" />
+      <nestedChildShapes>
+        <elementListCompartment Id="752a21da-b3e3-4832-89de-f26fb19adf2c" absoluteBounds="2.515, 5.76, 1.7200000000000002, 4.4800211588541661" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="cb02f8ec-a952-4404-a0c9-7ea4462a2edc" absoluteBounds="2.515, 10.250021158854166, 1.7200000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="2452ec34-7b76-4ea9-b891-4097c4309602" absoluteBounds="2.515, 10.509410807291665, 1.7200000000000002, 0.44169108072916696" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7045e03d-9472-437e-8547-d6c17b93cf26" absoluteBounds="4.75, 8.625, 1.875, 3.3011832682291651" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_BudgetDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5c120830-cfcb-46fd-b68c-d7090027c7c8" absoluteBounds="4.765, 9.135, 1.8450000000000002, 1.9801025390625" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="72e7992c-e2f5-4b04-8b87-62779cee0e47" absoluteBounds="4.765, 11.1251025390625, 1.8450000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="12d85f7d-1ebc-4b4e-a64f-e2d53cafd5d1" absoluteBounds="4.765, 11.3844921875, 1.8450000000000002, 0.44169108072916652" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.75 : 9.83805094401042); (4.25 : 9.83805094401042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Id="1040b299-6ad5-4a19-bef4-9cbcc348b6c1" />
+      <relativeChildShapes />
+      <nodes>
+        <classShapeMoniker Id="7045e03d-9472-437e-8547-d6c17b93cf26" />
+        <classShapeMoniker Id="4dff9eb6-4e1a-4d5b-8669-2b8c320c39d6" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b0ce8194-e6d8-42ea-b88d-caee897f9962" absoluteBounds="7.5, 8.75, 1.5, 6.3780061848958329" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_FixedAsset" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aa23438b-5c09-49b0-9f3b-5500cc5e66b8" absoluteBounds="7.515, 9.26, 1.4700000000000002, 5.249226888020833" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="3459b61e-846e-4885-a30a-5f85108d89fe" absoluteBounds="7.515, 14.519226888020832, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="313b67b9-b2e8-45aa-9b5c-fd291dac5616" absoluteBounds="7.515, 14.778616536458333, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="726c9ede-0ff2-47e5-9e6d-9418280e893d" absoluteBounds="6.75, 0.5, 1.5, 4.6472932942708329" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_ApprovalSchemaHeader" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ea6c2c56-7082-4c52-9c5a-050cce40b43f" absoluteBounds="6.765, 1.01, 1.4700000000000002, 3.326212565104167" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="041aee8c-8922-441b-8fd5-73ddd8198891" absoluteBounds="6.765, 4.3462125651041665, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="38d75f67-a900-4316-897f-5746849d058b" absoluteBounds="6.765, 4.6056022135416663, 1.4700000000000002, 0.44169108072916663" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c6b9e7d7-a8c3-48a9-ae58-7939fb057bf5" absoluteBounds="6.75, 5.375, 1.5, 3.108881835937499" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_ApprovalSchemaDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d893ee5c-0cde-4d1b-8d03-f4ef36e2c5cd" absoluteBounds="6.765, 5.885, 1.4700000000000002, 1.7878011067708333" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="75df15be-466c-47d6-8643-ddeacb49cc5c" absoluteBounds="6.765, 7.6828011067708335, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="531bdd5e-4160-40cb-a7f0-472b1b9ed9a1" absoluteBounds="6.765, 7.9421907552083333, 1.4700000000000002, 0.44169108072916652" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(7.5 : 5.375); (7.5 : 5.14729329427083)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Id="33eb8202-2f9b-41ca-a899-d646ae2d815d" />
+      <relativeChildShapes />
+      <nodes>
+        <classShapeMoniker Id="c6b9e7d7-a8c3-48a9-ae58-7939fb057bf5" />
+        <classShapeMoniker Id="726c9ede-0ff2-47e5-9e6d-9418280e893d" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="052b836b-b9aa-464c-9e05-30b83090ea48" absoluteBounds="11.5, 8.5, 1.5, 3.8780875651041651" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_Section" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c10ccf66-46cf-4784-a11a-45d8327ca11b" absoluteBounds="11.515, 9.01, 1.4700000000000002, 2.749308268229167" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="a201cc9a-bfe9-46e0-bf61-565a94f898b4" absoluteBounds="11.515, 11.769308268229167, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="7681272f-891f-40c2-89e4-9176154e8531" absoluteBounds="11.515, 12.028697916666665, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2b586b35-ad2f-4ee3-b590-698d07f30173" absoluteBounds="0.5, 11.5, 1.5, 3.8780875651041651" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_Position" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c7d13595-6a8e-4762-bf1f-7cb42eb53dca" absoluteBounds="0.515, 12.01, 1.4700000000000002, 2.749308268229167" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="c112b61a-7b1e-4bc8-9848-49a691be71b0" absoluteBounds="0.515, 14.769308268229167, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="f23c6ae0-1a57-45d7-8780-467e881c8585" absoluteBounds="0.515, 15.028697916666665, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d8239790-a33c-4f8c-9192-ddd909e0faa1" absoluteBounds="2.5, 11.5, 1.5, 3.8780875651041651" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_Location" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f2098e0e-c697-4310-abdd-560c5c5f1f51" absoluteBounds="2.515, 12.01, 1.4700000000000002, 2.749308268229167" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="de9203e6-0ccc-4d01-952f-69f9d76dc223" absoluteBounds="2.515, 14.769308268229167, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="1b1ef771-948a-40e9-abde-061b28eb728a" absoluteBounds="2.515, 15.028697916666665, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c52cd107-1bf4-4f11-9467-d2319f5d6107" absoluteBounds="9.5, 12.875, 1.5, 3.8780875651041651" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_ItemUnit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4e06b4c4-ebd4-4bb0-b94a-aed20aca4fe9" absoluteBounds="9.515, 13.385, 1.4700000000000002, 2.749308268229167" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="1b0e3c57-2112-4792-a360-dc90c8def583" absoluteBounds="9.515, 16.144308268229167, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="1ba1ec17-dd53-4acd-80da-685c34f0550f" absoluteBounds="9.515, 16.403697916666665, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0e3f540c-ad87-44f7-bc11-09f188ae5883" absoluteBounds="4.5, 12.375, 1.5, 4.0703889973958347" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_ItemGroup" />
+      <nestedChildShapes>
+        <elementListCompartment Id="37b55ba5-c090-4154-b14a-0802d6766890" absoluteBounds="4.515, 12.885, 1.4700000000000002, 2.941609700520833" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="776bdf5a-56c6-438d-9c32-5e752dcd8aed" absoluteBounds="4.515, 15.836609700520832, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="7664c498-2320-4f4c-be6f-a504e1f56648" absoluteBounds="4.515, 16.095999348958333, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b33718bb-54f6-4750-825d-fead4b1cb43a" absoluteBounds="9.5, 8.625, 1.5, 3.8780875651041651" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Ms_ItemCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d938683d-a88e-4d54-91e0-dc819ea732a1" absoluteBounds="9.515, 9.135, 1.4700000000000002, 2.749308268229167" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="52316166-10a8-483b-8849-b0a7766bbedb" absoluteBounds="9.515, 11.894308268229167, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="1c64f8f2-95c8-423c-ac34-bb48ef91644f" absoluteBounds="9.515, 12.153697916666665, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f02df96b-9522-411e-8360-4c2682042c79" absoluteBounds="0.5, 8.5, 1.5, 6.570307617187499" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Tr_Revalue" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6f35ffe3-3d05-40f9-91df-52795e792891" absoluteBounds="0.515, 9.01, 1.4700000000000002, 5.4415283203125" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="8e80c5b3-f68a-4343-9201-0c4742886152" absoluteBounds="0.515, 14.4615283203125, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="eb9c4a28-8753-448b-92f9-b19a9936824e" absoluteBounds="0.515, 14.72091796875, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="61ccceb4-d9be-4145-9426-6ba6f238461e" absoluteBounds="8.75, 0.5, 1.5, 7.147211914062499" fillColor="253, 184, 119" outlineColor="213, 71, 0">
+      <DomainClassMoniker name="/QNBKEntities/Tr_WriteOff" />
+      <nestedChildShapes>
+        <elementListCompartment Id="633dd6f4-c307-4b82-825a-fafa50d43031" absoluteBounds="8.765, 1.01, 1.4700000000000002, 6.0184326171875" name="AttributesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="500c8588-55af-4a3e-abf2-f94175897499" absoluteBounds="8.765, 7.0384326171875, 1.4700000000000002, 0.2493896484375" name="ImplementationsCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="e4708d1b-e4e8-4ff8-8112-8e6991c4d86a" absoluteBounds="8.765, 7.2978222656249994, 1.4700000000000002, 0.2493896484375" name="NavigationCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</entityDiagramsDiagram>

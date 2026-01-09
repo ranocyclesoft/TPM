@@ -1,0 +1,173 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+clsKesawanFams
+</name>
+</assembly>
+<members>
+<member name="T:clsKesawanFams.My.Resources.Resources">
+<summary>
+  A strongly-typed resource class, for looking up localized strings, etc.
+</summary>
+</member>
+<member name="P:clsKesawanFams.My.Resources.Resources.ResourceManager">
+<summary>
+  Returns the cached ResourceManager instance used by this class.
+</summary>
+</member>
+<member name="P:clsKesawanFams.My.Resources.Resources.Culture">
+<summary>
+  Overrides the current thread's CurrentUICulture property for all
+  resource lookups using this strongly typed resource class.
+</summary>
+</member>
+<member name="P:clsKesawanFams.EMail.Subject">
+ <summary>
+ Get or set Subject of email
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+ <history>
+ [Ery MN] 19 Jan 2013
+ </history>
+</member>
+<member name="P:clsKesawanFams.EMail.Body">
+ <summary>
+ Get or set Body of email
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.Sender">
+ <summary>
+ Get or set Sender of email
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.Port">
+ <summary>
+ Get or set Port of email
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.Pass">
+ <summary>
+ Get or set Pass of email
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.Recipient">
+ <summary>
+ Get or set Recipient of email. For multiple recipient, separate it using ";"
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.RecipientCC">
+ <summary>
+ Get or set Recipient CC of email. For multiple recipient, separate it using ";"
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.RecipientBCC">
+ <summary>
+ Get or set Recipient BCC of email. For multiple recipient, separate it using ";"
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.Server">
+ <summary>
+ Get or set value of SMTP Server
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.Priority">
+ <summary>
+ Get or set priority of the email
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.MailAttachment">
+ <summary>
+ Get or set mail attachment with fullpath of filename. For multiple attachment, separate it using ";"
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.LastSendState">
+ <summary>
+ Get or set last send state.
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.IsBodyHtml">
+ <summary>
+ Get or set mail body type is HTML or not
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="P:clsKesawanFams.EMail.LastErrorMessage">
+ <summary>
+ Get last error message
+ </summary>
+ <value></value>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="M:clsKesawanFams.EMail.#ctor">
+ <summary>
+ New implementation of Email class
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="M:clsKesawanFams.EMail.Dispose">
+ <summary>
+ Dispose implementation of Email class
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="M:clsKesawanFams.EMail.Clear">
+ <summary>
+ To initial email with default initial value
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="M:clsKesawanFams.EMail.isValidMail">
+ <summary>
+ Check if recipient and sender is valid
+ </summary>
+ <returns></returns>
+ <remarks></remarks>
+</member>
+<member name="F:clsKesawanFams.EMail.C">
+ <summary>
+ 'Send Email Synchronously with all properties.
+ </summary>
+ <returns>Return TRUE if send mail done successfully, otherwise return FALSE</returns>
+ <remarks></remarks>
+</member>
+</members>
+</doc>

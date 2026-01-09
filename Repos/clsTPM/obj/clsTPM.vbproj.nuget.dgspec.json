@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\SOURCE\\Repos\\clsTPM\\clsTPM.vbproj": {}
+  },
+  "projects": {
+    "D:\\SOURCE\\Repos\\clsTPM\\clsTPM.vbproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\SOURCE\\Repos\\clsTPM\\clsTPM.vbproj",
+        "projectName": "clsTPM",
+        "projectPath": "D:\\SOURCE\\Repos\\clsTPM\\clsTPM.vbproj",
+        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+        "outputPath": "D:\\SOURCE\\Repos\\clsTPM\\obj\\",
+        "projectStyle": "PackageReference",
+        "skipContentFileWrite": true,
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "projectReferences": {}
+          }
+        }
+      },
+      "frameworks": {
+        "net472": {
+          "dependencies": {
+            "Dapper": {
+              "target": "Package",
+              "version": "[2.0.143, )"
+            },
+            "EPPlus": {
+              "target": "Package",
+              "version": "[7.0.7, )"
+            },
+            "ExcelPackage": {
+              "target": "Package",
+              "version": "[1.0.0, )"
+            },
+            "Microsoft.ReportingServices.ReportViewerControl.WebForms": {
+              "target": "Package",
+              "version": "[150.1620.0, )"
+            },
+            "NLog": {
+              "target": "Package",
+              "version": "[6.0.6, )"
+            },
+            "OpenAccess.CodeFirst": {
+              "target": "Package",
+              "version": "[2013.1.219.3, )"
+            },
+            "Telerik.DataAccess.Core": {
+              "target": "Package",
+              "version": "[2018.0.1127.1, )"
+            },
+            "Telerik.DataAccess.Fluent": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2018.0.1127.1, )"
+            }
+          }
+        }
+      },
+      "runtimes": {
+        "win": {
+          "#import": []
+        },
+        "win-x64": {
+          "#import": []
+        },
+        "win-x86": {
+          "#import": []
+        }
+      }
+    }
+  }
+}

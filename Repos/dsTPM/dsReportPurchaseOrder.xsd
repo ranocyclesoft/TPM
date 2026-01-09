@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsReportPurchaseOrder" targetNamespace="http://tempuri.org/dsReportPurchaseOrder.xsd" xmlns:mstns="http://tempuri.org/dsReportPurchaseOrder.xsd" xmlns="http://tempuri.org/dsReportPurchaseOrder.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+	<xs:annotation>
+		<xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+			<DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+				<Connections>
+					<Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="ConnectionStringReportsKesawanFAMS" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="ConnectionStringReportsTPM (MySettings)" PropertyReference="ApplicationSettings.dsTPM.My.MySettings.GlobalReference.Default.ConnectionStringReportsTPM" Provider="System.Data.OleDb" />
+				</Connections>
+				<Tables>
+					<TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="dtReportsPurchaseOrderTableAdapter" GeneratorDataComponentClassName="dtReportsPurchaseOrderTableAdapter" Name="dtReportsPurchaseOrder" UserDataComponentName="dtReportsPurchaseOrderTableAdapter">
+						<MainSource>
+							<DbSource ConnectionRef="ConnectionStringReportsTPM (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+								<SelectCommand>
+									<DbCommand CommandType="Text" ModifiedByUser="true">
+										<CommandText>
+											SELECT     Tr_PurchaseOrder.Code_PurchaseOrder, Tr_PurchaseOrder.Date_PurchaseOrder, Ms_Item.Code_Item, Ms_Item.Name_Item,
+											Tr_PurchaseOrderDetail.Qty_PurchaseOrderDetail, Tr_PurchaseOrderDetail.Price_PurchaseOrderDetail, Tr_PurchaseOrder.GrandTotal_PurchaseOrder,
+											Tr_PurchaseOrderDetail.SubTotal_PurchaseOrderDetail, Tr_PurchaseOrder.PPNValue_PurchaseOrder, Tr_PurchaseOrder.DiscountValue_PurchaseOrder,
+											vw_BranchForPO.Name_BranchContact, vw_BranchForPO.Phone_BranchContact, vw_BranchForPO.Email_BranchContact, vw_BranchForPO.Name_Branch,
+											vw_BranchForPO.Address_Branch, vw_BranchForPO.ZipCode_Branch, vw_BranchForPO.Fax_BranchContact, vw_BranchForPO.City_Branch,
+											vw_VendorForPO.Name_Vendor, vw_VendorForPO.Address_Vendor, vw_VendorForPO.City_Vendor, vw_VendorForPO.ZipCode_Vendor,
+											vw_VendorForPO.Phone_Vendor, vw_VendorForPO.Email_Vendor, vw_VendorForPO.Name_VendorContact, vw_VendorForPO.Email_VendorContact,
+											vw_VendorForPO.Fax_VendorContact
+											FROM         Tr_PurchaseOrder INNER JOIN
+											Tr_PurchaseOrderDetail ON Tr_PurchaseOrder.Pk_PurchaseOrder = Tr_PurchaseOrderDetail.Fk_PurchaseOrder INNER JOIN
+											Ms_Item ON Tr_PurchaseOrderDetail.Fk_Item = Ms_Item.Pk_Item INNER JOIN
+											vw_BranchForPO ON Tr_PurchaseOrder.Fk_Branch = vw_BranchForPO.Pk_Branch INNER JOIN
+											vw_VendorForPO ON Tr_PurchaseOrder.Fk_Vendor = vw_VendorForPO.Pk_Vendor
+										</CommandText>
+										<Parameters />
+									</DbCommand>
+								</SelectCommand>
+							</DbSource>
+						</MainSource>
+						<Mappings>
+							<Mapping SourceColumn="Code_PurchaseOrder" DataSetColumn="Code_PurchaseOrder" />
+							<Mapping SourceColumn="Date_PurchaseOrder" DataSetColumn="Date_PurchaseOrder" />
+							<Mapping SourceColumn="Code_Item" DataSetColumn="Code_Item" />
+							<Mapping SourceColumn="Name_Item" DataSetColumn="Name_Item" />
+							<Mapping SourceColumn="Qty_PurchaseOrderDetail" DataSetColumn="Qty_PurchaseOrderDetail" />
+							<Mapping SourceColumn="Price_PurchaseOrderDetail" DataSetColumn="Price_PurchaseOrderDetail" />
+							<Mapping SourceColumn="GrandTotal_PurchaseOrder" DataSetColumn="GrandTotal_PurchaseOrder" />
+							<Mapping SourceColumn="SubTotal_PurchaseOrderDetail" DataSetColumn="SubTotal_PurchaseOrderDetail" />
+							<Mapping SourceColumn="PPNValue_PurchaseOrder" DataSetColumn="PPNValue_PurchaseOrder" />
+							<Mapping SourceColumn="DiscountValue_PurchaseOrder" DataSetColumn="DiscountValue_PurchaseOrder" />
+							<Mapping SourceColumn="Name_BranchContact" DataSetColumn="Name_BranchContact" />
+							<Mapping SourceColumn="Phone_BranchContact" DataSetColumn="Phone_BranchContact" />
+							<Mapping SourceColumn="Email_BranchContact" DataSetColumn="Email_BranchContact" />
+							<Mapping SourceColumn="Name_Branch" DataSetColumn="Name_Branch" />
+							<Mapping SourceColumn="Address_Branch" DataSetColumn="Address_Branch" />
+							<Mapping SourceColumn="ZipCode_Branch" DataSetColumn="ZipCode_Branch" />
+							<Mapping SourceColumn="Fax_BranchContact" DataSetColumn="Fax_BranchContact" />
+							<Mapping SourceColumn="City_Branch" DataSetColumn="City_Branch" />
+							<Mapping SourceColumn="Name_Vendor" DataSetColumn="Name_Vendor" />
+							<Mapping SourceColumn="Address_Vendor" DataSetColumn="Address_Vendor" />
+							<Mapping SourceColumn="City_Vendor" DataSetColumn="City_Vendor" />
+							<Mapping SourceColumn="ZipCode_Vendor" DataSetColumn="ZipCode_Vendor" />
+							<Mapping SourceColumn="Phone_Vendor" DataSetColumn="Phone_Vendor" />
+							<Mapping SourceColumn="Email_Vendor" DataSetColumn="Email_Vendor" />
+							<Mapping SourceColumn="Name_VendorContact" DataSetColumn="Name_VendorContact" />
+							<Mapping SourceColumn="Email_VendorContact" DataSetColumn="Email_VendorContact" />
+							<Mapping SourceColumn="Fax_VendorContact" DataSetColumn="Fax_VendorContact" />
+						</Mappings>
+						<Sources />
+					</TableAdapter>
+				</Tables>
+				<Sources />
+			</DataSource>
+		</xs:appinfo>
+	</xs:annotation>
+	<xs:element name="dsReportPurchaseOrder" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="dsReportPurchaseOrder" msprop:Generator_UserDSName="dsReportPurchaseOrder" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="dtReportsPurchaseOrder" msprop:Generator_UserTableName="dtReportsPurchaseOrder" msprop:Generator_RowDeletedName="dtReportsPurchaseOrderRowDeleted" msprop:Generator_TableClassName="dtReportsPurchaseOrderDataTable" msprop:Generator_RowChangedName="dtReportsPurchaseOrderRowChanged" msprop:Generator_RowClassName="dtReportsPurchaseOrderRow" msprop:Generator_RowChangingName="dtReportsPurchaseOrderRowChanging" msprop:Generator_RowEvArgName="dtReportsPurchaseOrderRowChangeEvent" msprop:Generator_RowEvHandlerName="dtReportsPurchaseOrderRowChangeEventHandler" msprop:Generator_TablePropName="dtReportsPurchaseOrder" msprop:Generator_TableVarName="tabledtReportsPurchaseOrder" msprop:Generator_RowDeletingName="dtReportsPurchaseOrderRowDeleting">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Code_PurchaseOrder" msprop:Generator_UserColumnName="Code_PurchaseOrder" msprop:Generator_ColumnPropNameInRow="Code_PurchaseOrder" msprop:Generator_ColumnVarNameInTable="columnCode_PurchaseOrder" msprop:Generator_ColumnPropNameInTable="Code_PurchaseOrderColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="50" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Date_PurchaseOrder" msprop:Generator_UserColumnName="Date_PurchaseOrder" msprop:Generator_ColumnPropNameInRow="Date_PurchaseOrder" msprop:Generator_ColumnVarNameInTable="columnDate_PurchaseOrder" msprop:Generator_ColumnPropNameInTable="Date_PurchaseOrderColumn" type="xs:dateTime" />
+							<xs:element name="Code_Item" msprop:Generator_UserColumnName="Code_Item" msprop:Generator_ColumnPropNameInRow="Code_Item" msprop:Generator_ColumnVarNameInTable="columnCode_Item" msprop:Generator_ColumnPropNameInTable="Code_ItemColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="50" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Name_Item" msprop:Generator_UserColumnName="Name_Item" msprop:Generator_ColumnPropNameInRow="Name_Item" msprop:Generator_ColumnVarNameInTable="columnName_Item" msprop:Generator_ColumnPropNameInTable="Name_ItemColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="100" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Qty_PurchaseOrderDetail" msprop:Generator_UserColumnName="Qty_PurchaseOrderDetail" msprop:Generator_ColumnPropNameInRow="Qty_PurchaseOrderDetail" msprop:Generator_ColumnVarNameInTable="columnQty_PurchaseOrderDetail" msprop:Generator_ColumnPropNameInTable="Qty_PurchaseOrderDetailColumn" type="xs:int" />
+							<xs:element name="Price_PurchaseOrderDetail" msprop:Generator_UserColumnName="Price_PurchaseOrderDetail" msprop:Generator_ColumnPropNameInRow="Price_PurchaseOrderDetail" msprop:Generator_ColumnVarNameInTable="columnPrice_PurchaseOrderDetail" msprop:Generator_ColumnPropNameInTable="Price_PurchaseOrderDetailColumn" type="xs:decimal" />
+							<xs:element name="GrandTotal_PurchaseOrder" msprop:Generator_UserColumnName="GrandTotal_PurchaseOrder" msprop:Generator_ColumnPropNameInRow="GrandTotal_PurchaseOrder" msprop:Generator_ColumnVarNameInTable="columnGrandTotal_PurchaseOrder" msprop:Generator_ColumnPropNameInTable="GrandTotal_PurchaseOrderColumn" type="xs:decimal" />
+							<xs:element name="SubTotal_PurchaseOrderDetail" msprop:Generator_UserColumnName="SubTotal_PurchaseOrderDetail" msprop:Generator_ColumnPropNameInRow="SubTotal_PurchaseOrderDetail" msprop:Generator_ColumnVarNameInTable="columnSubTotal_PurchaseOrderDetail" msprop:Generator_ColumnPropNameInTable="SubTotal_PurchaseOrderDetailColumn" type="xs:decimal" />
+							<xs:element name="PPNValue_PurchaseOrder" msprop:Generator_UserColumnName="PPNValue_PurchaseOrder" msprop:Generator_ColumnPropNameInRow="PPNValue_PurchaseOrder" msprop:Generator_ColumnVarNameInTable="columnPPNValue_PurchaseOrder" msprop:Generator_ColumnPropNameInTable="PPNValue_PurchaseOrderColumn" type="xs:decimal" />
+							<xs:element name="DiscountValue_PurchaseOrder" msprop:Generator_UserColumnName="DiscountValue_PurchaseOrder" msprop:Generator_ColumnPropNameInRow="DiscountValue_PurchaseOrder" msprop:Generator_ColumnVarNameInTable="columnDiscountValue_PurchaseOrder" msprop:Generator_ColumnPropNameInTable="DiscountValue_PurchaseOrderColumn" type="xs:decimal" />
+							<xs:element name="Name_BranchContact" msprop:Generator_UserColumnName="Name_BranchContact" msprop:Generator_ColumnPropNameInRow="Name_BranchContact" msprop:Generator_ColumnVarNameInTable="columnName_BranchContact" msprop:Generator_ColumnPropNameInTable="Name_BranchContactColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="100" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Phone_BranchContact" msprop:Generator_UserColumnName="Phone_BranchContact" msprop:Generator_ColumnPropNameInRow="Phone_BranchContact" msprop:Generator_ColumnVarNameInTable="columnPhone_BranchContact" msprop:Generator_ColumnPropNameInTable="Phone_BranchContactColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="20" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Email_BranchContact" msprop:Generator_UserColumnName="Email_BranchContact" msprop:Generator_ColumnPropNameInRow="Email_BranchContact" msprop:Generator_ColumnVarNameInTable="columnEmail_BranchContact" msprop:Generator_ColumnPropNameInTable="Email_BranchContactColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="50" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Name_Branch" msprop:Generator_UserColumnName="Name_Branch" msprop:Generator_ColumnPropNameInRow="Name_Branch" msprop:Generator_ColumnVarNameInTable="columnName_Branch" msprop:Generator_ColumnPropNameInTable="Name_BranchColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="100" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Address_Branch" msprop:Generator_UserColumnName="Address_Branch" msprop:Generator_ColumnPropNameInRow="Address_Branch" msprop:Generator_ColumnVarNameInTable="columnAddress_Branch" msprop:Generator_ColumnPropNameInTable="Address_BranchColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="200" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="ZipCode_Branch" msprop:Generator_UserColumnName="ZipCode_Branch" msprop:Generator_ColumnPropNameInRow="ZipCode_Branch" msprop:Generator_ColumnVarNameInTable="columnZipCode_Branch" msprop:Generator_ColumnPropNameInTable="ZipCode_BranchColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="10" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Fax_BranchContact" msprop:Generator_UserColumnName="Fax_BranchContact" msprop:Generator_ColumnPropNameInRow="Fax_BranchContact" msprop:Generator_ColumnVarNameInTable="columnFax_BranchContact" msprop:Generator_ColumnPropNameInTable="Fax_BranchContactColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="20" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="City_Branch" msprop:Generator_UserColumnName="City_Branch" msprop:Generator_ColumnPropNameInRow="City_Branch" msprop:Generator_ColumnVarNameInTable="columnCity_Branch" msprop:Generator_ColumnPropNameInTable="City_BranchColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="100" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Name_Vendor" msprop:Generator_UserColumnName="Name_Vendor" msprop:Generator_ColumnPropNameInRow="Name_Vendor" msprop:Generator_ColumnVarNameInTable="columnName_Vendor" msprop:Generator_ColumnPropNameInTable="Name_VendorColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="100" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Address_Vendor" msprop:Generator_UserColumnName="Address_Vendor" msprop:Generator_ColumnPropNameInRow="Address_Vendor" msprop:Generator_ColumnVarNameInTable="columnAddress_Vendor" msprop:Generator_ColumnPropNameInTable="Address_VendorColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="200" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="City_Vendor" msprop:Generator_UserColumnName="City_Vendor" msprop:Generator_ColumnPropNameInRow="City_Vendor" msprop:Generator_ColumnVarNameInTable="columnCity_Vendor" msprop:Generator_ColumnPropNameInTable="City_VendorColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="50" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="ZipCode_Vendor" msprop:Generator_UserColumnName="ZipCode_Vendor" msprop:Generator_ColumnPropNameInRow="ZipCode_Vendor" msprop:Generator_ColumnVarNameInTable="columnZipCode_Vendor" msprop:Generator_ColumnPropNameInTable="ZipCode_VendorColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="10" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Phone_Vendor" msprop:Generator_UserColumnName="Phone_Vendor" msprop:Generator_ColumnPropNameInRow="Phone_Vendor" msprop:Generator_ColumnVarNameInTable="columnPhone_Vendor" msprop:Generator_ColumnPropNameInTable="Phone_VendorColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="20" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Email_Vendor" msprop:Generator_UserColumnName="Email_Vendor" msprop:Generator_ColumnPropNameInRow="Email_Vendor" msprop:Generator_ColumnVarNameInTable="columnEmail_Vendor" msprop:Generator_ColumnPropNameInTable="Email_VendorColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="50" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Name_VendorContact" msprop:Generator_UserColumnName="Name_VendorContact" msprop:Generator_ColumnPropNameInRow="Name_VendorContact" msprop:Generator_ColumnVarNameInTable="columnName_VendorContact" msprop:Generator_ColumnPropNameInTable="Name_VendorContactColumn">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="100" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Email_VendorContact" msprop:Generator_UserColumnName="Email_VendorContact" msprop:Generator_ColumnPropNameInRow="Email_VendorContact" msprop:Generator_ColumnVarNameInTable="columnEmail_VendorContact" msprop:Generator_ColumnPropNameInTable="Email_VendorContactColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="50" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="Fax_VendorContact" msprop:Generator_UserColumnName="Fax_VendorContact" msprop:Generator_ColumnPropNameInRow="Fax_VendorContact" msprop:Generator_ColumnVarNameInTable="columnFax_VendorContact" msprop:Generator_ColumnPropNameInTable="Fax_VendorContactColumn" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="20" />
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
