@@ -189,11 +189,8 @@ Public Class MsItemCategory
         Dim SqlCmd As New SqlCommand
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "ItemCategory_RetrieveAll @SearchTerm, @CurrentPage, @OrderTerm"
+            SqlCmd.CommandText = "ItemCategory_RetrieveAll"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)

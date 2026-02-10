@@ -72,6 +72,8 @@ Public Class coa_new
                 cCOA.COADebit = txtCOADebet.Text
                 cCOA.COACredit = txtCOACredit.Text
                 cCOA.PICBy = Session("Username")
+                cCOA.PICBranch = Session("BranchId")
+                cCOA.PICPosition = Session("PositionId")
                 If cCOA.CheckCOA(strErrorMessage) Then
                     If cCOA.Result = 0 Then
                         If cCOA.CreateCOA(strErrorMessage) Then

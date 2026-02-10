@@ -31,20 +31,6 @@ Public Class bank_view
                         If Not Row.Item("isView_GroupAccess") Then
                             Response.Redirect("~/access_denied")
                         Else
-                            If Not Page.IsPostBack Then
-                                Dim cAuditTrail As New SysAuditTrail
-                                cAuditTrail.PICBy = Session("Username")
-                                cAuditTrail.PICDate = Date.Now
-                                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                                cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
-                                If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
-                                    Throw New Exception(strErrorMessage)
-                                End If
-
-                                If Not Row.Item("isAdd_GroupAccess") Then btnNew.Visible = False
-                                'If Not Row.Item("isEdit_GroupAccess") Then gvData.Columns(4).Visible = False
-                                'If Not Row.Item("isDelete_GroupAccess") Then gvData.Columns(5).Visible = False
-                            End If
                         End If
                     Next
                 Else
@@ -63,6 +49,15 @@ Public Class bank_view
                     Session("SuccessInfo") = ""
                 End If
                 GetData()
+
+                Dim cAuditTrail As New SysAuditTrail
+                cAuditTrail.PICBy = Session("Username")
+                cAuditTrail.PICDate = Date.Now
+                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
+                If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
+                    Throw New Exception(strErrorMessage)
+                End If
             Else
                 'handle manual post back from javascript.
                 Dim Parameter As String = Request("__EVENTARGUMENT")
@@ -90,6 +85,8 @@ Public Class bank_view
                 Dim cBank As New MsBank
                 cBank.Pk = EventValue
                 cBank.PICBy = Session("Username")
+                cBank.PICBranch = Session("BranchId")
+                cBank.PICPosition = Session("PositionId")
                 If cBank.RemoveBank(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"

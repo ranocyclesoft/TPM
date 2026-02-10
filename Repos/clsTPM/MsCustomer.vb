@@ -20,8 +20,11 @@ Public Class MsCustomer
     Dim _AccCompanyDebitNote2 As String
     Dim _NPWPNo As String
     Dim _NPWPDoc As String
+    Dim _PPh As Boolean
 
     Dim _PICBy As String
+    Dim _PICBranch As Int64
+    Dim _PICPosition As Int64
     Dim _Result As Integer
 
 #End Region
@@ -152,12 +155,37 @@ Public Class MsCustomer
             _NPWPDoc = value
         End Set
     End Property
+    Public Property PPh() As Boolean
+        Get
+            PPh = _PPh
+        End Get
+        Set(ByVal value As Boolean)
+            _PPh = value
+        End Set
+    End Property
     Public Property PICBy() As String
         Get
             PICBy = _PICBy
         End Get
         Set(ByVal value As String)
             _PICBy = value
+        End Set
+    End Property
+    Public Property PICBranch() As Int64
+        Get
+            PICBranch = _PICBranch
+        End Get
+        Set(ByVal value As Int64)
+            _PICBranch = value
+        End Set
+    End Property
+
+    Public Property PICPosition() As Int64
+        Get
+            PICPosition = _PICPosition
+        End Get
+        Set(ByVal value As Int64)
+            _PICPosition = value
         End Set
     End Property
     Public Property Result() As String
@@ -285,10 +313,14 @@ Public Class MsCustomer
             SqlCmd.Parameters.Add("@AccCompanyDebitNote2", SqlDbType.VarChar, 20).Value = _AccCompanyDebitNote2
             SqlCmd.Parameters.Add("@NPWPNo", SqlDbType.VarChar, 16).Value = _NPWPNo
             SqlCmd.Parameters.Add("@NPWPDocument", SqlDbType.VarChar, 100).Value = _NPWPDoc
+            SqlCmd.Parameters.Add("@PPh", SqlDbType.Bit).Value = _PPh
+
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Customer_Insert @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PIC"
+            SqlCmd.CommandText = "Customer_Insert @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -337,9 +369,12 @@ Public Class MsCustomer
             SqlCmd.Parameters.Add("@AccCompanyDebitNote2", SqlDbType.VarChar, 20).Value = _AccCompanyDebitNote2
             SqlCmd.Parameters.Add("@NPWPNo", SqlDbType.VarChar, 16).Value = _NPWPNo
             SqlCmd.Parameters.Add("@NPWPDocument", SqlDbType.VarChar, 100).Value = _NPWPDoc
+
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Customer_Edit @Pk, @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PIC"
+            SqlCmd.CommandText = "Customer_Edit @Pk, @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -367,8 +402,10 @@ Public Class MsCustomer
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Customer_Delete @Pk, @PIC"
+            SqlCmd.CommandText = "Customer_Delete @Pk, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

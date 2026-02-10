@@ -90,6 +90,8 @@ Public Class branch_view
                 Dim cBranch As New MsBranch
                 cBranch.Pk = EventValue
                 cBranch.PICBy = Session("Username")
+                cBranch.PICBranch = Session("BranchId")
+                cBranch.PICPosition = Session("PositionId")
                 If cBranch.RemoveBranch(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"

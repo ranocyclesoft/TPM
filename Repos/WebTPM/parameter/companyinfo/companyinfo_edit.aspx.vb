@@ -151,6 +151,8 @@ Public Class companyinfo_edit
                 cCompanyInfo.COACode = Trim(txtCOACode.Text)
 
                 cCompanyInfo.PICBy = Session("Username")
+                cCompanyInfo.PICBranch = Session("BranchId")
+                cCompanyInfo.PICPosition = Session("PositionId")
                 If cCompanyInfo.CheckCompanyInfo(strErrorMessage) Then
                     If cCompanyInfo.Result = cCompanyInfo.Pk Then
                         If cCompanyInfo.EditCompanyInfo(strErrorMessage) Then

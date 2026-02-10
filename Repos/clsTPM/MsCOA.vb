@@ -14,6 +14,8 @@ Public Class MsCOA
     Dim _COADebet As Decimal
     Dim _COACredit As Decimal
     Dim _PICBy As String
+    Dim _PICBranch As Int64
+    Dim _PICPosition As Int64
     Dim _PICDate As DateTime
     Dim _isActive As Boolean
     Dim _SearchCount As Integer
@@ -122,7 +124,23 @@ Public Class MsCOA
             _PICBy = value
         End Set
     End Property
+    Public Property PICBranch() As Int64
+        Get
+            PICBranch = _PICBranch
+        End Get
+        Set(ByVal value As Int64)
+            _PICBranch = value
+        End Set
+    End Property
 
+    Public Property PICPosition() As Int64
+        Get
+            PICPosition = _PICPosition
+        End Get
+        Set(ByVal value As Int64)
+            _PICPosition = value
+        End Set
+    End Property
     Public Property PICDate() As DateTime
         Get
             PICDate = _PICDate
@@ -293,9 +311,11 @@ Public Class MsCOA
             SqlCmd.Parameters.Add("@Debet", SqlDbType.Float).Value = _COADebet
             SqlCmd.Parameters.Add("@Credit", SqlDbType.Float).Value = _COACredit
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "COA_Insert @Code, @Name, @MasterCode, @Level, @Type, @Report, @Position, @Debet, @Credit, @PIC"
+            SqlCmd.CommandText = "COA_Insert @Code, @Name, @MasterCode, @Level, @Type, @Report, @Position, @Debet, @Credit, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -332,8 +352,10 @@ Public Class MsCOA
             SqlCmd.Parameters.Add("@Debet", SqlDbType.Float).Value = _COADebet
             SqlCmd.Parameters.Add("@Credit", SqlDbType.Float).Value = _COACredit
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "COA_Edit @Pk, @Code, @Name, @MasterCode, @Level, @Type, @Report, @Position, @Debet, @Credit, @PIC"
+            SqlCmd.CommandText = "COA_Edit @Pk, @Code, @Name, @MasterCode, @Level, @Type, @Report, @Position, @Debet, @Credit, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -361,8 +383,10 @@ Public Class MsCOA
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "COA_Delete @Pk, @PIC"
+            SqlCmd.CommandText = "COA_Delete @Pk, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

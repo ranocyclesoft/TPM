@@ -87,6 +87,8 @@ Public Class brand_view
                 Dim cBrand As New MsBrand
                 cBrand.Pk = EventValue
                 cBrand.PICBy = Session("Username")
+                cBrand.PICBranch = Session("BranchId")
+                cBrand.PICPosition = Session("PositionId")
                 If cBrand.RemoveBrand(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"

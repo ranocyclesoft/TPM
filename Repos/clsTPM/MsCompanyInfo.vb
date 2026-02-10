@@ -20,6 +20,8 @@ Public Class MsCompanyInfo
     Dim _NPWPSigning As String
     Dim _COACode As String
     Dim _PICBy As String
+    Dim _PICBranch As Int64
+    Dim _PICPosition As Int64
     Dim _isActive As Boolean
     Dim _Result As Integer
 #End Region
@@ -157,6 +159,23 @@ Public Class MsCompanyInfo
             _PICBy = value
         End Set
     End Property
+    Public Property PICBranch() As Int64
+        Get
+            PICBranch = _PICBranch
+        End Get
+        Set(ByVal value As Int64)
+            _PICBranch = value
+        End Set
+    End Property
+
+    Public Property PICPosition() As Int64
+        Get
+            PICPosition = _PICPosition
+        End Get
+        Set(ByVal value As Int64)
+            _PICPosition = value
+        End Set
+    End Property
 #End Region
 
 #Region "Retrieve"
@@ -268,8 +287,10 @@ Public Class MsCompanyInfo
             SqlCmd.Parameters.Add("@NPWPSigning", SqlDbType.VarChar, 50).Value = _NPWPSigning
             SqlCmd.Parameters.Add("@CodeCOA", SqlDbType.VarChar, 10).Value = _COACode
             SqlCmd.Parameters.Add("@PICBy", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "CompanyInfo_Insert @Code, @Name, @Addess, @CodeZip, @Phone, @Email, @FkBranch, @FkBank, @AccNo, @NPWPNo, @NPWPDate, @NPWPSigning, @CodeCOA, @PICBy"
+            SqlCmd.CommandText = "CompanyInfo_Insert @Code, @Name, @Addess, @CodeZip, @Phone, @Email, @FkBranch, @FkBank, @AccNo, @NPWPNo, @NPWPDate, @NPWPSigning, @CodeCOA, @PICBy, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -310,8 +331,10 @@ Public Class MsCompanyInfo
             SqlCmd.Parameters.Add("@NPWPSigning", SqlDbType.VarChar, 50).Value = _NPWPSigning
             SqlCmd.Parameters.Add("@CodeCOA", SqlDbType.VarChar, 10).Value = _COACode
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "CompanyInfo_Edit @Pk, @Code, @Name, @Addess, @CodeZip, @Phone, @Email, @FkBranch, @FkBank, @AccNo, @NPWPNo, @NPWPDate, @NPWPSigning, @CodeCOA, @PIC"
+            SqlCmd.CommandText = "CompanyInfo_Edit @Pk, @Code, @Name, @Addess, @CodeZip, @Phone, @Email, @FkBranch, @FkBank, @AccNo, @NPWPNo, @NPWPDate, @NPWPSigning, @CodeCOA, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -339,8 +362,10 @@ Public Class MsCompanyInfo
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "CompanyInfo_Delete @Pk, @PIC"
+            SqlCmd.CommandText = "CompanyInfo_Delete @Pk, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

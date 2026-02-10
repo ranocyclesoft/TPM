@@ -86,6 +86,11 @@ Public Class customer_edit
                     ddlBankDebitNote2.SelectedValue = cCustomer.FkBankDebitNote2
                     txtAccCompanyDebitNote2.Text = cCustomer.AccCompanyDebitNote2
                     txtNPWP.Text = cCustomer.NPWPNo
+                    If cCustomer.PPh Then
+                        chbPPh.Checked = True
+                    Else
+                        chbPPh.Checked = False
+                    End If
 
                 Else
                     pnlWarning.Visible = True
@@ -171,6 +176,8 @@ Public Class customer_edit
                 End If
 
                 cCustomer.PICBy = Session("Username")
+                cCustomer.PICBranch = Session("BranchId")
+                cCustomer.PICPosition = Session("PositionId")
 
                 If cCustomer.CheckCustomer(strErrorMessage) Then
                     If cCustomer.Result = cCustomer.Pk Or cCustomer.Result = 0 Then

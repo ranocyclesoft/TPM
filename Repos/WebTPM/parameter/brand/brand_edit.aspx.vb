@@ -79,6 +79,8 @@ Public Class brand_edit
                 cbrand.Name = Trim(txtBrandName.Text)
                 cbrand.Description = Trim(txtDescription.Text)
                 cbrand.PICBy = Session("Username")
+                cbrand.PICBranch = Session("BranchId")
+                cbrand.PICPosition = Session("PositionId")
 
                 If cbrand.CheckBrand(strErrorMessage) Then
                     If cbrand.Result = cbrand.Pk Or cbrand.Result = 0 Then

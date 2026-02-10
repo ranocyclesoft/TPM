@@ -127,6 +127,8 @@ Public Class companyinfo_new
                 cCompanyInfo.NPWPSigning = Trim(txtNPWPSigning.Text)
 
                 cCompanyInfo.PICBy = Session("Username")
+                cCompanyInfo.PICBranch = Session("BranchId")
+                cCompanyInfo.PICPosition = Session("PositionId")
                 If cCompanyInfo.CheckCompanyInfo(strErrorMessage) Then
                     If cCompanyInfo.Result = 0 Then
                         If cCompanyInfo.CreateCompanyInfo(strErrorMessage) Then

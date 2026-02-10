@@ -417,9 +417,11 @@ Public Class MsBank
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
             SqlCmd.Parameters.Add("@Swift", SqlDbType.VarChar, 11).Value = _SwiftCode
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
-            SqlCmd.Parameters.Add("@CreatorBy", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Bank_Insert @Code, @Name, @Swift, @Description, @CreatorBy"
+            SqlCmd.CommandText = "Bank_Insert @Code, @Name, @Swift, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -451,8 +453,10 @@ Public Class MsBank
             SqlCmd.Parameters.Add("@Swift", SqlDbType.VarChar, 11).Value = _SwiftCode
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Bank_Edit @Pk, @Code, @Name, @Swift, @Description, @PIC"
+            SqlCmd.CommandText = "Bank_Edit @Pk, @Code, @Name, @Swift, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -480,8 +484,10 @@ Public Class MsBank
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Bank_Delete @Pk, @PIC"
+            SqlCmd.CommandText = "Bank_Delete @Pk, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

@@ -94,16 +94,16 @@ Public Class CLoginController
                     If cUser.UserLogin(strErrorMessage) Then
                         'If cUserGroup.RetrieveGroupAccess(cUser.FkUserGroup, Returnresult.LoginMenu, strErrorMessage) Then
                         Returnresult.PkLogin = cUser.Pk
-                            Returnresult.FullName = cUser.FullName
-                            Returnresult.FkUserGroup = cUser.FkUserGroup
-                            Returnresult.Username = cUser.Username
-                            Returnresult.FkBranch = cUser.FkBranch
-                            Returnresult.BranchCode = cUser.CodeBranch
-                            Returnresult.BrancName = cUser.NameBranch
-                            Returnresult.FkPosition = cUser.FkPosition
-                            Returnresult.isSysAdmin = cUser.isSysAdmin
-                            Returnresult.LastLogin = cUser.LastLogin
-                            Routes = 1
+                        Returnresult.FullName = cUser.FullName
+                        Returnresult.FkUserGroup = cUser.FkUserGroup
+                        Returnresult.Username = cUser.Username
+                        Returnresult.FkBranch = cUser.FkBranch
+                        Returnresult.BranchCode = cUser.CodeBranch
+                        Returnresult.BrancName = cUser.NameBranch
+                        Returnresult.FkPosition = cUser.FkPosition
+                        Returnresult.isSysAdmin = cUser.isSysAdmin
+                        Returnresult.LastLogin = cUser.LastLogin
+                        Routes = 1
                         'Else
                         '    Throw New Exception(strErrorMessage)
                         'End If

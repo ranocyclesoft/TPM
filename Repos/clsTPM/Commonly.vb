@@ -90,10 +90,6 @@ Public Class Commonly
         End Get
     End Property
 
-
-
-
-
     Private Shared _UncPrinterPath As String
     Shared ReadOnly Property UncPrinterPath() As String
         Get

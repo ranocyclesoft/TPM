@@ -93,6 +93,8 @@ Public Class coa_edit
                 cCOA.COADebit = txtCOADebet.Text
                 cCOA.COACredit = txtCOACredit.Text
                 cCOA.PICBy = Session("Username")
+                cCOA.PICBranch = Session("BranchId")
+                cCOA.PICPosition = Session("PositionId")
 
                 If cCOA.CheckCOA(strErrorMessage) Then
                     If cCOA.Result = cCOA.Pk Or cCOA.Result = 0 Then

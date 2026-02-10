@@ -351,8 +351,11 @@ Public Class SysUserGroup
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UserGroup_Insert @Code, @Name, @Description, @PIC"
+            SqlCmd.CommandText = "UserGroup_Insert @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -409,8 +412,10 @@ Public Class SysUserGroup
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UserGroup_Edit @Pk, @Code, @Name, @Description, @PIC"
+            SqlCmd.CommandText = "UserGroup_Edit @Pk, @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

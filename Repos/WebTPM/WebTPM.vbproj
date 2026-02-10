@@ -47,11 +47,14 @@
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AjaxControlToolkit, Version=20.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\AjaxControlToolkit.dll</HintPath>
+    </Reference>
     <Reference Include="clsTPM">
       <HintPath>..\clsTPM\bin\Debug\clsTPM.dll</HintPath>
     </Reference>
-    <Reference Include="dsTPM, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="dsTPM">
       <HintPath>..\dsTPM\bin\Debug\dsTPM.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
@@ -183,6 +186,9 @@
     <Content Include="dist\js\pages\dashboard2.js" />
     <Content Include="dist\js\pages\dashboard3.js" />
     <Content Include="Global.asax" />
+    <Content Include="parameter\approvalschema\approvalschema_edit.aspx" />
+    <Content Include="parameter\approvalschema\approvalschema_new.aspx" />
+    <Content Include="parameter\approvalschema\approvalschema_view.aspx" />
     <Content Include="parameter\bank\bank_edit.aspx" />
     <Content Include="parameter\bank\bank_new.aspx" />
     <Content Include="parameter\bank\bank_view.aspx" />
@@ -198,6 +204,9 @@
     <Content Include="parameter\companyinfo\companyinfo_edit.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_new.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_view.aspx" />
+    <Content Include="parameter\counter\counter_edit.aspx" />
+    <Content Include="parameter\counter\counter_new.aspx" />
+    <Content Include="parameter\counter\counter_view.aspx" />
     <Content Include="parameter\customer\customer_edit.aspx" />
     <Content Include="parameter\customer\customer_new.aspx" />
     <Content Include="parameter\customer\customer_view.aspx" />
@@ -2139,6 +2148,27 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="parameter\approvalschema\approvalschema_edit.aspx.designer.vb">
+      <DependentUpon>approvalschema_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\approvalschema\approvalschema_edit.aspx.vb">
+      <DependentUpon>approvalschema_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\approvalschema\approvalschema_new.aspx.designer.vb">
+      <DependentUpon>approvalschema_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\approvalschema\approvalschema_new.aspx.vb">
+      <DependentUpon>approvalschema_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\approvalschema\approvalschema_view.aspx.designer.vb">
+      <DependentUpon>approvalschema_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\approvalschema\approvalschema_view.aspx.vb">
+      <DependentUpon>approvalschema_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\bank\bank_edit.aspx.designer.vb">
       <DependentUpon>bank_edit.aspx</DependentUpon>
     </Compile>
@@ -2242,6 +2272,27 @@
     </Compile>
     <Compile Include="parameter\companyinfo\companyinfo_view.aspx.vb">
       <DependentUpon>companyinfo_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\counter\counter_edit.aspx.designer.vb">
+      <DependentUpon>counter_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\counter\counter_edit.aspx.vb">
+      <DependentUpon>counter_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\counter\counter_new.aspx.designer.vb">
+      <DependentUpon>counter_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\counter\counter_new.aspx.vb">
+      <DependentUpon>counter_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\counter\counter_view.aspx.designer.vb">
+      <DependentUpon>counter_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\counter\counter_view.aspx.vb">
+      <DependentUpon>counter_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\customer\customer_edit.aspx.designer.vb">

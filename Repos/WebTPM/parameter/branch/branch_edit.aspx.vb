@@ -97,7 +97,8 @@ Public Class branch_edit
                     cbranch.isHeadOffice = False
                 End If
                 cbranch.PICBy = Session("Username")
-
+                cbranch.PICBranch = Session("BranchId")
+                cbranch.PICPosition = Session("PositionId")
                 If cbranch.CheckBranch(strErrorMessage) Then
                     If cbranch.Result = cbranch.Pk Or cbranch.Result = 0 Then
                         If cbranch.EditBranch(strErrorMessage) Then

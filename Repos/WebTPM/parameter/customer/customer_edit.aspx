@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="customer_edit.aspx.vb" Inherits="WebTPM.customer_edit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <style>
+    <style>
         .myFileUpload {
             background-color: #f0f0f0;
             border: 1px solid #ccc;
@@ -183,6 +183,15 @@
                                     <label for="txtNPWPDoc">NPWP Doc</label>
                                     <br />
                                     <asp:FileUpload ID="FileUpload1" runat="server" CssClass="button-label" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="chbIsAdmin">Is PPH </label>
+                                    <br />
+                                    <input type="checkbox" runat="server" id="chbPPh" name="my-checkbox" checked data-bootstrap-switch>
                                 </div>
                             </div>
                         </div>

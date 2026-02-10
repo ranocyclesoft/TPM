@@ -194,6 +194,15 @@ Partial Public Class customer_new
     Protected WithEvents FileUpload1 As Global.System.Web.UI.WebControls.FileUpload
 
     '''<summary>
+    '''chbPPh control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbPPh As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+
+    '''<summary>
     '''btnSave control.
     '''</summary>
     '''<remarks>

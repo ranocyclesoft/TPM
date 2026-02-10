@@ -139,6 +139,13 @@ Public Class customer_new
                 cCustomer.FkBankDebitNote2 = IIf(ddlBankDebitNote2.SelectedValue = "", 0, ddlBankDebitNote2.SelectedValue)
                 cCustomer.AccCompanyDebitNote2 = Trim(txtAccCompanyDebitNote2.Text)
                 cCustomer.NPWPNo = Trim(txtNPWP.Text)
+                If chbPPh.Checked Then
+                    cCustomer.PPh = True
+                Else
+                    cCustomer.PPh = False
+                End If
+                cCustomer.PICBranch = Session("BranchId")
+                cCustomer.PICPosition = Session("PositionId")
 
                 If Not String.IsNullOrWhiteSpace(sFileName) Then
                     cCustomer.NPWPDoc = sFileName

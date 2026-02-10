@@ -62,6 +62,8 @@ Public Class brand_new
                 cbrand.Name = Trim(txtBranchName.Text)
                 cbrand.Description = Trim(txtDescription.Text)
                 cbrand.PICBy = Session("Username")
+                cbrand.PICBranch = Session("BranchId")
+                cbrand.PICPosition = Session("PositionId")
                 If cbrand.CheckBrand(strErrorMessage) Then
                     If cbrand.Result = 0 Then
                         If cbrand.CreateBrand(strErrorMessage) Then

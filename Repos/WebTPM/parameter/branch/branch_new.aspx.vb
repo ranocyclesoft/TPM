@@ -72,6 +72,8 @@ Public Class branch_new
                     cbranch.isHeadOffice = False
                 End If
                 cbranch.PICBy = Session("Username")
+                cbranch.PICBranch = Session("BranchId")
+                cbranch.PICPosition = Session("PositionId")
                 If cbranch.CheckBranch(strErrorMessage) Then
                     If cbranch.Result = 0 Then
                         If cbranch.CreateBranch(strErrorMessage) Then

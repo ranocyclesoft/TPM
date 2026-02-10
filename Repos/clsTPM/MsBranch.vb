@@ -753,9 +753,11 @@ Public Class MsBranch
             SqlCmd.Parameters.Add("@isHeadOffice", SqlDbType.Bit).Value = _isHeadOffice
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Branch_Insert @Code, @Name, @Address, @SubDistrict, @District, @City, @ZipCode, @isHeadOffice, @PIC"
+            SqlCmd.CommandText = "Branch_Insert @Code, @Name, @Address, @SubDistrict, @District, @City, @ZipCode, @isHeadOffice, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -799,8 +801,11 @@ Public Class MsBranch
 
             SqlCmd.Parameters.Add("@isHeadOffice", SqlDbType.Bit).Value = _isHeadOffice
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Branch_Edit @Pk, @Code, @Name, @Address, @SubDistrict, @District, @City, @ZipCode, @isHeadOffice, @PIC"
+            SqlCmd.CommandText = "Branch_Edit @Pk, @Code, @Name, @Address, @SubDistrict, @District, @City, @ZipCode, @isHeadOffice, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -828,8 +833,10 @@ Public Class MsBranch
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Branch_Delete @Pk, @PIC"
+            SqlCmd.CommandText = "Branch_Delete @Pk, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

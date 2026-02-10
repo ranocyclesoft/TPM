@@ -89,6 +89,8 @@ Public Class customer_view
                 Dim cCustomer As New MsCustomer
                 cCustomer.Pk = EventValue
                 cCustomer.PICBy = Session("Username")
+                cCustomer.PICBranch = Session("BranchId")
+                cCustomer.PICPosition = Session("PositionId")
                 If cCustomer.RemoveCustomer(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"

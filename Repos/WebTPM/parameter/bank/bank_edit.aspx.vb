@@ -6,20 +6,21 @@ Public Class bank_edit
     Dim idDecrypted As String
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
-            If Not Page.IsPostBack Then
-                If Not CType(Session("isSysAdmin"), Boolean) Then
-                    If Not Session("Menu") Is Nothing Then
-                        Dim dsData As DataSet = Session("Menu")
-                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
-                            If Not Row.Item("isAdd_GroupAccess") Then
-                                Response.Redirect("~/access_denied")
-                            End If
-                        Next
-                    Else
-                        Response.Redirect("~/default")
-                    End If
-                End If
 
+            If Not CType(Session("isSysAdmin"), Boolean) Then
+                If Not Session("Menu") Is Nothing Then
+                    Dim dsData As DataSet = Session("Menu")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                        If Not Row.Item("isAdd_GroupAccess") Then
+                            Response.Redirect("~/access_denied")
+                        End If
+                    Next
+                Else
+                    Response.Redirect("~/default")
+                End If
+            End If
+
+            If Not Page.IsPostBack Then
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 Dim cBank As New MsBank
@@ -43,7 +44,6 @@ Public Class bank_edit
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
-
             End If
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -82,6 +82,8 @@ Public Class bank_edit
                 cBank.SwiftCode = Trim(txtSwiftCode.Text)
                 cBank.Description = Trim(txtDescription.Text)
                 cBank.PICBy = Session("Username")
+                cBank.PICBranch = Session("BranchId")
+                cBank.PICPosition = Session("PositionId")
 
                 If cBank.CheckBank(strErrorMessage) Then
                     If cBank.Result = cBank.Pk Or cBank.Result = 0 Then

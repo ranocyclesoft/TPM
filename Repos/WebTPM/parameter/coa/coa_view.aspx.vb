@@ -40,10 +40,6 @@ Public Class coa_view
                                 If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
                                     Throw New Exception(strErrorMessage)
                                 End If
-
-                                If Not Row.Item("isAdd_GroupAccess") Then btnNew.Visible = False
-                                'If Not Row.Item("isEdit_GroupAccess") Then gvData.Columns(4).Visible = False
-                                'If Not Row.Item("isDelete_GroupAccess") Then gvData.Columns(5).Visible = False
                             End If
                         End If
                     Next
@@ -89,6 +85,8 @@ Public Class coa_view
                 Dim cCOA As New MsCOA
                 cCOA.Pk = EventValue
                 cCOA.PICBy = Session("Username")
+                cCOA.PICBranch = Session("BranchId")
+                cCOA.PICPosition = Session("PositionId")
                 If cCOA.RemoveCOA(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"

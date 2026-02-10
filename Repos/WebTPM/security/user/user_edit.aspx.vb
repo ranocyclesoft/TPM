@@ -15,7 +15,7 @@ Public Class user_edit
                                 Response.Redirect("~/home/dashboard")
                             Else
                                 LoadUserGroup()
-                                LoadBranch()
+                                LoadEmployee()
                                 txtUsername.Attributes.Add("readonly", "readonly")
                                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
@@ -86,11 +86,11 @@ Public Class user_edit
         End Try
     End Sub
 
-    Private Sub LoadBranch()
+    Private Sub LoadEmployee()
         Try
             Dim dsData As New DataSet
-            Dim cBranch As New MsBranch
-            If cBranch.RetrieveBranch(dsData, strErrorMessage) Then
+            Dim cEmployee As New MsEmployee
+            If cEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"

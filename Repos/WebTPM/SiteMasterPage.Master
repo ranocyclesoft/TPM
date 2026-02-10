@@ -93,7 +93,6 @@
                                 <i class="fas fa-user mr-2"></i>Akun Saya            
                             </a>
                             <div class="dropdown-divider"></div>
-                            <%--<a href="#" class="dropdown-item dropdown-footer" onserverclick="btnLogOut_Click">Logout</a>--%>
                             <asp:Button ID="btnLogOut" CssClass="dropdown-item dropdown-footer" runat="server" Text="Logout" />
                         </div>
                     </li>
@@ -151,6 +150,12 @@
                                 </a>
                                 <ul class="nav nav-treeview">
                                     <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/approvalschema/approvalschema_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Approval schema</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>parameter/bank/bank_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Bank</p>
@@ -187,9 +192,9 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="../layout/fixed-footer.html" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>parameter/counter/counter_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Kapal</p>
+                                            <p>Counter</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">

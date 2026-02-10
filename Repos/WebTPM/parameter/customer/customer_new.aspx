@@ -190,6 +190,14 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="chbIsAdmin">Is PPH </label> <br />
+                                    <input type="checkbox" runat="server" id="chbPPh" name="my-checkbox" checked data-bootstrap-switch>
+                                </div>
+                            </div> 
+                        </div>
                         <!-- /.row -->
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
                         <a href="customer_view" class="btn btn-secondary">Back</a>

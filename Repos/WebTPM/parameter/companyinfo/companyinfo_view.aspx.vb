@@ -89,6 +89,8 @@ Public Class companyinfo_view
                 Dim cCompanyInfo As New MsCompanyInfo
                 cCompanyInfo.Pk = EventValue
                 cCompanyInfo.PICBy = Session("Username")
+                cCompanyInfo.PICBranch = Session("BranchId")
+                cCompanyInfo.PICPosition = Session("PositionId")
                 If cCompanyInfo.RemoveCompanyInfo(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"
