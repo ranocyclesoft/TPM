@@ -194,6 +194,8 @@ D:\CYCLESOFT\TPM\TPMWebApp\clsTPM\obj\Debug\clsTPM.dll
 D:\CYCLESOFT\TPM\TPMWebApp\clsTPM\obj\Debug\clsTPM.xml
 D:\CYCLESOFT\TPM\TPMWebApp\clsTPM\obj\Debug\clsTPM.pdb
 D:\CYCLESOFT\TPM\TPMWebApp\clsTPM\obj\Debug\clsTPM.vbproj.AssemblyReference.cache
+D:\SOURCE\Repos\clsTPM\bin\Debug\pt\Microsoft.ReportViewer.Common.resources.dll
+D:\SOURCE\Repos\clsTPM\bin\Debug\zh-CHS\Microsoft.ReportViewer.DataVisualization.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\clsTPM.dll.config
 D:\SOURCE\Repos\clsTPM\bin\Debug\clsTPM.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\clsTPM.pdb
@@ -246,7 +248,6 @@ D:\SOURCE\Repos\clsTPM\bin\Debug\ko\Microsoft.ReportViewer.Design.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\ko\Microsoft.ReportViewer.WebDesign.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\ko\Microsoft.ReportViewer.WebForms.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\ko\Microsoft.ReportViewer.WinForms.resources.dll
-D:\SOURCE\Repos\clsTPM\bin\Debug\pt\Microsoft.ReportViewer.Common.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\pt\Microsoft.ReportViewer.DataVisualization.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\pt\Microsoft.ReportViewer.Design.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\pt\Microsoft.ReportViewer.WebDesign.resources.dll
@@ -259,7 +260,6 @@ D:\SOURCE\Repos\clsTPM\bin\Debug\ru\Microsoft.ReportViewer.WebDesign.resources.d
 D:\SOURCE\Repos\clsTPM\bin\Debug\ru\Microsoft.ReportViewer.WebForms.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\ru\Microsoft.ReportViewer.WinForms.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\zh-CHS\Microsoft.ReportViewer.Common.resources.dll
-D:\SOURCE\Repos\clsTPM\bin\Debug\zh-CHS\Microsoft.ReportViewer.DataVisualization.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\zh-CHS\Microsoft.ReportViewer.Design.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\zh-CHS\Microsoft.ReportViewer.WebDesign.resources.dll
 D:\SOURCE\Repos\clsTPM\bin\Debug\zh-CHS\Microsoft.ReportViewer.WebForms.resources.dll

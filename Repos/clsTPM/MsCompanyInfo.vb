@@ -237,7 +237,6 @@ Public Class MsCompanyInfo
             SqlDr = SqlCmd.ExecuteReader
 
             While SqlDr.Read
-                If Not IsDBNull(SqlDr("Pk_CompanyProfile")) Then _Pk = SqlDr("Pk_CompanyProfile")
                 If Not IsDBNull(SqlDr("Code_Company")) Then _Code = SqlDr("Code_Company")
                 If Not IsDBNull(SqlDr("Name_Company")) Then _Name = SqlDr("Name_Company")
                 If Not IsDBNull(SqlDr("Address")) Then _Address = SqlDr("Address")

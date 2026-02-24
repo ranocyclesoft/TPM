@@ -106,6 +106,10 @@
     <Compile Include="EndOfMonth.vb" />
     <Compile Include="EntityDiagrams.vb" />
     <Compile Include="HtmlToImage.vb" />
+    <Compile Include="MsTruckingPrice.vb" />
+    <Compile Include="MsDestination.vb" />
+    <Compile Include="MsUOM.vb" />
+    <Compile Include="MsPettyCash.vb" />
     <Compile Include="MsCounter.vb" />
     <Compile Include="MsCompanyInfo.vb" />
     <Compile Include="MsBudgetOwner.vb" />

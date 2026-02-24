@@ -218,7 +218,7 @@ Public Class MsBrand
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Brand")) Then _Code = SqlDr("Code_Brand")
                 If Not IsDBNull(SqlDr("Name_Brand")) Then _Name = SqlDr("Name_Brand")
-                If Not IsDBNull(SqlDr("Description_Brand")) Then _Description = SqlDr("Description_Brand")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
             Return True

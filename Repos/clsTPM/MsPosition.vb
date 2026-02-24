@@ -219,7 +219,7 @@ Public Class MsPosition
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Position")) Then _Code = SqlDr("Code_Position")
                 If Not IsDBNull(SqlDr("Name_Position")) Then _Name = SqlDr("Name_Position")
-                If Not IsDBNull(SqlDr("Description_Position")) Then _Description = SqlDr("Description_Position")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
             Return True
@@ -289,14 +289,14 @@ Public Class MsPosition
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
-            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Position_Insert @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Position_Insert @Code, @Name, @Description, @PICBranch, @PICPosition, @PIC"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -328,7 +328,7 @@ Public Class MsPosition
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Position_Edit @Pk, @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Position_Edit @Pk, @Code, @Name, @Description, @PICBranch, @PICPosition, @PIC"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -357,7 +357,7 @@ Public Class MsPosition
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Position_Delete @Pk, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Position_Delete @Pk, @PICBranch, @PICPosition, @PIC"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

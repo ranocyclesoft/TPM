@@ -178,7 +178,6 @@ Public Class MsBank
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
-
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Result")) Then _Result = SqlDr("Result")
             End While
@@ -211,98 +210,6 @@ Public Class MsBank
             SqlConn.Close()
         End Try
     End Function
-    Public Function RetrieveBankXls(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Bank_RetrieveAllXLS @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-    Public Function RetrieveBankPayment(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "BankPayment_RetrieveAll @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
-    Public Function RetrieveBankPaymentFincon(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "BankPaymentFincon_RetrieveAll @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
-    Public Function RetrieveBankPaymentSearchPopUp(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _strSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "BankPayment_RetrieveBySearch @Code, @Name, @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
 
     Public Function RetrieveBank(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
@@ -317,8 +224,8 @@ Public Class MsBank
             SqlDr = SqlCmd.ExecuteReader
 
             While SqlDr.Read
-                If Not IsDBNull(SqlDr("BankCode")) Then _Code = SqlDr("BankCode")
-                If Not IsDBNull(SqlDr("BankName")) Then _Name = SqlDr("BankName")
+                If Not IsDBNull(SqlDr("Code_bank")) Then _Code = SqlDr("Code_bank")
+                If Not IsDBNull(SqlDr("Name_Bank")) Then _Name = SqlDr("Name_Bank")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
                 If Not IsDBNull(SqlDr("SwiftCode")) Then _SwiftCode = SqlDr("SwiftCode")
             End While
@@ -332,76 +239,6 @@ Public Class MsBank
         End Try
     End Function
 
-    Public Function RetrieveBankSearch(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _strSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Bank_RetrieveBySearch @Code, @Name, @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-    Public Function RetrieveBankSearchXls(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _strSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Bank_RetrieveBySearchXLS @Code, @Name, @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
-    Public Function RetrieveBankSearchPopUp(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@BySearch", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@TxtSearch", SqlDbType.VarChar, -1).Value = _strSearch2
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Bank_Search @BySearch, @TxtSearch"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
 #End Region
 
 #Region "Insert"
