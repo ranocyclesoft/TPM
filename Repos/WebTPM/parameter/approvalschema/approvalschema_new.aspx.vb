@@ -44,20 +44,21 @@ Public Class approvalschema_new
     End Sub
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
-            If Not Page.IsPostBack Then
-                If Not CType(Session("isSysAdmin"), Boolean) Then
-                    If Not Session("Menu") Is Nothing Then
-                        Dim dsData As DataSet = Session("Menu")
-                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
-                            If Not Row.Item("isAdd_GroupAccess") Then
-                                Response.Redirect("~/access_denied")
-                            End If
-                        Next
-                    Else
-                        Response.Redirect("~/default")
-                    End If
-                End If
 
+            If Not CType(Session("isSysAdmin"), Boolean) Then
+                If Not Session("Menu") Is Nothing Then
+                    Dim dsData As DataSet = Session("Menu")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                        If Not Row.Item("isAdd_GroupAccess") Then
+                            Response.Redirect("~/access_denied")
+                        End If
+                    Next
+                Else
+                    Response.Redirect("~/default")
+                End If
+            End If
+
+            If Not Page.IsPostBack Then
                 LoadItemCategory()
                 LoadBranch()
                 LoadApprovalType()
@@ -73,7 +74,6 @@ Public Class approvalschema_new
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
-
             End If
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -257,11 +257,7 @@ Public Class approvalschema_new
             Dim hdnBranchID As HiddenField
             Dim hdnPositionID As HiddenField
             Dim hdnAlternateBranchID As HiddenField
-            Dim hdnAlternatePositionID As HiddenField
-
-            btnAdd = e.Item.FindControl("btnAdd")
-            btnDelete = e.Item.FindControl("btnDelete")
-
+            Dim hdnAlternatePositionID As HiddenField 
             ddlBranch = e.Item.FindControl("ddlBranchGv")
             ddlPosition = e.Item.FindControl("ddlPositionGv")
             ddlAlternateBranch = e.Item.FindControl("ddlAlternateBranchGv")

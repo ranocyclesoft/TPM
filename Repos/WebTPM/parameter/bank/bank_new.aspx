@@ -66,7 +66,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtBankCode">Bank Code</label>
-                                    <asp:TextBox ID="txtBankCode" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtBankCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">

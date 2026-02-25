@@ -19,7 +19,7 @@ Public Class companyinfo_new
                         Response.Redirect("~/default")
                     End If
                 End If
-
+                txtNPWPDate.Attributes.Add("readonly", "readonly")
                 If Not Page.IsPostBack Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.PICBy = Session("Username")
@@ -30,7 +30,6 @@ Public Class companyinfo_new
                         pnlWarning.Visible = True
                         lblWarning.Text = strErrorMessage
                     End If
-                    txtNPWPDate.Attributes.Add("readonly", "readonly")
                     Loadbank()
                     LoadBranch()
                 End If
@@ -50,7 +49,7 @@ Public Class companyinfo_new
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlBank.DataSource = dvData
                 ddlBank.DataValueField = "Pk_Bank"
-                ddlBank.DataTextField = "BankName"
+                ddlBank.DataTextField = "Name_Bank"
                 ddlBank.DataBind()
 
                 Dim li As ListItem = New ListItem()

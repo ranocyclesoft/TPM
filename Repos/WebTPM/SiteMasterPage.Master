@@ -23,8 +23,6 @@
     <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/icheck-bootstrap/icheck-bootstrap.min.css">
     <!-- JQVMap -->
     <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/jqvmap/jqvmap.min.css">
-    <!-- Theme style -->
-    <link rel="stylesheet" href="<%=ResolveUrl("~") %>dist/css/adminlte.min.css">
     <!-- overlayScrollbars -->
     <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
     <!-- Daterange picker -->
@@ -33,29 +31,29 @@
     <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/summernote/summernote-bs4.min.css">
 
     <!-- DataTables -->
-    <link rel="stylesheet" href="../../plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-    <link rel="stylesheet" href="../../plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-    <link rel="stylesheet" href="../../plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
 
     <!-- Select2 -->
-    <link rel="stylesheet" href="../../plugins/select2/css/select2.min.css">
-    <link rel="stylesheet" href="../../plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
 
     <!-- Bootstrap4 Duallistbox -->
-    <link rel="stylesheet" href="../../plugins/bootstrap4-duallistbox/bootstrap-duallistbox.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/bootstrap4-duallistbox/bootstrap-duallistbox.min.css">
     <!-- BS Stepper -->
-    <link rel="stylesheet" href="../../plugins/bs-stepper/css/bs-stepper.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/bs-stepper/css/bs-stepper.min.css">
     <!-- dropzonejs -->
-    <link rel="stylesheet" href="../../plugins/dropzone/min/dropzone.min.css">
-    <!-- Theme style -->
-    <link rel="stylesheet" href="../../dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/dropzone/min/dropzone.min.css"> 
 
     <!-- Bootstrap Color Picker -->
-    <link rel="stylesheet" href="../../plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.min.css">
-    
-    <!-- Toastr -->
-    <link rel="stylesheet" href="../../plugins/toastr/toastr.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.min.css">
 
+    <!-- Toastr -->
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/toastr/toastr.min.css">
+    
+    <!-- Theme style -->
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>dist/css/adminlte.min.css">
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
@@ -85,7 +83,8 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link image" data-toggle="dropdown" href="#">
                             <img src="../../dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image" width="30">
-                            <span class="badge badge-info"><asp:Label ID="lblUser" runat="server"></asp:Label></span>
+                            <span class="badge badge-info">
+                                <asp:Label ID="lblUser" runat="server"></asp:Label></span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                             <div class="dropdown-divider"></div>
@@ -143,8 +142,7 @@
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-copy"></i>
                                     <p>
-                                        Parameter
-               
+                                        Parameter               
                                     <i class="fas fa-angle-left right"></i>
                                     </p>
                                 </a>
@@ -198,27 +196,57 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>parameter/employee/employee_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Barang</p>
+                                            <p>Employee</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>parameter/location/location_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>COA Akun</p>
+                                            <p>Location</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>parameter/itemcategory/itemcategory_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Bank</p>
+                                            <p>Item Category</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>parameter/item/item_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Kurir</p>
+                                            <p>Item</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/uom/uom_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>UOM</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/vendor/vendor_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Vendor</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/position/position_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Position</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/destination/destination_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Destination</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/truckingprice/truckingprice_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Trucking Price</p>
                                         </a>
                                     </li>
                                 </ul>
@@ -375,12 +403,9 @@
     <script src="<%=ResolveUrl("~") %>plugins/summernote/summernote-bs4.min.js"></script>
     <!-- overlayScrollbars -->
     <script src="<%=ResolveUrl("~") %>plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-    <!-- AdminLTE App -->
-    <script src="<%=ResolveUrl("~") %>dist/js/adminlte.js"></script>
-    
     <!-- Toastr -->
     <script src="<%=ResolveUrl("~") %>plugins/toastr/toastr.min.js"></script>
-    
+
     <!-- Bootstrap4 Duallistbox -->
     <script src="<%=ResolveUrl("~") %>plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js"></script>
     <!-- InputMask -->
@@ -406,18 +431,23 @@
     <script src="<%=ResolveUrl("~") %>dist/js/common.js"></script>
     <!-- Bootstrap Switch -->
     <script src="<%=ResolveUrl("~") %>plugins/bootstrap-switch/js/bootstrap-switch.min.js"></script>
-     <script>
-         $(function () {
+    
+    <!-- AdminLTE App -->
+    <script src="<%=ResolveUrl("~") %>dist/js/adminlte.min.js"></script>
+    <script>
+        $(function () {
 
-             $('.select2').select2()
+            $('.select2').select2()
 
-             $("input[data-bootstrap-switch]").each(function () {
-                 $(this).bootstrapSwitch('state', $(this).prop('checked'));
-             })
+            $("input[data-bootstrap-switch]").each(function () {
+                $(this).bootstrapSwitch('state', $(this).prop('checked'));
+            })
 
-             //Date and time picker
-             $('#reservationdatetime').datetimepicker({ icons: { time: 'far fa-clock' } });
-         });
-     </script>
+            //Date and time picker
+            $('#reservationdatetime').datetimepicker({ icons: { time: 'far fa-clock' } });
+
+        });
+    </script>
+
 </body>
 </html>

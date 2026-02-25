@@ -128,6 +128,20 @@
                     stopCounter();
                 }
             }
-        } 
+        },
+        formatCurrency: function (text) {
+            // Remove any existing formatting characters like commas or currency symbols
+            var rawValue = text.value.replace(/[^0-9.-]/g, '');
+
+            // Try to parse the value as a number
+            var numericValue = parseFloat(rawValue);
+
+            if (!isNaN(numericValue)) {
+                // Format the number to currency string, e.g., using "en-US" culture
+                // The "C2" format specifier formats as currency with 2 decimal places
+                // Note: JavaScript's toLocaleString handles culture-specific formatting
+                text.value = numericValue.toLocaleString('en-US');
+            }
+        }
     }
 }(window.jQuery);

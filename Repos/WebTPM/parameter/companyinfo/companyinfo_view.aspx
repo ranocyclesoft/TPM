@@ -75,7 +75,7 @@
 
                                 <div class="alert alert-success alert-dismissible" id="pnlSuccess" runat="server" visible="false">
                                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h5><i class="icon fas fa-exclamation-triangle"></i>success</h5>
+                                    <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
                                 <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
@@ -93,9 +93,9 @@
                                                     <th>Bank</th>
                                                     <th>Acc No.</th>
                                                     <th>NPWP No.</th>
-                                                    <th>NPWP Date</th>
+                                                    <%--  <th>NPWP Date</th>
                                                     <th>NPWP Signing</th>
-                                                    <th>COA Code</th>
+                                                    <th>COA Code</th>--%>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -116,13 +116,13 @@
                                             <td><%# Eval("Name_Bank") %></td>
                                             <td><%# Eval("ACC_No") %></td>
                                             <td><%# Eval("NPWP_No") %></td>
-                                            <td><%# Convert.ToDateTime(Eval("NPWP_Date")).ToString("dd MMM yyyy")  %></td>
+                                           <%-- <td><%# Convert.ToDateTime(Eval("NPWP_Date")).ToString("dd MMM yyyy")  %></td>
                                             <td><%# Eval("NPWP_Signing") %></td>
-                                            <td><%# Eval("COA_Code") %></td>
+                                            <td><%# Eval("COA_Code") %></td>--%>
                                             <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CompanyProfile") %>' CommandName="EdiCompanyInfo" />
+                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CompanyInfo") %>' CommandName="EdiCompanyInfo" />
                                                 |
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_CompanyProfile") %>','<%# Eval("Name_Company") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_CompanyInfo") %>','<%# Eval("Name_Company") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>

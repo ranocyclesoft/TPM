@@ -75,7 +75,7 @@
 
                                 <div class="alert alert-success alert-dismissible" id="pnlSuccess" runat="server" visible="false">
                                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h5><i class="icon fas fa-exclamation-triangle"></i>success</h5>
+                                    <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
                                 <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
@@ -96,13 +96,13 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("BankCode") %></td>
-                                            <td><%# Eval("BankName") %></td>                                            
+                                            <td><%# Eval("Code_Bank") %></td>
+                                            <td><%# Eval("Name_Bank") %></td>                                            
                                             <td><%# Eval("SwiftCode") %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Bank") %>' CommandName="EditBank" /> |
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Bank") %>','<%# Eval("BankName") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Bank") %>','<%# Eval("Name_Bank") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>
@@ -126,7 +126,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

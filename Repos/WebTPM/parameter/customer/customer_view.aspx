@@ -75,7 +75,7 @@
 
                                 <div class="alert alert-success alert-dismissible" id="pnlSuccess" runat="server" visible="false">
                                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h5><i class="icon fas fa-exclamation-triangle"></i>success</h5>
+                                    <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
                                 <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">

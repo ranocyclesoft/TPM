@@ -74,7 +74,7 @@
 
                                 <div class="alert alert-success alert-dismissible" id="pnlSuccess" runat="server" visible="false">
                                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h5><i class="icon fas fa-exclamation-triangle"></i>success</h5>
+                                    <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
                                 <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
@@ -90,6 +90,7 @@
                                                     <th>Position</th>
                                                     <th>Branch</th>
                                                     <th>Phone Number</th>
+                                                    <th>Status</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -101,12 +102,13 @@
                                         <tr>
                                             <td><%# Eval("Code_Employee") %></td>
                                             <td><%# Eval("Name_Employee") %></td>
-                                            <td><%# Eval("Nick_Name") %></td>
-                                            <td><%# Eval("Address_Employee") %></td>
-                                            <td><%# Eval("Code_Company") %></td>
+                                            <td><%# Eval("NickName") %></td>
+                                            <td><%# Eval("Address") %></td>
+                                            <td><%# Eval("CompanyCode") %></td>
                                             <td><%# Eval("Name_position") %></td>
                                             <td><%# Eval("Name_Branch") %></td>
-                                            <td><%# Eval("Phone") %></td> 
+                                            <td><%# Eval("MobilePhone") %></td> 
+                                            <td><%# Eval("Status") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Employee") %>' CommandName="EditEmployee" />
                                                 |
@@ -134,7 +136,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

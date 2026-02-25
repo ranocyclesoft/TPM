@@ -50,24 +50,6 @@ Partial Public Class approvalschema_new
     Protected WithEvents lblWarning As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''Div1 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents Div1 As Global.System.Web.UI.HtmlControls.HtmlGenericControl
-
-    '''<summary>
-    '''lblsuccess control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
     '''txtApprovalSchemaCode control.
     '''</summary>
     '''<remarks>

@@ -12,7 +12,7 @@ Public Class customer_new
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlBankInvoice.DataSource = dvData
                 ddlBankInvoice.DataValueField = "Pk_Bank"
-                ddlBankInvoice.DataTextField = "BankName"
+                ddlBankInvoice.DataTextField = "Name_Bank"
                 ddlBankInvoice.DataBind()
 
                 Dim li As ListItem = New ListItem()
@@ -23,7 +23,7 @@ Public Class customer_new
                 '<------------------------------------->'
                 ddlBankDebitNote1.DataSource = dvData
                 ddlBankDebitNote1.DataValueField = "Pk_Bank"
-                ddlBankDebitNote1.DataTextField = "BankName"
+                ddlBankDebitNote1.DataTextField = "Name_Bank"
                 ddlBankDebitNote1.DataBind()
 
                 Dim li2 As ListItem = New ListItem()
@@ -34,7 +34,7 @@ Public Class customer_new
                 '<------------------------------------->'
                 ddlBankDebitNote2.DataSource = dvData
                 ddlBankDebitNote2.DataValueField = "Pk_Bank"
-                ddlBankDebitNote2.DataTextField = "BankName"
+                ddlBankDebitNote2.DataTextField = "Name_Bank"
                 ddlBankDebitNote2.DataBind()
 
                 Dim li3 As ListItem = New ListItem()
@@ -52,32 +52,32 @@ Public Class customer_new
     End Sub
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
+            If Not CType(Session("isSysAdmin"), Boolean) Then
+                If Not Session("Menu") Is Nothing Then
+                    Dim dsData As DataSet = Session("Menu")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                        If Not Row.Item("isAdd_GroupAccess") Then
+                            Response.Redirect("~/access_denied")
+                        End If
+                    Next
+                Else
+                    Response.Redirect("~/default")
+                End If
+            End If
+
             If Not Page.IsPostBack Then
-                If Not CType(Session("isSysAdmin"), Boolean) Then
-                    If Not Session("Menu") Is Nothing Then
-                        Dim dsData As DataSet = Session("Menu")
-                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
-                            If Not Row.Item("isAdd_GroupAccess") Then
-                                Response.Redirect("~/access_denied")
-                            Else
-                                If Not Page.IsPostBack Then
-                                    Dim cAuditTrail As New SysAuditTrail
-                                    cAuditTrail.PICBy = Session("Username")
-                                    cAuditTrail.PICDate = Date.Now
-                                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                                    cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
-                                    If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
-                                        pnlWarning.Visible = True
-                                        lblWarning.Text = strErrorMessage
-                                    End If
-                                End If
-                            End If
-                        Next
-                    Else
-                        Response.Redirect("~/default")
+                LoadBank()
+                If Not Page.IsPostBack Then
+                    Dim cAuditTrail As New SysAuditTrail
+                    cAuditTrail.PICBy = Session("Username")
+                    cAuditTrail.PICDate = Date.Now
+                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                    cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
+                    If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
+                        pnlWarning.Visible = True
+                        lblWarning.Text = strErrorMessage
                     End If
                 End If
-                LoadBank()
             End If
 
         Catch ex As Exception
@@ -144,6 +144,7 @@ Public Class customer_new
                 Else
                     cCustomer.PPh = False
                 End If
+                cCustomer.PICBy = Session("Username")
                 cCustomer.PICBranch = Session("BranchId")
                 cCustomer.PICPosition = Session("PositionId")
 
@@ -177,7 +178,7 @@ Public Class customer_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCustomerName.Text + " Already Exist. Please insert different Customer name. " + txtCustomerName.Text + "."
+                        lblWarning.Text = "" + txtCustomerName.Text + " Already Exist. Please insert different Customer name " + txtCustomerName.Text + "."
                         Exit Sub
                     End If
                 Else

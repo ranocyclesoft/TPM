@@ -7,40 +7,41 @@ Public Class brand_edit
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
-            If Not Page.IsPostBack Then
+            If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
                     For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
                         If Not Row.Item("isAdd_GroupAccess") Then
                             Response.Redirect("~/home/dashboard")
-                        Else
-
-                            Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
-                            idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
-                            Dim cBrand As New MsBrand
-                            cBrand.Pk = CInt(idDecrypted)
-                            If cBrand.RetrieveBrand(strErrorMessage) Then
-                                txtBrandCode.Text = cBrand.Code
-                                txtBrandName.Text = cBrand.Name
-                                txtDescription.Text = cBrand.Description
-                            Else
-                                pnlWarning.Visible = True
-                                lblWarning.Text = strErrorMessage
-                            End If
-
-                            Dim cAuditTrail As New SysAuditTrail
-                            cAuditTrail.PICBy = Session("Username")
-                            cAuditTrail.PICDate = Date.Now
-                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
-                            If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
-                                pnlWarning.Visible = True
-                                lblWarning.Text = strErrorMessage
-                            End If
                         End If
                     Next
                 Else
                     Response.Redirect("default")
+                End If
+            End If
+
+            If Not IsPostBack Then
+                Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
+                idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+                Dim cBrand As New MsBrand
+                cBrand.Pk = CInt(idDecrypted)
+                If cBrand.RetrieveBrand(strErrorMessage) Then
+                    txtBrandCode.Text = cBrand.Code
+                    txtBrandName.Text = cBrand.Name
+                    txtDescription.Text = cBrand.Description
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                End If
+
+                Dim cAuditTrail As New SysAuditTrail
+                cAuditTrail.PICBy = Session("Username")
+                cAuditTrail.PICDate = Date.Now
+                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
+                If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
                 End If
             End If
         Catch ex As Exception

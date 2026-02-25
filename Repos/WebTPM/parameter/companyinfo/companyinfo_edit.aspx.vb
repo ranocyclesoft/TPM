@@ -14,7 +14,7 @@ Public Class companyinfo_edit
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlBank.DataSource = dvData
                 ddlBank.DataValueField = "Pk_Bank"
-                ddlBank.DataTextField = "BankName"
+                ddlBank.DataTextField = "Name_Bank"
                 ddlBank.DataBind()
 
                 Dim li As ListItem = New ListItem()

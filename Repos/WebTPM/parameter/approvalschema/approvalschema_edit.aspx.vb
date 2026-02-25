@@ -205,7 +205,7 @@ Public Class approvalschema_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtApprovalSchemaName.Text + " Already Exist. Please update different name" + txtApprovalSchemaName.Text + "."
+                        lblWarning.Text = txtApprovalSchemaName.Text + " Already Exist. Please update different name " + txtApprovalSchemaName.Text + "."
                         Exit Sub
                     End If
                 Else
@@ -239,9 +239,6 @@ Public Class approvalschema_edit
             Dim hdnPositionID As HiddenField
             Dim hdnAlternateBranchID As HiddenField
             Dim hdnAlternatePositionID As HiddenField
-
-            btnAdd = e.Item.FindControl("btnAdd")
-            btnDelete = e.Item.FindControl("btnDelete")
 
             ddlBranch = e.Item.FindControl("ddlBranchGv")
             ddlPosition = e.Item.FindControl("ddlPositionGv")

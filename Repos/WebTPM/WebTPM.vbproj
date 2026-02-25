@@ -210,9 +210,33 @@
     <Content Include="parameter\customer\customer_edit.aspx" />
     <Content Include="parameter\customer\customer_new.aspx" />
     <Content Include="parameter\customer\customer_view.aspx" />
+    <Content Include="parameter\destination\destination_edit.aspx" />
+    <Content Include="parameter\destination\destination_new.aspx" />
+    <Content Include="parameter\destination\destination_view.aspx" />
     <Content Include="parameter\employee\employee_edit.aspx" />
     <Content Include="parameter\employee\employee_view.aspx" />
     <Content Include="parameter\employee\employee_new.aspx" />
+    <Content Include="parameter\itemcategory\itemcategory_edit.aspx" />
+    <Content Include="parameter\itemcategory\itemcategory_new.aspx" />
+    <Content Include="parameter\itemcategory\itemcategory_view.aspx" />
+    <Content Include="parameter\item\item_edit.aspx" />
+    <Content Include="parameter\item\item_new.aspx" />
+    <Content Include="parameter\item\item_view.aspx" />
+    <Content Include="parameter\location\location_edit.aspx" />
+    <Content Include="parameter\location\location_new.aspx" />
+    <Content Include="parameter\location\location_view.aspx" />
+    <Content Include="parameter\position\position_edit.aspx" />
+    <Content Include="parameter\position\position_new.aspx" />
+    <Content Include="parameter\position\position_view.aspx" />
+    <Content Include="parameter\truckingprice\truckingprice_edit.aspx" />
+    <Content Include="parameter\truckingprice\truckingprice_new.aspx" />
+    <Content Include="parameter\truckingprice\truckingprice_view.aspx" />
+    <Content Include="parameter\uom\uom_edit.aspx" />
+    <Content Include="parameter\uom\uom_new.aspx" />
+    <Content Include="parameter\uom\uom_view.aspx" />
+    <Content Include="parameter\vendor\vendor_edit.aspx" />
+    <Content Include="parameter\vendor\vendor_new.aspx" />
+    <Content Include="parameter\vendor\vendor_view.aspx" />
     <Content Include="plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.css" />
     <Content Include="plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.min.css" />
     <Content Include="plugins\bootstrap-colorpicker\js\bootstrap-colorpicker.js" />
@@ -2316,6 +2340,27 @@
       <DependentUpon>customer_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="parameter\destination\destination_edit.aspx.designer.vb">
+      <DependentUpon>destination_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\destination\destination_edit.aspx.vb">
+      <DependentUpon>destination_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\destination\destination_new.aspx.designer.vb">
+      <DependentUpon>destination_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\destination\destination_new.aspx.vb">
+      <DependentUpon>destination_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\destination\destination_view.aspx.designer.vb">
+      <DependentUpon>destination_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\destination\destination_view.aspx.vb">
+      <DependentUpon>destination_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\employee\employee_edit.aspx.designer.vb">
       <DependentUpon>employee_edit.aspx</DependentUpon>
     </Compile>
@@ -2335,6 +2380,153 @@
     </Compile>
     <Compile Include="parameter\employee\employee_new.aspx.vb">
       <DependentUpon>employee_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\itemcategory\itemcategory_edit.aspx.designer.vb">
+      <DependentUpon>itemcategory_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\itemcategory\itemcategory_edit.aspx.vb">
+      <DependentUpon>itemcategory_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\itemcategory\itemcategory_new.aspx.designer.vb">
+      <DependentUpon>itemcategory_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\itemcategory\itemcategory_new.aspx.vb">
+      <DependentUpon>itemcategory_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\itemcategory\itemcategory_view.aspx.designer.vb">
+      <DependentUpon>itemcategory_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\itemcategory\itemcategory_view.aspx.vb">
+      <DependentUpon>itemcategory_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\item\item_edit.aspx.designer.vb">
+      <DependentUpon>item_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\item\item_edit.aspx.vb">
+      <DependentUpon>item_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\item\item_new.aspx.designer.vb">
+      <DependentUpon>item_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\item\item_new.aspx.vb">
+      <DependentUpon>item_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\item\item_view.aspx.designer.vb">
+      <DependentUpon>item_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\item\item_view.aspx.vb">
+      <DependentUpon>item_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\location\location_edit.aspx.designer.vb">
+      <DependentUpon>location_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\location\location_edit.aspx.vb">
+      <DependentUpon>location_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\location\location_new.aspx.designer.vb">
+      <DependentUpon>location_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\location\location_new.aspx.vb">
+      <DependentUpon>location_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\location\location_view.aspx.designer.vb">
+      <DependentUpon>location_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\location\location_view.aspx.vb">
+      <DependentUpon>location_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\position\position_edit.aspx.designer.vb">
+      <DependentUpon>position_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\position\position_edit.aspx.vb">
+      <DependentUpon>position_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\position\position_new.aspx.designer.vb">
+      <DependentUpon>position_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\position\position_new.aspx.vb">
+      <DependentUpon>position_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\position\position_view.aspx.designer.vb">
+      <DependentUpon>position_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\position\position_view.aspx.vb">
+      <DependentUpon>position_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\truckingprice\truckingprice_edit.aspx.designer.vb">
+      <DependentUpon>truckingprice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\truckingprice\truckingprice_edit.aspx.vb">
+      <DependentUpon>truckingprice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\truckingprice\truckingprice_new.aspx.designer.vb">
+      <DependentUpon>truckingprice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\truckingprice\truckingprice_new.aspx.vb">
+      <DependentUpon>truckingprice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\truckingprice\truckingprice_view.aspx.designer.vb">
+      <DependentUpon>truckingprice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\truckingprice\truckingprice_view.aspx.vb">
+      <DependentUpon>truckingprice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\uom\uom_edit.aspx.designer.vb">
+      <DependentUpon>uom_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\uom\uom_edit.aspx.vb">
+      <DependentUpon>uom_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\uom\uom_new.aspx.designer.vb">
+      <DependentUpon>uom_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\uom\uom_new.aspx.vb">
+      <DependentUpon>uom_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\uom\uom_view.aspx.designer.vb">
+      <DependentUpon>uom_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\uom\uom_view.aspx.vb">
+      <DependentUpon>uom_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vendor\vendor_edit.aspx.designer.vb">
+      <DependentUpon>vendor_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vendor\vendor_edit.aspx.vb">
+      <DependentUpon>vendor_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vendor\vendor_new.aspx.designer.vb">
+      <DependentUpon>vendor_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vendor\vendor_new.aspx.vb">
+      <DependentUpon>vendor_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vendor\vendor_view.aspx.designer.vb">
+      <DependentUpon>vendor_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vendor\vendor_view.aspx.vb">
+      <DependentUpon>vendor_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="security\usergroup\usergroup_edit.aspx.designer.vb">

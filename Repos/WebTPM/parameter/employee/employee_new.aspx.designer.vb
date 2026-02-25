@@ -11,7 +11,7 @@ Option Strict On
 Option Explicit On
 
 
-Partial Public Class employee
+Partial Public Class employee_new
 
     '''<summary>
     '''pnlAlert control.
@@ -50,31 +50,13 @@ Partial Public Class employee
     Protected WithEvents lblWarning As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''Div1 control.
+    '''txtEmployeeCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents Div1 As Global.System.Web.UI.HtmlControls.HtmlGenericControl
-
-    '''<summary>
-    '''lblsuccess control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''txtCustomerCode control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtCustomerCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtEmployeeCode As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtEmployeeName control.
@@ -104,6 +86,15 @@ Partial Public Class employee
     Protected WithEvents txtNickName As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtDateOfbirth control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtDateOfbirth As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''txtAddress control.
     '''</summary>
     '''<remarks>
@@ -111,6 +102,60 @@ Partial Public Class employee
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtAddress As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlCompanyCode control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlCompanyCode As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtBPJSTKNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtBPJSTKNo As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlPosition control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlPosition As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''ddlBranch control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBranch As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''ddlBank control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBank As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtAccNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtAccNo As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtPhone control.
@@ -122,85 +167,67 @@ Partial Public Class employee
     Protected WithEvents txtPhone As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtPICName control.
+    '''txtLimitCash control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtPICName As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtLimitCash As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlLetterHead control.
+    '''txtVehiclePlate control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlLetterHead As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents txtVehiclePlate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlBankInvoice control.
+    '''ddlVehicleType control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlBankInvoice As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents ddlVehicleType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtAccCompanyInvoice control.
+    '''ddlCashAdvanceType control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtAccCompanyInvoice As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents ddlCashAdvanceType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlBankDebitNote1 control.
+    '''ddlStatus control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlBankDebitNote1 As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents ddlStatus As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtAccCompanyDebitNote1 control.
+    '''chbIsDummy control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtAccCompanyDebitNote1 As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents chbIsDummy As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
 
     '''<summary>
-    '''ddlBankDebitNote2 control.
+    '''rptData control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlBankDebitNote2 As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''txtAccCompanyDebitNote2 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtAccCompanyDebitNote2 As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtNPWP control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtNPWP As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents rptData As Global.System.Web.UI.WebControls.Repeater
 
     '''<summary>
     '''btnSave control.

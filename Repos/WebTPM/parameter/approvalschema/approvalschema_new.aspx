@@ -69,13 +69,7 @@
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
                             <asp:Label runat="server" ID="lblWarning"></asp:Label>
-                        </div>
-
-                        <div class="alert alert-success alert-dismissible" id="Div1" runat="server" visible="false">
-                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h5><i class="icon fas fa-exclamation-triangle"></i>success</h5>
-                            <asp:Label runat="server" ID="lblsuccess"></asp:Label>
-                        </div>
+                        </div> 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -172,8 +166,7 @@
                                 </tbody>
                                     </table>
                             </FooterTemplate>
-                        </asp:Repeater>
-                        <!-- /.row -->
+                        </asp:Repeater> 
 
                         <br />
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
@@ -181,71 +174,7 @@
                     </div>
                 </div>
                 <!-- /.card -->
-            </div>
-
-            <%--<div class="modal fade" id="modal-default">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h4 class="modal-title">Create Approval Level</h4>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="txtLevel">Level</label>
-                                                <asp:TextBox ID="txtLevel" runat="server" ReadOnly="true" CssClass="form-control"></asp:TextBox>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="ddlBranchLevel">Branch</label>
-                                                <asp:DropDownList ID="ddlBranchLevel" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="ddlPositionLevel">Position</label>
-                                                <asp:DropDownList ID="ddlPositionLevel" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="ddlAlternateBranch">Altenate Branch</label>
-                                                <asp:DropDownList ID="ddlAlternateBranch" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="ddlAlternatePosition">Alternate Position</label>
-                                                <asp:DropDownList ID="ddlAlternatePosition" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="txtPlafondMaximum">Plafond maximum</label>
-                                                <asp:TextBox ID="txtPlafondMaximum" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' MaxLength="20"></asp:TextBox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="modal-footer justify-content-between">
-                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                                    <asp:Button runat="server" ID="btnCreateApprovalLevel" Text="Save" CssClass="btn btn-primary" AutoPostBack="True" OnClick="btnCreateApprovalLevel_Click" />
-                                </div>
-                            </div>
-                            <!-- /.modal-content -->
-                        </div>
-                        <!-- /.modal-dialog -->
-                    </div>--%>
-            <!-- /.modal -->
+            </div> 
         </section>
     </div>
 </asp:Content>

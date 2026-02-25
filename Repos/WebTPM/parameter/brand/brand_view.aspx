@@ -74,7 +74,7 @@
 
                                 <div class="alert alert-success alert-dismissible" id="pnlSuccess" runat="server" visible="false">
                                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h5><i class="icon fas fa-exclamation-triangle"></i>success</h5>
+                                    <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
                                 <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
@@ -96,7 +96,7 @@
                                         <tr>
                                             <td><%# Eval("Code_Brand") %></td>
                                             <td><%# Eval("Name_Brand") %></td> 
-                                            <td><%# Eval("Description_Brand") %></td> 
+                                            <td><%# Eval("Description") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Brand") %>' CommandName="EditBrand" />
                                                 |
