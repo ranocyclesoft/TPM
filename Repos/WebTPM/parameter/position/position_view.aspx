@@ -38,7 +38,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="Position_view">Position</a></li>
+                            <li class="breadcrumb-item"><a href="position_view">Position</a></li>
                             <li class="breadcrumb-item active">Position View</li>
                         </ol>
                     </div>
@@ -57,7 +57,7 @@
                     <div class="col-12">
                         <div class="card table-responsive">
                             <div class="card-header">
-                                <a href="Position_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
+                                <a href="position_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">

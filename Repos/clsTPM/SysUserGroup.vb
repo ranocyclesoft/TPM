@@ -276,55 +276,8 @@ Public Class SysUserGroup
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_UserGroup")) Then _Code = SqlDr("Code_UserGroup")
                 If Not IsDBNull(SqlDr("Name_UserGroup")) Then _Name = SqlDr("Name_UserGroup")
-                If Not IsDBNull(SqlDr("Description_UserGroup")) Then _Description = SqlDr("Description_UserGroup")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
-    Public Function RetrieveUserGroupSearch(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _strSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UserGroup_RetrieveBySearch @Code, @Name, @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
-    Public Function RetrieveUserGroupSearchPopUp(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@BySearch", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@TxtSearch", SqlDbType.VarChar, -1).Value = _strSearch2
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UserGroup_Search @BySearch, @TxtSearch"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
 
             Return True
         Catch ex As Exception

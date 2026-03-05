@@ -44,7 +44,7 @@ Public Class itemcategory_new
 
             strErrorMessage = ""
             If String.IsNullOrEmpty(txtItemCategoryCode_.Text) Then
-                strErrorMessage += "Item Category Name Must Be Filled In.<br />"
+                strErrorMessage += "Item Category Code Must Be Filled In.<br />"
             End If
             If String.IsNullOrEmpty(txtItemCategoryName_.Text) Then
                 strErrorMessage += "Item Category Name Must Be Filled In.<br />"

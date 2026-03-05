@@ -201,6 +201,9 @@
     <Content Include="parameter\coa\coa_edit.aspx" />
     <Content Include="parameter\coa\coa_new.aspx" />
     <Content Include="parameter\coa\coa_view.aspx" />
+    <Content Include="parameter\coilprice\coilprice_edit.aspx" />
+    <Content Include="parameter\coilprice\coilprice_new.aspx" />
+    <Content Include="parameter\coilprice\coilprice_view.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_edit.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_new.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_view.aspx" />
@@ -210,6 +213,9 @@
     <Content Include="parameter\customer\customer_edit.aspx" />
     <Content Include="parameter\customer\customer_new.aspx" />
     <Content Include="parameter\customer\customer_view.aspx" />
+    <Content Include="parameter\custom_emklprice\custom_emklprice_edit.aspx" />
+    <Content Include="parameter\custom_emklprice\custom_emklprice_new.aspx" />
+    <Content Include="parameter\custom_emklprice\custom_emklprice_view.aspx" />
     <Content Include="parameter\destination\destination_edit.aspx" />
     <Content Include="parameter\destination\destination_new.aspx" />
     <Content Include="parameter\destination\destination_view.aspx" />
@@ -222,18 +228,36 @@
     <Content Include="parameter\item\item_edit.aspx" />
     <Content Include="parameter\item\item_new.aspx" />
     <Content Include="parameter\item\item_view.aspx" />
+    <Content Include="parameter\loadingunloading\loadingunloading_new.aspx" />
+    <Content Include="parameter\loadingunloading\loadingunloading_edit.aspx" />
+    <Content Include="parameter\loadingunloading\loadingunloading_view.aspx" />
     <Content Include="parameter\location\location_edit.aspx" />
     <Content Include="parameter\location\location_new.aspx" />
     <Content Include="parameter\location\location_view.aspx" />
+    <Content Include="parameter\pibemkl\pibemkl_edit.aspx" />
+    <Content Include="parameter\pibemkl\pibemkl_new.aspx" />
+    <Content Include="parameter\pibemkl\pibemkl_view.aspx" />
     <Content Include="parameter\position\position_edit.aspx" />
     <Content Include="parameter\position\position_new.aspx" />
     <Content Include="parameter\position\position_view.aspx" />
+    <Content Include="parameter\taxinvoice\taxinvoice_edit.aspx" />
+    <Content Include="parameter\taxinvoice\taxinvoice_new.aspx" />
+    <Content Include="parameter\taxinvoice\taxinvoice_view.aspx" />
+    <Content Include="parameter\trailer\trailer_edit.aspx" />
+    <Content Include="parameter\trailer\trailer_new.aspx" />
+    <Content Include="parameter\trailer\trailer_view.aspx" />
     <Content Include="parameter\truckingprice\truckingprice_edit.aspx" />
     <Content Include="parameter\truckingprice\truckingprice_new.aspx" />
     <Content Include="parameter\truckingprice\truckingprice_view.aspx" />
+    <Content Include="parameter\ujtrucking\ujtrucking_edit.aspx" />
+    <Content Include="parameter\ujtrucking\ujtrucking_new.aspx" />
+    <Content Include="parameter\ujtrucking\ujtrucking_view.aspx" />
     <Content Include="parameter\uom\uom_edit.aspx" />
     <Content Include="parameter\uom\uom_new.aspx" />
     <Content Include="parameter\uom\uom_view.aspx" />
+    <Content Include="parameter\vehicle\vehicle_edit.aspx" />
+    <Content Include="parameter\vehicle\vehicle_new.aspx" />
+    <Content Include="parameter\vehicle\vehicle_view.aspx" />
     <Content Include="parameter\vendor\vendor_edit.aspx" />
     <Content Include="parameter\vendor\vendor_new.aspx" />
     <Content Include="parameter\vendor\vendor_view.aspx" />
@@ -2277,6 +2301,27 @@
       <DependentUpon>coa_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="parameter\coilprice\coilprice_edit.aspx.designer.vb">
+      <DependentUpon>coilprice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\coilprice\coilprice_edit.aspx.vb">
+      <DependentUpon>coilprice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\coilprice\coilprice_new.aspx.designer.vb">
+      <DependentUpon>coilprice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\coilprice\coilprice_new.aspx.vb">
+      <DependentUpon>coilprice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\coilprice\coilprice_view.aspx.designer.vb">
+      <DependentUpon>coilprice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\coilprice\coilprice_view.aspx.vb">
+      <DependentUpon>coilprice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\companyinfo\companyinfo_edit.aspx.designer.vb">
       <DependentUpon>companyinfo_edit.aspx</DependentUpon>
     </Compile>
@@ -2339,6 +2384,27 @@
     <Compile Include="parameter\customer\customer_view.aspx.vb">
       <DependentUpon>customer_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="parameter\custom_emklprice\custom_emklprice_edit.aspx.designer.vb">
+      <DependentUpon>custom_emklprice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\custom_emklprice\custom_emklprice_edit.aspx.vb">
+      <DependentUpon>custom_emklprice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\custom_emklprice\custom_emklprice_new.aspx.designer.vb">
+      <DependentUpon>custom_emklprice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\custom_emklprice\custom_emklprice_new.aspx.vb">
+      <DependentUpon>custom_emklprice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\custom_emklprice\custom_emklprice_view.aspx.designer.vb">
+      <DependentUpon>custom_emklprice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\custom_emklprice\custom_emklprice_view.aspx.vb">
+      <DependentUpon>custom_emklprice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\destination\destination_edit.aspx.designer.vb">
       <DependentUpon>destination_edit.aspx</DependentUpon>
@@ -2424,6 +2490,27 @@
       <DependentUpon>item_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_new.aspx.designer.vb">
+      <DependentUpon>loadingunloading_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_new.aspx.vb">
+      <DependentUpon>loadingunloading_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_edit.aspx.designer.vb">
+      <DependentUpon>loadingunloading_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_edit.aspx.vb">
+      <DependentUpon>loadingunloading_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_view.aspx.designer.vb">
+      <DependentUpon>loadingunloading_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_view.aspx.vb">
+      <DependentUpon>loadingunloading_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\location\location_edit.aspx.designer.vb">
       <DependentUpon>location_edit.aspx</DependentUpon>
     </Compile>
@@ -2443,6 +2530,27 @@
     </Compile>
     <Compile Include="parameter\location\location_view.aspx.vb">
       <DependentUpon>location_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\pibemkl\pibemkl_edit.aspx.designer.vb">
+      <DependentUpon>pibemkl_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\pibemkl\pibemkl_edit.aspx.vb">
+      <DependentUpon>pibemkl_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\pibemkl\pibemkl_new.aspx.designer.vb">
+      <DependentUpon>pibemkl_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\pibemkl\pibemkl_new.aspx.vb">
+      <DependentUpon>pibemkl_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\pibemkl\pibemkl_view.aspx.designer.vb">
+      <DependentUpon>pibemkl_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\pibemkl\pibemkl_view.aspx.vb">
+      <DependentUpon>pibemkl_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\position\position_edit.aspx.designer.vb">
@@ -2466,6 +2574,48 @@
       <DependentUpon>position_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="parameter\taxinvoice\taxinvoice_edit.aspx.designer.vb">
+      <DependentUpon>taxinvoice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\taxinvoice\taxinvoice_edit.aspx.vb">
+      <DependentUpon>taxinvoice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\taxinvoice\taxinvoice_new.aspx.designer.vb">
+      <DependentUpon>taxinvoice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\taxinvoice\taxinvoice_new.aspx.vb">
+      <DependentUpon>taxinvoice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\taxinvoice\taxinvoice_view.aspx.designer.vb">
+      <DependentUpon>taxinvoice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\taxinvoice\taxinvoice_view.aspx.vb">
+      <DependentUpon>taxinvoice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trailer\trailer_edit.aspx.designer.vb">
+      <DependentUpon>trailer_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trailer\trailer_edit.aspx.vb">
+      <DependentUpon>trailer_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trailer\trailer_new.aspx.designer.vb">
+      <DependentUpon>trailer_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trailer\trailer_new.aspx.vb">
+      <DependentUpon>trailer_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trailer\trailer_view.aspx.designer.vb">
+      <DependentUpon>trailer_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trailer\trailer_view.aspx.vb">
+      <DependentUpon>trailer_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\truckingprice\truckingprice_edit.aspx.designer.vb">
       <DependentUpon>truckingprice_edit.aspx</DependentUpon>
     </Compile>
@@ -2487,6 +2637,27 @@
       <DependentUpon>truckingprice_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="parameter\ujtrucking\ujtrucking_edit.aspx.designer.vb">
+      <DependentUpon>ujtrucking_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujtrucking\ujtrucking_edit.aspx.vb">
+      <DependentUpon>ujtrucking_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujtrucking\ujtrucking_new.aspx.designer.vb">
+      <DependentUpon>ujtrucking_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujtrucking\ujtrucking_new.aspx.vb">
+      <DependentUpon>ujtrucking_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujtrucking\ujtrucking_view.aspx.designer.vb">
+      <DependentUpon>ujtrucking_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujtrucking\ujtrucking_view.aspx.vb">
+      <DependentUpon>ujtrucking_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\uom\uom_edit.aspx.designer.vb">
       <DependentUpon>uom_edit.aspx</DependentUpon>
     </Compile>
@@ -2506,6 +2677,27 @@
     </Compile>
     <Compile Include="parameter\uom\uom_view.aspx.vb">
       <DependentUpon>uom_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vehicle\vehicle_edit.aspx.designer.vb">
+      <DependentUpon>vehicle_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vehicle\vehicle_edit.aspx.vb">
+      <DependentUpon>vehicle_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vehicle\vehicle_new.aspx.designer.vb">
+      <DependentUpon>vehicle_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vehicle\vehicle_new.aspx.vb">
+      <DependentUpon>vehicle_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vehicle\vehicle_view.aspx.designer.vb">
+      <DependentUpon>vehicle_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vehicle\vehicle_view.aspx.vb">
+      <DependentUpon>vehicle_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\vendor\vendor_edit.aspx.designer.vb">

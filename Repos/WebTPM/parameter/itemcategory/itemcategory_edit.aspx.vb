@@ -72,18 +72,18 @@ Public Class itemcategory_edit
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
 
-                Dim cItemCaterory As New MsItemCategory
-                cItemCaterory.Pk = CInt(idDecrypted)
-                cItemCaterory.Code = Trim(txtItemCategoryCode_.Text)
-                cItemCaterory.Name = Trim(txtItemCategoryName_.Text)
-                cItemCaterory.Description = Trim(txtDescription.Text)
-                cItemCaterory.PICBy = Session("Username")
-                cItemCaterory.PICBranch = Session("BranchId")
-                cItemCaterory.PICPosition = Session("PositionId")
+                Dim cItemCategory As New MsItemCategory
+                cItemCategory.Pk = CInt(idDecrypted)
+                cItemCategory.Code = Trim(txtItemCategoryCode_.Text)
+                cItemCategory.Name = Trim(txtItemCategoryName_.Text)
+                cItemCategory.Description = Trim(txtDescription.Text)
+                cItemCategory.PICBy = Session("Username")
+                cItemCategory.PICBranch = Session("BranchId")
+                cItemCategory.PICPosition = Session("PositionId")
 
-                If cItemCaterory.CheckItemCategory(strErrorMessage) Then
-                    If cItemCaterory.Result = cItemCaterory.Pk Or cItemCaterory.Result = 0 Then
-                        If cItemCaterory.EditItemCategory(strErrorMessage) Then
+                If cItemCategory.CheckItemCategory(strErrorMessage) Then
+                    If cItemCategory.Result = cItemCategory.Pk Or cItemCategory.Result = 0 Then
+                        If cItemCategory.EditItemCategory(strErrorMessage) Then
                             Dim cAuditTrail As New SysAuditTrail
                             cAuditTrail.Type = "Edit"
                             cAuditTrail.PICBy = Session("Username")

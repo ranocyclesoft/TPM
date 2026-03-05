@@ -296,7 +296,7 @@ Public Class MsTruckingPrice
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingPrice_Insert @Pk, @Code, @FkCustomerFrom, @FkDestination, @FkCustomerTo, @Exim, @Size, @Price, @IsNgepok, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "TruckingPrice_Edit @Pk, @Code, @FkCustomerFrom, @FkDestination, @FkCustomerTo, @Exim, @Size, @Price, @IsNgepok, @Description, @PIC, @PICBranch, @PICPosition"
 
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
@@ -326,7 +326,7 @@ Public Class MsTruckingPrice
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingPrice_Delete @Pk, @PICBranch, @PICPosition, @PIC"
+            SqlCmd.CommandText = "TruckingPrice_Delete @Pk, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

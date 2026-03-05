@@ -39,18 +39,8 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">User Information</h3>
-
-                        <div class="card-tools">
-                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                                <i class="fas fa-minus"></i>
-                            </button>
-                            <button type="button" class="btn btn-tool" data-card-widget="remove">
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </div>
+                        <h3 class="card-title">User Information</h3> 
                     </div>
-
                     <!-- /.card-header -->
                     <div class="card-body">
                         <div class="alert alert-danger alert-dismissible" id="pnlAlert" runat="server" visible="false">
@@ -76,14 +66,15 @@
                                     <asp:TextBox ID="txtUsername" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
+                            <!-- /.col -->
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="InputFullName">Full Name</label>
                                     <asp:TextBox ID="txtFullName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <!-- /.row -->
+                            <!-- /.col -->
+                        </div> 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -111,27 +102,25 @@
                                     <asp:DropDownList ID="ddlUserGroup" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
-                            <!-- /.row -->
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="ddlEmployee">Employee</label>
-                                        <asp:DropDownList ID="ddlEmployee" CssClass="form-control select2" runat="server"></asp:DropDownList>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="chbIsAdmin">Is SysAdmin </label>
-                                        <br />
-                                        <input type="checkbox" runat="server" id="chbIsAdmin" name="my-checkbox" data-bootstrap-switch>
-                                    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlEmployee">Employee</label>
+                                    <asp:DropDownList ID="ddlEmployee" CssClass="form-control select2" runat="server"></asp:DropDownList>
                                 </div>
                             </div>
-                            <!-- /.row -->
-                            <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                            <a href="user_view" class="btn btn-secondary">Back</a>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="chbIsAdmin">Is SysAdmin </label>
+                                    <br />
+                                    <input type="checkbox" runat="server" id="chbIsAdmin" name="my-checkbox" checked data-bootstrap-switch>
+                                </div>
+                            </div>
                         </div>
-
+                        <!-- /.row -->
+                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                        <a href="user_view" class="btn btn-secondary">Back</a>
                     </div>
                 </div>
         </section>

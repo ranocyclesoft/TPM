@@ -95,7 +95,7 @@
                                         <tr>
                                             <td><%# Eval("Code_UserGroup") %></td>
                                             <td><%# Eval("Name_UserGroup") %></td>
-                                            <td><%# Eval("Description_UserGroup") %></td> 
+                                            <td><%# Eval("Description") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_UserGroup") %>' CommandName="EditUserGroup" />
                                                 | 

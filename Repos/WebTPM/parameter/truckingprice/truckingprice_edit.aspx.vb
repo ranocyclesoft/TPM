@@ -7,7 +7,6 @@ Public Class truckingprice_edit
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
-
             If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
@@ -170,6 +169,7 @@ Public Class truckingprice_edit
                 Else
                     cTruckingPrice.IsNgepok = False
                 End If
+                cTruckingPrice.Description = Trim(txtDescription.Text)
                 cTruckingPrice.PICBy = Session("Username")
                 cTruckingPrice.PICBranch = Session("BranchId")
                 cTruckingPrice.PICPosition = Session("PositionId")
@@ -196,7 +196,7 @@ Public Class truckingprice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtTruckingPriceCode.Text + " Already Exist. Please insert different Trucking price " + txtTruckingPriceCode.Text + "."
+                        lblWarning.Text = "" + txtTruckingPriceCode.Text + " Already Exist. Please insert different Trucking Price " + txtTruckingPriceCode.Text + "."
                         Exit Sub
                     End If
                 End If

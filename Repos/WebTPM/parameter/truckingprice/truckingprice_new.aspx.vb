@@ -144,6 +144,7 @@ Public Class truckingprice_new
                 Else
                     cTruckingPrice.IsNgepok = False
                 End If
+                cTruckingPrice.Description = Trim(txtDescription.Text)
                 cTruckingPrice.PICBy = Session("Username")
                 cTruckingPrice.PICBranch = Session("BranchId")
                 cTruckingPrice.PICPosition = Session("PositionId")

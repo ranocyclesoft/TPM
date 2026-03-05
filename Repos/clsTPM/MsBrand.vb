@@ -12,13 +12,6 @@ Public Class MsBrand
     Dim _PICPosition As Int64
     Dim _PICBy As String
     Dim _PICDate As DateTime
-    Dim _isActive As Boolean
-    Dim _SearchCount As Integer
-    Dim _OrderTerm As String
-    Dim _strSearch1 As String
-    Dim _strSearch2 As String
-    Dim _SearchTerm As String
-    Dim _CurrentPage As Integer
     Dim _Result As Integer
 #End Region
 
@@ -94,66 +87,12 @@ Public Class MsBrand
             _PICDate = value
         End Set
     End Property
-
-    Public Property SearchCount() As Integer
-        Get
-            SearchCount = _SearchCount
-        End Get
-        Set(ByVal value As Integer)
-            _SearchCount = value
-        End Set
-    End Property
-
-    Public Property strSearch1() As String
-        Get
-            strSearch1 = _strSearch1
-        End Get
-        Set(ByVal value As String)
-            _strSearch1 = value
-        End Set
-    End Property
-
-    Public Property strSearch2() As String
-        Get
-            strSearch2 = _strSearch2
-        End Get
-        Set(ByVal value As String)
-            _strSearch2 = value
-        End Set
-    End Property
-
-    Public Property SearchTerm() As String
-        Get
-            SearchTerm = _SearchTerm
-        End Get
-        Set(ByVal value As String)
-            _SearchTerm = value
-        End Set
-    End Property
-
-    Public Property CurrentPage() As Integer
-        Get
-            CurrentPage = _CurrentPage
-        End Get
-        Set(ByVal value As Integer)
-            _CurrentPage = value
-        End Set
-    End Property
-
     Public ReadOnly Property Result() As Integer
         Get
             Result = _Result
         End Get
     End Property
 
-    Public Property OrderTerm() As String
-        Get
-            OrderTerm = _OrderTerm
-        End Get
-        Set(ByVal value As String)
-            _OrderTerm = value
-        End Set
-    End Property
 #End Region
 
 #Region "Retrieve"
@@ -230,30 +169,6 @@ Public Class MsBrand
         End Try
     End Function
 
-    Public Function RetrieveBrandSearch(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _strSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Brand_RetrieveBySearch @Code, @Name, @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
 
 #End Region
 

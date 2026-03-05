@@ -105,12 +105,12 @@ Public Class position_view
     Protected Sub btnConfirmDelete_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnConfirmDelete.Click
         Try
             If EventValue > 0 Then
-                Dim cUOM As New MsPosition
-                cUOM.Pk = EventValue
-                cUOM.PICBy = Session("Username")
-                cUOM.PICBranch = Session("BranchId")
-                cUOM.PICPosition = Session("PositionId")
-                If cUOM.RemovePosition(strErrorMessage) Then
+                Dim cPosition As New MsPosition
+                cPosition.Pk = EventValue
+                cPosition.PICBy = Session("Username")
+                cPosition.PICBranch = Session("BranchId")
+                cPosition.PICPosition = Session("PositionId")
+                If cPosition.RemovePosition(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"
                     cAuditTrail.PICBy = Session("Username")

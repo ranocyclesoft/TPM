@@ -39,7 +39,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="destination_view">Trucking Price</a></li>
+                            <li class="breadcrumb-item"><a href="truckingprice_view">Trucking Price</a></li>
                             <li class="breadcrumb-item active">Trucking Price View</li>
                         </ol>
                     </div>
@@ -137,7 +137,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

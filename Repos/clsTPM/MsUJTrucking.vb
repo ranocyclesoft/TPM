@@ -1,25 +1,19 @@
 ﻿Imports System.Configuration
 Imports System.Data.SqlClient
-Public Class MsCountry
 
+Public Class MsUJTrucking
 #Region "Variable"
-    'agassia = Secure.Decrypt(ConfigurationManager.ConnectionStrings("TPMConnectionString").ToString())
-
     Dim _Pk As Int64
     Dim _Code As String
-    Dim _Name As String
+    Dim _Region As Int64
+    Dim _FkDestination As Int64
+    Dim _UJ20 As Decimal
+    Dim _UJ40 As Decimal
     Dim _Description As String
+
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
     Dim _PICBy As String
-    Dim _PICDate As DateTime
-    Dim _isActive As Boolean
-    Dim _SearchCount As Integer
-    Dim _OrderTerm As String
-    Dim _strSearch1 As String
-    Dim _strSearch2 As String
-    Dim _SearchTerm As String
-    Dim _CurrentPage As Integer
     Dim _Result As Integer
 #End Region
 
@@ -42,15 +36,40 @@ Public Class MsCountry
         End Set
     End Property
 
-    Public Property Name() As String
+    Public Property Region() As String
         Get
-            Name = _Name
+            Region = _Region
         End Get
         Set(ByVal value As String)
-            _Name = value
+            _Region = value
         End Set
     End Property
 
+
+    Public Property FkDestination() As Int64
+        Get
+            FkDestination = _FkDestination
+        End Get
+        Set(ByVal value As Int64)
+            _FkDestination = value
+        End Set
+    End Property
+    Public Property UJ20() As Decimal
+        Get
+            UJ20 = _UJ20
+        End Get
+        Set(ByVal value As Decimal)
+            _UJ20 = value
+        End Set
+    End Property
+    Public Property UJ40() As Decimal
+        Get
+            UJ40 = _UJ40
+        End Get
+        Set(ByVal value As Decimal)
+            _UJ40 = value
+        End Set
+    End Property
     Public Property Description() As String
         Get
             Description = _Description
@@ -87,78 +106,19 @@ Public Class MsCountry
         End Set
     End Property
 
-    Public Property PICDate() As DateTime
-        Get
-            PICDate = _PICDate
-        End Get
-        Set(ByVal value As DateTime)
-            _PICDate = value
-        End Set
-    End Property
-
-    Public Property SearchCount() As Integer
-        Get
-            SearchCount = _SearchCount
-        End Get
-        Set(ByVal value As Integer)
-            _SearchCount = value
-        End Set
-    End Property
-
-    Public Property strSearch1() As String
-        Get
-            strSearch1 = _strSearch1
-        End Get
-        Set(ByVal value As String)
-            _strSearch1 = value
-        End Set
-    End Property
-
-    Public Property strSearch2() As String
-        Get
-            strSearch2 = _strSearch2
-        End Get
-        Set(ByVal value As String)
-            _strSearch2 = value
-        End Set
-    End Property
-
-    Public Property SearchTerm() As String
-        Get
-            SearchTerm = _SearchTerm
-        End Get
-        Set(ByVal value As String)
-            _SearchTerm = value
-        End Set
-    End Property
-
-    Public Property CurrentPage() As Integer
-        Get
-            CurrentPage = _CurrentPage
-        End Get
-        Set(ByVal value As Integer)
-            _CurrentPage = value
-        End Set
-    End Property
-
-    Public ReadOnly Property Result() As Integer
+    Public Property Result() As Int64
         Get
             Result = _Result
         End Get
-    End Property
-
-    Public Property OrderTerm() As String
-        Get
-            OrderTerm = _OrderTerm
-        End Get
-        Set(ByVal value As String)
-            _OrderTerm = value
+        Set(ByVal value As Int64)
+            _Result = value
         End Set
     End Property
+
 #End Region
 
 #Region "Retrieve"
-    Public Function CheckCountry(ByRef strErrorMessage As String) As Integer
+    Public Function CheckUJTrucking(ByRef strErrorMessage As String) As Integer
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
         Dim SqlDr As SqlDataReader
@@ -166,10 +126,9 @@ Public Class MsCountry
             SqlConn.Open()
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Country_Check @Code"
+            SqlCmd.CommandText = "UJTrucking_Check @Code"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
-
 
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Result")) Then _Result = SqlDr("Result")
@@ -184,16 +143,13 @@ Public Class MsCountry
         End Try
     End Function
 
-    Public Function RetrieveCountry(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+    Public Function RetrieveUJTrucking(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Country_RetrieveAll @SearchTerm, @CurrentPage, @OrderTerm"
+            SqlCmd.CommandText = "UJTrucking_RetrieveAll"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
@@ -206,8 +162,7 @@ Public Class MsCountry
             SqlConn.Close()
         End Try
     End Function
-
-    Public Function RetrieveCountry(ByRef strErrorMessage As String) As Boolean
+    Public Function RetrieveUJTrucking(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
         Dim SqlDr As SqlDataReader
@@ -215,40 +170,18 @@ Public Class MsCountry
             SqlConn.Open()
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Country_RetrieveByPk @Pk"
+            SqlCmd.CommandText = "UJTrucking_RetrieveByPk @Pk"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
             While SqlDr.Read
-                If Not IsDBNull(SqlDr("Code_Country")) Then _Code = SqlDr("Code_Country")
-                If Not IsDBNull(SqlDr("Name_Country")) Then _Name = SqlDr("Name_Country")
-                'If Not IsDBNull(SqlDr("Description_Brand")) Then _Description = SqlDr("Description_Brand")
+                If Not IsDBNull(SqlDr("Code_UJTrucking")) Then _Code = SqlDr("Code_UJTrucking")
+                If Not IsDBNull(SqlDr("Wilayah")) Then _Region = SqlDr("Wilayah")
+                If Not IsDBNull(SqlDr("Fk_Destination")) Then _FkDestination = SqlDr("Fk_Destination")
+                If Not IsDBNull(SqlDr("UJ20")) Then _UJ20 = SqlDr("UJ20")
+                If Not IsDBNull(SqlDr("UJ40")) Then _UJ40 = SqlDr("UJ40")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
-    Public Function RetrieveCountrySearch(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _strSearch1
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _strSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Country_RetrieveBySearch @Code, @Name, @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
 
             Return True
         Catch ex As Exception
@@ -262,7 +195,7 @@ Public Class MsCountry
 #End Region
 
 #Region "Insert"
-    Public Function CreateCountry(ByRef strErrorMessage As String) As Boolean
+    Public Function CreateUJTrucking(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlTransc As SqlTransaction
         Dim SqlCmd As New SqlCommand
@@ -271,31 +204,33 @@ Public Class MsCountry
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
-            'SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
+            SqlCmd.Parameters.Add("@Wilayah", SqlDbType.Int).Value = _Region
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
+            SqlCmd.Parameters.Add("@UJ20", SqlDbType.Decimal).Value = _UJ20
+            SqlCmd.Parameters.Add("@UJ40", SqlDbType.Decimal).Value = _UJ40
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
+
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Country_Insert @Code, @Name, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "UJTrucking_Insert @Code, @Wilayah, @FkDestination, @UJ20, @UJ40, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
             SqlTransc.Commit()
             Return True
         Catch ex As Exception
-            SqlTransc.Rollback()
             strErrorMessage = ex.Message
             Return False
         Finally
-            SqlTransc.Dispose()
             SqlConn.Close()
         End Try
     End Function
 #End Region
 
 #Region "Edit"
-    Public Function EditCountry(ByRef strErrorMessage As String) As Boolean
+    Public Function EditUJTrucking(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlTransc As SqlTransaction
         Dim SqlCmd As New SqlCommand
@@ -305,31 +240,34 @@ Public Class MsCountry
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
-            'SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
+            SqlCmd.Parameters.Add("@Wilayah", SqlDbType.Int).Value = _Region
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
+            SqlCmd.Parameters.Add("@UJ20", SqlDbType.Decimal).Value = _UJ20
+            SqlCmd.Parameters.Add("@UJ40", SqlDbType.Decimal).Value = _UJ40
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
+
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Country_Edit @Pk, @Code, @Name, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "UJTrucking_Edit @Pk, @Code, @Wilayah, @FkDestination, @UJ20, @UJ40, @Description, @PIC, @PICBranch, @PICPosition"
+
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
             SqlTransc.Commit()
             Return True
         Catch ex As Exception
-            SqlTransc.Rollback()
             strErrorMessage = ex.Message
             Return False
         Finally
-            SqlTransc.Dispose()
             SqlConn.Close()
         End Try
     End Function
 #End Region
 
 #Region "Delete"
-    Public Function RemoveCountry(ByRef strErrorMessage As String) As Boolean
+    Public Function RemoveUJTrucking(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlTransc As SqlTransaction
         Dim SqlCmd As New SqlCommand
@@ -342,18 +280,16 @@ Public Class MsCountry
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Country_Delete @Pk, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "UJTrucking_Delete @Pk, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
             SqlTransc.Commit()
             Return True
         Catch ex As Exception
-            SqlTransc.Rollback()
             strErrorMessage = ex.Message
             Return False
         Finally
-            SqlTransc.Dispose()
             SqlConn.Close()
         End Try
     End Function
