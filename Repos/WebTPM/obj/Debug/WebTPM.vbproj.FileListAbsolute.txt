@@ -94,7 +94,6 @@ D:\SOURCE\Repos\WebTPM\bin\Microsoft.MSXML.dll
 D:\SOURCE\Repos\WebTPM\bin\System.Numerics.Vectors.dll
 D:\SOURCE\Repos\WebTPM\bin\System.Buffers.dll
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.pdb
-D:\SOURCE\Repos\WebTPM\bin\clsTPM.xml
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.dll.config
 D:\SOURCE\Repos\WebTPM\bin\dsTPM.pdb
 D:\SOURCE\Repos\WebTPM\bin\dsTPM.xml
@@ -168,3 +167,4 @@ D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.vbproj.CopyComplete
 D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.dll
 D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.xml
 D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.pdb
+D:\SOURCE\Repos\WebTPM\bin\clsTPM.xml

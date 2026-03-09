@@ -108,6 +108,8 @@
     <Compile Include="HtmlToImage.vb" />
     <Compile Include="MsCoilPrice.vb" />
     <Compile Include="MsContainer.vb" />
+    <Compile Include="MsDriver.vb" />
+    <Compile Include="MsDepo.vb" />
     <Compile Include="MsTrailer.vb" />
     <Compile Include="MsTaxInvoice.vb" />
     <Compile Include="MsLoadingUnLoading.vb" />

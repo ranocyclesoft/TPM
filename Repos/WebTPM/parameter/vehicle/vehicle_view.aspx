@@ -108,7 +108,7 @@
                                             <td><%# Eval("Code_Trailer") %></td>
                                             <td><%# Eval("Code_Container") %></td>
                                             <td><%# Eval("STID") %></td>
-                                            <td><%#  Convert.ToDateTime(Eval("STID_ExpiredDate").ToString("dd MMM yyyy") %></td>                                            
+                                            <td class="text-center"><%# Eval("STID_ExpiredDate", "{0:dd MMM yyyy}") %></td>                                            
                                             <td><%# Eval("VehicleStatus") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Vehicle") %>' CommandName="EditVehicle" />

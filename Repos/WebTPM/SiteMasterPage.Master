@@ -263,7 +263,7 @@
                                             <p>Loading Un Loading</p>
                                         </a>
                                     </li>
-                                     <li class="nav-item">
+                                    <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>parameter/taxinvoice/taxinvoice_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Tax Invoice</p>
@@ -279,6 +279,24 @@
                                         <a href="<%=ResolveUrl("~") %>parameter/trailer/trailer_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Trailer</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/container/container_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Container</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/driver/driver_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Driver</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/depo/depo_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Depo</p>
                                         </a>
                                     </li>
                                 </ul>

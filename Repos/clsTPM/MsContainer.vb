@@ -6,7 +6,8 @@ Public Class MsContainer
 
     Dim _Pk As Int64
     Dim _Code As String
-    Dim _Name As String
+    Dim _Size As String
+    Dim _Garage As String
     Dim _Description As String
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -34,15 +35,22 @@ Public Class MsContainer
         End Set
     End Property
 
-    Public Property Name() As String
+    Public Property Size() As String
         Get
-            Name = _Name
+            Size = _Size
         End Get
         Set(ByVal value As String)
-            _Name = value
+            _Size = value
         End Set
     End Property
-
+    Public Property Garage() As String
+        Get
+            Garage = _Garage
+        End Get
+        Set(ByVal value As String)
+            _Garage = value
+        End Set
+    End Property
     Public Property Description() As String
         Get
             Description = _Description
@@ -154,8 +162,9 @@ Public Class MsContainer
 
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Container")) Then _Code = SqlDr("Code_Container")
-                If Not IsDBNull(SqlDr("Name_Container")) Then _Name = SqlDr("Name_Container")
-                If Not IsDBNull(SqlDr("Description_Container")) Then _Description = SqlDr("Description_Container")
+                If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
+                If Not IsDBNull(SqlDr("Garage")) Then _Garage = SqlDr("Garage")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
             Return True
@@ -178,13 +187,14 @@ Public Class MsContainer
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
-            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 6).Value = _Size
+            SqlCmd.Parameters.Add("@Garage", SqlDbType.VarChar, 10).Value = _Garage
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Container_Insert @Code, @Name, @Value, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Container_Insert @Code, @Size, @Garage, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -212,13 +222,14 @@ Public Class MsContainer
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
-            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 6).Value = _Size
+            SqlCmd.Parameters.Add("@Garage", SqlDbType.VarChar, 10).Value = _Garage
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Container_Edit @Pk, @Code, @Name, @Value, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Container_Edit @Pk, @Code, @Size, @Garage, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

@@ -207,6 +207,9 @@
     <Content Include="parameter\companyinfo\companyinfo_edit.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_new.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_view.aspx" />
+    <Content Include="parameter\container\container_edit.aspx" />
+    <Content Include="parameter\container\container_new.aspx" />
+    <Content Include="parameter\container\container_view.aspx" />
     <Content Include="parameter\counter\counter_edit.aspx" />
     <Content Include="parameter\counter\counter_new.aspx" />
     <Content Include="parameter\counter\counter_view.aspx" />
@@ -216,9 +219,15 @@
     <Content Include="parameter\custom_emklprice\custom_emklprice_edit.aspx" />
     <Content Include="parameter\custom_emklprice\custom_emklprice_new.aspx" />
     <Content Include="parameter\custom_emklprice\custom_emklprice_view.aspx" />
+    <Content Include="parameter\depo\depo_edit.aspx" />
+    <Content Include="parameter\depo\depo_new.aspx" />
+    <Content Include="parameter\depo\depo_view.aspx" />
     <Content Include="parameter\destination\destination_edit.aspx" />
     <Content Include="parameter\destination\destination_new.aspx" />
     <Content Include="parameter\destination\destination_view.aspx" />
+    <Content Include="parameter\driver\driver_edit.aspx" />
+    <Content Include="parameter\driver\driver_new.aspx" />
+    <Content Include="parameter\driver\driver_view.aspx" />
     <Content Include="parameter\employee\employee_edit.aspx" />
     <Content Include="parameter\employee\employee_view.aspx" />
     <Content Include="parameter\employee\employee_new.aspx" />
@@ -2343,6 +2352,27 @@
       <DependentUpon>companyinfo_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="parameter\container\container_edit.aspx.designer.vb">
+      <DependentUpon>container_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\container\container_edit.aspx.vb">
+      <DependentUpon>container_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\container\container_new.aspx.designer.vb">
+      <DependentUpon>container_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\container\container_new.aspx.vb">
+      <DependentUpon>container_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\container\container_view.aspx.designer.vb">
+      <DependentUpon>container_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\container\container_view.aspx.vb">
+      <DependentUpon>container_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\counter\counter_edit.aspx.designer.vb">
       <DependentUpon>counter_edit.aspx</DependentUpon>
     </Compile>
@@ -2406,6 +2436,27 @@
       <DependentUpon>custom_emklprice_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="parameter\depo\depo_edit.aspx.designer.vb">
+      <DependentUpon>depo_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\depo\depo_edit.aspx.vb">
+      <DependentUpon>depo_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\depo\depo_new.aspx.designer.vb">
+      <DependentUpon>depo_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\depo\depo_new.aspx.vb">
+      <DependentUpon>depo_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\depo\depo_view.aspx.designer.vb">
+      <DependentUpon>depo_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\depo\depo_view.aspx.vb">
+      <DependentUpon>depo_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\destination\destination_edit.aspx.designer.vb">
       <DependentUpon>destination_edit.aspx</DependentUpon>
     </Compile>
@@ -2425,6 +2476,27 @@
     </Compile>
     <Compile Include="parameter\destination\destination_view.aspx.vb">
       <DependentUpon>destination_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\driver\driver_edit.aspx.designer.vb">
+      <DependentUpon>driver_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\driver\driver_edit.aspx.vb">
+      <DependentUpon>driver_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\driver\driver_new.aspx.designer.vb">
+      <DependentUpon>driver_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\driver\driver_new.aspx.vb">
+      <DependentUpon>driver_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\driver\driver_view.aspx.designer.vb">
+      <DependentUpon>driver_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\driver\driver_view.aspx.vb">
+      <DependentUpon>driver_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\employee\employee_edit.aspx.designer.vb">
