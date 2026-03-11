@@ -1,8 +1,10 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="usergroup_new.aspx.vb" Inherits="WebTPM.usergroup_new" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
@@ -28,13 +30,13 @@
         </div>
         <!-- /.content-header -->
 
-         <!-- Main content -->
+        <!-- Main content -->
         <section class="content">
             <div class="container-fluid">
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">User Group Information</h3> 
+                        <h3 class="card-title">User Group Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -61,25 +63,83 @@
                                     <asp:TextBox ID="txtUserGroupCode" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                            <!-- /.col -->
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="InputUserGroupName">User Group Name</label>
                                     <asp:TextBox ID="txtUserGroupName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                            <!-- /.col -->
                         </div>
-                        <!-- /.row -->
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="Desc">Description</label>
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
-                            </div> 
-                        </div> 
+                            </div>
+                        </div>
                         <!-- /.row -->
+                        <asp:Button ID="btnSelectAll" runat="server" Text="Select All" CssClass="btn btn-primary btn-xs" />
+                        &nbsp;&nbsp;   
+                        <asp:Button ID="btnDeselectAll" runat="server" Text="Deselect All" CssClass="btn btn-primary btn-xs" />
+                        <div class="card-header">
+                            <h3 class="card-title">Menu</h3> 
+                        </div>
+                        <br />
+                        <asp:UpdatePanel ID="UpdatePanel3" runat="server">
+                            <ContentTemplate>
+                                <asp:GridView ID="gvData" runat="server" Width="100%" ShowFooter="true" DataKeyNames="Pk_Menu"
+                                    AutoGenerateColumns="false" HorizontalAlign="Center" EmptyDataText="No Data Seleted">
+                                    <RowStyle CssClass="table table-striped table-bordered" VerticalAlign="Middle" />
+                                    <HeaderStyle CssClass="table table-striped table-bordered" VerticalAlign="Middle" />
+                                    <AlternatingRowStyle CssClass="table table-striped table-bordered" />
+                                    <FooterStyle CssClass="table table-striped table-bordered" VerticalAlign="Middle" />
+                                    <Columns>
+                                        <asp:TemplateField Visible="false">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblMenuID" runat="server" Text='<%# Bind("Pk_Menu") %>'></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Menu Name" ItemStyle-CssClass="GvItem">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblMenuName" runat="server" Text='<%# Bind("Name_Menu") %>' Font-Bold='<%# IIf(Eval("Level_Menu").ToString().Equals("0"), True, False) %>'></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Visible" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="chkVisible" Visible='<%# Bind("HasView_Menu") %>' runat="server" class="form-check-input" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Create New" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="chkAdd" Visible='<%# Bind("HasAdd_Menu") %>' runat="server" class="form-check-input" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Edit" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="chkEdit" Visible='<%# Bind("HasEdit_Menu") %>' runat="server" class="form-check-input" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Delete" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="chkDelete" Visible='<%# Bind("HasDelete_Menu") %>' runat="server" class="form-check-input" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Approve" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="chkApprove" Visible='<%# Bind("HasApprove_Menu") %>' runat="server" class="form-check-input" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="UnApprove" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="chkUnApprove" Visible='<%# Bind("HasUnApprove_Menu") %>' runat="server" class="form-check-input" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                </asp:GridView>
+                            </ContentTemplate>
+                        </asp:UpdatePanel> 
+                        <br />
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
                         <a href="usergroup_view" class="btn btn-secondary">Back</a>
                     </div>

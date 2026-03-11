@@ -2,15 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!-- Page specific script -->
-    <script>  
-        $(function () {
-            $("#datatable").DataTable({
-                "lengthChange": false,
-                "autoWidth": true,
-                "buttons": ["copy", "excel", "pdf"]
-            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
-        });
-
+    <script>   
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
             $("#<%=hdnValueID.ClientID %>").val(id);
@@ -23,7 +15,7 @@
             var params = 'Delete;' + value + ';' + label;
             __doPostBack(btnID, params);
         }
-</script>
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -39,7 +31,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Security</a></li>
-                            <li class="breadcrumb-item"><a href="user_view">User group</a></li>
+                            <li class="breadcrumb-item"><a href="usergroup_view">User group</a></li>
                             <li class="breadcrumb-item active">User Group View</li>
                         </ol>
                     </div>
@@ -83,7 +75,7 @@
                                                 <tr>
                                                     <th>User Group Code</th>
                                                     <th>Name</th>
-                                                    <th>Description</th> 
+                                                    <th>Description</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -95,7 +87,7 @@
                                         <tr>
                                             <td><%# Eval("Code_UserGroup") %></td>
                                             <td><%# Eval("Name_UserGroup") %></td>
-                                            <td><%# Eval("Description") %></td> 
+                                            <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_UserGroup") %>' CommandName="EditUserGroup" />
                                                 | 
@@ -117,7 +109,7 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title">Confirm Delete User</h4>
+                            <h4 class="modal-title">Confirm Delete User Group</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>

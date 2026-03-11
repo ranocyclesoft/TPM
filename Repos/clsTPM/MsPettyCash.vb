@@ -155,7 +155,7 @@ Public Class MsPettyCash
             SqlDr = SqlCmd.ExecuteReader
 
             While SqlDr.Read
-                If Not IsDBNull(SqlDr("Code_bank")) Then _Code = SqlDr("Code_bank")
+                If Not IsDBNull(SqlDr("Code_PettyCash")) Then _Code = SqlDr("Code_PettyCash")
                 If Not IsDBNull(SqlDr("Name_PettyCash")) Then _Name = SqlDr("Name_PettyCash")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While

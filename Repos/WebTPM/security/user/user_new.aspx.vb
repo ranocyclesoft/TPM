@@ -46,8 +46,6 @@ Public Class user_new
         Try
             Dim dsData As New DataSet
             Dim cUserGroup As New SysUserGroup
-            cUserGroup.SearchTerm = " AND isActive = 1"
-            cUserGroup.OrderTerm = "Name_UserGroup ASC"
             If cUserGroup.RetrieveUserGroup(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlUserGroup.DataSource = dvData

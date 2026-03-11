@@ -12,13 +12,6 @@ Public Class SysUserGroup
     Dim _PICPosition As Int64
     Dim _PICBy As String
     Dim _PICDate As DateTime
-    Dim _isActive As Boolean
-    Dim _SearchCount As Integer
-    Dim _OrderTerm As String
-    Dim _strSearch1 As String
-    Dim _strSearch2 As String
-    Dim _SearchTerm As String
-    Dim _CurrentPage As Integer
     Dim _Result As Integer
 #End Region
 
@@ -112,66 +105,12 @@ Public Class SysUserGroup
             _PICDate = value
         End Set
     End Property
-
-    Public Property SearchCount() As Integer
-        Get
-            SearchCount = _SearchCount
-        End Get
-        Set(ByVal value As Integer)
-            _SearchCount = value
-        End Set
-    End Property
-
-    Public Property strSearch1() As String
-        Get
-            strSearch1 = _strSearch1
-        End Get
-        Set(ByVal value As String)
-            _strSearch1 = value
-        End Set
-    End Property
-
-    Public Property strSearch2() As String
-        Get
-            strSearch2 = _strSearch2
-        End Get
-        Set(ByVal value As String)
-            _strSearch2 = value
-        End Set
-    End Property
-
-    Public Property SearchTerm() As String
-        Get
-            SearchTerm = _SearchTerm
-        End Get
-        Set(ByVal value As String)
-            _SearchTerm = value
-        End Set
-    End Property
-
-    Public Property CurrentPage() As Integer
-        Get
-            CurrentPage = _CurrentPage
-        End Get
-        Set(ByVal value As Integer)
-            _CurrentPage = value
-        End Set
-    End Property
-
     Public ReadOnly Property Result() As Integer
         Get
             Result = _Result
         End Get
     End Property
 
-    Public Property OrderTerm() As String
-        Get
-            OrderTerm = _OrderTerm
-        End Get
-        Set(ByVal value As String)
-            _OrderTerm = value
-        End Set
-    End Property
 #End Region
 
 #Region "Retrieve"
@@ -318,27 +257,22 @@ Public Class SysUserGroup
 
             SqlDr.Close()
 
-            'For i As Integer = 0 To _dtGroupAccess.Rows.Count - 1
-            '    SqlCmd = New SqlCommand
-            '    SqlCmd.Transaction = SqlTransc
-            '    SqlCmd.Parameters.Add("@FkUserGroup", SqlDbType.BigInt).Value = _Pk
-            '    SqlCmd.Parameters.Add("@FkMenu", SqlDbType.BigInt).Value = _dtGroupAccess.Rows(i).Item("Pk_Menu").ToString
-            '    SqlCmd.Parameters.Add("@isView", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isView").ToString
-            '    SqlCmd.Parameters.Add("@isAdd", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isAdd").ToString
-            '    SqlCmd.Parameters.Add("@isEdit", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isEdit").ToString
-            '    SqlCmd.Parameters.Add("@isDelete", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isDelete").ToString
-            '    SqlCmd.Parameters.Add("@isPrint", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isPrint").ToString
-            '    SqlCmd.Parameters.Add("@isApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isApprove").ToString
-            '    SqlCmd.Parameters.Add("@isUnApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isUnApprove").ToString
-            '    SqlCmd.Parameters.Add("@isCancel", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isCancel").ToString
-            '    'SqlCmd.Parameters.Add("@isActive", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isActive").ToString
-            '    'SqlCmd.Parameters.Add("@isAdmin", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isAdmin").ToString
-            '    SqlCmd.Parameters.Add("@isScore", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isScoring").ToString
-            '    SqlCmd.CommandType = CommandType.Text
-            '    SqlCmd.CommandText = "GroupAccess_Insert @FkUserGroup, @FkMenu, @isView, @isAdd, @isEdit, @isDelete, @isPrint, @isApprove, @isUnApprove, @isCancel, @isScore"
-            '    SqlCmd.Connection = SqlConn
-            '    SqlCmd.ExecuteNonQuery()
-            'Next
+            For i As Integer = 0 To _dtGroupAccess.Rows.Count - 1
+                SqlCmd = New SqlCommand
+                SqlCmd.Transaction = SqlTransc
+                SqlCmd.Parameters.Add("@FkUserGroup", SqlDbType.BigInt).Value = _Pk
+                SqlCmd.Parameters.Add("@FkMenu", SqlDbType.BigInt).Value = _dtGroupAccess.Rows(i).Item("Pk_Menu").ToString
+                SqlCmd.Parameters.Add("@isView", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isView").ToString
+                SqlCmd.Parameters.Add("@isAdd", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isAdd").ToString
+                SqlCmd.Parameters.Add("@isEdit", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isEdit").ToString
+                SqlCmd.Parameters.Add("@isDelete", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isDelete").ToString
+                SqlCmd.Parameters.Add("@isApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isApprove").ToString
+                SqlCmd.Parameters.Add("@isUnApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isUnApprove").ToString
+                SqlCmd.CommandType = CommandType.Text
+                SqlCmd.CommandText = "GroupAccess_Insert @FkUserGroup, @FkMenu, @isView, @isAdd, @isEdit, @isDelete, @isApprove, @isUnApprove"
+                SqlCmd.Connection = SqlConn
+                SqlCmd.ExecuteNonQuery()
+            Next
 
             SqlTransc.Commit()
             Return True
@@ -372,35 +306,30 @@ Public Class SysUserGroup
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
-            'SqlCmd = New SqlCommand
-            'SqlCmd.Transaction = SqlTransc
-            'SqlCmd.Parameters.Add("@FkUserGroup", SqlDbType.BigInt).Value = _Pk
-            'SqlCmd.CommandType = CommandType.Text
-            'SqlCmd.CommandText = "GroupAccess_Delete @FkUserGroup"
-            'SqlCmd.Connection = SqlConn
-            'SqlCmd.ExecuteNonQuery()
+            SqlCmd = New SqlCommand
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@FkUserGroup", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "GroupAccess_Delete @FkUserGroup"
+            SqlCmd.Connection = SqlConn
+            SqlCmd.ExecuteNonQuery()
 
-            'For i As Integer = 0 To _dtGroupAccess.Rows.Count - 1
-            '    SqlCmd = New SqlCommand
-            '    SqlCmd.Transaction = SqlTransc
-            '    SqlCmd.Parameters.Add("@FkUserGroup", SqlDbType.BigInt).Value = _Pk
-            '    SqlCmd.Parameters.Add("@FkMenu", SqlDbType.BigInt).Value = _dtGroupAccess.Rows(i).Item("Pk_Menu").ToString
-            '    SqlCmd.Parameters.Add("@isView", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isView").ToString
-            '    SqlCmd.Parameters.Add("@isAdd", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isAdd").ToString
-            '    SqlCmd.Parameters.Add("@isEdit", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isEdit").ToString
-            '    SqlCmd.Parameters.Add("@isDelete", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isDelete").ToString
-            '    SqlCmd.Parameters.Add("@isPrint", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isPrint").ToString
-            '    SqlCmd.Parameters.Add("@isApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isApprove").ToString
-            '    SqlCmd.Parameters.Add("@isUnApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isUnApprove").ToString
-            '    SqlCmd.Parameters.Add("@isCancel", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isCancel").ToString
-            '    'SqlCmd.Parameters.Add("@isActive", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isActive").ToString
-            '    'SqlCmd.Parameters.Add("@isAdmin", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isAdmin").ToString
-            '    SqlCmd.Parameters.Add("@isScore", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isScoring").ToString
-            '    SqlCmd.CommandType = CommandType.Text
-            '    SqlCmd.CommandText = "GroupAccess_Insert @FkUserGroup, @FkMenu, @isView, @isAdd, @isEdit, @isDelete, @isPrint, @isApprove, @isUnApprove, @isCancel, @isScore"
-            '    SqlCmd.Connection = SqlConn
-            '    SqlCmd.ExecuteNonQuery()
-            'Next
+            For i As Integer = 0 To _dtGroupAccess.Rows.Count - 1
+                SqlCmd = New SqlCommand
+                SqlCmd.Transaction = SqlTransc
+                SqlCmd.Parameters.Add("@FkUserGroup", SqlDbType.BigInt).Value = _Pk
+                SqlCmd.Parameters.Add("@FkMenu", SqlDbType.BigInt).Value = _dtGroupAccess.Rows(i).Item("Pk_Menu").ToString
+                SqlCmd.Parameters.Add("@isView", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isView").ToString
+                SqlCmd.Parameters.Add("@isAdd", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isAdd").ToString
+                SqlCmd.Parameters.Add("@isEdit", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isEdit").ToString
+                SqlCmd.Parameters.Add("@isDelete", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isDelete").ToString
+                SqlCmd.Parameters.Add("@isApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isApprove").ToString
+                SqlCmd.Parameters.Add("@isUnApprove", SqlDbType.Bit).Value = _dtGroupAccess.Rows(i).Item("isUnApprove").ToString
+                SqlCmd.CommandType = CommandType.Text
+                SqlCmd.CommandText = "GroupAccess_Insert @FkUserGroup, @FkMenu, @isView, @isAdd, @isEdit, @isDelete, @isApprove, @isUnApprove"
+                SqlCmd.Connection = SqlConn
+                SqlCmd.ExecuteNonQuery()
+            Next
 
             SqlTransc.Commit()
             Return True

@@ -22,16 +22,14 @@ Public Class truckingprice_new
             If Not Page.IsPostBack Then
                 LoadCustomer()
                 LoadDestination()
-                If Not Page.IsPostBack Then
-                    Dim cAuditTrail As New SysAuditTrail
-                    cAuditTrail.PICBy = Session("Username")
-                    cAuditTrail.PICDate = Date.Now
-                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
-                    If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
-                        pnlWarning.Visible = True
-                        lblWarning.Text = strErrorMessage
-                    End If
+                Dim cAuditTrail As New SysAuditTrail
+                cAuditTrail.PICBy = Session("Username")
+                cAuditTrail.PICDate = Date.Now
+                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
+                If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
                 End If
             End If
 

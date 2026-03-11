@@ -241,6 +241,7 @@ D:\CYCLESOFT\TPM\TPMWebApp\dsTPM\obj\Debug\dsTPM.dll
 D:\CYCLESOFT\TPM\TPMWebApp\dsTPM\obj\Debug\dsTPM.xml
 D:\CYCLESOFT\TPM\TPMWebApp\dsTPM\obj\Debug\dsTPM.pdb
 D:\CYCLESOFT\TPM\TPMWebApp\dsTPM\obj\Debug\dsTPM.vbproj.AssemblyReference.cache
+D:\SOURCE\Repos\dsTPM\bin\Debug\Microsoft.ReportViewer.Common.dll
 D:\SOURCE\Repos\dsTPM\bin\Debug\SqlServerTypes\x64\msvcr120.dll
 D:\SOURCE\Repos\dsTPM\bin\Debug\SqlServerTypes\x64\SqlServerSpatial140.dll
 D:\SOURCE\Repos\dsTPM\bin\Debug\SqlServerTypes\x86\msvcr120.dll
@@ -250,7 +251,6 @@ D:\SOURCE\Repos\dsTPM\bin\Debug\dsTPM.dll
 D:\SOURCE\Repos\dsTPM\bin\Debug\dsTPM.pdb
 D:\SOURCE\Repos\dsTPM\bin\Debug\dsTPM.xml
 D:\SOURCE\Repos\dsTPM\bin\Debug\CrystalDecisions.VSDesigner.dll
-D:\SOURCE\Repos\dsTPM\bin\Debug\Microsoft.ReportViewer.Common.dll
 D:\SOURCE\Repos\dsTPM\bin\Debug\Microsoft.ReportViewer.WebForms.dll
 D:\SOURCE\Repos\dsTPM\bin\Debug\Microsoft.SqlServer.Types.dll
 D:\SOURCE\Repos\dsTPM\bin\Debug\Microsoft.VisualStudio.Shell.Interop.dll
