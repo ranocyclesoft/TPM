@@ -68,13 +68,13 @@ Partial Public Class coilprice_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtCoilPriceCode control.
+    '''lblCoilPriceCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtCoilPriceCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblCoilPriceCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''ddlCustomerFrom control.

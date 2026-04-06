@@ -16,7 +16,7 @@ Public Class destination_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class destination_edit
                 Dim cDestination As New MsDestination
                 cDestination.Pk = CInt(idDecrypted)
                 If cDestination.RetrieveDestination(strErrorMessage) Then
-                    txtDestinationCode.Text = cDestination.Code
+                    lblDestinationCode.Text = cDestination.Code
                     txtDestinationName.Text = cDestination.Name
                     txtDescription.Text = cDestination.Description
                 Else
@@ -57,9 +57,6 @@ Public Class destination_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtDestinationCode.Text) Then
-                strErrorMessage += "Destination Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtDestinationName.Text) Then
                 strErrorMessage += "Destination Name Must Be Filled In.<br />"
             End If
@@ -75,7 +72,7 @@ Public Class destination_edit
 
                 Dim cDestination As New MsDestination
                 cDestination.Pk = CInt(idDecrypted)
-                cDestination.Code = Trim(txtDestinationCode.Text)
+                cDestination.Code = Trim(lblDestinationCode.Text)
                 cDestination.Name = Trim(txtDestinationName.Text)
                 cDestination.Description = Trim(txtDescription.Text)
                 cDestination.PICBy = Session("Username")

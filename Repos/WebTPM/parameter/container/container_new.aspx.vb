@@ -15,7 +15,7 @@ Public Class container_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -43,54 +43,64 @@ Public Class container_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtContainerCode.Text) Then
-                strErrorMessage += "Container Code Must Be Filled In.<br />"
-            End If
 
-            If Not String.IsNullOrEmpty(strErrorMessage) Then
+
+            Dim strCode As String
+
+            Dim cCounter As New MsCounter
+            cCounter.Module_ = "Container"
+
+            If cCounter.RunningNumber(strErrorMessage) Then
+                strCode = cCounter.AutoNumber
+            Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
                 Exit Sub
-            Else
-                Dim cContainer As New MsContainer
-                cContainer.Code = Trim(txtContainerCode.Text)
-                cContainer.Size = Trim(ddlSize.SelectedValue)
-                cContainer.Garage = Trim(ddlGarage.SelectedValue)
-                cContainer.Description = Trim(txtDescription.Text)
-                cContainer.PICBy = Session("Username")
-                cContainer.PICBranch = Session("BranchId")
-                cContainer.PICPosition = Session("PositionId")
-                If cContainer.CheckContainer(strErrorMessage) Then
-                    If cContainer.Result = 0 Then
-                        If cContainer.CreateContainer(strErrorMessage) Then
-                            Dim cAuditTrail As New SysAuditTrail
-                            cAuditTrail.Type = "Create New"
-                            cAuditTrail.PICBy = Session("Username")
-                            cAuditTrail.PICDate = Date.Now
-                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtContainerCode.Text
-                            If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                                pnlWarning.Visible = True
-                                lblWarning.Text = strErrorMessage
-                                Exit Sub
-                            End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtContainerCode.Text + " to database."
-                            Response.Redirect("container_view")
-                        Else
+            End If
+            Dim cContainer As New MsContainer
+            cContainer.Code = Trim(strCode)
+            cContainer.Size = Trim(ddlSize.SelectedValue)
+            cContainer.Garage = Trim(ddlGarage.SelectedValue)
+            cContainer.Description = Trim(txtDescription.Text)
+            cContainer.PICBy = Session("Username")
+            cContainer.PICBranch = Session("BranchId")
+            cContainer.PICPosition = Session("PositionId")
+            If cContainer.CheckContainer(strErrorMessage) Then
+                If cContainer.Result = 0 Then
+                    If cContainer.CreateContainer(strErrorMessage) Then
+                        Dim cAuditTrail As New SysAuditTrail
+                        cAuditTrail.Type = "Create New"
+                        cAuditTrail.PICBy = Session("Username")
+                        cAuditTrail.PICDate = Date.Now
+                        cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                        cAuditTrail.Description = "Create New " & strCode
+                        If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                             pnlWarning.Visible = True
                             lblWarning.Text = strErrorMessage
                             Exit Sub
                         End If
+                        'set counter 
+                        If cCounter.SetCounter(strErrorMessage) Then
+                        Else
+                            pnlWarning.Visible = True
+                            lblWarning.Text = strErrorMessage
+                        End If
+                        Session("SuccessInfo") = "Succesfully saved " + strCode + " to database."
+                        Response.Redirect("container_view")
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtContainerCode.Text + " Already Exist. Please insert different name " + txtContainerCode.Text + "."
+                        lblWarning.Text = strErrorMessage
                         Exit Sub
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
+                    lblWarning.Text = "" + strCode + " Already Exist. Please insert different name " + strCode + "."
                     Exit Sub
                 End If
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+                Exit Sub
             End If
         Catch ex As Exception
             pnlAlert.Visible = True

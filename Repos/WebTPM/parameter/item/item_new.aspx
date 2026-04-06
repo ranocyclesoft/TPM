@@ -1,11 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="item_new.aspx.vb" Inherits="WebTPM.item_new" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <script>
-        $(function () {
-            $('.select2').select2()
-        })
-    </script>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -61,8 +56,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtItemCode">Item Code</label>
-                                    <asp:TextBox ID="txtItemCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblItemCode">Item Code</label><br />
+                                    <asp:Label ID="lblItemCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

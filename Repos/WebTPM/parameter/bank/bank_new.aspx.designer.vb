@@ -68,13 +68,13 @@ Partial Public Class bank_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtBankCode control.
+    '''lblBankCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtBankCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblBankCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtBankName control.

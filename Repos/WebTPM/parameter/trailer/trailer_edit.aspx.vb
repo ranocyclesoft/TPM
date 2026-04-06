@@ -24,7 +24,7 @@ Public Class trailer_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cTrailer.Pk = CInt(idDecrypted)
                 If cTrailer.RetrieveTrailer(strErrorMessage) Then
-                    txtTrailerCode.Text = cTrailer.Code
+                    lblTrailerCode.Text = cTrailer.Code
                     txtKIRExpDate.Text = cTrailer.KIRExpiredDate.ToString("dd MMMM yyyy")
                     txtKIRNo.Text = cTrailer.KIRNo
                     txtDescription.Text = cTrailer.Description
@@ -56,9 +56,6 @@ Public Class trailer_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtTrailerCode.Text) Then
-                strErrorMessage += "Trailer Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtKIRNo.Text) Then
                 strErrorMessage += "KIR No. Must Be Filled In.<br />"
             End If
@@ -74,7 +71,7 @@ Public Class trailer_edit
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cTrailer.Pk = CInt(idDecrypted)
-                cTrailer.Code = Trim(txtTrailerCode.Text)
+                cTrailer.Code = Trim(lblTrailerCode.Text)
                 cTrailer.KIRNo = Trim(txtKIRNo.Text)
                 cTrailer.KIRExpiredDate = Trim(txtKIRExpDate.Text)
                 cTrailer.Description = Trim(txtDescription.Text)
@@ -90,13 +87,13 @@ Public Class trailer_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtTrailerCode.Text
+                            cAuditTrail.Description = "Edit " & lblTrailerCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtTrailerCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + lblTrailerCode.Text + " to database."
                             Response.Redirect("Trailer_view")
                         Else
                             pnlWarning.Visible = True
@@ -105,7 +102,7 @@ Public Class trailer_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtTrailerCode.Text + " Already Exist. Please insert different Trailer " + txtTrailerCode.Text + "."
+                        lblWarning.Text = "" + lblTrailerCode.Text + " Already Exist. Please insert different Trailer " + lblTrailerCode.Text + "."
                         Exit Sub
                     End If
                 Else

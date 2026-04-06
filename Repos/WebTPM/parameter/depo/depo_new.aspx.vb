@@ -15,7 +15,7 @@ Public Class depo_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -43,9 +43,6 @@ Public Class depo_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtDepoCode.Text) Then
-                strErrorMessage += "Depo Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtDepoName.Text) Then
                 strErrorMessage += "Depo Name Must Be Filled In.<br />"
             End If
@@ -58,8 +55,21 @@ Public Class depo_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Depo"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cDepo As New MsDepo
-                cDepo.Code = Trim(txtDepoCode.Text)
+                cDepo.Code = Trim(strCode)
                 cDepo.Name = Trim(txtDepoName.Text)
                 cDepo.Address = Trim(txtAddress.Text)
                 cDepo.RefundDuration = Trim(txtRefundDuration.Text)
@@ -82,6 +92,12 @@ Public Class depo_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtDepoName.Text + " to database."
                             Response.Redirect("depo_view")

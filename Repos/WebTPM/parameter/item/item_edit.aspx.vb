@@ -30,7 +30,7 @@ Public Class item_edit
                 Dim cItem As New MsItem
                 cItem.Pk = CInt(idDecrypted)
                 If cItem.RetrieveItem(strErrorMessage) Then
-                    txtItemCode.Text = cItem.Code
+                    lblItemCode.Text = cItem.Code
                     txtItemName.Text = cItem.Name
                     ddlBrand.SelectedValue = cItem.FkBrand
                     ddlItemCategory.SelectedValue = cItem.FkItemCategory
@@ -154,9 +154,6 @@ Public Class item_edit
     End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
-            If String.IsNullOrEmpty(txtItemCode.Text) Then
-                strErrorMessage += "Item Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtItemName.Text) Then
                 strErrorMessage += "Item Name Must Be Filled In.<br />"
             End If
@@ -182,7 +179,7 @@ Public Class item_edit
 
                 Dim cItem As New MsItem
                 cItem.Pk = CInt(idDecrypted)
-                cItem.Code = Trim(txtItemCode.Text)
+                cItem.Code = Trim(lblItemCode.Text)
                 cItem.Name = Trim(txtItemName.Text)
                 cItem.FkBrand = ddlBrand.SelectedValue
                 cItem.FkItemCategory = ddlItemCategory.SelectedValue

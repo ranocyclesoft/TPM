@@ -17,7 +17,7 @@ Public Class shippingcompany_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class shippingcompany_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cShippingCompany.Pk = CInt(idDecrypted)
                 If cShippingCompany.RetrieveShippingCompany(strErrorMessage) Then
-                    txtShippingCompanyCode.Text = cShippingCompany.Code
+                    lblShippingCompanyCode.Text = cShippingCompany.Code
                     txtShippingCompanyName.Text = cShippingCompany.Name
                     txtPhone.Text = cShippingCompany.Phone
                     txtAddress.Text = cShippingCompany.Address
@@ -59,9 +59,6 @@ Public Class shippingcompany_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtShippingCompanyCode.Text) Then
-                strErrorMessage += "ShippingCompany Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtShippingCompanyName.Text) Then
                 strErrorMessage += "ShippingCompany Name Must Be Filled In.<br />"
             End If
@@ -76,7 +73,7 @@ Public Class shippingcompany_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
 
                 cShippingCompany.Pk = CInt(idDecrypted)
-                cShippingCompany.Code = Trim(txtShippingCompanyCode.Text)
+                cShippingCompany.Code = Trim(lblShippingCompanyCode.Text)
                 cShippingCompany.Name = Trim(txtShippingCompanyName.Text)
                 cShippingCompany.Phone = Trim(txtPhone.Text)
                 cShippingCompany.Address = Trim(txtAddress.Text)

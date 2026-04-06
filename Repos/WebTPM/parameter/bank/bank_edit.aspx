@@ -55,8 +55,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtBankCode">Bank Code</label>
-                                    <asp:TextBox ID="txtBankCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblBankCode">Bank Code</label><br />
+                                    <asp:Label ID="lblBankCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

@@ -68,13 +68,13 @@ Partial Public Class vendor_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtVendorCode control.
+    '''lblVendorCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtVendorCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblVendorCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtVendorName control.

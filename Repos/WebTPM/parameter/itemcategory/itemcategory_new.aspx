@@ -55,8 +55,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtItemCategoryCode">Item Category Code</label>
-                                    <asp:TextBox ID="txtItemCategoryCode_" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblItemCategoryCode">Item Category Code</label><br />
+                                    <asp:Label ID="lblItemCategoryCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

@@ -77,13 +77,13 @@ Partial Public Class user_new
     Protected WithEvents txtUsername As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtFullName control.
+    '''ddlEmployee control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtFullName As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents ddlEmployee As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtPassword control.
@@ -120,15 +120,6 @@ Partial Public Class user_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlUserGroup As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlEmployee control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlEmployee As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''chbIsAdmin control.

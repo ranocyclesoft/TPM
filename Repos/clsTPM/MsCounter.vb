@@ -18,7 +18,7 @@ Public Class MsCounter
     Dim _PICPosition As Integer
     Dim _PICBy As String
     Dim _PICDate As DateTime
-    Dim _isActive As Boolean
+    Dim _AutoNumber As String
     Dim _Result As Integer
 #End Region
 
@@ -114,6 +114,15 @@ Public Class MsCounter
             Result = _Result
         End Get
     End Property
+
+    Public Property AutoNumber() As String
+        Get
+            AutoNumber = _AutoNumber
+        End Get
+        Set(ByVal value As String)
+            _AutoNumber = value
+        End Set
+    End Property
     Public Property PICBranch() As Int64
         Get
             PICBranch = _PICBranch
@@ -144,6 +153,31 @@ Public Class MsCounter
 #End Region
 
 #Region "Retrieve"
+    Public Function RunningNumber(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim sqldr As SqlDataReader
+
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@Module", SqlDbType.VarChar, 50).Value = _Module
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "sp_RunningNumber @Module"
+            SqlCmd.Connection = SqlConn
+            sqldr = SqlCmd.ExecuteReader
+
+
+            While sqldr.Read
+                If Not IsDBNull(sqldr("Result")) Then _AutoNumber = sqldr("Result")
+            End While
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function CheckCounter(ByRef strErrorMessage As String) As Integer
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
@@ -151,9 +185,8 @@ Public Class MsCounter
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@Module", SqlDbType.VarChar, 50).Value = _Module
-            SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 50).Value = _CompanyCode
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Counter_Check @Module, @CompanyCode"
+            SqlCmd.CommandText = "Counter_Check @Module"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -208,7 +241,6 @@ Public Class MsCounter
                 If Not IsDBNull(SqlDr("Middle")) Then _Middle = SqlDr("Middle")
                 If Not IsDBNull(SqlDr("Last")) Then _Last = SqlDr("Last")
                 If Not IsDBNull(SqlDr("digit")) Then _Digit = SqlDr("digit")
-                If Not IsDBNull(SqlDr("CompanyCode")) Then _CompanyCode = SqlDr("CompanyCode")
                 If Not IsDBNull(SqlDr("Example")) Then _Example = SqlDr("Example")
             End While
 
@@ -242,7 +274,30 @@ Public Class MsCounter
             SqlConn.Close()
         End Try
     End Function
+    Public Function SetCounter(ByRef strErrorMessage As String) As Integer
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@Module", SqlDbType.VarChar, 50).Value = _Module
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "Set_Counter @Module"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
 
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Result")) Then _Result = SqlDr("Result")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
 #End Region
 
 #Region "Insert"
@@ -260,7 +315,6 @@ Public Class MsCounter
             SqlCmd.Parameters.Add("@Middle", SqlDbType.VarChar, 25).Value = _Middle
             SqlCmd.Parameters.Add("@Last", SqlDbType.VarChar, 25).Value = _Last
 
-            SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 3).Value = _CompanyCode
             SqlCmd.Parameters.Add("@digit", SqlDbType.BigInt).Value = _Digit
             SqlCmd.Parameters.Add("@Example", SqlDbType.VarChar, 50).Value = _Example
 
@@ -268,7 +322,7 @@ Public Class MsCounter
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Counter_Insert @Module, @Counter, @First, @Middle, @Last, @CompanyCode, @digit, @Example, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Counter_Insert @Module, @Counter, @First, @Middle, @Last, @digit, @Example, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -301,14 +355,13 @@ Public Class MsCounter
             SqlCmd.Parameters.Add("@Middle", SqlDbType.VarChar, 25).Value = _Middle
             SqlCmd.Parameters.Add("@Last", SqlDbType.VarChar, 25).Value = _Last
 
-            SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 3).Value = _CompanyCode
             SqlCmd.Parameters.Add("@digit", SqlDbType.BigInt).Value = _Digit
             SqlCmd.Parameters.Add("@Example", SqlDbType.VarChar, 50).Value = _Example
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
-            SqlCmd.CommandText = "Counter_Edit @Pk, @Module, @Counter, @First, @Middle, @Last, @CompanyCode, @digit, @Example, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Counter_Edit @Pk, @Module, @Counter, @First, @Middle, @Last, @digit, @Example, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

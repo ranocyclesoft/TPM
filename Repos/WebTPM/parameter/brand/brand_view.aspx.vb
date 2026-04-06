@@ -113,7 +113,7 @@ Public Class brand_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("brand_edit?id=" + ID)
+            Response.Redirect("brand_edit.aspx?id=" + ID)
         End If
     End Sub
 

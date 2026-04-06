@@ -124,6 +124,7 @@ Public Class companyinfo_new
                 cCompanyInfo.NPWPNo = Trim(txtNPWPNo.Text)
                 cCompanyInfo.NPWPDate = Trim(txtNPWPDate.Text)
                 cCompanyInfo.NPWPSigning = Trim(txtNPWPSigning.Text)
+                cCompanyInfo.COACode = Trim(txtCOACode.Text)
 
                 cCompanyInfo.PICBy = Session("Username")
                 cCompanyInfo.PICBranch = Session("BranchId")

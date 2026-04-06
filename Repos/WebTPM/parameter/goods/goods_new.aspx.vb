@@ -15,7 +15,7 @@ Public Class goods_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -43,9 +43,6 @@ Public Class goods_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtGoodsCode.Text) Then
-                strErrorMessage += "Goods Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtGoodsName.Text) Then
                 strErrorMessage += "Goods Name Must Be Filled In.<br />"
             End If
@@ -55,8 +52,22 @@ Public Class goods_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Goods"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cGoods As New MsGoods
-                cGoods.Code = Trim(txtGoodsCode.Text)
+                cGoods.Code = Trim(strCode)
                 cGoods.Name = Trim(txtGoodsName.Text)
                 cGoods.Description = Trim(txtDescription.Text)
                 cGoods.PICBy = Session("Username")
@@ -75,6 +86,12 @@ Public Class goods_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtGoodsName.Text + " to database."
                             Response.Redirect("goods_view")

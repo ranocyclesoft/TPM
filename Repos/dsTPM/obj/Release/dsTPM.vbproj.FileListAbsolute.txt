@@ -1,0 +1,4 @@
+D:\SOURCE\Repos\dsTPM\obj\Release\dsTPM.vbproj.AssemblyReference.cache
+D:\SOURCE\Repos\dsTPM\obj\Release\dsTPM.Resources.resources
+D:\SOURCE\Repos\dsTPM\obj\Release\dsTPM.vbproj.GenerateResource.cache
+D:\SOURCE\Repos\dsTPM\obj\Release\dsTPM.vbproj.CoreCompileInputs.cache

@@ -119,7 +119,7 @@ Public Class customer_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("customer_edit?id=" + ID)
+            Response.Redirect("customer_edit.aspx?id=" + ID)
         ElseIf e.CommandName = "NPWPDoc" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim NPWPDoc = commandArgs(0).ToString()

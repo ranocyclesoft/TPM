@@ -183,7 +183,7 @@ Public Class MsShip
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
@@ -215,7 +215,7 @@ Public Class MsShip
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy

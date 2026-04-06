@@ -83,7 +83,7 @@ Public Class location_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("location_edit?id=" + ID)
+            Response.Redirect("location_edit.aspx?id=" + ID)
         End If
     End Sub
 

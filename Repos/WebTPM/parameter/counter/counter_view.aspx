@@ -1,15 +1,45 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="counter_view.aspx.vb" Inherits="WebTPM.counter_view" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!-- Page specific script -->
-    <script>  
+    <script>   
         $(function () {
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
-                "buttons": ["copy", "excel", "pdf"]
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    }
+                ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         });
-
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
             $("#<%=hdnValueID.ClientID %>").val(id);
@@ -85,8 +115,7 @@
                                                     <th>Counter</th>
                                                     <th>First</th>
                                                     <th>Middle</th>
-                                                    <th>Last</th>
-                                                    <th>CompanyCode</th>
+                                                    <th>Last</th> 
                                                     <th>digit</th>
                                                     <th>Example</th>
                                                     <th class="text-center">Action</th>
@@ -99,12 +128,11 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Module") %></td>
-                                            <td><%# Eval("Counter") %></td>
-                                            <td><%# Eval("First") %></td>
-                                            <td><%# Eval("Middle") %></td>
-                                            <td><%# Eval("Last") %></td>
-                                            <td><%# Eval("CompanyCode") %></td>
-                                            <td><%# Eval("digit") %></td>
+                                            <td class="text-center"><%# Eval("Counter") %></td>
+                                            <td class="text-center"><%# Eval("First") %></td>
+                                            <td class="text-center"><%# Eval("Middle") %></td>
+                                            <td class="text-center"><%# Eval("Last") %></td> 
+                                            <td class="text-center"><%# Eval("digit") %></td>
                                             <td><%# Eval("Example") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_MsCounter") %>' CommandName="EditCounter" />

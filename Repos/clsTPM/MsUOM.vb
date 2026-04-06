@@ -102,9 +102,9 @@ Public Class MsUOM
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UOM_Check @Code"
+            SqlCmd.CommandText = "UOM_Check @Name"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

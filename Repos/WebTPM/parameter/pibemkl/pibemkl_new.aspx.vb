@@ -95,9 +95,6 @@ Public Class pibemkl_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtPIBEMKLCode.Text) Then
-                strErrorMessage += "PIB EMKL Code Must Be Filled In.<br />"
-            End If
             If ddlCustomer.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -110,7 +107,20 @@ Public Class pibemkl_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
-                cPIBEMKL.Code = Trim(txtPIBEMKLCode.Text)
+
+                Dim strCode As String
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "PIB EMKL"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
+                cPIBEMKL.Code = Trim(strCode)
                 cPIBEMKL.FkCustomer = Trim(ddlCustomer.SelectedValue)
                 cPIBEMKL.Item = Trim(ddlItem.SelectedValue)
                 cPIBEMKL.PIBPrice = Trim(txtPIBPrice.Text)
@@ -127,13 +137,19 @@ Public Class pibemkl_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtPIBEMKLCode.Text
+                            cAuditTrail.Description = "Create New " & lblPIBEMKLCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtPIBEMKLCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + lblPIBEMKLCode.Text + " to database."
                             Response.Redirect("pibemkl_view")
                         Else
                             pnlWarning.Visible = True
@@ -142,7 +158,7 @@ Public Class pibemkl_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtPIBEMKLCode.Text + " Already Exist. Please insert different PIB EMKL " + txtPIBEMKLCode.Text + "."
+                        lblWarning.Text = "" + lblPIBEMKLCode.Text + " Already Exist. Please insert different PIB EMKL " + lblPIBEMKLCode.Text + "."
                         Exit Sub
                     End If
                 Else

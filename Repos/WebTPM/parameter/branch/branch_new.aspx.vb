@@ -46,9 +46,6 @@ Public Class branch_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtBranchCode.Text) Then
-                strErrorMessage += "Branch Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtBranchName.Text) Then
                 strErrorMessage += "Branch Name Must Be Filled In.<br />"
             End If
@@ -58,8 +55,21 @@ Public Class branch_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Branch"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cbranch As New MsBranch
-                cbranch.Code = Trim(txtBranchCode.Text)
+                cbranch.Code = Trim(strCode)
                 cbranch.Name = Trim(txtBranchName.Text)
                 cbranch.Address = Trim(txtAddress.Text)
                 cbranch.SubDistrict = Trim(txtSubDistrict.Text)
@@ -87,6 +97,12 @@ Public Class branch_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtBranchName.Text + " to database."
                             Response.Redirect("branch_view")

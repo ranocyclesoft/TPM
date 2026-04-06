@@ -16,7 +16,7 @@ Public Class activity_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class activity_edit
                 Dim cActivity As New MsActivity
                 cActivity.Pk = CInt(idDecrypted)
                 If cActivity.RetrieveActivity(strErrorMessage) Then
-                    txtActivityCode.Text = cActivity.Code
+                    lblActivityCode.Text = cActivity.Code
                     txtActivityName.Text = cActivity.Name
                     txtAddress.Text = cActivity.Address
                     txtBudgetPrice.Text = cActivity.BudgetPrice
@@ -59,9 +59,6 @@ Public Class activity_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtActivityCode.Text) Then
-                strErrorMessage += "Activity Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtActivityName.Text) Then
                 strErrorMessage += "Activity Name Must Be Filled In.<br />"
             End If
@@ -77,7 +74,7 @@ Public Class activity_edit
 
                 Dim cActivity As New MsActivity
                 cActivity.Pk = CInt(idDecrypted)
-                cActivity.Code = Trim(txtActivityCode.Text)
+                cActivity.Code = Trim(lblActivityCode.Text)
                 cActivity.Name = Trim(txtActivityName.Text)
                 cActivity.Address = Trim(txtAddress.Text)
                 cActivity.BudgetPrice = Trim(txtBudgetPrice.Text)

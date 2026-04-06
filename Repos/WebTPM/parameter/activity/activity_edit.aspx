@@ -55,13 +55,13 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtActivityCode">Activity Code</label>
-                                    <asp:TextBox ID="txtActivityCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblActivityCode">Activity Code</label><br />
+                                    <asp:Label ID="lblActivityCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6"> 
                                   <div class="form-group">
-                                    <label for="txtActivityCode">Activity Code</label>
+                                    <label for="txtActivityName">Activity Name</label>
                                     <asp:TextBox ID="txtActivityName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>

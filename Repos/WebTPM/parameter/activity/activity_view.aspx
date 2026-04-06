@@ -2,7 +2,45 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!-- Page specific script -->
-    <script>   
+    <script>    
+        $(function () {
+            $("#datatable").DataTable({
+                "lengthChange": false,
+                "autoWidth": true,
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    }
+                ]
+            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
+        });
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
             $("#<%=hdnValueID.ClientID %>").val(id);

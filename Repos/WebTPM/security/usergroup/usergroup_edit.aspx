@@ -3,6 +3,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server" />
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
@@ -105,32 +106,32 @@
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Visible" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
                                             <ItemTemplate>
-                                                <asp:CheckBox ID="chkVisible" Visible='<%# Bind("HasView_Menu") %>' runat="server" class="form-check-input" />
+                                                <asp:CheckBox ID="chkVisible" Visible='<%# Bind("HasView_Menu") %>' Checked='<%# Bind("isView_GroupAccess") %>' runat="server" class="form-check-input" />
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Create New" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
                                             <ItemTemplate>
-                                                <asp:CheckBox ID="chkAdd" Visible='<%# Bind("HasAdd_Menu") %>' runat="server" class="form-check-input" />
+                                                <asp:CheckBox ID="chkAdd" Visible='<%# Bind("HasAdd_Menu") %>'  Checked='<%# Bind("isAdd_GroupAccess") %>' runat="server" class="form-check-input" />
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Edit" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
                                             <ItemTemplate>
-                                                <asp:CheckBox ID="chkEdit" Visible='<%# Bind("HasEdit_Menu") %>' runat="server" class="form-check-input" />
+                                                <asp:CheckBox ID="chkEdit" Visible='<%# Bind("HasEdit_Menu") %>' Checked='<%# Bind("isEdit_GroupAccess") %>' runat="server" class="form-check-input" />
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Delete" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
                                             <ItemTemplate>
-                                                <asp:CheckBox ID="chkDelete" Visible='<%# Bind("HasDelete_Menu") %>' runat="server" class="form-check-input" />
+                                                <asp:CheckBox ID="chkDelete" Visible='<%# Bind("HasDelete_Menu") %>' Checked='<%# Bind("isDelete_GroupAccess") %>' runat="server" class="form-check-input" />
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="Approve" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
                                             <ItemTemplate>
-                                                <asp:CheckBox ID="chkApprove" Visible='<%# Bind("HasApprove_Menu") %>' runat="server" class="form-check-input" />
+                                                <asp:CheckBox ID="chkApprove" Visible='<%# Bind("HasApprove_Menu") %>' Checked='<%# Bind("isApprove_GroupAccess") %>' runat="server" class="form-check-input" />
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                         <asp:TemplateField HeaderText="UnApprove" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center">
                                             <ItemTemplate>
-                                                <asp:CheckBox ID="chkUnApprove" Visible='<%# Bind("HasUnApprove_Menu") %>' runat="server" class="form-check-input" />
+                                                <asp:CheckBox ID="chkUnApprove" Visible='<%# Bind("HasUnApprove_Menu") %>' Checked='<%# Bind("isUnApprove_GroupAccess") %>' runat="server" class="form-check-input" />
                                             </ItemTemplate>
                                         </asp:TemplateField>
                                     </Columns>

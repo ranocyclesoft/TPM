@@ -1,11 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="customer_new.aspx.vb" Inherits="WebTPM.customer_new" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <script>
-        $(function () {
-            $('.select2').select2()
-        }) 
-    </script>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
     <style>
         .myFileUpload {
             background-color: #f0f0f0;
@@ -79,8 +74,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtCustomerCode">Customer Code</label>
-                                    <asp:TextBox ID="txtCustomerCode" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblCustomerCode">Customer Code</label><br />
+                                    <asp:Label ID="lblCustomerCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

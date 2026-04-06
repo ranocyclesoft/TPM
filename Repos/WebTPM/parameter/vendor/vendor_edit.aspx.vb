@@ -15,7 +15,7 @@ Public Class vendor_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class vendor_edit
                 Dim cVendor As New MsVendor
                 cVendor.Pk = CInt(idDecrypted)
                 If cVendor.RetrieveVendor(strErrorMessage) Then
-                    txtVendorCode.Text = cVendor.Code
+                    lblVendorCode.Text = cVendor.Code
                     txtVendorName.Text = cVendor.Name
                     ddlVendorType.SelectedValue = cVendor.Type
                     ddlBank.SelectedValue = cVendor.FkBank
@@ -88,9 +88,6 @@ Public Class vendor_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtVendorCode.Text) Then
-                strErrorMessage += "Vendor Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtVendorName.Text) Then
                 strErrorMessage += "Vendor Name Must Be Filled In.<br />"
             End If
@@ -113,7 +110,7 @@ Public Class vendor_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 Dim cVendor As New MsVendor
                 cVendor.Pk = CInt(idDecrypted)
-                cVendor.Code = Trim(txtVendorCode.Text)
+                cVendor.Code = Trim(lblVendorCode.Text)
                 cVendor.Name = Trim(txtVendorName.Text)
                 cVendor.Type = Trim(ddlVendorType.SelectedValue)
                 cVendor.FkBank = Trim(ddlBank.SelectedValue)

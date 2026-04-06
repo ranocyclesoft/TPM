@@ -202,7 +202,7 @@ Public Class MsDriver
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@DriverLicenseNo", SqlDbType.VarChar, 16).Value = _DrivingLicenseNo
             SqlCmd.Parameters.Add("@DrivingLicenseExpDate", SqlDbType.DateTime).Value = _DrivingLicenseExpDate

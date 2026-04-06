@@ -15,7 +15,7 @@ Public Class driver_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class driver_edit
                 Dim cDriver As New MsDriver
                 cDriver.Pk = CInt(idDecrypted)
                 If cDriver.RetrieveDriver(strErrorMessage) Then
-                    txtDriverCode.Text = cDriver.Code
+                    lblDriverCode.Text = cDriver.Code
                     ddlEmployee.SelectedValue = cDriver.FkEmployee
                     txtLicenseNo.Text = cDriver.DrivingLicenseNo
                     txtLicenseExpDate.Text = cDriver.DrivingLicenseExpDate.ToString("dd MMMM yyyy")
@@ -83,9 +83,6 @@ Public Class driver_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtDriverCode.Text) Then
-                strErrorMessage += "Driver Code Must Be Filled In.<br />"
-            End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "Employee Must Be Filled In.<br />"
             End If
@@ -106,7 +103,7 @@ Public Class driver_edit
 
                 Dim cDriver As New MsDriver
                 cDriver.Pk = CInt(idDecrypted)
-                cDriver.Code = Trim(txtDriverCode.Text)
+                cDriver.Code = Trim(lblDriverCode.Text)
                 cDriver.FkEmployee = Trim(ddlEmployee.SelectedValue)
                 cDriver.DrivingLicenseNo = Trim(txtLicenseNo.Text)
                 cDriver.DrivingLicenseExpDate = Trim(txtLicenseExpDate.Text)

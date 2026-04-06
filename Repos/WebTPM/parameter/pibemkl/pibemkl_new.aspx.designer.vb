@@ -68,13 +68,13 @@ Partial Public Class pibemkl_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtPIBEMKLCode control.
+    '''lblPIBEMKLCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtPIBEMKLCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblPIBEMKLCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''ddlCustomer control.

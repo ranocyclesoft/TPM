@@ -1,14 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="driver_edit.aspx.vb" Inherits="WebTPM.driver_edit" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <script>
-        $(function () {
-            //Date picker
-            $('#datePicker').datetimepicker({
-                format: 'DD MMM yyyy'
-            });
-        })
-    </script>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -58,8 +50,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtDriverCode">Driver Code</label>
-                                    <asp:TextBox ID="txtDriverCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblDriverCode">Driver Code</label><br />
+                                    <asp:Label ID="lblDriverCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -74,12 +66,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtLicenseNo">License No.</label>
-                                    <asp:TextBox ID="txtLicenseNo" MaxLength="16" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtLicenseNo" MaxLength="16" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtLicenseExpDate">License No.</label>
+                                    <label for="txtLicenseExpDate">Exp. Date</label>
                                     <div class="input-group date" id="datePicker" data-target-input="nearest">
                                         <asp:TextBox runat="server" ID="txtLicenseExpDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                         <div class="input-group-append" data-target="#datePicker" data-toggle="datetimepicker">

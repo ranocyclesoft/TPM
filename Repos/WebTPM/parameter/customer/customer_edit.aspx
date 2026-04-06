@@ -74,8 +74,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtCustomerCode">Customer Code</label>
-                                    <asp:TextBox ID="txtCustomerCode" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblCustomerCode">Customer Code</label><br />
+                                    <asp:Label ID="lblCustomerCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

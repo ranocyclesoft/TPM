@@ -328,7 +328,7 @@ Public Class MsEmployee
                 If Not IsDBNull(SqlDr("Code_Employee")) Then _Code = SqlDr("Code_Employee")
                 If Not IsDBNull(SqlDr("NIK")) Then _NIK = SqlDr("NIK")
                 If Not IsDBNull(SqlDr("Name_Employee")) Then _NameEmployee = SqlDr("Name_Employee")
-                If Not IsDBNull(SqlDr("NickName")) Then _NickName = SqlDr("Name_Employee")
+                If Not IsDBNull(SqlDr("NickName")) Then _NickName = SqlDr("NickName")
                 If Not IsDBNull(SqlDr("Fk_Branch")) Then _FkBranch = SqlDr("Fk_Branch")
                 If Not IsDBNull(SqlDr("DateofBirth")) Then _DateofBirth = SqlDr("DateofBirth")
                 If Not IsDBNull(SqlDr("Address")) Then _Address = SqlDr("Address")
@@ -388,14 +388,14 @@ Public Class MsEmployee
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code_Employee", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code_Employee", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@NIK", SqlDbType.VarChar, 16).Value = _NIK
             SqlCmd.Parameters.Add("@Name_Employee", SqlDbType.VarChar, 50).Value = _NameEmployee
             SqlCmd.Parameters.Add("@NickName", SqlDbType.VarChar, 20).Value = _NickName
             SqlCmd.Parameters.Add("@DateofBirth", SqlDbType.DateTime, 100).Value = _DateofBirth
 
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
-            SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 3).Value = _CompanyCode
+            SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 5).Value = _CompanyCode
             SqlCmd.Parameters.Add("@BPJSTKNo", SqlDbType.VarChar, 11).Value = _BPJSTKNo
             SqlCmd.Parameters.Add("@Fk_Position", SqlDbType.BigInt).Value = _FkPosition
             SqlCmd.Parameters.Add("@Fk_Branch", SqlDbType.BigInt).Value = _FkBranch
@@ -426,6 +426,8 @@ Public Class MsEmployee
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Result")) Then _Pk = SqlDr("Result")
             End While
+
+            SqlDr.Close()
 
             For i As Integer = 0 To _dtDetail.Rows.Count - 1
                 If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Fk_PettyCash").ToString) Then
@@ -470,7 +472,7 @@ Public Class MsEmployee
             SqlCmd.Parameters.Add("@NickName", SqlDbType.VarChar, 20).Value = _NickName
             SqlCmd.Parameters.Add("@DateofBirth", SqlDbType.DateTime, 100).Value = _DateofBirth
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
-            SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 100).Value = _CompanyCode
+            SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 5).Value = _CompanyCode
             SqlCmd.Parameters.Add("@BPJSTKNo", SqlDbType.VarChar, 11).Value = _BPJSTKNo
             SqlCmd.Parameters.Add("@Fk_Position", SqlDbType.BigInt).Value = _FkPosition
             SqlCmd.Parameters.Add("@Fk_Branch", SqlDbType.BigInt).Value = _FkBranch

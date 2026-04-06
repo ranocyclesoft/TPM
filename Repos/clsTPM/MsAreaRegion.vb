@@ -3,7 +3,6 @@ Imports System.Data.SqlClient
 
 Public Class MsAreaRegion
 #Region "Variable"
-    'agassia = Secure.Decrypt(ConfigurationManager.ConnectionStrings("TPMConnectionString").ToString())
 
     Dim _Pk As Int64
     Dim _Code As String

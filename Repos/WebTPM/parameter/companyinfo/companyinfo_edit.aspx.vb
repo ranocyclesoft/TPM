@@ -122,8 +122,11 @@ Public Class companyinfo_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
+            If String.IsNullOrEmpty(txtCompanyCode.Text) Then
+                strErrorMessage += "Company Info Code Must Be Filled In.<br />"
+            End If
             If String.IsNullOrEmpty(txtCompanyInfoName.Text) Then
-                strErrorMessage += "Company Info Name Code Must Be Filled In.<br />"
+                strErrorMessage += "Company Info Name Must Be Filled In.<br />"
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then

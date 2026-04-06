@@ -118,7 +118,7 @@ Public Class usergroup_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("usergroup_edit?id=" + ID)
+            Response.Redirect("usergroup_edit.aspx?id=" + ID)
         End If
     End Sub
 

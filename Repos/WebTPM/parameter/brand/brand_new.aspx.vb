@@ -14,7 +14,7 @@ Public Class brand_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -45,10 +45,7 @@ Public Class brand_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtBranchCode.Text) Then
-                strErrorMessage += "Brand Code Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtBranchName.Text) Then
+            If String.IsNullOrEmpty(txtBrandName.Text) Then
                 strErrorMessage += "Brand Name Must Be Filled In.<br />"
             End If
 
@@ -57,9 +54,22 @@ Public Class brand_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Brand"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cbrand As New MsBrand
-                cbrand.Code = Trim(txtBranchCode.Text)
-                cbrand.Name = Trim(txtBranchName.Text)
+                cbrand.Code = Trim(strCode)
+                cbrand.Name = Trim(txtBrandName.Text)
                 cbrand.Description = Trim(txtDescription.Text)
                 cbrand.PICBy = Session("Username")
                 cbrand.PICBranch = Session("BranchId")
@@ -72,13 +82,19 @@ Public Class brand_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtBranchName.Text
+                            cAuditTrail.Description = "Create New " & txtBrandName.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtBranchName.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + txtBrandName.Text + " to database."
                             Response.Redirect("brand_view")
                         Else
                             pnlWarning.Visible = True
@@ -87,7 +103,7 @@ Public Class brand_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtBranchName.Text + " Already Exist. Please insert different Brand name " + txtBranchName.Text + "."
+                        lblWarning.Text = "" + txtBrandName.Text + " Already Exist. Please insert different Brand name " + txtBrandName.Text + "."
                         Exit Sub
                     End If
                 Else

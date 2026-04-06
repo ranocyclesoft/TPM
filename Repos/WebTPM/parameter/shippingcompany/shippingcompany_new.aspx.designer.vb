@@ -68,13 +68,13 @@ Partial Public Class shippingcompany_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtShippingCompanyCode control.
+    '''lblShippingCompanyCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtShippingCompanyCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblShippingCompanyCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtShippingCompanyName control.

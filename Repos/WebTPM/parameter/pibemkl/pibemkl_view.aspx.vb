@@ -83,7 +83,7 @@ Public Class pibemkl_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("pibemkl_edit?id=" + ID)
+            Response.Redirect("pibemkl_edit.aspx?id=" + ID)
         End If
     End Sub
     Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound

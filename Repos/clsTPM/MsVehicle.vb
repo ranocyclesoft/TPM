@@ -300,7 +300,7 @@ Public Class MsVehicle
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@RegisteredName", SqlDbType.VarChar, 20).Value = _RegisteredName
             SqlCmd.Parameters.Add("@STNKExpiredDate", SqlDbType.DateTime).Value = _STNKExpiredDate
             SqlCmd.Parameters.Add("@KIRNo", SqlDbType.VarChar, 50).Value = _KIRNo
@@ -348,7 +348,7 @@ Public Class MsVehicle
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@RegisteredName", SqlDbType.VarChar, 20).Value = _RegisteredName
             SqlCmd.Parameters.Add("@STNKExpiredDate", SqlDbType.DateTime).Value = _STNKExpiredDate
             SqlCmd.Parameters.Add("@KIRNo", SqlDbType.VarChar, 50).Value = _KIRNo

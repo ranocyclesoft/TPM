@@ -242,37 +242,41 @@ Public Class approvalschema_new
     Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
         'object source, RepeaterCommandEventArgs e
         Dim btnAdd As LinkButton
+        Dim btnEdit As LinkButton
         Dim btnDelete As LinkButton
 
+        Dim dtApproval As New DataTable
+        dtApproval = ViewState("ApprovalSchema_New.dtApproval")
+        Dim ddlBranch As DropDownList
+        Dim ddlPosition As DropDownList
+        Dim ddlAlternateBranch As DropDownList
+        Dim ddlAlternatePosition As DropDownList
+        Dim txtMaxPlafond As TextBox
+
+        'get hidden value
+        Dim hdnLevel As HiddenField
+        Dim hdnBranchID As HiddenField
+        Dim hdnPositionID As HiddenField
+        Dim hdnAlternateBranchID As HiddenField
+        Dim hdnAlternatePositionID As HiddenField
+        ddlBranch = e.Item.FindControl("ddlBranchGv")
+        ddlPosition = e.Item.FindControl("ddlPositionGv")
+        ddlAlternateBranch = e.Item.FindControl("ddlAlternateBranchGv")
+        ddlAlternatePosition = e.Item.FindControl("ddlAlternatePositionGv")
+        txtMaxPlafond = e.Item.FindControl("txtMaxPlafond")
+
+        hdnLevel = e.Item.FindControl("hdnLevel")
+        hdnBranchID = e.Item.FindControl("hdnBranchID")
+        hdnPositionID = e.Item.FindControl("hdnPositionID")
+        hdnAlternateBranchID = e.Item.FindControl("hdnAlternateBranchID")
+        hdnAlternatePositionID = e.Item.FindControl("hdnAlternatePositionID")
+
+        btnAdd = e.Item.FindControl("lbAdd")
+        btnEdit = e.Item.FindControl("lbEdit")
+        btnDelete = e.Item.FindControl("lbDelete")
+        Dim itemIndex As Integer = e.Item.ItemIndex
+
         If e.CommandName = "AddLevel" Then
-
-            Dim ddlBranch As DropDownList
-            Dim ddlPosition As DropDownList
-            Dim ddlAlternateBranch As DropDownList
-            Dim ddlAlternatePosition As DropDownList
-            Dim txtMaxPlafond As TextBox
-
-            'get hidden value
-            Dim hdnLevel As HiddenField
-            Dim hdnBranchID As HiddenField
-            Dim hdnPositionID As HiddenField
-            Dim hdnAlternateBranchID As HiddenField
-            Dim hdnAlternatePositionID As HiddenField 
-            ddlBranch = e.Item.FindControl("ddlBranchGv")
-            ddlPosition = e.Item.FindControl("ddlPositionGv")
-            ddlAlternateBranch = e.Item.FindControl("ddlAlternateBranchGv")
-            ddlAlternatePosition = e.Item.FindControl("ddlAlternatePositionGv")
-            txtMaxPlafond = e.Item.FindControl("txtMaxPlafond")
-
-            hdnLevel = e.Item.FindControl("hdnLevel")
-            hdnBranchID = e.Item.FindControl("hdnBranchID")
-            hdnPositionID = e.Item.FindControl("hdnPositionID")
-            hdnAlternateBranchID = e.Item.FindControl("hdnAlternateBranchID")
-            hdnAlternatePositionID = e.Item.FindControl("hdnAlternatePositionID")
-
-            btnAdd = e.Item.FindControl("lbAdd")
-            btnDelete = e.Item.FindControl("lbDelete")
-
             strErrorMessage = ""
             pnlWarning.Visible = False
             lblWarning.Text = ""
@@ -295,11 +299,10 @@ Public Class approvalschema_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
-                Dim dtApproval As New DataTable
-                dtApproval = ViewState("ApprovalSchema_New.dtApproval")
-
                 If String.IsNullOrEmpty(dtApproval.Rows(0).Item(0).ToString) Then
                     btnDelete.Visible = True
+                    btnEdit.Visible = True
+                    btnAdd.Visible = False
                 End If
 
                 dtApproval.Rows(dtApproval.Rows.Count - 1).Item("Level_ApprovalSchemaDetail") = dtApproval.Rows.Count
@@ -313,9 +316,30 @@ Public Class approvalschema_new
                 rptData.DataSource = dtApproval
                 rptData.DataBind()
             End If
+        ElseIf e.CommandName = "EditLevel" Then
+            If Not String.IsNullOrEmpty(strErrorMessage) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            Else
+
+                If String.IsNullOrEmpty(dtApproval.Rows(0).Item(0).ToString) Then
+                    btnDelete.Visible = True
+                    btnEdit.Visible = True
+                    btnAdd.Visible = False
+                End If
+                dtApproval.Rows.RemoveAt(itemIndex)
+                dtApproval.Rows(itemIndex).Item("Level_ApprovalSchemaDetail") = dtApproval.Rows.Count
+                dtApproval.Rows(itemIndex).Item("ApproverBranch_ApprovalSchemaDetail") = ddlBranch.SelectedValue
+                dtApproval.Rows(itemIndex).Item("ApproverPosition_ApprovalSchemaDetail") = ddlPosition.SelectedValue
+                dtApproval.Rows(itemIndex).Item("AlternateBranch_ApprovalSchemaDetail") = ddlAlternateBranch.SelectedValue
+                dtApproval.Rows(itemIndex).Item("AlternatePosition_ApprovalSchemaDetail") = ddlAlternatePosition.SelectedValue
+                dtApproval.Rows(itemIndex).Item("MaxPlafond_ApprovalSchemaDetail") = txtMaxPlafond.Text
+                dtApproval.Rows.Add()
+                ViewState("ApprovalSchema_Edit.dtApproval") = dtApproval
+                rptData.DataSource = dtApproval
+                rptData.DataBind()
+            End If
         ElseIf e.CommandName = "DeleteLevel" Then
-            Dim dtApproval As New DataTable
-            dtApproval = ViewState("ApprovalSchema_New.dtApproval")
 
             dtApproval.Rows.RemoveAt(e.Item.ItemIndex)
 
@@ -328,6 +352,7 @@ Public Class approvalschema_new
                 rptData.DataBind()
 
                 btnDelete.Visible = False
+                btnEdit.Visible = False
             Else
                 For i As Integer = 0 To dtApproval.Rows.Count - 1
                     dtApproval.Rows(i).Item("Level_ApprovalSchemaDetail") = i + 1
@@ -349,6 +374,7 @@ Public Class approvalschema_new
             Dim ddlAlternatePosition As DropDownList
 
             Dim btnAdd As LinkButton
+            Dim btnEdit As LinkButton
             Dim btnDelete As LinkButton
 
             'get hidden value
@@ -370,6 +396,7 @@ Public Class approvalschema_new
             hdnAlternatePositionID = e.Item.FindControl("hdnAlternatePositionID")
 
             btnAdd = e.Item.FindControl("lbAdd")
+            btnEdit = e.Item.FindControl("lbEdit")
             btnDelete = e.Item.FindControl("lbDelete")
 
             Dim dsData As New DataSet
@@ -432,6 +459,9 @@ Public Class approvalschema_new
 
             If ddlBranch.SelectedValue = 0 Or ddlPosition.SelectedValue = 0 Then
                 btnDelete.Visible = False
+                btnEdit.Visible = False
+            Else
+                btnAdd.Visible = False
             End If
 
         End If

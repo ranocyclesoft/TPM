@@ -68,13 +68,13 @@ Partial Public Class position_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtPositionCode control.
+    '''lblPositionCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtPositionCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblPositionCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtPositionName control.

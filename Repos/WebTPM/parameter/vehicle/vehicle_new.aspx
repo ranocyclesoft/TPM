@@ -2,11 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script>
-        $(function () {
-            //Date picker
-            $('#datePicker').datetimepicker({
-                format: 'DD MMM yyyy'
-            });
+        $(function () { 
             $('#KIRDatePicker').datetimepicker({
                 format: 'DD MMM yyyy'
             });
@@ -71,7 +67,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtVehicleCode">Vehicle Code</label>
-                                    <asp:TextBox ID="txtVehicleCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtVehicleCode" MaxLength="10" runat="server" CssClass="form-control" placeholder="B 1234 CDE"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6"> 

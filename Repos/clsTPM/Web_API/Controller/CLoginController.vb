@@ -92,7 +92,6 @@ Public Class CLoginController
                     cUser.LastLogin = Date.Now()
                     cUser.IpAddress = TryIpaddress
                     If cUser.UserLogin(strErrorMessage) Then
-                        'If cUserGroup.RetrieveGroupAccess(cUser.FkUserGroup, Returnresult.LoginMenu, strErrorMessage) Then
                         Returnresult.PkLogin = cUser.Pk
                         Returnresult.FullName = cUser.FullName
                         Returnresult.FkUserGroup = cUser.FkUserGroup

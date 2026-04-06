@@ -26,7 +26,7 @@ Public Class pibemkl_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cPIBEMKL.Pk = CInt(idDecrypted)
                 If cPIBEMKL.RetrievePIBEMKL(strErrorMessage) Then
-                    txtPIBEMKLCode.Text = cPIBEMKL.Code
+                    lblPIBEMKLCode.Text = cPIBEMKL.Code
                     ddlCustomer.SelectedValue = cPIBEMKL.FkCustomer
                     txtPIBPrice.Text = String.Format("{0, 0:n2}", cPIBEMKL.PIBPrice)
                     ddlItem.SelectedValue = cPIBEMKL.Item
@@ -106,9 +106,6 @@ Public Class pibemkl_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtPIBEMKLCode.Text) Then
-                strErrorMessage += "PIB EMKL Code Must Be Filled In.<br />"
-            End If
             If ddlCustomer.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -124,7 +121,7 @@ Public Class pibemkl_edit
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cPIBEMKL.Pk = CInt(idDecrypted)
-                cPIBEMKL.Code = Trim(txtPIBEMKLCode.Text)
+                cPIBEMKL.Code = Trim(lblPIBEMKLCode.Text)
                 cPIBEMKL.FkCustomer = Trim(ddlCustomer.SelectedValue)
                 cPIBEMKL.Item = Trim(ddlItem.SelectedValue)
                 cPIBEMKL.PIBPrice = Trim(txtPIBPrice.Text)
@@ -141,13 +138,13 @@ Public Class pibemkl_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtPIBEMKLCode.Text
+                            cAuditTrail.Description = "Edit " & lblPIBEMKLCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtPIBEMKLCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + lblPIBEMKLCode.Text + " to database."
                             Response.Redirect("pibemkl_view")
                         Else
                             pnlWarning.Visible = True
@@ -156,7 +153,7 @@ Public Class pibemkl_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtPIBEMKLCode.Text + " Already Exist. Please insert different PIB EMKL " + txtPIBEMKLCode.Text + "."
+                        lblWarning.Text = "" + lblPIBEMKLCode.Text + " Already Exist. Please insert different PIB EMKL " + lblPIBEMKLCode.Text + "."
                         Exit Sub
                     End If
                 Else

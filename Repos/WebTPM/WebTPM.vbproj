@@ -131,6 +131,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="access_denied.aspx" />
+    <Content Include="dist\img\tpm_truck.jpg" />
+    <Content Include="dist\img\tpm_truck2.jpg" />
     <Content Include="dist\js\common.js" />
     <Content Include="home\dashboard.aspx" />
     <Content Include="Default.aspx" />
@@ -279,12 +281,24 @@
     <Content Include="parameter\truckingprice\truckingprice_edit.aspx" />
     <Content Include="parameter\truckingprice\truckingprice_new.aspx" />
     <Content Include="parameter\truckingprice\truckingprice_view.aspx" />
+    <Content Include="parameter\trucking_emklprice\trucking_emklprice_edit.aspx" />
+    <Content Include="parameter\trucking_emklprice\trucking_emklprice_new.aspx" />
+    <Content Include="parameter\trucking_emklprice\trucking_emklprice_view.aspx" />
+    <Content Include="parameter\ujcoil\ujcoil_edit.aspx" />
+    <Content Include="parameter\ujcoil\ujcoil_new.aspx" />
+    <Content Include="parameter\ujcoil\ujcoil_view.aspx" />
+    <Content Include="parameter\ujngepok\ujngepok_edit.aspx" />
+    <Content Include="parameter\ujngepok\ujngepok_new.aspx" />
+    <Content Include="parameter\ujngepok\ujngepok_view.aspx" />
     <Content Include="parameter\ujtrucking\ujtrucking_edit.aspx" />
     <Content Include="parameter\ujtrucking\ujtrucking_new.aspx" />
     <Content Include="parameter\ujtrucking\ujtrucking_view.aspx" />
     <Content Include="parameter\uom\uom_edit.aspx" />
     <Content Include="parameter\uom\uom_new.aspx" />
     <Content Include="parameter\uom\uom_view.aspx" />
+    <Content Include="parameter\vehicleparkingprice\vehicleparkingprice_edit.aspx" />
+    <Content Include="parameter\vehicleparkingprice\vehicleparkingprice_new.aspx" />
+    <Content Include="parameter\vehicleparkingprice\vehicleparkingprice_view.aspx" />
     <Content Include="parameter\vehicle\vehicle_edit.aspx" />
     <Content Include="parameter\vehicle\vehicle_new.aspx" />
     <Content Include="parameter\vehicle\vehicle_view.aspx" />
@@ -2165,9 +2179,12 @@
     <Content Include="Scripts\jquery-3.7.1.min.js" />
     <Content Include="Scripts\jquery-3.7.1.slim.js" />
     <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="security\loginpolicy\loginpolicy_edit.aspx" />
+    <Content Include="security\loginpolicy\loginpolicy_view.aspx" />
     <Content Include="security\usergroup\usergroup_edit.aspx" />
     <Content Include="security\usergroup\usergroup_new.aspx" />
     <Content Include="security\usergroup\usergroup_view.aspx" />
+    <Content Include="security\userlock\userlock_view.aspx" />
     <Content Include="security\user\user_edit.aspx" />
     <Content Include="security\user\user_new.aspx" />
     <Content Include="security\user\user_view.aspx" />
@@ -2861,6 +2878,69 @@
       <DependentUpon>truckingprice_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="parameter\trucking_emklprice\trucking_emklprice_edit.aspx.designer.vb">
+      <DependentUpon>trucking_emklprice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trucking_emklprice\trucking_emklprice_edit.aspx.vb">
+      <DependentUpon>trucking_emklprice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trucking_emklprice\trucking_emklprice_new.aspx.designer.vb">
+      <DependentUpon>trucking_emklprice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trucking_emklprice\trucking_emklprice_new.aspx.vb">
+      <DependentUpon>trucking_emklprice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trucking_emklprice\trucking_emklprice_view.aspx.designer.vb">
+      <DependentUpon>trucking_emklprice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trucking_emklprice\trucking_emklprice_view.aspx.vb">
+      <DependentUpon>trucking_emklprice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujcoil\ujcoil_edit.aspx.designer.vb">
+      <DependentUpon>ujcoil_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujcoil\ujcoil_edit.aspx.vb">
+      <DependentUpon>ujcoil_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujcoil\ujcoil_new.aspx.designer.vb">
+      <DependentUpon>ujcoil_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujcoil\ujcoil_new.aspx.vb">
+      <DependentUpon>ujcoil_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujcoil\ujcoil_view.aspx.designer.vb">
+      <DependentUpon>ujcoil_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujcoil\ujcoil_view.aspx.vb">
+      <DependentUpon>ujcoil_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujngepok\ujngepok_edit.aspx.designer.vb">
+      <DependentUpon>ujngepok_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujngepok\ujngepok_edit.aspx.vb">
+      <DependentUpon>ujngepok_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujngepok\ujngepok_new.aspx.designer.vb">
+      <DependentUpon>ujngepok_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujngepok\ujngepok_new.aspx.vb">
+      <DependentUpon>ujngepok_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\ujngepok\ujngepok_view.aspx.designer.vb">
+      <DependentUpon>ujngepok_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\ujngepok\ujngepok_view.aspx.vb">
+      <DependentUpon>ujngepok_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\ujtrucking\ujtrucking_edit.aspx.designer.vb">
       <DependentUpon>ujtrucking_edit.aspx</DependentUpon>
     </Compile>
@@ -2901,6 +2981,27 @@
     </Compile>
     <Compile Include="parameter\uom\uom_view.aspx.vb">
       <DependentUpon>uom_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_edit.aspx.designer.vb">
+      <DependentUpon>vehicleparkingprice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_edit.aspx.vb">
+      <DependentUpon>vehicleparkingprice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_new.aspx.designer.vb">
+      <DependentUpon>vehicleparkingprice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_new.aspx.vb">
+      <DependentUpon>vehicleparkingprice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_view.aspx.designer.vb">
+      <DependentUpon>vehicleparkingprice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_view.aspx.vb">
+      <DependentUpon>vehicleparkingprice_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\vehicle\vehicle_edit.aspx.designer.vb">
@@ -2945,6 +3046,20 @@
       <DependentUpon>vendor_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="security\loginpolicy\loginpolicy_edit.aspx.designer.vb">
+      <DependentUpon>loginpolicy_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="security\loginpolicy\loginpolicy_edit.aspx.vb">
+      <DependentUpon>loginpolicy_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="security\loginpolicy\loginpolicy_view.aspx.designer.vb">
+      <DependentUpon>loginpolicy_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="security\loginpolicy\loginpolicy_view.aspx.vb">
+      <DependentUpon>loginpolicy_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="security\usergroup\usergroup_edit.aspx.designer.vb">
       <DependentUpon>usergroup_edit.aspx</DependentUpon>
     </Compile>
@@ -2965,6 +3080,13 @@
     <Compile Include="security\usergroup\usergroup_view.aspx.vb">
       <DependentUpon>usergroup_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="security\userlock\userlock_view.aspx.designer.vb">
+      <DependentUpon>userlock_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="security\userlock\userlock_view.aspx.vb">
+      <DependentUpon>userlock_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="security\user\user_edit.aspx.designer.vb">
       <DependentUpon>user_edit.aspx</DependentUpon>

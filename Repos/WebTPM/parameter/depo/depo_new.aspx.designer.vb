@@ -68,13 +68,13 @@ Partial Public Class depo_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtDepoCode control.
+    '''lblDepoCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtDepoCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblDepoCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtDepoName control.

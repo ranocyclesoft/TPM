@@ -68,13 +68,13 @@ Partial Public Class salary_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtSalaryCode control.
+    '''lblSalaryCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtSalaryCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblSalaryCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''ddlEmployee control.
@@ -129,6 +129,15 @@ Partial Public Class salary_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbIsWeekly control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbIsWeekly As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
 
     '''<summary>
     '''btnSave control.

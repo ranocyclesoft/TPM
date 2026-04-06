@@ -17,7 +17,7 @@ Public Class goods_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -27,7 +27,7 @@ Public Class goods_edit
                 Dim cGoods As New MsGoods
                 cGoods.Pk = CInt(idDecrypted)
                 If cGoods.RetrieveGoods(strErrorMessage) Then
-                    txtGoodsCode.Text = cGoods.Code
+                    lblGoodsCode.Text = cGoods.Code
                     txtGoodsName.Text = cGoods.Name
                     txtDescription.Text = cGoods.Description
                 Else
@@ -58,9 +58,6 @@ Public Class goods_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtGoodsCode.Text) Then
-                strErrorMessage += "Goods Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtGoodsName.Text) Then
                 strErrorMessage += "Goods Name Must Be Filled In.<br />"
             End If
@@ -76,7 +73,7 @@ Public Class goods_edit
 
                 Dim cGoods As New MsGoods
                 cGoods.Pk = CInt(idDecrypted)
-                cGoods.Code = Trim(txtGoodsCode.Text)
+                cGoods.Code = Trim(lblGoodsCode.Text)
                 cGoods.Name = Trim(txtGoodsName.Text)
                 cGoods.Description = Trim(txtDescription.Text)
                 cGoods.PICBy = Session("Username")

@@ -16,7 +16,7 @@ Public Class position_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class position_edit
                 Dim cPosition As New MsPosition
                 cPosition.Pk = CInt(idDecrypted)
                 If cPosition.RetrievePosition(strErrorMessage) Then
-                    txtPositionCode.Text = cPosition.Code
+                    lblPositionCode.Text = cPosition.Code
                     txtPositionName.Text = cPosition.Name
                     txtDescription.Text = cPosition.Description
                 Else
@@ -57,13 +57,9 @@ Public Class position_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtPositionCode.Text) Then
-                strErrorMessage += "Position Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtPositionName.Text) Then
                 strErrorMessage += "Position Name Must Be Filled In.<br />"
             End If
-
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -75,7 +71,7 @@ Public Class position_edit
 
                 Dim cPosition As New MsPosition
                 cPosition.Pk = CInt(idDecrypted)
-                cPosition.Code = Trim(txtPositionCode.Text)
+                cPosition.Code = Trim(lblPositionCode.Text)
                 cPosition.Name = Trim(txtPositionName.Text)
                 cPosition.Description = Trim(txtDescription.Text)
                 cPosition.PICBy = Session("Username")

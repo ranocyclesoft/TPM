@@ -33,7 +33,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Bank Information</h3> 
+                        <h3 class="card-title">Bank Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -56,8 +56,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtBankCode">Bank Code</label>
-                                    <asp:TextBox ID="txtBankCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblBankCode">Bank Code</label><br />
+                                    <asp:Label ID="lblBankCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -66,7 +66,7 @@
                                     <asp:TextBox ID="txtBankName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                        </div> 
+                        </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">

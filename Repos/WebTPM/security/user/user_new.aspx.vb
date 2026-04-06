@@ -5,34 +5,31 @@ Public Class user_new
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
-
         Try
+            If Not CType(Session("isSysAdmin"), Boolean) Then
+                If Not Session("Menu") Is Nothing Then
+                    Dim dsData As DataSet = Session("Menu")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                        If Not Row.Item("isAdd_GroupAccess") Then
+                            Response.Redirect("~/home/dashboard")
+                        End If
+                    Next
+                Else
+                    Response.Redirect("~/default")
+                End If
+            End If
+
             If Not Page.IsPostBack Then
-                If Not CType(Session("isSysAdmin"), Boolean) Then
-                    If Not Session("Menu") Is Nothing Then
-                        Dim dsData As DataSet = Session("Menu")
-                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
-                            If Not Row.Item("isAdd_GroupAccess") Then
-                                Response.Redirect("~/home/dashboard")
-                            Else
-                                If Not Page.IsPostBack Then
-                                    LoadUserGroup()
-                                    LoadEmployee()
-                                    Dim cAuditTrail As New SysAuditTrail
-                                    cAuditTrail.PICBy = Session("Username")
-                                    cAuditTrail.PICDate = Date.Now
-                                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                                    cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
-                                    If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
-                                        pnlWarning.Visible = True
-                                        lblWarning.Text = strErrorMessage
-                                    End If
-                                End If
-                            End If
-                        Next
-                    Else
-                        Response.Redirect("~/default")
-                    End If
+                LoadUserGroup()
+                LoadEmployee()
+                Dim cAuditTrail As New SysAuditTrail
+                cAuditTrail.PICBy = Session("Username")
+                cAuditTrail.PICDate = Date.Now
+                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
+                If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
                 End If
             End If
         Catch ex As Exception
@@ -70,8 +67,8 @@ Public Class user_new
     Private Sub LoadEmployee()
         Try
             Dim dsData As New DataSet
-            Dim cBranch As New MsBranch
-            If cBranch.RetrieveBranch(dsData, strErrorMessage) Then
+            Dim cEmployee As New MsEmployee
+            If cEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
@@ -104,8 +101,9 @@ Public Class user_new
             If String.IsNullOrEmpty(txtUsername.Text) Then
                 strErrorMessage += "Username Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtFullName.Text) Then
-                strErrorMessage += "Full Name Must Be Filled In.<br />"
+
+            If ddlEmployee.SelectedValue = "0" Then
+                strErrorMessage += "Employee Must Be Filled In.<br />"
             End If
             If String.IsNullOrEmpty(txtPassword.Text) Then
                 strErrorMessage += "Password Must Be Filled In.<br />"
@@ -129,9 +127,6 @@ Public Class user_new
                     strErrorMessage += "Please Filled With Email Format.<br />"
                 End If
             End If
-            If ddlEmployee.SelectedValue = "0" Then
-                strErrorMessage += "Employee Must Be Filled In.<br />"
-            End If
             If ddlUserGroup.SelectedValue = "0" Then
                 strErrorMessage += "User Group Must Be Filled In.<br />"
             End If
@@ -146,7 +141,6 @@ Public Class user_new
 
                 Dim cUser As New SysUser
                 cUser.Username = txtUsername.Text
-                cUser.FullName = txtFullName.Text
                 cUser.Password = clsTPM.Commonly.Encrypt(txtPassword.Text, strSalt)
                 cUser.PasswordSalt = strSalt
                 cUser.Email = txtEmail.Text
@@ -175,7 +169,7 @@ Public Class user_new
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtFullName.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully saved " + txtUsername.Text + " to database."
                             Response.Redirect("User_View")
                         Else
                             pnlWarning.Visible = True

@@ -25,7 +25,7 @@ Public Class container_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cContainer.Pk = CInt(idDecrypted)
                 If cContainer.RetrieveContainer(strErrorMessage) Then
-                    txtContainerCode.Text = cContainer.Code
+                    lblContainerCode.Text = cContainer.Code
                     ddlSize.SelectedValue = cContainer.Size
                     ddlGarage.SelectedValue = cContainer.Garage
                     txtDescription.Text = cContainer.Description
@@ -57,56 +57,47 @@ Public Class container_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtContainerCode.Text) Then
-                strErrorMessage += "Container Code Must Be Filled In.<br />"
-            End If
 
-            If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-                Exit Sub
-            Else
-                Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
-                idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
-                cContainer.Pk = CInt(idDecrypted)
-                cContainer.Code = Trim(txtContainerCode.Text)
-                cContainer.Size = Trim(ddlSize.SelectedValue)
-                cContainer.Garage = Trim(ddlGarage.SelectedValue)
-                cContainer.Description = Trim(txtDescription.Text)
+            Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
+            idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+            cContainer.Pk = CInt(idDecrypted)
+            cContainer.Code = Trim(lblContainerCode.Text)
+            cContainer.Size = Trim(ddlSize.SelectedValue)
+            cContainer.Garage = Trim(ddlGarage.SelectedValue)
+            cContainer.Description = Trim(txtDescription.Text)
 
-                cContainer.PICBy = Session("Username")
-                cContainer.PICBranch = Session("BranchId")
-                cContainer.PICPosition = Session("PositionId")
-                If cContainer.CheckContainer(strErrorMessage) Then
-                    If cContainer.Result = 0 Or cContainer.Result = cContainer.Pk Then
-                        If cContainer.EditContainer(strErrorMessage) Then
-                            Dim cAuditTrail As New SysAuditTrail
-                            cAuditTrail.Type = "Edit"
-                            cAuditTrail.PICBy = Session("Username")
-                            cAuditTrail.PICDate = Date.Now
-                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtContainerCode.Text
-                            If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                                pnlWarning.Visible = True
-                                lblWarning.Text = strErrorMessage
-                                Exit Sub
-                            End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtContainerCode.Text + " to database."
-                            Response.Redirect("container_view")
-                        Else
+            cContainer.PICBy = Session("Username")
+            cContainer.PICBranch = Session("BranchId")
+            cContainer.PICPosition = Session("PositionId")
+            If cContainer.CheckContainer(strErrorMessage) Then
+                If cContainer.Result = 0 Or cContainer.Result = cContainer.Pk Then
+                    If cContainer.EditContainer(strErrorMessage) Then
+                        Dim cAuditTrail As New SysAuditTrail
+                        cAuditTrail.Type = "Edit"
+                        cAuditTrail.PICBy = Session("Username")
+                        cAuditTrail.PICDate = Date.Now
+                        cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                        cAuditTrail.Description = "Edit " & lblContainerCode.Text
+                        If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                             pnlWarning.Visible = True
                             lblWarning.Text = strErrorMessage
                             Exit Sub
                         End If
+                        Session("SuccessInfo") = "Succesfully update saved " + lblContainerCode.Text + " to database."
+                        Response.Redirect("container_view")
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtContainerCode.Text + " Already Exist. Please insert different Container " + txtContainerCode.Text + "."
+                        lblWarning.Text = strErrorMessage
                         Exit Sub
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
+                    lblWarning.Text = "" + lblContainerCode.Text + " Already Exist. Please insert different Container " + lblContainerCode.Text + "."
+                    Exit Sub
                 End If
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
             End If
 
         Catch ex As Exception

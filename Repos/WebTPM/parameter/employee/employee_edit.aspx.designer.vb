@@ -50,13 +50,13 @@ Partial Public Class employee_edit
     Protected WithEvents lblWarning As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtEmployeeCode control.
+    '''lblEmployeeCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtEmployeeCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblEmployeeCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtEmployeeName control.

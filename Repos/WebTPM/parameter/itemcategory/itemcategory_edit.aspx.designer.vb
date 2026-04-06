@@ -68,13 +68,13 @@ Partial Public Class itemcategory_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtItemCategoryCode_ control.
+    '''lblItemCategoryCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtItemCategoryCode_ As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblItemCategoryCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtItemCategoryName_ control.

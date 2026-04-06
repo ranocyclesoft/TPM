@@ -1,12 +1,43 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="pibemkl_view.aspx.vb" Inherits="WebTPM.pibemkl_view" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
      <!-- Page specific script -->
-    <script>  
+    <script>   
         $(function () {
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
-                "buttons": ["copy", "excel", "pdf"]
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    }
+                ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         });
 
@@ -98,8 +129,8 @@
                                         <tr>
                                             <td><%# Eval("Code_PIBEMKL") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
-                                            <td><%# Eval("Item") %></td>
-                                            <td><%# String.Format("{0, 0:n2}", Eval("PIB_Price")) %></td> 
+                                            <td class="text-center"><%# Eval("Item") %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("PIB_Price")) %></td> 
                                              <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_PIBEMKL") %>' CommandName="EditPIBEMKL" />

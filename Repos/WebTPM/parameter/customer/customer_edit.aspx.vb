@@ -73,19 +73,26 @@ Public Class customer_edit
                 Dim cCustomer As New MsCustomer
                 cCustomer.Pk = CInt(idDecrypted)
                 If cCustomer.RetrieveCustomerByPk(strErrorMessage) Then
-                    txtCustomerCode.Text = cCustomer.Code
+                    lblCustomerCode.Text = cCustomer.Code
                     txtCustomerName.Text = cCustomer.Name
                     txtAddress.Text = cCustomer.Address
                     txtPhone.Text = cCustomer.Phone
                     txtPICName.Text = cCustomer.PICName
                     ddlLetterHead.SelectedValue = cCustomer.LetterHead
-                    ddlBankInvoice.SelectedValue = cCustomer.FkBankInvoice
+                    If cCustomer.FkBankInvoice > 0 Then
+                        ddlBankInvoice.SelectedValue = cCustomer.FkBankInvoice
+                    End If
                     txtAccCompanyInvoice.Text = cCustomer.AccCompanyInvoice
-                    ddlBankDebitNote1.SelectedValue = cCustomer.FkBankDebitNote1
+                    If cCustomer.FkBankDebitNote1 > 0 Then
+                        ddlBankDebitNote1.SelectedValue = cCustomer.FkBankDebitNote1
+                    End If
                     txtAccCompanyDebitNote1.Text = cCustomer.AccCompanyDebitNote1
-                    ddlBankDebitNote2.SelectedValue = cCustomer.FkBankDebitNote2
+                    If cCustomer.FkBankDebitNote2 > 0 Then
+                        ddlBankDebitNote2.SelectedValue = cCustomer.FkBankDebitNote2
+                    End If
                     txtAccCompanyDebitNote2.Text = cCustomer.AccCompanyDebitNote2
                     txtNPWP.Text = cCustomer.NPWPNo
+                    Session("FileName") = cCustomer.NPWPDoc
                     If cCustomer.PPh Then
                         chbPPh.Checked = True
                     Else
@@ -120,9 +127,6 @@ Public Class customer_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtCustomerCode.Text) Then
-                strErrorMessage += "Customer Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtCustomerName.Text) Then
                 strErrorMessage += "Customer Name Must Be Filled In.<br />"
             End If
@@ -155,7 +159,7 @@ Public Class customer_edit
 
                 Dim cCustomer As New MsCustomer
                 cCustomer.Pk = CInt(idDecrypted)
-                cCustomer.Code = Trim(txtCustomerCode.Text)
+                cCustomer.Code = Trim(lblCustomerCode.Text)
                 cCustomer.Name = Trim(txtCustomerName.Text)
                 cCustomer.Address = Trim(txtAddress.Text)
                 cCustomer.Phone = Trim(txtPhone.Text)
@@ -172,7 +176,13 @@ Public Class customer_edit
                 If Not String.IsNullOrWhiteSpace(sFileName) Then
                     cCustomer.NPWPDoc = sFileName
                 Else
-                    cCustomer.NPWPDoc = ""
+                    cCustomer.NPWPDoc = Session("FileName").ToString()
+                End If
+
+                If chbPPh.Checked Then
+                    cCustomer.PPh = True
+                Else
+                    cCustomer.PPh = False
                 End If
 
                 cCustomer.PICBy = Session("Username")

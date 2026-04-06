@@ -55,8 +55,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtInvoiceNameCode">Tax Invoice Code</label>
-                                    <asp:TextBox ID="txtInvoiceNameCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblInvoiceCode">Tax Invoice Code</label><br />
+                                    <asp:Label ID="lblInvoiceCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

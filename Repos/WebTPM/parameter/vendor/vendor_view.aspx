@@ -6,7 +6,38 @@
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
-                "buttons": ["copy", "excel", "pdf"]
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4, 5]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5]
+                        }
+                    }
+                ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         });
 
@@ -130,7 +161,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

@@ -44,9 +44,6 @@ Public Class activity_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtActivityCode.Text) Then
-                strErrorMessage += "Trucking Price Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtActivityName.Text) Then
                 strErrorMessage += "Trucking Price Name Must Be Filled In.<br />"
             End If
@@ -56,8 +53,20 @@ Public Class activity_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Activity"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cActivity As New MsActivity
-                cActivity.Code = Trim(txtActivityCode.Text)
+                cActivity.Code = Trim(strCode)
                 cActivity.Name = Trim(txtActivityName.Text)
                 cActivity.BudgetPrice = Trim(txtBudgetPrice.Text)
                 cActivity.Description = Trim(txtDescription.Text)
@@ -72,13 +81,19 @@ Public Class activity_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtActivityCode.Text
+                            cAuditTrail.Description = "Create New " & txtActivityName.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtActivityCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + txtActivityName.Text + " to database."
                             Response.Redirect("activity_view")
                         Else
                             pnlWarning.Visible = True
@@ -87,7 +102,7 @@ Public Class activity_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtActivityCode.Text + " Already Exist. Please insert different Activity name " + txtActivityCode.Text + "."
+                        lblWarning.Text = "" + txtActivityName.Text + " Already Exist. Please insert different Activity name " + txtActivityName.Text + "."
                         Exit Sub
                     End If
                 End If

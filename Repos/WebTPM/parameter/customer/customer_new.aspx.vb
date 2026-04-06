@@ -94,9 +94,6 @@ Public Class customer_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtCustomerCode.Text) Then
-                strErrorMessage += "Customer Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtCustomerName.Text) Then
                 strErrorMessage += "Customer Name Must Be Filled In.<br />"
             End If
@@ -125,8 +122,20 @@ Public Class customer_new
                     FileUpload1.PostedFile.SaveAs(sFileDir + sFileName)
                 End If
 
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Customer"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cCustomer As New MsCustomer
-                cCustomer.Code = Trim(txtCustomerCode.Text)
+                cCustomer.Code = Trim(strCode)
                 cCustomer.Name = Trim(txtCustomerName.Text)
                 cCustomer.Address = Trim(txtAddress.Text)
                 cCustomer.Phone = Trim(txtPhone.Text)
@@ -168,6 +177,12 @@ Public Class customer_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtCustomerName.Text + " to database."
                             Response.Redirect("customer_view")

@@ -59,15 +59,14 @@ Public Class SysUser
             _Username = value
         End Set
     End Property
-    Public Property FullName() As String
+    Public Property Fullname() As String
         Get
-            FullName = _FullName
+            Fullname = _FullName
         End Get
         Set(ByVal value As String)
             _FullName = value
         End Set
     End Property
-
     Public Property Password() As String
         Get
             Password = _Password
@@ -432,6 +431,7 @@ Public Class SysUser
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Pk_User")) Then _Pk = SqlDr("Pk_User")
                 If Not IsDBNull(SqlDr("Email_User")) Then _Email = SqlDr("Email_User")
+                If Not IsDBNull(SqlDr("FullName")) Then _FullName = SqlDr("FullName")
                 If Not IsDBNull(SqlDr("IpAddress_User")) Then _IpAddress = SqlDr("IpAddress_User")
                 If Not IsDBNull(SqlDr("Fk_UserGroup")) Then _FkUserGroup = SqlDr("Fk_UserGroup")
                 If Not IsDBNull(SqlDr("LastLogin_User")) Then _LastLogin = SqlDr("LastLogin_User")
@@ -440,7 +440,6 @@ Public Class SysUser
                 If Not IsDBNull(SqlDr("IsDisabled")) Then _isDisabled = SqlDr("IsDisabled")
                 If Not IsDBNull(SqlDr("Code_Branch")) Then _CodeBranch = SqlDr("Code_Branch")
                 If Not IsDBNull(SqlDr("Name_Branch")) Then _NameBranch = SqlDr("Name_Branch")
-                If Not IsDBNull(SqlDr("FullName")) Then _FullName = SqlDr("FullName")
                 If Not IsDBNull(SqlDr("Fk_Position")) Then _FkPosition = SqlDr("Fk_Position")
                 If Not IsDBNull(SqlDr("Fk_Branch")) Then _FkBranch = SqlDr("Fk_Branch")
 
@@ -538,7 +537,8 @@ Public Class SysUser
                 If Not IsDBNull(SqlDr("Name_Branch")) Then _NameBranch = SqlDr("Name_Branch")
                 If Not IsDBNull(SqlDr("Code_Position")) Then _CodePosition = SqlDr("Code_Position")
                 If Not IsDBNull(SqlDr("Name_Position")) Then _NamePosition = SqlDr("Name_Position")
-                If Not IsDBNull(SqlDr("FullName")) Then _FullName = SqlDr("FullName")
+                If Not IsDBNull(SqlDr("Fk_EMployee")) Then _FkEmployee = SqlDr("Fk_EMployee")
+
             End While
 
             Return True
@@ -617,10 +617,9 @@ Public Class SysUser
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
-            SqlCmd.Parameters.Add("@FullName", SqlDbType.VarChar, 200).Value = _FullName
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "User_Insert @Username, @Password, @PasswordSalt, @Email, @FkUserGroup, @FkEmployee, @isSysAdmin, @PIC, @PICBranch, @PICPosition,@FullName"
+            SqlCmd.CommandText = "User_Insert @Username, @Password, @PasswordSalt, @Email, @FkUserGroup, @FkEmployee, @isSysAdmin, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -652,9 +651,8 @@ Public Class SysUser
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
-            SqlCmd.Parameters.Add("@FullName", SqlDbType.VarChar, 200).Value = _FullName
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "User_Edit @Pk, @Email, @FkUserGroup, @FkEmployee, @isSysAdmin, @PIC, @PICBranch, @PICPosition, @FullName"
+            SqlCmd.CommandText = "User_Edit @Pk, @Email, @FkUserGroup, @FkEmployee, @isSysAdmin, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -830,6 +828,54 @@ Public Class SysUser
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "User_UnUseLogin @Pk"
+            SqlCmd.Connection = SqlConn
+            SqlCmd.ExecuteNonQuery()
+
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+    Public Function EditIsInUse(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@IsNotUse", SqlDbType.Bit).Value = _isInUsed
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "User_IsInUseLogin @Pk, @IsNotUse"
+            SqlCmd.Connection = SqlConn
+            SqlCmd.ExecuteNonQuery()
+
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+    Public Function EditLockUnlock(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@IsDisabled", SqlDbType.Bit).Value = _isDisabled
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "User_LockUnlockLogin @Pk, @IsDisabled"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

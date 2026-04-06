@@ -1,7 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="salary_edit.aspx.vb" Inherits="WebTPM.salary_edit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
- 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -57,8 +56,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtSalaryCode">Salary Code</label>
-                                    <asp:TextBox ID="txtSalaryCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="txtSalaryCode">Salary Code</label> <br />
+                                    <asp:Label ID="lblSalaryCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -108,6 +107,12 @@
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="chbIsWeekly">Is Weekly </label> <br />
+                                    <input type="checkbox" runat="server" id="chbIsWeekly" name="my-checkbox" data-bootstrap-switch>
+                                </div>
+                            </div> 
                         </div>
                         <!-- /.row -->
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />

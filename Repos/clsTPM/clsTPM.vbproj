@@ -103,11 +103,11 @@
     <Compile Include="clsGenBarcode.vb">
     </Compile>
     <Compile Include="Commonly.vb" />
-    <Compile Include="EndOfMonth.vb" />
     <Compile Include="EntityDiagrams.vb" />
     <Compile Include="HtmlToImage.vb" />
     <Compile Include="MsCoilPrice.vb" />
     <Compile Include="MsContainer.vb" />
+    <Compile Include="MsTruckingEMKLPrice.vb" />
     <Compile Include="MsDriver.vb" />
     <Compile Include="MsDepo.vb" />
     <Compile Include="MsActivity.vb" />
@@ -118,6 +118,8 @@
     <Compile Include="MsTrailer.vb" />
     <Compile Include="MsTaxInvoice.vb" />
     <Compile Include="MsLoadingUnLoading.vb" />
+    <Compile Include="MsUJNgepok.vb" />
+    <Compile Include="MsUJCoil.vb" />
     <Compile Include="MsUJTrucking.vb" />
     <Compile Include="MsPIBEMKL.vb" />
     <Compile Include="MsCustomEMKLPrice.vb" />
@@ -127,34 +129,19 @@
     <Compile Include="MsPettyCash.vb" />
     <Compile Include="MsCounter.vb" />
     <Compile Include="MsCompanyInfo.vb" />
-    <Compile Include="MsBudgetOwner.vb" />
-    <Compile Include="MsBudgetOwnerHeader.vb" />
     <Compile Include="MsClient.vb" />
     <Compile Include="MsCOA.vb" />
     <Compile Include="MsCustomer.vb" />
     <Compile Include="MsEmployee.vb" />
-    <Compile Include="MsGeneralLedger.vb" />
     <Compile Include="MsMainGroup.vb" />
-    <Compile Include="MsProject.vb" />
     <Compile Include="MsSetting.vb" />
     <Compile Include="MsVehicle.vb" />
-    <Compile Include="MsVendorFincon.vb" />
     <Compile Include="NetworkHandle.vb" />
     <Compile Include="OverrideVariable.vb" />
     <Compile Include="ParameterWindow.vb" />
     <Compile Include="PrintHelper.vb" />
     <Compile Include="ReportServerCredentials.vb" />
     <Compile Include="Secure.vb" />
-    <Compile Include="TrBudgetRecord.vb" />
-    <Compile Include="TrCashAdvanceRealization.vb" />
-    <Compile Include="TrCashAdvanceRequest.vb" />
-    <Compile Include="TrPettyCashRealization.vb" />
-    <Compile Include="TrPettyCashRequest.vb" />
-    <Compile Include="TrServiceOrderTerm.vb" />
-    <Compile Include="MsFAStatus.vb" />
-    <Compile Include="MsInventory.vb" />
-    <Compile Include="TrInterBranchDemand.vb" />
-    <Compile Include="MsPrice.vb" />
     <Compile Include="EMail.vb" />
     <Compile Include="Encryption.vb" />
     <Compile Include="TPMDAL\Ms_ApprovalSchemaDetail.generated.vb">
@@ -206,12 +193,7 @@
     <Compile Include="MsBrand.vb" />
     <Compile Include="MsAreaRegion.vb" />
     <Compile Include="MsBank.vb" />
-    <Compile Include="MsBudget.vb" />
     <Compile Include="MsCurrency.vb" />
-    <Compile Include="MsFixedAsset.vb">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="MsGrade.vb" />
     <Compile Include="MsItem.vb" />
     <Compile Include="MsItemCategory.vb" />
     <Compile Include="MsItemGroup.vb" />
@@ -244,35 +226,6 @@
     <Compile Include="SysSystem.vb" />
     <Compile Include="SysUser.vb" />
     <Compile Include="SysUserGroup.vb" />
-    <Compile Include="TrAssetDepreciation.vb" />
-    <Compile Include="TrAssetLoan.vb" />
-    <Compile Include="TrAssetManagement.vb" />
-    <Compile Include="TrAssetMutation.vb" />
-    <Compile Include="TrBranchDemand.vb" />
-    <Compile Include="TrBudget.vb" />
-    <Compile Include="TrDemolition.vb" />
-    <Compile Include="TrDocument.vb" />
-    <Compile Include="TrInternalDemand.vb" />
-    <Compile Include="TrJournal.vb" />
-    <Compile Include="TrPaymentRequest.vb" />
-    <Compile Include="TrPaymentVoucher.vb" />
-    <Compile Include="TrPurchaseOrder.vb" />
-    <Compile Include="TrPurchaseOrderTerm.vb" />
-    <Compile Include="TrPurchaseReceive.vb" />
-    <Compile Include="TrPurchaseRequest.vb" />
-    <Compile Include="TrPurchaseReturn.vb" />
-    <Compile Include="TrReceiveVoucher.vb" />
-    <Compile Include="TrRevalue.vb" />
-    <Compile Include="TrSales.vb" />
-    <Compile Include="TrServiceOrder.vb" />
-    <Compile Include="TrServiceRequest.vb" />
-    <Compile Include="TrStaffClaimRealization.vb" />
-    <Compile Include="TrStaffClaimRequest.vb" />
-    <Compile Include="TrStockInventory.vb" />
-    <Compile Include="TrVendorClaimRequest.vb" />
-    <Compile Include="TrVendorClaimTerm.vb" />
-    <Compile Include="TrWriteOff.vb" />
-    <Compile Include="Tr_Asset_Status.vb" />
     <Compile Include="Web_API\Controller\CLoginController.vb" />
     <Compile Include="Web_API\Structure\LoginStruct.vb" />
     <Compile Include="Web_API\Structure\PrintBarcodeStruct.vb" />
@@ -298,12 +251,6 @@
       <CustomToolNamespace>My</CustomToolNamespace>
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <OpenAccessDeploy Include="EntityDiagrams.rlinq">
-      <Generator>MetaModelCodeGenerator</Generator>
-      <LastGenOutput>EntityDiagrams.vb</LastGenOutput>
-    </OpenAccessDeploy>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reserved.ReportViewerWebControl[2].jpg" />

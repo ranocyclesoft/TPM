@@ -15,7 +15,7 @@ Public Class uom_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -25,7 +25,7 @@ Public Class uom_edit
                 Dim cUOM As New MsUOM
                 cUOM.Pk = CInt(idDecrypted)
                 If cUOM.RetrieveUOM(strErrorMessage) Then
-                    txtUOMCode.Text = cUOM.Code
+                    lblUOMCode.Text = cUOM.Code
                     txtUOMName.Text = cUOM.Name
                     txtDescription.Text = cUOM.Description
                 Else
@@ -56,9 +56,6 @@ Public Class uom_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtUOMCode.Text) Then
-                strErrorMessage += "UOM Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtUOMName.Text) Then
                 strErrorMessage += "UOM Name Must Be Filled In.<br />"
             End If
@@ -74,7 +71,7 @@ Public Class uom_edit
 
                 Dim cUOM As New MsUOM
                 cUOM.Pk = CInt(idDecrypted)
-                cUOM.Code = Trim(txtUOMCode.Text)
+                cUOM.Code = Trim(lblUOMCode.Text)
                 cUOM.Name = Trim(txtUOMName.Text)
                 cUOM.Description = Trim(txtDescription.Text)
                 cUOM.PICBy = Session("Username")

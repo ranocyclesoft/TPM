@@ -14,7 +14,7 @@ Public Class bank_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -44,9 +44,6 @@ Public Class bank_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtBankCode.Text) Then
-                strErrorMessage += "Bank Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtBankName.Text) Then
                 strErrorMessage += "Bank Name Must Be Filled In.<br />"
             End If
@@ -56,8 +53,21 @@ Public Class bank_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Bank"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cbank As New MsBank
-                cbank.Code = Trim(txtBankCode.Text)
+                cbank.Code = Trim(strCode)
                 cbank.Name = Trim(txtBankName.Text)
                 cbank.SwiftCode = Trim(txtSwiftCode.Text)
                 cbank.Description = Trim(txtDescription.Text)
@@ -78,6 +88,12 @@ Public Class bank_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtBankName.Text + " to database."
                             Response.Redirect("bank_view")

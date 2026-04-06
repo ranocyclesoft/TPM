@@ -162,9 +162,10 @@ Public Class MsVendor
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = _Type
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Vendor_Check @Code"
+            SqlCmd.CommandText = "Vendor_Check @Name, @Type"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -244,9 +245,9 @@ Public Class MsVendor
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
-            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 20).Value = _Name
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 20).Value = _Type
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
             SqlCmd.Parameters.Add("@Phone", SqlDbType.VarChar, 20).Value = _Phone
             SqlCmd.Parameters.Add("@FkBank", SqlDbType.BigInt).Value = _FkBank
@@ -286,9 +287,9 @@ Public Class MsVendor
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
-            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 20).Value = _Name
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 20).Value = _Type
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
             SqlCmd.Parameters.Add("@Phone", SqlDbType.VarChar, 20).Value = _Phone
             SqlCmd.Parameters.Add("@FkBank", SqlDbType.BigInt).Value = _FkBank

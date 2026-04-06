@@ -25,7 +25,7 @@ Public Class custom_emklprice_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cCustomEMKLPrice.Pk = CInt(idDecrypted)
                 If cCustomEMKLPrice.RetrieveCustomEMKL(strErrorMessage) Then
-                    txtCustomEMKLPriceCode.Text = cCustomEMKLPrice.Code
+                    lblCustomEMKLPriceCode.Text = cCustomEMKLPrice.Code
                     ddlCustomer.SelectedValue = cCustomEMKLPrice.FkCustomer
                     txtCustomFirst.Text = String.Format("{0, 0:n2}", cCustomEMKLPrice.CustomFirst)
                     txtCustomNext.Text = String.Format("{0, 0:n2}", cCustomEMKLPrice.CustomNext)
@@ -86,9 +86,6 @@ Public Class custom_emklprice_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtCustomEMKLPriceCode.Text) Then
-                strErrorMessage += " Custom EMKL Price Code Must Be Filled In.<br />"
-            End If
             If ddlCustomer.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -120,7 +117,7 @@ Public Class custom_emklprice_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
 
                 cCustomEMKLPrice.Pk = CInt(idDecrypted)
-                cCustomEMKLPrice.Code = Trim(txtCustomEMKLPriceCode.Text)
+                cCustomEMKLPrice.Code = Trim(lblCustomEMKLPriceCode.Text)
                 cCustomEMKLPrice.Size = Trim(txtSize.Text)
                 cCustomEMKLPrice.FkCustomer = Trim(ddlCustomer.SelectedValue)
                 cCustomEMKLPrice.CustomFirst = Trim(txtCustomFirst.Text)
@@ -140,13 +137,13 @@ Public Class custom_emklprice_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtCustomEMKLPriceCode.Text
+                            cAuditTrail.Description = "Edit " & lblCustomEMKLPriceCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtCustomEMKLPriceCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + lblCustomEMKLPriceCode.Text + " to database."
                             Response.Redirect("custom_emklprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -155,7 +152,7 @@ Public Class custom_emklprice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCustomEMKLPriceCode.Text + " Already Exist. Please insert different Custom EMKL Price " + txtCustomEMKLPriceCode.Text + "."
+                        lblWarning.Text = "" + lblCustomEMKLPriceCode.Text + " Already Exist. Please insert different Custom EMKL Price " + lblCustomEMKLPriceCode.Text + "."
                         Exit Sub
                     End If
                 End If

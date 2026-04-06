@@ -1,15 +1,46 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="custom_emklprice_view.aspx.vb" Inherits="WebTPM.custom_emklprice_view" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <!-- Page specific script -->
-    <script>  
+    <!-- Page specific script -->
+    <script>   
         $(function () {
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
-                "buttons": ["copy", "excel", "pdf"]
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                        }
+                    }
+                ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         });
-
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
             $("#<%=hdnValueID.ClientID %>").val(id);
@@ -25,7 +56,7 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-     <!-- Content Wrapper. Contains page content -->
+    <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
         <div class="content-header">
@@ -82,15 +113,15 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>EMKL Code</th>
+                                                    <th>Code</th>
                                                     <th>Customer Name</th>
                                                     <th>Size</th>
                                                     <th>Customer First</th>
-                                                    
+
                                                     <th>Customer Next</th>
                                                     <th>LCL First</th>
                                                     <th>LCL To</th>
-                                                    <th>Price</th> 
+                                                    <th>Price</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -102,13 +133,13 @@
                                         <tr>
                                             <td><%# Eval("Code_CustomEMKL") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
-                                            <td><%# Eval("Size") %></td>
-                                            <td><%# String.Format("{0, 0:n2}", Eval("Custom_First")) %></td>
-                                            <td><%# String.Format("{0, 0:n2}", Eval("Custom_Next")) %></td>
+                                            <td class="text-center"><%# Eval("Size") %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Custom_First")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Custom_Next")) %></td>
 
-                                            <td><%# String.Format("{0, 0:n2}", Eval("LCL_First")) %></td> 
-                                            <td><%# String.Format("{0, 0:n2}", Eval("LCL_To")) %></td> 
-                                            <td><%# String.Format("{0, 0:n2}", Eval("Group_Price")) %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("LCL_First")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("LCL_To")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Group_Price")) %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CustomEMKL") %>' CommandName="EditCustomEMKL" />
                                                 |
@@ -136,7 +167,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp form database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

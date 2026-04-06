@@ -15,7 +15,7 @@ Public Class vendor_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -68,9 +68,6 @@ Public Class vendor_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtVendorCode.Text) Then
-                strErrorMessage += "Vendor Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtVendorName.Text) Then
                 strErrorMessage += "Vendor Name Must Be Filled In.<br />"
             End If
@@ -88,9 +85,20 @@ Public Class vendor_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
 
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Vendor"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cVendor As New MsVendor
-                cVendor.Code = Trim(txtVendorCode.Text)
+                cVendor.Code = Trim(strCode)
                 cVendor.Name = Trim(txtVendorName.Text)
                 cVendor.Type = Trim(ddlVendorType.SelectedValue)
                 cVendor.FkBank = Trim(ddlBank.SelectedValue)
@@ -116,6 +124,12 @@ Public Class vendor_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtVendorName.Text + " to database."
                             Response.Redirect("vendor_view")

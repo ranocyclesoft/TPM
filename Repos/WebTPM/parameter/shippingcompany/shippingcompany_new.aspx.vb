@@ -15,7 +15,7 @@ Public Class shippingcompany_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -44,9 +44,6 @@ Public Class shippingcompany_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtShippingCompanyCode.Text) Then
-                strErrorMessage += "ShippingCompany Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtShippingCompanyName.Text) Then
                 strErrorMessage += "ShippingCompany Name Must Be Filled In.<br />"
             End If
@@ -56,8 +53,21 @@ Public Class shippingcompany_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Shipping Company"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cShippingCompany As New MsShippingCompany
-                cShippingCompany.Code = Trim(txtShippingCompanyCode.Text)
+                cShippingCompany.Code = Trim(strCode)
                 cShippingCompany.Name = Trim(txtShippingCompanyName.Text)
                 cShippingCompany.Phone = Trim(txtPhone.Text)
                 cShippingCompany.Address = Trim(txtAddress.Text)
@@ -78,6 +88,12 @@ Public Class shippingcompany_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtShippingCompanyName.Text + " to database."
                             Response.Redirect("shippingcompany_view")

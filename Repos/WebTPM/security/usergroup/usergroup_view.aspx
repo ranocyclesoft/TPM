@@ -3,6 +3,46 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!-- Page specific script -->
     <script>   
+        $(function () {
+            //  control datatable
+            $("#datatable").DataTable({
+                "lengthChange": false,
+                "autoWidth": true, 
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2]
+                        }
+                    }
+                ]
+            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
+        }); 
+
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
             $("#<%=hdnValueID.ClientID %>").val(id);
@@ -115,7 +155,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp form database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

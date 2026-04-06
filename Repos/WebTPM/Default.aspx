@@ -6,18 +6,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TFS | Fleet Web Application</title>
-    <link rel="shortcut icon" href="../../dist/img/tpm_logo.jpg" />
+    <link rel="shortcut icon" href="<%=ResolveUrl("~") %>dist/img/tpm_logo.jpg" />
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="../../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/fontawesome-free/css/all.min.css">
     <!-- icheck bootstrap -->
-    <link rel="stylesheet" href="../../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/icheck-bootstrap/icheck-bootstrap.min.css">
     <!-- Theme style -->
-    <link rel="stylesheet" href="../../dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>dist/css/adminlte.min.css">
 
     <!-- Toastr -->
-    <link rel="stylesheet" href="../../plugins/toastr/toastr.min.css">
+    <link rel="stylesheet" href="<%=ResolveUrl("~") %>plugins/toastr/toastr.min.css">
 </head>
 <body class="hold-transition login-page fullbg">
     <div class="login-box">
@@ -26,7 +26,7 @@
             <div class="card-header text-center">
                 <a href="Default" class="text-success">
                     <span>
-                        <img src="../../dist/img/tpm_logo.jpg" alt="" width="150">
+                        <img src="<%=ResolveUrl("~") %>dist/img/tpm_logo.jpg" alt="" width="150">
                     </span>
                 </a>
             </div>
@@ -62,13 +62,13 @@
                     </div>
                     <div class="row">
                         <div class="col-8">
-                            <div class="icheck-primary">
+                            <%--<div class="icheck-primary">
                                 <input type="checkbox" id="remember">
                                 <label for="remember">
                                     Remember Me
              
                                 </label>
-                            </div>
+                            </div>--%>
                         </div>
                         <!-- /.col -->
                         <div class="col-4">
@@ -98,13 +98,13 @@
     <!-- /.login-box -->
 
     <!-- jQuery -->
-    <script src="../../plugins/jquery/jquery.min.js"></script>
+    <script src="<%=ResolveUrl("~") %>plugins/jquery/jquery.min.js"></script>
     <!-- Bootstrap 4 -->
-    <script src="../../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="<%=ResolveUrl("~") %>plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
     <!-- AdminLTE App -->
-    <script src="../../dist/js/adminlte.min.js"></script>
+    <script src="<%=ResolveUrl("~") %>dist/js/adminlte.min.js"></script>
     <!-- Toastr -->
-    <script src="../../plugins/toastr/toastr.min.js"></script>
+    <script src="<%=ResolveUrl("~") %>plugins/toastr/toastr.min.js"></script>
     <script type="text/javascript">  
         $(function () {
             $('.toastrDefaultSuccess').click(function () {
@@ -130,7 +130,7 @@
       <!-- HTML Coverage For Traxia Mobility Service -->
         <style>
             .fullbg {
-                background-image: url("dist/img/tpm_truck2.jpg");  
+                background-image: url("<%=ResolveUrl("~") %>dist/img/tpm_truck2.jpg");  
                -webkit-background-size: cover;
                 -moz-background-size: cover;
                 -o-background-size: cover;

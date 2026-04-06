@@ -69,9 +69,6 @@ Public Class salary_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrWhiteSpace(txtSalaryCode.Text) Then
-                strErrorMessage += "Trucking Price Code Must Be Filled In.<br />"
-            End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "Employee From Must Be Filled In.<br />"
             End If
@@ -90,13 +87,32 @@ Public Class salary_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Salary"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cSalary As New MsSalary
-                cSalary.Code = Trim(txtSalaryCode.Text)
+                cSalary.Code = Trim(strCode)
                 cSalary.FkEmployee = Trim(ddlEmployee.SelectedValue)
                 cSalary.DateSalary = Trim(txtDateSalary.Text)
                 cSalary.BasicSalary = Trim(txtBasicSalary.Text)
                 cSalary.MealAllowance = Trim(txtMealAllowance.Text)
                 cSalary.InsentiveAllowance = Trim(txtInsentiveAllowance.Text)
+                If chbIsWeekly.Checked Then
+                    cSalary.IsWeekly = 1
+                Else
+                    cSalary.IsWeekly = 0
+                End If
                 cSalary.Description = Trim(txtDescription.Text)
                 cSalary.PICBy = Session("Username")
                 cSalary.PICBranch = Session("BranchId")
@@ -109,13 +125,19 @@ Public Class salary_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtSalaryCode.Text
+                            cAuditTrail.Description = "Create New " & ddlEmployee.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtSalaryCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + ddlEmployee.Text + " to database."
                             Response.Redirect("salary_view")
                         Else
                             pnlWarning.Visible = True
@@ -124,7 +146,7 @@ Public Class salary_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtSalaryCode.Text + " Already Exist. Please insert different Salary Code " + txtSalaryCode.Text + "."
+                        lblWarning.Text = "" + ddlEmployee.Text + " Already Exist. Please insert different Salary Code " + ddlEmployee.Text + "."
                         Exit Sub
                     End If
                 End If

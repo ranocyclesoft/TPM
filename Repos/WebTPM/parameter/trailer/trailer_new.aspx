@@ -63,8 +63,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtTrailerCode">Trailer Code</label>
-                                    <asp:TextBox ID="txtTrailerCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblTrailerCode">Trailer Code</label><br />
+                                    <asp:Label ID="lblTrailerCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div> 
                              <div class="col-md-6">

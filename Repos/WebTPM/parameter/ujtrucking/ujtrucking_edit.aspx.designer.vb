@@ -68,13 +68,13 @@ Partial Public Class ujtrucking_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtUJTruckingCode control.
+    '''lblUJTruckingCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtUJTruckingCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblUJTruckingCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtRegion control.

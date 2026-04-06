@@ -17,7 +17,7 @@ Public Class depo_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class depo_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cDepo.Pk = CInt(idDecrypted)
                 If cDepo.RetrieveDepo(strErrorMessage) Then
-                    txtDepoCode.Text = cDepo.Code
+                    lblDepoCode.Text = cDepo.Code
                     txtDepoName.Text = cDepo.Name
                     txtAddress.Text = cDepo.Address
                     txtRefundDuration.Text = cDepo.RefundDuration
@@ -61,9 +61,6 @@ Public Class depo_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtDepoCode.Text) Then
-                strErrorMessage += "Depo Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtDepoName.Text) Then
                 strErrorMessage += "Depo Name Must Be Filled In.<br />"
             End If
@@ -81,7 +78,7 @@ Public Class depo_edit
 
                 Dim cDepo As New MsDepo
                 cDepo.Pk = CInt(idDecrypted)
-                cDepo.Code = Trim(txtDepoCode.Text)
+                cDepo.Code = Trim(lblDepoCode.Text)
                 cDepo.Name = Trim(txtDepoName.Text)
                 cDepo.Address = Trim(txtAddress.Text)
                 cDepo.RefundDuration = Trim(txtRefundDuration.Text)

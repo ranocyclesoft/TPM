@@ -68,13 +68,13 @@ Partial Public Class location_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtLocationCode control.
+    '''lblLocationCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtLocationCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblLocationCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtLocationName control.

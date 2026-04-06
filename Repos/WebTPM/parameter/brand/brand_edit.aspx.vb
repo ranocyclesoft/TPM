@@ -16,7 +16,7 @@ Public Class brand_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class brand_edit
                 Dim cBrand As New MsBrand
                 cBrand.Pk = CInt(idDecrypted)
                 If cBrand.RetrieveBrand(strErrorMessage) Then
-                    txtBrandCode.Text = cBrand.Code
+                    lblBrandCode.Text = cBrand.Code
                     txtBrandName.Text = cBrand.Name
                     txtDescription.Text = cBrand.Description
                 Else
@@ -58,9 +58,6 @@ Public Class brand_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtBrandCode.Text) Then
-                strErrorMessage += "Brand Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtBrandName.Text) Then
                 strErrorMessage += "Brand Name Must Be Filled In.<br />"
             End If
@@ -76,7 +73,7 @@ Public Class brand_edit
 
                 Dim cbrand As New MsBrand
                 cbrand.Pk = CInt(idDecrypted)
-                cbrand.Code = Trim(txtBrandCode.Text)
+                cbrand.Code = Trim(lblBrandCode.Text)
                 cbrand.Name = Trim(txtBrandName.Text)
                 cbrand.Description = Trim(txtDescription.Text)
                 cbrand.PICBy = Session("Username")

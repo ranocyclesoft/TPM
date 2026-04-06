@@ -15,7 +15,7 @@ Public Class itemcategory_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -25,7 +25,7 @@ Public Class itemcategory_edit
                 Dim cItemCategory As New MsItemCategory
                 cItemCategory.Pk = CInt(idDecrypted)
                 If cItemCategory.RetrieveItemCategory(strErrorMessage) Then
-                    txtItemCategoryCode_.Text = cItemCategory.Code
+                    lblItemCategoryCode.Text = cItemCategory.Code
                     txtItemCategoryName_.Text = cItemCategory.Name
                     txtDescription.Text = cItemCategory.Description
                 Else
@@ -56,9 +56,6 @@ Public Class itemcategory_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtItemCategoryCode_.Text) Then
-                strErrorMessage += "Item Category Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtItemCategoryName_.Text) Then
                 strErrorMessage += "Item Category Name Must Be Filled In.<br />"
             End If
@@ -74,7 +71,7 @@ Public Class itemcategory_edit
 
                 Dim cItemCategory As New MsItemCategory
                 cItemCategory.Pk = CInt(idDecrypted)
-                cItemCategory.Code = Trim(txtItemCategoryCode_.Text)
+                cItemCategory.Code = Trim(lblItemCategoryCode.Text)
                 cItemCategory.Name = Trim(txtItemCategoryName_.Text)
                 cItemCategory.Description = Trim(txtDescription.Text)
                 cItemCategory.PICBy = Session("Username")

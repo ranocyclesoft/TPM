@@ -16,7 +16,7 @@ Public Class taxinvoice_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -25,7 +25,7 @@ Public Class taxinvoice_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cTaxInvoice.Pk = CInt(idDecrypted)
                 If cTaxInvoice.RetrieveTaxInvoice(strErrorMessage) Then
-                    txtTaxInvoiceCode.Text = cTaxInvoice.Code
+                    lblTaxInvoiceCode.Text = cTaxInvoice.Code
                     txtTaxInvoiceName.Text = cTaxInvoice.Name
                     txtDescription.Text = cTaxInvoice.Description
                 Else
@@ -57,9 +57,6 @@ Public Class taxinvoice_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtTaxInvoiceCode.Text) Then
-                strErrorMessage += "Tax Invoice Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtTaxInvoiceName.Text) Then
                 strErrorMessage += "Tax Invoice Name Must Be Filled In.<br />"
             End If
@@ -72,7 +69,7 @@ Public Class taxinvoice_edit
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cTaxInvoice.Pk = CInt(idDecrypted)
-                cTaxInvoice.Code = Trim(txtTaxInvoiceCode.Text)
+                cTaxInvoice.Code = Trim(lblTaxInvoiceCode.Text)
                 cTaxInvoice.Name = Trim(txtTaxInvoiceName.Text)
                 cTaxInvoice.Description = Trim(txtDescription.Text)
                 cTaxInvoice.PICBy = Session("Username")

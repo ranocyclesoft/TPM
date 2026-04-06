@@ -70,9 +70,6 @@ Public Class custom_emklprice_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtCustomEMKLPriceCode.Text) Then
-                strErrorMessage += " Custom EMKL Price Code Must Be Filled In.<br />"
-            End If
             If ddlCustomer.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -100,8 +97,21 @@ Public Class custom_emklprice_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Custom EMKL Price"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cCustomEMKLPrice As New MsCustomEMKLPrice
-                cCustomEMKLPrice.Code = Trim(txtCustomEMKLPriceCode.Text)
+                cCustomEMKLPrice.Code = Trim(strCode)
                 cCustomEMKLPrice.FkCustomer = Trim(ddlCustomer.SelectedValue)
                 cCustomEMKLPrice.Size = Trim(txtSize.Text)
                 cCustomEMKLPrice.CustomFirst = Trim(txtCustomFirst.Text)
@@ -122,13 +132,19 @@ Public Class custom_emklprice_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtCustomEMKLPriceCode.Text
+                            cAuditTrail.Description = "Create New " & lblCustomEMKLPriceCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtCustomEMKLPriceCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + lblCustomEMKLPriceCode.Text + " to database."
                             Response.Redirect("custom_emklprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -137,7 +153,7 @@ Public Class custom_emklprice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCustomEMKLPriceCode.Text + " Already Exist. Please insert different Custom EMKL price " + txtCustomEMKLPriceCode.Text + "."
+                        lblWarning.Text = "" + lblCustomEMKLPriceCode.Text + " Already Exist. Please insert different Custom EMKL price " + lblCustomEMKLPriceCode.Text + "."
                         Exit Sub
                     End If
                 Else

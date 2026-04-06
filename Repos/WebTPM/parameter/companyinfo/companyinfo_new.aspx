@@ -81,7 +81,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtAddress">Address</label>
-                                    <asp:TextBox ID="txtAddress" MaxLength="50" TextMode="MultiLine" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtAddress" MaxLength="250" TextMode="MultiLine" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">

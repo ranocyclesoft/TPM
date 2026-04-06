@@ -71,15 +71,12 @@ Public Class ujtrucking_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtUJTruckingCode.Text) Then
-                strErrorMessage += "UJ Trucking Code Must Be Filled In.<br />"
-            End If
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "Destination From Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtRegion.Text) Then
-                strErrorMessage += "Region Number Must Be Filled In.<br />"
-            End If
+            'If String.IsNullOrEmpty(txtRegion.Text) Then
+            '    strErrorMessage += "Region Number Must Be Filled In.<br />"
+            'End If
             If String.IsNullOrEmpty(txtUJ20.Text) Then
                 strErrorMessage += "UJ 20 Must Be Filled In.<br />"
             End If
@@ -92,9 +89,20 @@ Public Class ujtrucking_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
-                cUJTrucking.Code = Trim(txtUJTruckingCode.Text)
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "UJ Trucking"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+                cUJTrucking.Code = Trim(strCode)
                 cUJTrucking.FkDestination = Trim(ddlDestination.SelectedValue)
-                cUJTrucking.Region = Trim(txtRegion.Text)
                 cUJTrucking.UJ20 = Trim(txtUJ20.Text)
                 cUJTrucking.UJ40 = Trim(txtUJ40.Text)
                 cUJTrucking.Description = Trim(txtDescription.Text)
@@ -110,13 +118,19 @@ Public Class ujtrucking_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtUJTruckingCode.Text
+                            cAuditTrail.Description = "Create New " & ddlDestination.SelectedItem.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtUJTruckingCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + ddlDestination.SelectedItem.Text + " to database."
                             Response.Redirect("ujtrucking_view")
                         Else
                             pnlWarning.Visible = True
@@ -125,7 +139,7 @@ Public Class ujtrucking_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtUJTruckingCode.Text + " Already Exist. Please insert different UJ Trucking " + txtUJTruckingCode.Text + "."
+                        lblWarning.Text = "" + strCode + " Already Exist. Please insert different UJ Trucking " + strCode + "."
                         Exit Sub
                     End If
                 Else

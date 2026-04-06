@@ -16,7 +16,7 @@ Public Class ship_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class ship_edit
                 Dim cShip As New MsShip
                 cShip.Pk = CInt(idDecrypted)
                 If cShip.RetrieveShip(strErrorMessage) Then
-                    txtShipCode.Text = cShip.Code
+                    lblShipCode.Text = cShip.Code
                     txtShipName.Text = cShip.Name
                     txtDescription.Text = cShip.Description
                 Else
@@ -57,9 +57,6 @@ Public Class ship_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtShipCode.Text) Then
-                strErrorMessage += "Ship Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtShipName.Text) Then
                 strErrorMessage += "Ship Name Must Be Filled In.<br />"
             End If
@@ -75,7 +72,7 @@ Public Class ship_edit
 
                 Dim cShip As New MsShip
                 cShip.Pk = CInt(idDecrypted)
-                cShip.Code = Trim(txtShipCode.Text)
+                cShip.Code = Trim(lblShipCode.Text)
                 cShip.Name = Trim(txtShipName.Text)
                 cShip.Description = Trim(txtDescription.Text)
                 cShip.PICBy = Session("Username")

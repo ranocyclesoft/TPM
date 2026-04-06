@@ -50,13 +50,13 @@ Partial Public Class driver_edit
     Protected WithEvents lblWarning As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtDriverCode control.
+    '''lblDriverCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtDriverCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblDriverCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''ddlEmployee control.

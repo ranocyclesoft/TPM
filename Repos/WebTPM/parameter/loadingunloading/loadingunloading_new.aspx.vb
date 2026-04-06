@@ -72,9 +72,6 @@ Public Class loadingunloading_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtLoadingUnLoadingCode.Text) Then
-                strErrorMessage += "Loading Un Loading Code Must Be Filled In.<br />"
-            End If
             If ddlTruckingPrice.SelectedValue = "0" Then
                 strErrorMessage += "Trucking Price From Must Be Filled In.<br />"
             End If
@@ -87,8 +84,21 @@ Public Class loadingunloading_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Loading Unloading"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cLoadingUnLoading As New MsLoadingUnLoading
-                cLoadingUnLoading.Code = Trim(txtLoadingUnLoadingCode.Text)
+                cLoadingUnLoading.Code = Trim(strCode)
                 cLoadingUnLoading.FkTruckingPrice = Trim(ddlTruckingPrice.SelectedValue)
                 cLoadingUnLoading.BudgetPrice = Trim(txtBudgetPrice.Text)
                 cLoadingUnLoading.Description = Trim(txtDescription.Text)
@@ -103,13 +113,25 @@ Public Class loadingunloading_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtLoadingUnLoadingCode.Text
+                            cAuditTrail.Description = "Create New " & lblLoadingUnLoadingCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtLoadingUnLoadingCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + lblLoadingUnLoadingCode.Text + " to database."
                             Response.Redirect("loadingunloading_view")
                         Else
                             pnlWarning.Visible = True
@@ -118,7 +140,7 @@ Public Class loadingunloading_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtLoadingUnLoadingCode.Text + " Already Exist. Please insert different Loading un Loading " + txtLoadingUnLoadingCode.Text + "."
+                        lblWarning.Text = "" + lblLoadingUnLoadingCode.Text + " Already Exist. Please insert different Loading un Loading " + lblLoadingUnLoadingCode.Text + "."
                         Exit Sub
                     End If
                 End If

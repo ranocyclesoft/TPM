@@ -113,15 +113,6 @@ Partial Public Class counter_new
     Protected WithEvents txtLast As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlCompanyCode control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlCompanyCode As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''txtDigit control.
     '''</summary>
     '''<remarks>

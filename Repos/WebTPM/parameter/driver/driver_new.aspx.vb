@@ -14,7 +14,7 @@ Public Class driver_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -67,9 +67,6 @@ Public Class driver_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtDriverCode.Text) Then
-                strErrorMessage += "Driver Code Must Be Filled In.<br />"
-            End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "Employee Must Be Filled In.<br />"
             End If
@@ -85,8 +82,21 @@ Public Class driver_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Driver"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cDriver As New MsDriver
-                cDriver.Code = Trim(txtDriverCode.Text)
+                cDriver.Code = Trim(strCode)
                 cDriver.FkEmployee = Trim(ddlEmployee.SelectedValue)
                 cDriver.DrivingLicenseNo = Trim(txtLicenseNo.Text)
                 cDriver.DrivingLicenseExpDate = Trim(txtLicenseExpDate.Text)

@@ -27,7 +27,7 @@ Public Class coilprice_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cCoilPrice.Pk = CInt(idDecrypted)
                 If cCoilPrice.RetrieveCoilPrice(strErrorMessage) Then
-                    txtCoilPriceCode.Text = cCoilPrice.Code
+                    lblCoilPriceCode.Text = cCoilPrice.Code
                     ddlCustomerFrom.SelectedValue = cCoilPrice.FkCustomerFrom
                     ddlDestination.SelectedValue = cCoilPrice.FkDestination
                     ddlCustomerTo.SelectedValue = cCoilPrice.FkCustomerTo
@@ -121,9 +121,6 @@ Public Class coilprice_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtCoilPriceCode.Text) Then
-                strErrorMessage += "Trucking Price Code Must Be Filled In.<br />"
-            End If
             If ddlCustomerFrom.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -149,7 +146,7 @@ Public Class coilprice_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
 
                 cCoilPrice.Pk = CInt(idDecrypted)
-                cCoilPrice.Code = Trim(txtCoilPriceCode.Text)
+                cCoilPrice.Code = Trim(lblCoilPriceCode.Text)
                 cCoilPrice.FkCustomerFrom = Trim(ddlCustomerFrom.SelectedValue)
                 cCoilPrice.FkDestination = Trim(ddlDestination.SelectedValue)
                 cCoilPrice.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
@@ -168,13 +165,13 @@ Public Class coilprice_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtCoilPriceCode.Text
+                            cAuditTrail.Description = "Edit " & ddlCustomerFrom.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtCoilPriceCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + ddlCustomerFrom.Text + " to database."
                             Response.Redirect("coilprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -183,7 +180,7 @@ Public Class coilprice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCoilPriceCode.Text + " Already Exist. Please insert different Coil Price " + txtCoilPriceCode.Text + "."
+                        lblWarning.Text = "" + ddlCustomerFrom.Text + " Already Exist. Please insert different Coil Price " + ddlCustomerFrom.Text + "."
                         Exit Sub
                     End If
                 End If

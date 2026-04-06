@@ -16,7 +16,7 @@ Public Class location_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -26,7 +26,7 @@ Public Class location_edit
                 Dim cLocation As New MsLocation
                 cLocation.Pk = CInt(idDecrypted)
                 If cLocation.RetrieveLocation(strErrorMessage) Then
-                    txtLocationCode.Text = cLocation.Code
+                    lblLocationCode.Text = cLocation.Code
                     txtLocationName.Text = cLocation.Name
                     txtDescription.Text = cLocation.Description
                 Else
@@ -57,9 +57,6 @@ Public Class location_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtLocationCode.Text) Then
-                strErrorMessage += "Location Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtLocationName.Text) Then
                 strErrorMessage += "Location Name Must Be Filled In.<br />"
             End If
@@ -75,7 +72,7 @@ Public Class location_edit
 
                 Dim cLocation As New MsLocation
                 cLocation.Pk = CInt(idDecrypted)
-                cLocation.Code = Trim(txtLocationCode.Text)
+                cLocation.Code = Trim(lblLocationCode.Text)
                 cLocation.Name = Trim(txtLocationName.Text)
                 cLocation.Description = Trim(txtDescription.Text)
                 cLocation.PICBy = Session("Username")

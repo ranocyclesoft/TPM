@@ -24,7 +24,7 @@ Public Class branch_edit
                 Dim cBranch As New MsBranch
                 cBranch.Pk = CInt(idDecrypted)
                 If cBranch.RetrieveBranch(strErrorMessage) Then
-                    txtBranchCode.Text = cBranch.Code
+                    lblBranchCode.Text = cBranch.Code
                     txtBranchName.Text = cBranch.Name
                     txtAddress.Text = cBranch.Address
                     txtSubDistrict.Text = cBranch.SubDistrict
@@ -66,9 +66,6 @@ Public Class branch_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtBranchCode.Text) Then
-                strErrorMessage += "Branch Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtBranchName.Text) Then
                 strErrorMessage += "Branch Name Must Be Filled In.<br />"
             End If
@@ -84,7 +81,7 @@ Public Class branch_edit
 
                 Dim cbranch As New MsBranch
                 cbranch.Pk = CInt(idDecrypted)
-                cbranch.Code = Trim(txtBranchCode.Text)
+                cbranch.Code = Trim(lblBranchCode.Text)
                 cbranch.Name = Trim(txtBranchName.Text)
                 cbranch.Address = Trim(txtAddress.Text)
                 cbranch.SubDistrict = Trim(txtSubDistrict.Text)

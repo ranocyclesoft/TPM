@@ -1,10 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="counter_edit.aspx.vb" Inherits="WebTPM.counter_edit" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-      <script>
-        $(function () {
-            $('.select2').select2()
-        })
-      </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
      <!-- Content Wrapper. Contains page content -->
@@ -75,13 +70,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtFirst">First</label>
-                                    <asp:TextBox ID="txtFirst" MaxLength="25" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtFirst" MaxLength="25" runat="server" CssClass="form-control" OnTextChanged="txtFirst_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMiddle">Middle</label>
-                                    <asp:TextBox ID="txtMiddle" MaxLength="25" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtMiddle" MaxLength="25" runat="server" CssClass="form-control" OnTextChanged="txtMiddle_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                 </div>
                             </div>
                         </div>
@@ -89,27 +84,17 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtLast">Last</label>
-                                    <asp:TextBox ID="txtLast" MaxLength="25" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtLast" MaxLength="25" runat="server" CssClass="form-control" OnTextChanged="txtLast_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlCompanyCode">Company Code</label>
-                                    <asp:DropDownList ID="ddlCompanyCode" CssClass="form-control select2" runat="server">
-                                        <asp:ListItem Value="TPM" Selected="True">TPM</asp:ListItem>
-                                        <asp:ListItem Value="TPE">TPE</asp:ListItem>
-                                        <asp:ListItem Value="PMS">PMS</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
+                            </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDigit">Digit</label>
                                     <asp:TextBox ID="txtDigit" MaxLength="2" runat="server" onkeypress='return $.common.isNumberKey(event)' CssClass="form-control" AutoPostBack="true" OnTextChanged="txtdigit_TextChanged"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtExample">Example</label>

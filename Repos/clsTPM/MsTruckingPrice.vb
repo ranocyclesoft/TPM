@@ -159,9 +159,13 @@ Public Class MsTruckingPrice
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@FkCustomerFrom", SqlDbType.BigInt).Value = _FkCustomerFrom
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
+            SqlCmd.Parameters.Add("@FkCustomerTo", SqlDbType.BigInt).Value = _FkCustomerTo
+            SqlCmd.Parameters.Add("@Exim", SqlDbType.VarChar, 6).Value = _Exim
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingPrice_Check @Code"
+            SqlCmd.CommandText = "TruckingPrice_Check @FkCustomerFrom, @FkDestination, @FkCustomerTo, @Exim, @Size"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -243,7 +247,7 @@ Public Class MsTruckingPrice
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkCustomerFrom", SqlDbType.BigInt).Value = _FkCustomerFrom
             SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
             SqlCmd.Parameters.Add("@FkCustomerTo", SqlDbType.BigInt).Value = _FkCustomerTo

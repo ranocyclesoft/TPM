@@ -15,7 +15,7 @@ Public Class ship_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -43,9 +43,6 @@ Public Class ship_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtShipCode.Text) Then
-                strErrorMessage += "Ship Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtShipName.Text) Then
                 strErrorMessage += "Ship Name Must Be Filled In.<br />"
             End If
@@ -55,8 +52,20 @@ Public Class ship_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Ship"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cShip As New MsShip
-                cShip.Code = Trim(txtShipCode.Text)
+                cShip.Code = Trim(strCode)
                 cShip.Name = Trim(txtShipName.Text)
                 cShip.Description = Trim(txtDescription.Text)
                 cShip.PICBy = Session("Username")
@@ -75,6 +84,12 @@ Public Class ship_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtShipName.Text + " to database."
                             Response.Redirect("ship_view")

@@ -83,7 +83,7 @@ Public Class truckingprice_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("truckingprice_edit?id=" + ID)
+            Response.Redirect("truckingprice_edit.aspx?id=" + ID)
         End If
     End Sub
 

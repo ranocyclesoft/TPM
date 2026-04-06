@@ -68,13 +68,13 @@ Partial Public Class loadingunloading_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtLoadingUnLoadingCode control.
+    '''lblLoadingUnLoadingCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtLoadingUnLoadingCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblLoadingUnLoadingCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''ddlTruckingPrice control.

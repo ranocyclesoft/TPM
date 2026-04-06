@@ -68,13 +68,13 @@ Partial Public Class uom_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtUOMCode control.
+    '''lblUOMCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtUOMCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblUOMCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtUOMName control.

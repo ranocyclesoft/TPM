@@ -105,19 +105,19 @@
                               <div class="col-md-6">
                                  <div class="form-group">
                                     <label for="txtCOAPosition">COA Position</label>
-                                    <asp:TextBox ID="txtCOAPosition" MaxLength="10" runat="server"  CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtCOAPosition" MaxLength="1" runat="server"  CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtCOADebet">COA Debit</label>
-                                    <asp:TextBox ID="txtCOADebet" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtCOADebet" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"  CssClass="form-control text-right" Text="0"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtCOACredit">COA Credit</label>
-                                    <asp:TextBox ID="txtCOACredit" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtCOACredit" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"  CssClass="form-control text-right" Text="0"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

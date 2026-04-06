@@ -10,7 +10,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Edit TruckingPrice</h1>
+                        <h1 class="m-0">Edit Trucking Price</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
@@ -56,8 +56,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtTruckingPriceCode">Trucking Price Code</label>
-                                    <asp:TextBox ID="txtTruckingPriceCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblTruckingPriceCode">Trucking Price Code</label><br />
+                                    <asp:Label ID="lblTruckingPriceCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

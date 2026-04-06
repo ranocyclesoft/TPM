@@ -15,7 +15,7 @@ Public Class employee_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             txtDateOfbirth.Attributes.Add("readonly", "readonly")
@@ -134,9 +134,6 @@ Public Class employee_new
             pnlWarning.Visible = False
             lblWarning.Text = ""
 
-            If String.IsNullOrEmpty(txtEmployeeCode.Text) Then
-                strErrorMessage += "Employee Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtEmployeeName.Text) Then
                 strErrorMessage += "Employee Name Must Be Filled In.<br />"
             End If
@@ -157,8 +154,21 @@ Public Class employee_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Employee"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cEmployee As New MsEmployee
-                cEmployee.Code = Trim(txtEmployeeCode.Text)
+                cEmployee.Code = Trim(strCode)
                 cEmployee.NIK = Trim(txtNIK.Text)
                 cEmployee.NameEmployee = Trim(txtEmployeeName.Text)
                 cEmployee.NickName = Trim(txtNickName.Text)
@@ -198,6 +208,12 @@ Public Class employee_new
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 Throw New Exception(strErrorMessage)
                             End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
                             Session("SuccessInfo") = "Succesfully saved " + txtEmployeeName.Text + " to database."
                             Response.Redirect("employee_View")
                         Else
@@ -221,39 +237,42 @@ Public Class employee_new
     Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
         'object source, RepeaterCommandEventArgs e
         Dim btnAdd As LinkButton
+        Dim btnEdit As LinkButton
         Dim btnDelete As LinkButton
 
+        Dim ddlPettyCashGv As DropDownList
+        Dim txtLimitPettyCash As TextBox
+
+        'get hidden value
+        Dim hdnFkPettyCash As HiddenField
+        Dim hdnLimitPettyCash As HiddenField
+
+        ddlPettyCashGv = e.Item.FindControl("ddlPettyCashGv")
+        txtLimitPettyCash = e.Item.FindControl("txtLimitPettyCash")
+
+        btnAdd = e.Item.FindControl("lbAdd")
+        btnEdit = e.Item.FindControl("lbEdit")
+        btnDelete = e.Item.FindControl("lbDelete")
+        hdnFkPettyCash = e.Item.FindControl("hdnFkPettyCash")
+        hdnLimitPettyCash = e.Item.FindControl("hdnLimitPettyCash")
+
+        Dim dtPettyCash As New DataTable
+        dtPettyCash = ViewState("PettyCash_New.dtPettyCash")
+        Dim itemIndex As Integer = e.Item.ItemIndex
+
+        strErrorMessage = ""
+        pnlWarning.Visible = False
+        lblWarning.Text = ""
+        pnlAlert.Visible = False
+        lblAlert.Text = ""
+        If ddlPettyCashGv.SelectedValue = 0 Then
+            strErrorMessage += "Petty Cash Must Be Filled In.<br />"
+        End If
+        If String.IsNullOrWhiteSpace(txtLimitPettyCash.Text) Then
+            strErrorMessage += "Limit Petty Cash Must Be Filled In.<br />"
+        End If
+
         If e.CommandName = "Add" Then
-
-            Dim ddlPettyCashGv As DropDownList
-            Dim txtLimitPettyCash As TextBox
-
-            'get hidden value
-            Dim hdnFkPettyCash As HiddenField
-            Dim hdnLimitPettyCash As HiddenField
-
-            ddlPettyCashGv = e.Item.FindControl("ddlPettyCashGv")
-            txtLimitPettyCash = e.Item.FindControl("txtLimitPettyCash")
-
-            btnAdd = e.Item.FindControl("lbAdd")
-            btnDelete = e.Item.FindControl("lbDelete")
-            hdnFkPettyCash = e.Item.FindControl("hdnFkPettyCash")
-            hdnLimitPettyCash = e.Item.FindControl("hdnLimitPettyCash")
-
-            Dim dtPettyCash As New DataTable
-            dtPettyCash = ViewState("PettyCash_New.dtPettyCash")
-
-            strErrorMessage = ""
-            pnlWarning.Visible = False
-            lblWarning.Text = ""
-            pnlAlert.Visible = False
-            lblAlert.Text = ""
-            If ddlPettyCashGv.SelectedValue = 0 Then
-                strErrorMessage += "Petty Cash Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtLimitPettyCash.Text) Then
-                strErrorMessage += "Limit Petty Cash Must Be Filled In.<br />"
-            End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -262,6 +281,8 @@ Public Class employee_new
 
                 If String.IsNullOrEmpty(dtPettyCash.Rows(0).Item(0).ToString) Then
                     btnDelete.Visible = True
+                    btnEdit.Visible = True
+                    btnAdd.Visible = False
                 End If
 
                 dtPettyCash.Rows(dtPettyCash.Rows.Count - 1).Item("Fk_PettyCash") = ddlPettyCashGv.SelectedValue
@@ -272,6 +293,46 @@ Public Class employee_new
                 rptData.DataBind()
             End If
 
+        ElseIf e.CommandName = "Edit" Then
+            If Not String.IsNullOrEmpty(strErrorMessage) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            Else
+                If String.IsNullOrEmpty(dtPettyCash.Rows(0).Item(0).ToString) Then
+                    btnDelete.Visible = True
+                    btnEdit.Visible = True
+                    btnAdd.Visible = False
+                End If
+                dtPettyCash.Rows.RemoveAt(itemIndex)
+                dtPettyCash.Rows(itemIndex).Item("Fk_PettyCash") = ddlPettyCashGv.SelectedValue
+                dtPettyCash.Rows(itemIndex).Item("Limit_PettyCash") = txtLimitPettyCash.Text
+                dtPettyCash.Rows.Add()
+                ViewState("PettyCash_New.dtPettyCash") = dtPettyCash
+                rptData.DataSource = dtPettyCash
+                rptData.DataBind()
+            End If
+        ElseIf e.CommandName = "Delete" Then
+            dtPettyCash.Rows.RemoveAt(e.Item.ItemIndex)
+
+            If dtPettyCash.Rows.Count = 0 Then
+                dtPettyCash.Rows.Add()
+
+                ViewState("PettyCash_New.dtPettyCash") = dtPettyCash
+
+                rptData.DataSource = dtPettyCash
+                rptData.DataBind()
+
+                btnDelete.Visible = False
+                btnEdit.Visible = False
+            Else
+                For i As Integer = 0 To dtPettyCash.Rows.Count - 1
+                    dtPettyCash.Rows(i).Item("Limit_PettyCash") = i + 1
+                Next
+                ViewState("PettyCash_New.dtPettyCash") = dtPettyCash
+
+                rptData.DataSource = dtPettyCash
+                rptData.DataBind()
+            End If
         End If
     End Sub
 
@@ -279,6 +340,7 @@ Public Class employee_new
         'object source, RepeaterCommandEventArgs e
         If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
             Dim btnAdd As LinkButton
+            Dim btnEdit As LinkButton
             Dim btnDelete As LinkButton
             Dim ddlPettyCashGv As DropDownList
 
@@ -289,6 +351,7 @@ Public Class employee_new
             ddlPettyCashGv = e.Item.FindControl("ddlPettyCashGv")
 
             btnAdd = e.Item.FindControl("lbAdd")
+            btnEdit = e.Item.FindControl("lbEdit")
             btnDelete = e.Item.FindControl("lbDelete")
             hdnFkPettyCash = e.Item.FindControl("hdnFkPettyCash")
             hdnLimitPettyCash = e.Item.FindControl("hdnLimitPettyCash")
@@ -311,6 +374,9 @@ Public Class employee_new
 
             If ddlPettyCashGv.SelectedValue = 0 Then
                 btnDelete.Visible = False
+                btnEdit.Visible = False
+            Else
+                btnAdd.Visible = False
             End If
 
         End If

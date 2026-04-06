@@ -1,11 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="vendor_new.aspx.vb" Inherits="WebTPM.vendor_new" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <script>
-        $(function () {
-            $('.select2').select2();
-        })
-    </script>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -61,8 +56,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtVendorCode">Vendor Code</label>
-                                    <asp:TextBox ID="txtVendorCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="txtVendorCode">Vendor Code</label><br />
+                                    <asp:Label ID="lblVendorCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -78,7 +73,7 @@
                                 <asp:DropDownList ID="ddlVendorType" CssClass="form-control select2" runat="server">
                                     <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
                                     <asp:ListItem Value="Trucking">Trucking</asp:ListItem>
-                                    <asp:ListItem Value="Spartpart">Spartpart</asp:ListItem>
+                                    <asp:ListItem Value="Sparepart">Sparepart</asp:ListItem>
                                     <asp:ListItem Value="Lain-lain">Lain-lain</asp:ListItem>
                                 </asp:DropDownList>
                             </div>

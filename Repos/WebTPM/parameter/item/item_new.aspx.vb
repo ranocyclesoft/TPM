@@ -14,7 +14,7 @@ Public Class item_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -136,9 +136,7 @@ Public Class item_new
     End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
-            If String.IsNullOrEmpty(txtItemCode.Text) Then
-                strErrorMessage += "Item Code Must Be Filled In.<br />"
-            End If
+
             If String.IsNullOrEmpty(txtItemName.Text) Then
                 strErrorMessage += "Item Name Must Be Filled In.<br />"
             End If
@@ -159,8 +157,20 @@ Public Class item_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Item"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cItem As New MsItem
-                cItem.Code = Trim(txtItemCode.Text)
+                cItem.Code = Trim(strCode)
                 cItem.Name = Trim(txtItemName.Text)
                 cItem.FkBrand = ddlBrand.SelectedValue
                 cItem.FkItemCategory = ddlItemCategory.SelectedValue
@@ -181,6 +191,12 @@ Public Class item_new
                             cAuditTrail.Description = "Create New " & txtItemName.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 Throw New Exception(strErrorMessage)
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtItemName.Text + " to database."
                             Response.Redirect("item_View")

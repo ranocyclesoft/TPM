@@ -15,7 +15,7 @@ Public Class counter_new
                             End If
                         Next
                     Else
-                        Response.Redirect("default")
+                        Response.Redirect("~/default")
                     End If
                 End If
 
@@ -72,10 +72,6 @@ Public Class counter_new
                 strErrorMessage += "Module Must Be Filled In.<br />"
             End If
 
-            If String.IsNullOrEmpty(ddlCompanyCode.Text) Then
-                strErrorMessage += "Company Code Be Filled In.<br />"
-            End If
-
             If String.IsNullOrEmpty(txtFirst.Text) And String.IsNullOrEmpty(txtMiddle.Text) And String.IsNullOrEmpty(txtLast.Text) Then
                 strErrorMessage += "Code Must Be Fill In. <br />"
             End If
@@ -84,7 +80,7 @@ Public Class counter_new
                 strErrorMessage += "Counter Must Be Fill In. <br/>"
             End If
 
-            If String.IsNullOrEmpty(txtdigit.Text) Then
+            If String.IsNullOrEmpty(txtDigit.Text) Then
                 strErrorMessage += "Digit Must Be Fill In. <br/>"
             End If
 
@@ -95,7 +91,6 @@ Public Class counter_new
             Else
                 Dim cCounter As New MsCounter
                 cCounter.Module_ = ddlModule.Text
-                cCounter.CompanyCode = ddlCompanyCode.SelectedValue
                 cCounter.Last = txtLast.Text
                 cCounter.First = txtFirst.Text
                 cCounter.Middle = txtMiddle.Text
@@ -106,26 +101,32 @@ Public Class counter_new
                 cCounter.PICBranch = Session("BranchId")
                 cCounter.PICPosition = Session("PositionId")
                 If cCounter.CheckCounter(strErrorMessage) Then
-                    If cCounter.CreateCounter(strErrorMessage) Then
-                        Dim cAuditTrail As New SysAuditTrail
-                        cAuditTrail.Type = "Create New"
-                        cAuditTrail.PICBy = Session("Username")
-                        cAuditTrail.PICDate = Date.Now
-                        cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx"
-                        cAuditTrail.Description = "Create New Page " & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & " With Reference Code " & ddlModule.Text & "-" & ddlCompanyCode.SelectedValue
-                        If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                            Throw New Exception(strErrorMessage)
+                    If cCounter.Result = 0 Then
+                        If cCounter.CreateCounter(strErrorMessage) Then
+                            Dim cAuditTrail As New SysAuditTrail
+                            cAuditTrail.Type = "Create New"
+                            cAuditTrail.PICBy = Session("Username")
+                            cAuditTrail.PICDate = Date.Now
+                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx"
+                            cAuditTrail.Description = "Create New Page " & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & " With Reference Code " & txtExample.Text
+                            If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
+                                Throw New Exception(strErrorMessage)
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + txtExample.Text + " to database."
+                            Response.Redirect("counter_View")
+                        Else
+                            pnlWarning.Visible = True
+                            lblWarning.Text = strErrorMessage
+                            Exit Sub
                         End If
-                        Session("SuccessInfo") = "Succesfully saved " + ddlModule.Text + "-" + ddlCompanyCode.SelectedValue + " to database."
-                        Response.Redirect("Counter_View.aspx")
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = strErrorMessage
+                        lblWarning.Text = "" + txtExample.Text + " Already Exist. Please insert different module name."
                         Exit Sub
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = "" + ddlModule.Text + " - " + ddlCompanyCode.SelectedValue + " Already Exist. Please insert different Counter name."
+                    lblWarning.Text = strErrorMessage
                     Exit Sub
                 End If
             End If
@@ -145,7 +146,8 @@ Public Class counter_new
                         kode = kode + "0"
                     Next
                 End If
-                txtExample.Text = txtFirst.Text + txtMiddle.Text + txtLast.Text + CStr(Month(Now)) + CStr(Year(Now)) + kode + CStr(CInt(txtCounter.Text) + 1)
+                txtExample.Text = txtFirst.Text + txtMiddle.Text + txtLast.Text + CStr((Now).ToString("yy")) + kode + CStr(CInt(txtCounter.Text) + 1)
+                'txtExample.Text = txtFirst.Text + txtMiddle.Text + txtLast.Text + CStr(Month(Now)) + CStr(Year(Now)) + kode + CStr(CInt(txtCounter.Text) + 1)
             End If
         End If
     End Sub

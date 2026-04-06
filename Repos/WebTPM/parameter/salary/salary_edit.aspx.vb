@@ -26,12 +26,17 @@ Public Class salary_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cSalary.Pk = CInt(idDecrypted)
                 If cSalary.RetrieveSalary(strErrorMessage) Then
-                    txtSalaryCode.Text = cSalary.Code
+                    lblSalaryCode.Text = cSalary.Code
                     ddlEmployee.SelectedValue = cSalary.FkEmployee
                     txtDateSalary.Text = cSalary.DateSalary.ToString("dd MMMM yyyy")
                     txtBasicSalary.Text = String.Format("{0, 0:n2}", cSalary.BasicSalary)
                     txtMealAllowance.Text = String.Format("{0, 0:n2}", cSalary.MealAllowance)
                     txtInsentiveAllowance.Text = String.Format("{0, 0:n2}", cSalary.InsentiveAllowance)
+                    If cSalary.IsWeekly Then
+                        chbIsWeekly.Checked = True
+                    Else
+                        chbIsWeekly.Checked = False
+                    End If
                     txtDescription.Text = cSalary.Description
                 Else
                     pnlWarning.Visible = True
@@ -85,9 +90,6 @@ Public Class salary_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrWhiteSpace(txtSalaryCode.Text) Then
-                strErrorMessage += "Trucking Price Code Must Be Filled In.<br />"
-            End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "Employee From Must Be Filled In.<br />"
             End If
@@ -111,12 +113,17 @@ Public Class salary_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
 
                 cSalary.Pk = CInt(idDecrypted)
-                cSalary.Code = Trim(txtSalaryCode.Text)
+                cSalary.Code = Trim(lblSalaryCode.Text)
                 cSalary.FkEmployee = Trim(ddlEmployee.SelectedValue)
                 cSalary.DateSalary = Trim(txtDateSalary.Text)
                 cSalary.BasicSalary = Trim(txtBasicSalary.Text)
                 cSalary.MealAllowance = Trim(txtMealAllowance.Text)
                 cSalary.InsentiveAllowance = Trim(txtInsentiveAllowance.Text)
+                If chbIsWeekly.Checked Then
+                    cSalary.IsWeekly = 1
+                Else
+                    cSalary.IsWeekly = 0
+                End If
                 cSalary.Description = Trim(txtDescription.Text)
                 cSalary.PICBy = Session("Username")
                 cSalary.PICBranch = Session("BranchId")
@@ -129,13 +136,13 @@ Public Class salary_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtSalaryCode.Text
+                            cAuditTrail.Description = "Edit " & ddlEmployee.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtSalaryCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + ddlEmployee.Text + " to database."
                             Response.Redirect("salary_view")
                         Else
                             pnlWarning.Visible = True
@@ -144,7 +151,7 @@ Public Class salary_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtSalaryCode.Text + " Already Exist. Please insert different Salary Code " + txtSalaryCode.Text + "."
+                        lblWarning.Text = "" + ddlEmployee.Text + " Already Exist. Please insert different Salary Code " + ddlEmployee.Text + "."
                         Exit Sub
                     End If
                 End If

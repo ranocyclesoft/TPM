@@ -68,22 +68,22 @@ Partial Public Class brand_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtBranchCode control.
+    '''lblSalaryCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtBranchCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblSalaryCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtBranchName control.
+    '''txtBrandName control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtBranchName As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtBrandName As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtDescription control.

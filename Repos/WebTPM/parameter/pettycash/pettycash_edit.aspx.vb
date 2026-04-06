@@ -16,7 +16,7 @@ Public Class pettycash_edit
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
 
@@ -25,7 +25,7 @@ Public Class pettycash_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cPettyCash.Pk = CInt(idDecrypted)
                 If cPettyCash.RetrievePettyCash(strErrorMessage) Then
-                    txtPettyCashCode.Text = cPettyCash.Code
+                    lblPettyCashCode.Text = cPettyCash.Code
                     txtPettyCashName.Text = cPettyCash.Name
                     txtDescription.Text = cPettyCash.Description
                 Else
@@ -56,9 +56,6 @@ Public Class pettycash_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtPettyCashCode.Text) Then
-                strErrorMessage += "PettyCash Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtPettyCashName.Text) Then
                 strErrorMessage += "PettyCash Name Must Be Filled In.<br />"
             End If
@@ -73,7 +70,7 @@ Public Class pettycash_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
 
                 cPettyCash.Pk = CInt(idDecrypted)
-                cPettyCash.Code = Trim(txtPettyCashCode.Text)
+                cPettyCash.Code = Trim(lblPettyCashCode.Text)
                 cPettyCash.Name = Trim(txtPettyCashName.Text)
                 cPettyCash.Description = Trim(txtDescription.Text)
                 cPettyCash.PICBy = Session("Username")

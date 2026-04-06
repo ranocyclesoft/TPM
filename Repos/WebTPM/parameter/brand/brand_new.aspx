@@ -56,14 +56,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtBranchCode">Brand Code</label>
-                                    <asp:TextBox ID="txtBranchCode" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblSalaryCode">Brand Code</label><br />
+                                    <asp:Label ID="lblSalaryCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtBranchName">Brand Name</label>
-                                    <asp:TextBox ID="txtBranchName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="txtBrandName">Brand Name</label>
+                                    <asp:TextBox ID="txtBrandName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                         </div> 

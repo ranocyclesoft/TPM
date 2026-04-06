@@ -14,7 +14,7 @@ Public Class uom_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -42,9 +42,6 @@ Public Class uom_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtUOMCode.Text) Then
-                strErrorMessage += "UOM Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtUOMName.Text) Then
                 strErrorMessage += "UOM Name Must Be Filled In.<br />"
             End If
@@ -54,8 +51,20 @@ Public Class uom_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "UOM"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cUOM As New MsUOM
-                cUOM.Code = Trim(txtUOMCode.Text)
+                cUOM.Code = Trim(strCode)
                 cUOM.Name = Trim(txtUOMName.Text)
                 cUOM.Description = Trim(txtDescription.Text)
                 cUOM.PICBy = Session("Username")
@@ -74,6 +83,12 @@ Public Class uom_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtUOMName.Text + " to database."
                             Response.Redirect("uom_view")

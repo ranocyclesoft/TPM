@@ -105,9 +105,6 @@ Public Class truckingprice_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtTruckingPriceCode.Text) Then
-                strErrorMessage += "Trucking Price Code Must Be Filled In.<br />"
-            End If
             If ddlCustomerFrom.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -129,8 +126,20 @@ Public Class truckingprice_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Trucking Price"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cTruckingPrice As New MsTruckingPrice
-                cTruckingPrice.Code = Trim(txtTruckingPriceCode.Text)
+                cTruckingPrice.Code = Trim(strCode)
                 cTruckingPrice.FkCustomerFrom = Trim(ddlCustomerFrom.SelectedValue)
                 cTruckingPrice.FkDestination = Trim(ddlDestination.SelectedValue)
                 cTruckingPrice.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
@@ -154,13 +163,19 @@ Public Class truckingprice_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtTruckingPriceCode.Text
+                            cAuditTrail.Description = "Create New " & lblTruckingPriceCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtTruckingPriceCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + ddlCustomerFrom.SelectedItem.Text + " to database."
                             Response.Redirect("truckingprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -169,7 +184,7 @@ Public Class truckingprice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtTruckingPriceCode.Text + " Already Exist. Please insert different Trucking price " + txtTruckingPriceCode.Text + "."
+                        lblWarning.Text = "" + ddlCustomerFrom.SelectedItem.Text + " Already Exist. Please insert different Trucking Price " + ddlCustomerFrom.SelectedItem.Text + "."
                         Exit Sub
                     End If
                 End If

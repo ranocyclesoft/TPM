@@ -194,7 +194,7 @@ Public Class MsLoadingUnLoading
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkTruckingPrice", SqlDbType.BigInt).Value = _FkTruckingPrice
             SqlCmd.Parameters.Add("@BudgetPrice", SqlDbType.Decimal).Value = _BudgetPrice
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
@@ -228,7 +228,7 @@ Public Class MsLoadingUnLoading
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkTruckingPrice", SqlDbType.BigInt).Value = _FkTruckingPrice
             SqlCmd.Parameters.Add("@BudgetPrice", SqlDbType.Decimal).Value = _BudgetPrice
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description

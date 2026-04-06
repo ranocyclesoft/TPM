@@ -27,7 +27,7 @@ Public Class truckingprice_edit
                 Dim cTruckingPrice As New MsTruckingPrice
                 cTruckingPrice.Pk = CInt(idDecrypted)
                 If cTruckingPrice.RetrieveTruckingPrice(strErrorMessage) Then
-                    txtTruckingPriceCode.Text = cTruckingPrice.Code
+                    lblTruckingPriceCode.Text = cTruckingPrice.Code
                     ddlCustomerFrom.SelectedValue = cTruckingPrice.FkCustomerFrom
                     ddlDestination.SelectedValue = cTruckingPrice.FkDestination
                     ddlCustomerTo.SelectedValue = cTruckingPrice.FkCustomerTo
@@ -128,9 +128,6 @@ Public Class truckingprice_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtTruckingPriceCode.Text) Then
-                strErrorMessage += "Trucking Price Code Must Be Filled In.<br />"
-            End If
             If ddlCustomerFrom.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -157,7 +154,7 @@ Public Class truckingprice_edit
 
                 Dim cTruckingPrice As New MsTruckingPrice
                 cTruckingPrice.Pk = CInt(idDecrypted)
-                cTruckingPrice.Code = Trim(txtTruckingPriceCode.Text)
+                cTruckingPrice.Code = Trim(lblTruckingPriceCode.Text)
                 cTruckingPrice.FkCustomerFrom = Trim(ddlCustomerFrom.SelectedValue)
                 cTruckingPrice.FkDestination = Trim(ddlDestination.SelectedValue)
                 cTruckingPrice.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
@@ -181,13 +178,13 @@ Public Class truckingprice_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtTruckingPriceCode.Text
+                            cAuditTrail.Description = "Edit " & ddlCustomerFrom.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtTruckingPriceCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + ddlCustomerFrom.SelectedItem.Text + " to database."
                             Response.Redirect("truckingprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -196,7 +193,7 @@ Public Class truckingprice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtTruckingPriceCode.Text + " Already Exist. Please insert different Trucking Price " + txtTruckingPriceCode.Text + "."
+                        lblWarning.Text = "" + ddlCustomerFrom.SelectedItem.Text + " Already Exist. Please insert different Trucking Price " + ddlCustomerFrom.SelectedItem.Text + "."
                         Exit Sub
                     End If
                 End If

@@ -154,9 +154,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.activity_edit._txtActivityCode">
+<member name="F:WebTPM.activity_edit._lblActivityCode">
 <summary>
-txtActivityCode control.
+lblActivityCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -262,9 +262,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.activity_new._txtActivityCode">
+<member name="F:WebTPM.activity_new._lblActivityCode">
 <summary>
-txtActivityCode control.
+lblActivityCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -784,9 +784,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.bank_edit._txtBankCode">
+<member name="F:WebTPM.bank_edit._lblBankCode">
 <summary>
-txtBankCode control.
+lblBankCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -883,9 +883,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.bank_new._txtBankCode">
+<member name="F:WebTPM.bank_new._lblBankCode">
 <summary>
-txtBankCode control.
+lblBankCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -1072,9 +1072,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.branch_edit._txtBranchCode">
+<member name="F:WebTPM.branch_edit._lblBranchCode">
 <summary>
-txtBranchCode control.
+lblBranchCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -1207,9 +1207,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.branch_new._txtBranchCode">
+<member name="F:WebTPM.branch_new._lblBankCode">
 <summary>
-txtBranchCode control.
+lblBankCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -1432,9 +1432,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.brand_edit._txtBrandCode">
+<member name="F:WebTPM.brand_edit._lblBrandCode">
 <summary>
-txtBrandCode control.
+lblBrandCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -1522,18 +1522,18 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.brand_new._txtBranchCode">
+<member name="F:WebTPM.brand_new._lblSalaryCode">
 <summary>
-txtBranchCode control.
+lblSalaryCode control.
 </summary>
 <remarks>
 Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.brand_new._txtBranchName">
+<member name="F:WebTPM.brand_new._txtBrandName">
 <summary>
-txtBranchName control.
+txtBrandName control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -2080,9 +2080,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.coilprice_edit._txtCoilPriceCode">
+<member name="F:WebTPM.coilprice_edit._lblCoilPriceCode">
 <summary>
-txtCoilPriceCode control.
+lblCoilPriceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -2206,9 +2206,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.coilprice_new._txtCoilPriceCode">
+<member name="F:WebTPM.coilprice_new._lblCoilPriceCode">
 <summary>
-txtCoilPriceCode control.
+lblCoilPriceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -2872,9 +2872,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.container_edit._txtContainerCode">
+<member name="F:WebTPM.container_edit._lblContainerCode">
 <summary>
-txtContainerCode control.
+lblContainerCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -2971,9 +2971,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.container_new._txtContainerCode">
+<member name="F:WebTPM.container_new._lblContainerCode">
 <summary>
-txtContainerCode control.
+lblContainerCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -3205,15 +3205,6 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.counter_edit._ddlCompanyCode">
-<summary>
-ddlCompanyCode control.
-</summary>
-<remarks>
-Auto-generated field.
-To modify move field declaration from designer file to code-behind file.
-</remarks>
-</member>
 <member name="F:WebTPM.counter_edit._txtDigit">
 <summary>
 txtDigit control.
@@ -3334,15 +3325,6 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.counter_new._txtLast">
 <summary>
 txtLast control.
-</summary>
-<remarks>
-Auto-generated field.
-To modify move field declaration from designer file to code-behind file.
-</remarks>
-</member>
-<member name="F:WebTPM.counter_new._ddlCompanyCode">
-<summary>
-ddlCompanyCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -3520,9 +3502,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.customer_edit._txtCustomerCode">
+<member name="F:WebTPM.customer_edit._lblCustomerCode">
 <summary>
-txtCustomerCode control.
+lblCustomerCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -3718,9 +3700,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.customer_new._txtCustomerCode">
+<member name="F:WebTPM.customer_new._lblCustomerCode">
 <summary>
-txtCustomerCode control.
+lblCustomerCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -4006,9 +3988,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.custom_emklprice_edit._txtCustomEMKLPriceCode">
+<member name="F:WebTPM.custom_emklprice_edit._lblCustomEMKLPriceCode">
 <summary>
-txtCustomEMKLPriceCode control.
+lblCustomEMKLPriceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -4150,9 +4132,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.custom_emklprice_new._txtCustomEMKLPriceCode">
+<member name="F:WebTPM.custom_emklprice_new._lblCustomEMKLPriceCode">
 <summary>
-txtCustomEMKLPriceCode control.
+lblCustomEMKLPriceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -4384,9 +4366,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.depo_edit._txtDepoCode">
+<member name="F:WebTPM.depo_edit._lblDepoCode">
 <summary>
-txtDepoCode control.
+lblDepoCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -4510,9 +4492,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.depo_new._txtDepoCode">
+<member name="F:WebTPM.depo_new._lblDepoCode">
 <summary>
-txtDepoCode control.
+lblDepoCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -4726,9 +4708,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.destination_edit._txtDestinationCode">
+<member name="F:WebTPM.destination_edit._lblDestinationCode">
 <summary>
-txtDestinationCode control.
+lblDestinationCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -4816,9 +4798,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.destination_new._txtDestinationCode">
+<member name="F:WebTPM.destination_new._lblDestinationCode">
 <summary>
-txtDestinationCode control.
+lblDestinationCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -4978,9 +4960,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.driver_edit._txtDriverCode">
+<member name="F:WebTPM.driver_edit._lblDriverCode">
 <summary>
-txtDriverCode control.
+lblDriverCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -5068,9 +5050,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.driver_new._txtDriverCode">
+<member name="F:WebTPM.driver_new._lblDriverCode">
 <summary>
-txtDriverCode control.
+lblDriverCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -5248,9 +5230,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.employee_edit._txtEmployeeCode">
+<member name="F:WebTPM.employee_edit._lblEmployeeCode">
 <summary>
-txtEmployeeCode control.
+lblEmployeeCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -5563,9 +5545,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.employee_new._txtEmployeeCode">
+<member name="F:WebTPM.employee_new._lblEmployeeCode">
 <summary>
-txtEmployeeCode control.
+lblEmployeeCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -5806,9 +5788,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.goods_edit._txtGoodsCode">
+<member name="F:WebTPM.goods_edit._lblGoodsCode">
 <summary>
-txtGoodsCode control.
+lblGoodsCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -5896,9 +5878,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.goods_new._txtGoodsCode">
+<member name="F:WebTPM.goods_new._lblGoodsCode">
 <summary>
-txtGoodsCode control.
+lblGoodsCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -6076,9 +6058,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.itemcategory_edit._txtItemCategoryCode_">
+<member name="F:WebTPM.itemcategory_edit._lblItemCategoryCode">
 <summary>
-txtItemCategoryCode_ control.
+lblItemCategoryCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -6166,9 +6148,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.itemcategory_new._txtItemCategoryCode_">
+<member name="F:WebTPM.itemcategory_new._lblItemCategoryCode">
 <summary>
-txtItemCategoryCode_ control.
+lblItemCategoryCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -6346,9 +6328,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.item_edit._txtItemCode">
+<member name="F:WebTPM.item_edit._lblItemCode">
 <summary>
-txtItemCode control.
+lblItemCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -6472,9 +6454,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.item_new._txtItemCode">
+<member name="F:WebTPM.item_new._lblItemCode">
 <summary>
-txtItemCode control.
+lblItemCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -6688,9 +6670,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.loadingunloading_new._txtLoadingUnLoadingCode">
+<member name="F:WebTPM.loadingunloading_new._lblLoadingUnLoadingCode">
 <summary>
-txtLoadingUnLoadingCode control.
+lblLoadingUnLoadingCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -6787,9 +6769,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.loadingunloading_edit._txtLoadingUnLoadingCode">
+<member name="F:WebTPM.loadingunloading_edit._lblLoadingUnLoadingCode">
 <summary>
-txtLoadingUnLoadingCode control.
+lblLoadingUnLoadingCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -6976,9 +6958,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.location_edit._txtLocationCode">
+<member name="F:WebTPM.location_edit._lblLocationCode">
 <summary>
-txtLocationCode control.
+lblLocationCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -7066,9 +7048,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.location_new._txtLocationCode">
+<member name="F:WebTPM.location_new._lblLocationCode">
 <summary>
-txtLocationCode control.
+lblLocationCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -7246,9 +7228,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.pettycash_edit._txtPettyCashCode">
+<member name="F:WebTPM.pettycash_edit._lblPettyCashCode">
 <summary>
-txtPettyCashCode control.
+lblPettyCashCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -7336,9 +7318,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.pettycash_new._txtPettyCashCode">
+<member name="F:WebTPM.pettycash_new._lblPettyCashCode">
 <summary>
-txtPettyCashCode control.
+lblPettyCashCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -7516,9 +7498,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.pibemkl_edit._txtPIBEMKLCode">
+<member name="F:WebTPM.pibemkl_edit._lblPIBEMKLCode">
 <summary>
-txtPIBEMKLCode control.
+lblPIBEMKLCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -7624,9 +7606,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.pibemkl_new._txtPIBEMKLCode">
+<member name="F:WebTPM.pibemkl_new._lblPIBEMKLCode">
 <summary>
-txtPIBEMKLCode control.
+lblPIBEMKLCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -7822,9 +7804,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.position_edit._txtPositionCode">
+<member name="F:WebTPM.position_edit._lblPositionCode">
 <summary>
-txtPositionCode control.
+lblPositionCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -7912,9 +7894,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.position_new._txtPositionCode">
+<member name="F:WebTPM.position_new._lblPositionCode">
 <summary>
-txtPositionCode control.
+lblPositionCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8092,9 +8074,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.salary_edit._txtSalaryCode">
+<member name="F:WebTPM.salary_edit._lblSalaryCode">
 <summary>
-txtSalaryCode control.
+lblSalaryCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8149,6 +8131,15 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.salary_edit._txtDescription">
 <summary>
 txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.salary_edit._chbIsWeekly">
+<summary>
+chbIsWeekly control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8218,9 +8209,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.salary_new._txtSalaryCode">
+<member name="F:WebTPM.salary_new._lblSalaryCode">
 <summary>
-txtSalaryCode control.
+lblSalaryCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8275,6 +8266,15 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.salary_new._txtDescription">
 <summary>
 txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.salary_new._chbIsWeekly">
+<summary>
+chbIsWeekly control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8434,9 +8434,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.shippingcompany_edit._txtShippingCompanyCode">
+<member name="F:WebTPM.shippingcompany_edit._lblShippingCompanyCode">
 <summary>
-txtShippingCompanyCode control.
+lblShippingCompanyCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8542,9 +8542,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.shippingcompany_new._txtShippingCompanyCode">
+<member name="F:WebTPM.shippingcompany_new._lblShippingCompanyCode">
 <summary>
-txtShippingCompanyCode control.
+lblShippingCompanyCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8740,9 +8740,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.ship_edit._txtShipCode">
+<member name="F:WebTPM.ship_edit._lblShipCode">
 <summary>
-txtShipCode control.
+lblShipCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -8830,9 +8830,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.ship_new._txtShipCode">
+<member name="F:WebTPM.ship_new._lblShipCode">
 <summary>
-txtShipCode control.
+lblShipCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -9010,9 +9010,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.taxinvoice_edit._txtTaxInvoiceCode">
+<member name="F:WebTPM.taxinvoice_edit._lblTaxInvoiceCode">
 <summary>
-txtTaxInvoiceCode control.
+lblTaxInvoiceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -9100,9 +9100,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.taxinvoice_new._txtInvoiceNameCode">
+<member name="F:WebTPM.taxinvoice_new._lblInvoiceCode">
 <summary>
-txtInvoiceNameCode control.
+lblInvoiceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -9280,9 +9280,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.trailer_edit._txtTrailerCode">
+<member name="F:WebTPM.trailer_edit._lblTrailerCode">
 <summary>
-txtTrailerCode control.
+lblTrailerCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -9379,9 +9379,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.trailer_new._txtTrailerCode">
+<member name="F:WebTPM.trailer_new._lblTrailerCode">
 <summary>
-txtTrailerCode control.
+lblTrailerCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -9568,9 +9568,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.truckingprice_edit._txtTruckingPriceCode">
+<member name="F:WebTPM.truckingprice_edit._lblTruckingPriceCode">
 <summary>
-txtTruckingPriceCode control.
+lblTruckingPriceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -9712,9 +9712,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.truckingprice_new._txtTruckingPriceCode">
+<member name="F:WebTPM.truckingprice_new._lblTruckingPriceCode">
 <summary>
-txtTruckingPriceCode control.
+lblTruckingPriceCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -9892,6 +9892,996 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="F:WebTPM.trucking_emklprice_edit._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._Div1">
+<summary>
+Div1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._lblTruckingEMKLPriceCode">
+<summary>
+lblTruckingEMKLPriceCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._ddlCustomer">
+<summary>
+ddlCustomer control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._ddlDestination">
+<summary>
+ddlDestination control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._txtSize">
+<summary>
+txtSize control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._ddlType">
+<summary>
+ddlType control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._txtFirstPrice">
+<summary>
+txtFirstPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._txtNextPrice">
+<summary>
+txtNextPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._txtGroupPrice">
+<summary>
+txtGroupPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._txtDescription">
+<summary>
+txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_edit._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._Div1">
+<summary>
+Div1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._lblTruckingEMKLPriceCode">
+<summary>
+lblTruckingEMKLPriceCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._ddlCustomer">
+<summary>
+ddlCustomer control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._ddlDestination">
+<summary>
+ddlDestination control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._txtSize">
+<summary>
+txtSize control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._ddlType">
+<summary>
+ddlType control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._txtFirstPrice">
+<summary>
+txtFirstPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._txtNextPrice">
+<summary>
+txtNextPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._txtGroupPrice">
+<summary>
+txtGroupPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._txtDescription">
+<summary>
+txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_new._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._btnNew">
+<summary>
+btnNew control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._pnlSuccess">
+<summary>
+pnlSuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._rptData">
+<summary>
+rptData control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._hdnValueID">
+<summary>
+hdnValueID control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.trucking_emklprice_view._btnConfirmDelete">
+<summary>
+btnConfirmDelete control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._Div1">
+<summary>
+Div1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._lblUJCoilCode">
+<summary>
+lblUJCoilCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._ddlDestination">
+<summary>
+ddlDestination control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._txtPrice">
+<summary>
+txtPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._txtDescription">
+<summary>
+txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_edit._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._Div1">
+<summary>
+Div1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._lblUJTruckingCode">
+<summary>
+lblUJTruckingCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._ddlDestination">
+<summary>
+ddlDestination control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._txtPrice">
+<summary>
+txtPrice control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._txtDescription">
+<summary>
+txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._btnNew">
+<summary>
+btnNew control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._pnlSuccess">
+<summary>
+pnlSuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._rptData">
+<summary>
+rptData control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._hdnValueID">
+<summary>
+hdnValueID control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_view._btnConfirmDelete">
+<summary>
+btnConfirmDelete control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._Div1">
+<summary>
+Div1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._lblUJNgepokCode">
+<summary>
+lblUJNgepokCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._ddlGarasi">
+<summary>
+ddlGarasi control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._ddlNgepok">
+<summary>
+ddlNgepok control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._txtUJ20">
+<summary>
+txtUJ20 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._txtUJ40">
+<summary>
+txtUJ40 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._txtDescription">
+<summary>
+txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_edit._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._Div1">
+<summary>
+Div1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._lblUJNgepokCode">
+<summary>
+lblUJNgepokCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._ddlGarasi">
+<summary>
+ddlGarasi control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._ddlNgepok">
+<summary>
+ddlNgepok control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._txtUJ20">
+<summary>
+txtUJ20 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._txtUJ40">
+<summary>
+txtUJ40 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._txtDescription">
+<summary>
+txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_new._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._btnNew">
+<summary>
+btnNew control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._pnlSuccess">
+<summary>
+pnlSuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._rptData">
+<summary>
+rptData control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._hdnValueID">
+<summary>
+hdnValueID control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujngepok_view._btnConfirmDelete">
+<summary>
+btnConfirmDelete control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
 <member name="F:WebTPM.ujtrucking_edit._pnlAlert">
 <summary>
 pnlAlert control.
@@ -9946,9 +10936,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.ujtrucking_edit._txtUJTruckingCode">
+<member name="F:WebTPM.ujtrucking_edit._lblUJTruckingCode">
 <summary>
-txtUJTruckingCode control.
+lblUJTruckingCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -10063,9 +11053,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.ujtrucking_new._txtUJTruckingCode">
+<member name="F:WebTPM.ujtrucking_new._lblUJTruckingCode">
 <summary>
-txtUJTruckingCode control.
+lblUJTruckingCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -10270,9 +11260,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.uom_edit._txtUOMCode">
+<member name="F:WebTPM.uom_edit._lblUOMCode">
 <summary>
-txtUOMCode control.
+lblUOMCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -10360,9 +11350,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.uom_new._txtUOMCode">
+<member name="F:WebTPM.uom_new._lblUOMCode">
 <summary>
-txtUOMCode control.
+lblUOMCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -11026,9 +12016,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.vendor_edit._txtVendorCode">
+<member name="F:WebTPM.vendor_edit._lblVendorCode">
 <summary>
-txtVendorCode control.
+lblVendorCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -11170,9 +12160,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.vendor_new._txtVendorCode">
+<member name="F:WebTPM.vendor_new._lblVendorCode">
 <summary>
-txtVendorCode control.
+lblVendorCode control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -11344,6 +12334,213 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.vendor_view._btnConfirmDelete">
 <summary>
 btnConfirmDelete control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._Div1">
+<summary>
+Div1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._txtExpired">
+<summary>
+txtExpired control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._txtLock">
+<summary>
+txtLock control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._txtFailed">
+<summary>
+txtFailed control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._txtMinimum">
+<summary>
+txtMinimum control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_edit._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._pnlSuccess">
+<summary>
+pnlSuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._txtExpired">
+<summary>
+txtExpired control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._txtLock">
+<summary>
+txtLock control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._txtFailed">
+<summary>
+txtFailed control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._txtMinimum">
+<summary>
+txtMinimum control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.loginpolicy_view._btnChange">
+<summary>
+btnChange control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.usergroup_edit._ScriptManager1">
+<summary>
+ScriptManager1 control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -11701,6 +12898,69 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="F:WebTPM.userlock_view._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.userlock_view._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.userlock_view._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.userlock_view._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.userlock_view._pnlSuccess">
+<summary>
+pnlSuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.userlock_view._lblsuccess">
+<summary>
+lblsuccess control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.userlock_view._rptData">
+<summary>
+rptData control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
 <member name="F:WebTPM.user_edit._pnlAlert">
 <summary>
 pnlAlert control.
@@ -11755,36 +13015,18 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.user_edit._txtUsername">
+<member name="F:WebTPM.user_edit._lblUsername">
 <summary>
-txtUsername control.
+lblUsername control.
 </summary>
 <remarks>
 Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.user_edit._txtFullName">
+<member name="F:WebTPM.user_edit._ddlEmployee">
 <summary>
-txtFullName control.
-</summary>
-<remarks>
-Auto-generated field.
-To modify move field declaration from designer file to code-behind file.
-</remarks>
-</member>
-<member name="F:WebTPM.user_edit._txtPassword">
-<summary>
-txtPassword control.
-</summary>
-<remarks>
-Auto-generated field.
-To modify move field declaration from designer file to code-behind file.
-</remarks>
-</member>
-<member name="F:WebTPM.user_edit._txtReEnterPassword">
-<summary>
-txtReEnterPassword control.
+ddlEmployee control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -11803,15 +13045,6 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.user_edit._ddlUserGroup">
 <summary>
 ddlUserGroup control.
-</summary>
-<remarks>
-Auto-generated field.
-To modify move field declaration from designer file to code-behind file.
-</remarks>
-</member>
-<member name="F:WebTPM.user_edit._ddlEmployee">
-<summary>
-ddlEmployee control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -11899,9 +13132,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.user_new._txtFullName">
+<member name="F:WebTPM.user_new._ddlEmployee">
 <summary>
-txtFullName control.
+ddlEmployee control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -11938,15 +13171,6 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.user_new._ddlUserGroup">
 <summary>
 ddlUserGroup control.
-</summary>
-<remarks>
-Auto-generated field.
-To modify move field declaration from designer file to code-behind file.
-</remarks>
-</member>
-<member name="F:WebTPM.user_new._ddlEmployee">
-<summary>
-ddlEmployee control.
 </summary>
 <remarks>
 Auto-generated field.

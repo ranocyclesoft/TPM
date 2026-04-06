@@ -141,9 +141,9 @@ Public Class MsItem
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Item_Check @Code"
+            SqlCmd.CommandText = "Item_Check @Name"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -222,10 +222,10 @@ Public Class MsItem
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@FkBrand", SqlDbType.BigInt).Value = _FkBrand
-            SqlCmd.Parameters.Add("@FkItemCategory", SqlDbType.BigInt).Value = _FkItemCategory
+            SqlCmd.Parameters.Add("@FkItemCategory", SqlDbType.Int).Value = _FkItemCategory
             SqlCmd.Parameters.Add("@FkLocation", SqlDbType.BigInt).Value = _FkLocation
             SqlCmd.Parameters.Add("@FkUOM", SqlDbType.BigInt).Value = _FkUOM
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
@@ -233,7 +233,7 @@ Public Class MsItem
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Item_Insert @Code, @Name, @FkBrand, @FkItemCategory, @FkUOM, @FkLocation, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Item_Insert @Code, @Name, @FkItemCategory, @FkBrand, @FkUOM, @FkLocation, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -258,7 +258,7 @@ Public Class MsItem
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@FkBrand", SqlDbType.BigInt).Value = _FkBrand
             SqlCmd.Parameters.Add("@FkItemCategory", SqlDbType.BigInt).Value = _FkItemCategory

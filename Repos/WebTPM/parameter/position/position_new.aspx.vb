@@ -14,7 +14,7 @@ Public Class position_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -42,9 +42,6 @@ Public Class position_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtPositionCode.Text) Then
-                strErrorMessage += "Position Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtPositionName.Text) Then
                 strErrorMessage += "Position Name Must Be Filled In.<br />"
             End If
@@ -54,8 +51,20 @@ Public Class position_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Position"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cPosition As New MsPosition
-                cPosition.Code = Trim(txtPositionCode.Text)
+                cPosition.Code = Trim(strCode)
                 cPosition.Name = Trim(txtPositionName.Text)
                 cPosition.Description = Trim(txtDescription.Text)
                 cPosition.PICBy = Session("Username")
@@ -74,6 +83,12 @@ Public Class position_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtPositionName.Text + " to database."
                             Response.Redirect("position_view")

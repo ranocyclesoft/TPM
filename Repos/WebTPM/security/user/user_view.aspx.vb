@@ -18,6 +18,7 @@ Public Class users
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -122,7 +123,7 @@ Public Class users
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("user_edit?id=" + ID)
+            Response.Redirect("user_edit.aspx?id=" + ID)
         End If
     End Sub
 

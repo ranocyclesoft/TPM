@@ -124,9 +124,9 @@ Public Class MsUJTrucking
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.VarChar, 50).Value = _FkDestination
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UJTrucking_Check @Code"
+            SqlCmd.CommandText = "UJTrucking_Check @FkDestination"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -203,8 +203,7 @@ Public Class MsUJTrucking
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
-            SqlCmd.Parameters.Add("@Wilayah", SqlDbType.Int).Value = _Region
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
             SqlCmd.Parameters.Add("@UJ20", SqlDbType.Decimal).Value = _UJ20
             SqlCmd.Parameters.Add("@UJ40", SqlDbType.Decimal).Value = _UJ40
@@ -214,7 +213,7 @@ Public Class MsUJTrucking
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UJTrucking_Insert @Code, @Wilayah, @FkDestination, @UJ20, @UJ40, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "UJTrucking_Insert @Code, @FkDestination, @UJ20, @UJ40, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -239,8 +238,7 @@ Public Class MsUJTrucking
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
-            SqlCmd.Parameters.Add("@Wilayah", SqlDbType.Int).Value = _Region
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
             SqlCmd.Parameters.Add("@UJ20", SqlDbType.Decimal).Value = _UJ20
             SqlCmd.Parameters.Add("@UJ40", SqlDbType.Decimal).Value = _UJ40
@@ -250,7 +248,7 @@ Public Class MsUJTrucking
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UJTrucking_Edit @Pk, @Code, @Wilayah, @FkDestination, @UJ20, @UJ40, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "UJTrucking_Edit @Pk, @Code, @FkDestination, @UJ20, @UJ40, @Description, @PIC, @PICBranch, @PICPosition"
 
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()

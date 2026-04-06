@@ -65,17 +65,14 @@
                                     <label for="InputUsername">User Name</label>
                                     <asp:TextBox ID="txtUsername" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
-                            </div>
-                            <!-- /.col -->
+                            </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="InputFullName">Full Name</label>
-                                    <asp:TextBox ID="txtFullName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="ddlEmployee">Employee</label>
+                                    <asp:DropDownList ID="ddlEmployee" CssClass="form-control select2" runat="server"></asp:DropDownList>
                                 </div>
-                            </div>
-                            <!-- /.col -->
-                        </div>
-                        <!-- /.row -->
+                            </div>  
+                        </div> 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -105,12 +102,6 @@
                             </div> 
                         </div> 
                         <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlEmployee">Employee</label>
-                                    <asp:DropDownList ID="ddlEmployee" CssClass="form-control select2" runat="server"></asp:DropDownList>
-                                </div>
-                            </div>  
                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="chbIsAdmin">Is SysAdmin </label> <br />

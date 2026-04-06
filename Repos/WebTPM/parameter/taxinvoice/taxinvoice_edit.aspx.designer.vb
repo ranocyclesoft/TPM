@@ -68,13 +68,13 @@ Partial Public Class taxinvoice_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtTaxInvoiceCode control.
+    '''lblTaxInvoiceCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtTaxInvoiceCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblTaxInvoiceCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtTaxInvoiceName control.

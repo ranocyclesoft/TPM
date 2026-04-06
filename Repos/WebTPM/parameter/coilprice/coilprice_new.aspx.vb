@@ -106,9 +106,6 @@ Public Class coilprice_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtCoilPriceCode.Text) Then
-                strErrorMessage += "Coil Price Code Must Be Filled In.<br />"
-            End If
             If ddlCustomerFrom.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
@@ -130,8 +127,21 @@ Public Class coilprice_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Coil Price"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+
                 Dim cCoilPrice As New MsCoilPrice
-                cCoilPrice.Code = Trim(txtCoilPriceCode.Text)
+                cCoilPrice.Code = Trim(strCode)
                 cCoilPrice.FkCustomerFrom = Trim(ddlCustomerFrom.SelectedValue)
                 cCoilPrice.FkDestination = Trim(ddlDestination.SelectedValue)
                 cCoilPrice.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
@@ -149,13 +159,19 @@ Public Class coilprice_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtCoilPriceCode.Text
+                            cAuditTrail.Description = "Create New " & ddlCustomerFrom.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtCoilPriceCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + ddlCustomerFrom.Text + " to database."
                             Response.Redirect("coilprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -164,7 +180,7 @@ Public Class coilprice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCoilPriceCode.Text + " Already Exist. Please insert different Coil Price " + txtCoilPriceCode.Text + "."
+                        lblWarning.Text = "" + ddlCustomerFrom.Text + " Already Exist. Please insert different Coil Price " + lblCoilPriceCode.Text + "."
                         Exit Sub
                     End If
                 End If

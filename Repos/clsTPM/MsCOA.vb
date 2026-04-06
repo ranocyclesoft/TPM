@@ -301,7 +301,7 @@ Public Class MsCOA
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@MasterCode", SqlDbType.VarChar, 10).Value = _MasterCode
             SqlCmd.Parameters.Add("@Level", SqlDbType.Int).Value = _COALevel
@@ -342,7 +342,7 @@ Public Class MsCOA
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@MasterCode", SqlDbType.VarChar, 10).Value = _MasterCode
             SqlCmd.Parameters.Add("@Level", SqlDbType.Int).Value = _COALevel

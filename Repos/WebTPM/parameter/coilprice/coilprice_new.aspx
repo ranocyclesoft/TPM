@@ -55,8 +55,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtCoilPriceCode">Coil Price Code</label>
-                                    <asp:TextBox ID="txtCoilPriceCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblCoilPriceCode">Coil Price Code</label><br />
+                                    <asp:Label ID="lblCoilPriceCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">

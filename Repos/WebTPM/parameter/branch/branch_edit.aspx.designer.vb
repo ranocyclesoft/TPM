@@ -68,13 +68,13 @@ Partial Public Class branch_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtBranchCode control.
+    '''lblBranchCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtBranchCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblBranchCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtBranchName control.

@@ -116,7 +116,7 @@ Public Class pettycash_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("pettycash_edit?id=" + ID)
+            Response.Redirect("pettycash_edit.aspx?id=" + ID)
         End If
     End Sub
 

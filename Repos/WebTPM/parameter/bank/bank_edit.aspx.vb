@@ -26,7 +26,7 @@ Public Class bank_edit
                 Dim cBank As New MsBank
                 cBank.Pk = CInt(idDecrypted)
                 If cBank.RetrieveBank(strErrorMessage) Then
-                    txtBankCode.Text = cBank.Code
+                    lblBankCode.Text = cBank.Code
                     txtBankName.Text = cBank.Name
                     txtSwiftCode.Text = cBank.SwiftCode
                     txtDescription.Text = cBank.Description
@@ -59,9 +59,6 @@ Public Class bank_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtBankCode.Text) Then
-                strErrorMessage += "User Group Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtBankName.Text) Then
                 strErrorMessage += "Full Name Must Be Filled In.<br />"
             End If
@@ -77,7 +74,7 @@ Public Class bank_edit
 
                 Dim cBank As New MsBank
                 cBank.Pk = CInt(idDecrypted)
-                cBank.Code = Trim(txtBankCode.Text)
+                cBank.Code = Trim(lblBankCode.Text)
                 cBank.Name = Trim(txtBankName.Text)
                 cBank.SwiftCode = Trim(txtSwiftCode.Text)
                 cBank.Description = Trim(txtDescription.Text)

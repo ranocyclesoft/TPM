@@ -68,13 +68,13 @@ Partial Public Class custom_emklprice_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtCustomEMKLPriceCode control.
+    '''lblCustomEMKLPriceCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtCustomEMKLPriceCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblCustomEMKLPriceCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''ddlCustomer control.

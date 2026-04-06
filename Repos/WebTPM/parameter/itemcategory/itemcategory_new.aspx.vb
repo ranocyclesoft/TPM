@@ -15,7 +15,7 @@ Public Class itemcategory_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -43,9 +43,6 @@ Public Class itemcategory_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtItemCategoryCode_.Text) Then
-                strErrorMessage += "Item Category Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtItemCategoryName_.Text) Then
                 strErrorMessage += "Item Category Name Must Be Filled In.<br />"
             End If
@@ -55,8 +52,20 @@ Public Class itemcategory_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Item Category"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cItemCategory As New MsItemCategory
-                cItemCategory.Code = Trim(txtItemCategoryCode_.Text)
+                cItemCategory.Code = Trim(strCode)
                 cItemCategory.Name = Trim(txtItemCategoryName_.Text)
                 cItemCategory.Description = Trim(txtDescription.Text)
                 cItemCategory.PICBy = Session("Username")
@@ -75,6 +84,12 @@ Public Class itemcategory_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtItemCategoryName_.Text + " to database."
                             Response.Redirect("itemcategory_view")

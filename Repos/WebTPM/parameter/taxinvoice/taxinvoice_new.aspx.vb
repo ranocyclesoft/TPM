@@ -14,7 +14,7 @@ Public Class taxinvoice_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -42,9 +42,6 @@ Public Class taxinvoice_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtInvoiceNameCode.Text) Then
-                strErrorMessage += "Tax Invoice Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtTaxInvoiceName.Text) Then
                 strErrorMessage += "Tax Invoice Name Must Be Filled In.<br />"
             End If
@@ -54,8 +51,20 @@ Public Class taxinvoice_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Tax Invoice"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cTaxInvoice As New MsTaxInvoice
-                cTaxInvoice.Code = Trim(txtInvoiceNameCode.Text)
+                cTaxInvoice.Code = Trim(strCode)
                 cTaxInvoice.Name = Trim(txtTaxInvoiceName.Text)
                 cTaxInvoice.Description = Trim(txtDescription.Text)
                 cTaxInvoice.PICBy = Session("Username")
@@ -74,6 +83,12 @@ Public Class taxinvoice_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
+                            End If
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtTaxInvoiceName.Text + " to database."
                             Response.Redirect("taxinvoice_view")

@@ -10,6 +10,7 @@ Public Class MsSalary
     Dim _BasicSalary As Decimal
     Dim _MealAllowance As Decimal
     Dim _InsentiveAllowance As Decimal
+    Dim _isWeekly As Boolean
     Dim _Description As String
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -75,6 +76,14 @@ Public Class MsSalary
         End Get
         Set(ByVal value As Decimal)
             _InsentiveAllowance = value
+        End Set
+    End Property
+    Public Property IsWeekly() As String
+        Get
+            IsWeekly = _isWeekly
+        End Get
+        Set(ByVal value As String)
+            _isWeekly = value
         End Set
     End Property
     Public Property Description() As String
@@ -199,6 +208,7 @@ Public Class MsSalary
                 If Not IsDBNull(SqlDr("Basic_Salary")) Then _BasicSalary = SqlDr("Basic_Salary")
                 If Not IsDBNull(SqlDr("Meal_Allowance")) Then _MealAllowance = SqlDr("Meal_Allowance")
                 If Not IsDBNull(SqlDr("Insentive_Allowance")) Then _InsentiveAllowance = SqlDr("Insentive_Allowance")
+                If Not IsDBNull(SqlDr("IsWeekly")) Then _isWeekly = SqlDr("IsWeekly")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -222,18 +232,19 @@ Public Class MsSalary
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@DateSalary", SqlDbType.DateTime).Value = _DateSalary
             SqlCmd.Parameters.Add("@BasicSalary", SqlDbType.Decimal).Value = _BasicSalary
             SqlCmd.Parameters.Add("@MealAllowance", SqlDbType.Decimal).Value = _MealAllowance
             SqlCmd.Parameters.Add("@InsentiveAllowance", SqlDbType.Decimal).Value = _InsentiveAllowance
+            SqlCmd.Parameters.Add("@IsWeekly", SqlDbType.Bit).Value = _isWeekly
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Salary_Insert @Code, @FkEmployee, @DateSalary, @BasicSalary, @MealAllowance, @InsentiveAllowance, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Salary_Insert @Code, @FkEmployee, @DateSalary, @BasicSalary, @MealAllowance, @InsentiveAllowance, @IsWeekly, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -258,18 +269,19 @@ Public Class MsSalary
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@DateSalary", SqlDbType.DateTime).Value = _DateSalary
             SqlCmd.Parameters.Add("@BasicSalary", SqlDbType.Decimal).Value = _BasicSalary
             SqlCmd.Parameters.Add("@MealAllowance", SqlDbType.Decimal).Value = _MealAllowance
             SqlCmd.Parameters.Add("@InsentiveAllowance", SqlDbType.Decimal).Value = _InsentiveAllowance
+            SqlCmd.Parameters.Add("@IsWeekly", SqlDbType.Bit).Value = _isWeekly
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Salary_Edit @Pk, @Code, @FkEmployee, @DateSalary, @BasicSalary, @MealAllowance, @InsentiveAllowance, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Salary_Edit @Pk, @Code, @FkEmployee, @DateSalary, @BasicSalary, @MealAllowance, @InsentiveAllowance, @IsWeekly, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

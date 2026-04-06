@@ -83,7 +83,7 @@ Public Class loadingunloading_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("loadingunloading_edit?id=" + ID)
+            Response.Redirect("loadingunloading_edit.aspx?id=" + ID)
         End If
     End Sub
 

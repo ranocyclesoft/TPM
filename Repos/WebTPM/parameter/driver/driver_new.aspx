@@ -1,14 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="driver_new.aspx.vb" Inherits="WebTPM.driver_new" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <script>
-        $(function () {
-            //Date picker
-            $('#datePicker').datetimepicker({
-                format: 'DD MMM yyyy'
-            });
-        })
-    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -18,14 +10,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Edit Driver</h1>
+                        <h1 class="m-0">New Driver</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
                             <li class="breadcrumb-item"><a href="driver_view">Driver</a></li>
-                            <li class="breadcrumb-item active">Driver Edit</li>
+                            <li class="breadcrumb-item active">Driver New</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -58,8 +50,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtDriverCode">Driver Code</label>
-                                    <asp:TextBox ID="txtDriverCode" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblDriverCode">Driver Code</label><br />
+                                    <asp:Label ID="lblDriverCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -74,12 +66,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtLicenseNo">License No.</label>
-                                    <asp:TextBox ID="txtLicenseNo" MaxLength="16" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtLicenseNo" MaxLength="16" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtLicenseExpDate">License No.</label>
+                                    <label for="txtLicenseExpDate">Exp. Date</label>
                                     <div class="input-group date" id="datePicker" data-target-input="nearest">
                                         <asp:TextBox runat="server" ID="txtLicenseExpDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                         <div class="input-group-append" data-target="#datePicker" data-toggle="datetimepicker">

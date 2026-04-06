@@ -1,12 +1,43 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="ujtrucking_view.aspx.vb" Inherits="WebTPM.ujtrucking_view" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
      <!-- Page specific script -->
-    <script>  
+    <script>   
         $(function () {
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
-                "buttons": ["copy", "excel", "pdf"]
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4]
+                        }
+                    }
+                ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         });
 
@@ -38,7 +69,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="pibemkl_view">UJ Trucking</a></li>
+                            <li class="breadcrumb-item"><a href="ujtrucking_view">UJ Trucking</a></li>
                             <li class="breadcrumb-item active">UJ Trucking View</li>
                         </ol>
                     </div>
@@ -83,8 +114,7 @@
                                             <thead>
                                                 <tr>
                                                     <th>Code</th>
-                                                    <th>Destination Name</th>
-                                                    <th>Area</th> 
+                                                    <th>Destination Name</th> 
                                                     <th>UJ 20</th> 
                                                     <th>UJ 40</th> 
                                                     <th>Description</th>
@@ -98,15 +128,14 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_UJTrucking") %></td>
-                                            <td><%# Eval("Name_Destination") %></td>
-                                            <td><%# Eval("Wilayah") %></td>
+                                            <td><%# Eval("Name_Destination") %></td> 
                                             <td><%# String.Format("{0, 0:n2}", Eval("UJ20")) %></td> 
                                              <td><%# String.Format("{0, 0:n2}", Eval("UJ40")) %></td> 
                                              <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_UJTrucking") %>' CommandName="EditUJTrucking" />
                                                 |
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_UJTrucking") %>','<%# Eval("Name_Destination") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_UJTrucking") %>','<%# Eval("Code_UJTrucking") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>
@@ -124,7 +153,7 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title">Confirm Delete PIB  UJ Trucking</h4>
+                            <h4 class="modal-title">Confirm Delete UJ Trucking</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>

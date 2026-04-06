@@ -6,53 +6,50 @@ Public Class user_edit
     Dim idDecrypted As String
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
-            If Not Page.IsPostBack Then
-                If Not CType(Session("isSysAdmin"), Boolean) Then
-                    If Not Session("Menu") Is Nothing Then
-                        Dim dsData As DataSet = Session("Menu")
-                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
-                            If Not Row.Item("isAdd_GroupAccess") Then
-                                Response.Redirect("~/home/dashboard")
-                            Else
-                                LoadUserGroup()
-                                LoadEmployee()
-                                txtUsername.Attributes.Add("readonly", "readonly")
-                                Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
-                                idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
-                                Dim cUser As New SysUser
-                                cUser.Pk = CInt(idDecrypted)
-                                If cUser.RetrieveUser(strErrorMessage) Then
-                                    txtUsername.Text = cUser.Username
-                                    txtEmail.Text = cUser.Email
-                                    ddlUserGroup.SelectedValue = cUser.FkUserGroup
-                                    ddlEmployee.SelectedValue = cUser.FkEmployee
-                                    txtFullName.Text = cUser.FullName
-                                    If cUser.isSysAdmin Then
-                                        chbIsAdmin.Checked = True
-                                    Else
-                                        chbIsAdmin.Checked = False
-                                    End If
-                                Else
-                                    pnlWarning.Visible = True
-                                    lblWarning.Text = strErrorMessage
-                                End If
+            If Not CType(Session("isSysAdmin"), Boolean) Then
+                If Not Session("Menu") Is Nothing Then
+                    Dim dsData As DataSet = Session("Menu")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                        If Not Row.Item("isAdd_GroupAccess") Then
+                            Response.Redirect("~/home/dashboard")
+                        End If
+                    Next
+                Else
+                    Response.Redirect("~/default")
+                End If
+            End If
 
-                                Dim cAuditTrail As New SysAuditTrail
-                                cAuditTrail.PICBy = Session("Username")
-                                cAuditTrail.PICDate = Date.Now
-                                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                                cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
-                                If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
-                                    pnlWarning.Visible = True
-                                    lblWarning.Text = strErrorMessage
-                                End If
-                            End If
-                        Next
+            If Not Page.IsPostBack Then
+                LoadUserGroup()
+                LoadEmployee()
+                Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
+                idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+                Dim cUser As New SysUser
+                cUser.Pk = CInt(idDecrypted)
+                If cUser.RetrieveUser(strErrorMessage) Then
+                    lblUsername.Text = cUser.Username
+                    txtEmail.Text = cUser.Email
+                    ddlUserGroup.SelectedValue = cUser.FkUserGroup
+                    ddlEmployee.SelectedValue = cUser.FkEmployee
+                    If cUser.isSysAdmin Then
+                        chbIsAdmin.Checked = True
                     Else
-                        Response.Redirect("~/default")
+                        chbIsAdmin.Checked = False
                     End If
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
                 End If
 
+                Dim cAuditTrail As New SysAuditTrail
+                cAuditTrail.PICBy = Session("Username")
+                cAuditTrail.PICDate = Date.Now
+                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
+                If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                End If
             End If
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -117,36 +114,30 @@ Public Class user_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtUsername.Text) Then
-                strErrorMessage += "Username Must Be Filled In.<br />"
+            If ddlEmployee.SelectedValue = "0" Then
+                strErrorMessage += "Employee Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtFullName.Text) Then
-                strErrorMessage += "Full Name Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtPassword.Text) Then
-                strErrorMessage += "Password Must Be Filled In.<br />"
-            Else
-                If txtPassword.Text.Length < ViewState("MinimumLength") Then
-                    strErrorMessage += "Minimum Password Length Is " & ViewState("MinimumLength") & ".<br />"
-                End If
-            End If
-            If String.IsNullOrEmpty(txtReEnterPassword.Text) Then
-                strErrorMessage += "Re-Enter Password Must Be Filled In.<br />"
-            End If
-            If Not (String.IsNullOrEmpty(txtPassword.Text) And String.IsNullOrEmpty(txtReEnterPassword.Text)) Then
-                If String.Compare(txtPassword.Text, txtReEnterPassword.Text) = 1 Then
-                    strErrorMessage += "Password Not Matched.<br />"
-                End If
-            End If
+            'If String.IsNullOrEmpty(txtPassword.Text) Then
+            '    strErrorMessage += "Password Must Be Filled In.<br />"
+            'Else
+            '    If txtPassword.Text.Length < ViewState("MinimumLength") Then
+            '        strErrorMessage += "Minimum Password Length Is " & ViewState("MinimumLength") & ".<br />"
+            '    End If
+            'End If
+            'If String.IsNullOrEmpty(txtReEnterPassword.Text) Then
+            '    strErrorMessage += "Re-Enter Password Must Be Filled In.<br />"
+            'End If
+            'If Not (String.IsNullOrEmpty(txtPassword.Text) And String.IsNullOrEmpty(txtReEnterPassword.Text)) Then
+            '    If String.Compare(txtPassword.Text, txtReEnterPassword.Text) = 1 Then
+            '        strErrorMessage += "Password Not Matched.<br />"
+            '    End If
+            'End If
             If String.IsNullOrEmpty(txtEmail.Text) Then
                 strErrorMessage += "Email Must Be Filled In.<br />"
             Else
                 If Not EmailAddressCheck(txtEmail.Text) Then
                     strErrorMessage += "Please Filled With Email Format.<br />"
                 End If
-            End If
-            If ddlEmployee.SelectedValue = "0" Then
-                strErrorMessage += "Employee Must Be Filled In.<br />"
             End If
             If ddlUserGroup.SelectedValue = "0" Then
                 strErrorMessage += "User Group Must Be Filled In.<br />"
@@ -162,8 +153,7 @@ Public Class user_edit
 
                 Dim cUser As New SysUser
                 cUser.Pk = CInt(idDecrypted)
-                cUser.Username = txtUsername.Text
-                cUser.FullName = txtFullName.Text
+                cUser.Username = lblUsername.Text
                 cUser.Email = txtEmail.Text
                 cUser.FkEmployee = CInt(ddlEmployee.SelectedValue)
                 cUser.FkUserGroup = CInt(ddlUserGroup.SelectedValue)
@@ -184,13 +174,13 @@ Public Class user_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & txtUsername.Text
+                            cAuditTrail.Description = "Edit " & lblUsername.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + txtFullName.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + lblUsername.Text + " to database."
                             Response.Redirect("user_view.aspx")
                         Else
                             pnlWarning.Visible = True

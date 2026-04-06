@@ -68,13 +68,13 @@ Partial Public Class container_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtContainerCode control.
+    '''lblContainerCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtContainerCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblContainerCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''ddlSize control.

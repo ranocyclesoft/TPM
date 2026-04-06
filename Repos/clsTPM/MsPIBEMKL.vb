@@ -212,7 +212,7 @@ Public Class MsPIBEMKL
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
             SqlCmd.Parameters.Add("@Item", SqlDbType.VarChar, 20).Value = _Item
             SqlCmd.Parameters.Add("@PIBPrice", SqlDbType.Decimal).Value = _PIBPrice
@@ -247,7 +247,7 @@ Public Class MsPIBEMKL
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
             SqlCmd.Parameters.Add("@Item", SqlDbType.VarChar, 20).Value = _Item
             SqlCmd.Parameters.Add("@PIBPrice", SqlDbType.Decimal).Value = _PIBPrice

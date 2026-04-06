@@ -12,7 +12,8 @@
 
             $("#datatable").DataTable({
                 "lengthChange": false,
-                "autoWidth": true
+                "autoWidth": true,
+                "searching":false
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         })
     </script>
@@ -47,7 +48,7 @@
             <div class="container-fluid">
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Employee Information</h3> 
+                        <h3 class="card-title">Employee Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -65,8 +66,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtEmployeeCode">Employee Code</label>
-                                    <asp:TextBox ID="txtEmployeeCode" MaxLength="20" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <label for="lblEmployeeCode">Employee Code</label><br />
+                                    <asp:Label ID="lblEmployeeCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -182,7 +183,8 @@
                                 <div class="form-group">
                                     <label for="ddlVehicleType">Vehicle Type</label>
                                     <asp:DropDownList ID="ddlVehicleType" CssClass="form-control select2" runat="server">
-                                        <asp:ListItem Value="MOTOR" Selected="True">MOTOR</asp:ListItem>
+                                        <asp:ListItem Selected="True" Value="">No Vehicle</asp:ListItem>
+                                        <asp:ListItem Value="MOTOR">MOTOR</asp:ListItem>
                                         <asp:ListItem Value="MOBIL">MOBIL</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
@@ -250,9 +252,10 @@
                                     <td>
                                         <asp:DropDownList ID="ddlPettyCashGv" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
                                     <td>
-                                        <asp:TextBox ID="txtLimitPettyCash" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("Limit_PettyCash")) %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtLimitPettyCash" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("Limit_PettyCash")) %>'></asp:TextBox></td>
                                     <td class="text-center">
                                         <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="Add" />
+                                        <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
                                         <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
                                     </td>
                                 </tr>

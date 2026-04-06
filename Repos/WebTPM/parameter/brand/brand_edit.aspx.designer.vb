@@ -68,13 +68,13 @@ Partial Public Class brand_edit
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtBrandCode control.
+    '''lblBrandCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtBrandCode As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents lblBrandCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtBrandName control.

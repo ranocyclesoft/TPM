@@ -15,7 +15,7 @@ Public Class trailer_new
                         End If
                     Next
                 Else
-                    Response.Redirect("default")
+                    Response.Redirect("~/default")
                 End If
             End If
             If Not Page.IsPostBack Then
@@ -43,9 +43,6 @@ Public Class trailer_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
-            If String.IsNullOrEmpty(txtTrailerCode.Text) Then
-                strErrorMessage += "Trailer Code Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtKIRNo.Text) Then
                 strErrorMessage += "KIR No. Must Be Filled In.<br />"
             End If
@@ -58,8 +55,20 @@ Public Class trailer_new
                 lblWarning.Text = strErrorMessage
                 Exit Sub
             Else
+                Dim strCode As String
+
+                Dim cCounter As New MsCounter
+                cCounter.Module_ = "Trailer"
+
+                If cCounter.RunningNumber(strErrorMessage) Then
+                    strCode = cCounter.AutoNumber
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
                 Dim cTrailer As New MsTrailer
-                cTrailer.Code = Trim(txtTrailerCode.Text)
+                cTrailer.Code = Trim(strCode)
                 cTrailer.KIRNo = Trim(txtKIRNo.Text)
                 cTrailer.KIRExpiredDate = Trim(txtKIRExpDate.Text)
                 cTrailer.Description = Trim(txtDescription.Text)
@@ -74,13 +83,19 @@ Public Class trailer_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtTrailerCode.Text
+                            cAuditTrail.Description = "Create New " & lblTrailerCode.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtTrailerCode.Text + " to database."
+                            'set counter 
+                            If cCounter.SetCounter(strErrorMessage) Then
+                            Else
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + lblTrailerCode.Text + " to database."
                             Response.Redirect("trailer_view")
                         Else
                             pnlWarning.Visible = True
@@ -89,7 +104,7 @@ Public Class trailer_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtTrailerCode.Text + " Already Exist. Please insert different name " + txtTrailerCode.Text + "."
+                        lblWarning.Text = "" + lblTrailerCode.Text + " Already Exist. Please insert different name " + lblTrailerCode.Text + "."
                         Exit Sub
                     End If
                 Else

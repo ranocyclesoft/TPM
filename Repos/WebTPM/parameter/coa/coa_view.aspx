@@ -7,7 +7,38 @@
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
-                "buttons": ["copy", "excel", "pdf"]
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                        }
+                    }
+                ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         });
 
@@ -103,13 +134,13 @@
                                         <tr>
                                             <td><%# Eval("Code_COA") %></td>
                                             <td><%# Eval("Name_COA") %></td>
-                                            <td><%# Eval("MAsterCode_COA") %></td>
-                                            <td><%# Eval("Level_COA") %></td>
+                                            <td class="text-center"><%# Eval("MasterCode_COA") %></td>
+                                            <td class="text-center"><%# Eval("Level_COA") %></td>
                                             <td><%# Eval("Type") %></td>
                                             <td><%# Eval("Report") %></td>
-                                            <td><%# Eval("Position_COA") %></td>
-                                            <td><%# Eval("Debet_COA") %></td>
-                                            <td><%# Eval("Credit_COA") %></td> 
+                                            <td class="text-center"><%# Eval("Position_COA") %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Debet_COA")) %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Credit_COA")) %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_COA") %>' CommandName="EditCOA" />
                                                 | 
