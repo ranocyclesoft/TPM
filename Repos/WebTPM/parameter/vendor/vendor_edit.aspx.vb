@@ -91,6 +91,9 @@ Public Class vendor_edit
             If String.IsNullOrEmpty(txtVendorName.Text) Then
                 strErrorMessage += "Vendor Name Must Be Filled In.<br />"
             End If
+            If String.IsNullOrEmpty(ddlVendorType.SelectedValue) Then
+                strErrorMessage += "Vendor Type Must Be Filled In.<br />"
+            End If
             If ddlBank.SelectedValue = "0" Then
                 strErrorMessage += "Bank Name Must Be Filled In.<br />"
             End If
@@ -146,7 +149,7 @@ Public Class vendor_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtVendorName.Text + " Already Exist. Please update different name " + txtVendorName.Text + "."
+                        lblWarning.Text = txtVendorName.Text + " already exist. Please update different name " + txtVendorName.Text + "."
                         Exit Sub
                     End If
                 Else

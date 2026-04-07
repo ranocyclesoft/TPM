@@ -108,7 +108,7 @@ Public Class depo_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtDepoName.Text + " Already Exist. Please insert different name " + txtDepoName.Text + "."
+                        lblWarning.Text = "" + txtDepoName.Text + " already exist. Please insert different name " + txtDepoName.Text + "."
                         Exit Sub
                     End If
                 Else

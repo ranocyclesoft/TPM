@@ -180,7 +180,7 @@ Public Class coilprice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + ddlCustomerFrom.Text + " Already Exist. Please insert different Coil Price " + ddlCustomerFrom.Text + "."
+                        lblWarning.Text = "" + ddlCustomerFrom.Text + " already exist. Please insert different Coil Price " + ddlCustomerFrom.Text + "."
                         Exit Sub
                     End If
                 End If

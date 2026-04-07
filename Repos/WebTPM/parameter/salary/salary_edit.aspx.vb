@@ -151,7 +151,7 @@ Public Class salary_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + ddlEmployee.Text + " Already Exist. Please insert different Salary Code " + ddlEmployee.Text + "."
+                        lblWarning.Text = "" + ddlEmployee.Text + " already exist. Please insert different Salary Code " + ddlEmployee.Text + "."
                         Exit Sub
                     End If
                 End If

@@ -33,12 +33,33 @@ Public Class usergroup_edit
                     txtDescription.Text = cUserGroup.Description
 
                     Dim dsMenu As New DataSet
-                    If cUserGroup.RetrieveGroupAccess(cUserGroup.Pk, dsMenu, strErrorMessage) Then
-                        gvData.DataSource = dsMenu.Tables(0)
-                        gvData.DataBind()
+                    Dim dsMenu2 As New DataSet
+                    If cUserGroup.Pk > 0 Then
+                        If cUserGroup.RetrieveGroupAccess(cUserGroup.Pk, dsMenu, strErrorMessage) Then
+                            If dsMenu.Tables(0).Rows.Count > 0 Then
+                                gvData.DataSource = dsMenu.Tables(0)
+                                gvData.DataBind()
+                            Else
+                                If cUserGroup.RetrieveMenu(dsMenu2, strErrorMessage) Then
+                                    gvData.DataSource = dsMenu2.Tables(0)
+                                    gvData.DataBind()
+                                Else
+                                    pnlWarning.Visible = True
+                                    lblWarning.Text = strErrorMessage
+                                End If
+                            End If
+                        Else
+                            pnlWarning.Visible = True
+                            lblWarning.Text = strErrorMessage
+                        End If
                     Else
-                        pnlWarning.Visible = True
-                        lblWarning.Text = strErrorMessage
+                        If cUserGroup.RetrieveMenu(dsMenu, strErrorMessage) Then
+                            gvData.DataSource = dsMenu.Tables(0)
+                            gvData.DataBind()
+                        Else
+                            pnlWarning.Visible = True
+                            lblWarning.Text = strErrorMessage
+                        End If
                     End If
                 Else
                     pnlWarning.Visible = True
@@ -132,7 +153,7 @@ Public Class usergroup_edit
                 cUserGroup.PICBranch = Session("BranchId")
                 cUserGroup.PICPosition = Session("PositionId")
                 If cUserGroup.CheckUserGroup(strErrorMessage) Then
-                    If cUserGroup.Result = cUserGroup.Pk Then
+                    If cUserGroup.Result = 0 Or cUserGroup.Result = cUserGroup.Pk Then
                         If cUserGroup.EditUserGroup(strErrorMessage) Then
                             Dim cAuditTrail As New SysAuditTrail
                             cAuditTrail.Type = "Edit"
@@ -154,7 +175,7 @@ Public Class usergroup_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "User group name Already Exist. Please Insert Different User group name."
+                        lblWarning.Text = "User group " + txtUserGroupName.Text + " already exist. Please Insert Different User group name."
                         Exit Sub
                     End If
                 Else

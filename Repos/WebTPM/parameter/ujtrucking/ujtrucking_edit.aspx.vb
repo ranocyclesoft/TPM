@@ -138,7 +138,7 @@ Public Class ujtrucking_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + ddlDestination.SelectedItem.Text + " Already Exist. Please insert different UJ Trucking " + ddlDestination.SelectedItem.Text + "."
+                        lblWarning.Text = "" + ddlDestination.SelectedItem.Text + " already exist. Please insert different UJ Trucking " + ddlDestination.SelectedItem.Text + "."
                         Exit Sub
                     End If
                 Else

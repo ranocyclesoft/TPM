@@ -92,7 +92,7 @@ Public Class container_edit
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = "" + lblContainerCode.Text + " Already Exist. Please insert different Container " + lblContainerCode.Text + "."
+                    lblWarning.Text = "" + lblContainerCode.Text + " already exist. Please insert different Container " + lblContainerCode.Text + "."
                     Exit Sub
                 End If
             Else

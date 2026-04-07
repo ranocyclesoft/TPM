@@ -7,8 +7,8 @@ Public Class customer_new
     Private Sub LoadBank()
         Try
             Dim dsData As New DataSet
-            Dim cBank As New MsBank
-            If cBank.RetrieveBank(dsData, strErrorMessage) Then
+            Dim cBank As New MsCompanyInfo
+            If cBank.RetrieveCompanyInfo(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlBankInvoice.DataSource = dvData
                 ddlBankInvoice.DataValueField = "Pk_Bank"
@@ -193,7 +193,7 @@ Public Class customer_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCustomerName.Text + " Already Exist. Please insert different Customer name " + txtCustomerName.Text + "."
+                        lblWarning.Text = "" + txtCustomerName.Text + " already exist. Please insert different Customer name " + txtCustomerName.Text + "."
                         Exit Sub
                     End If
                 Else

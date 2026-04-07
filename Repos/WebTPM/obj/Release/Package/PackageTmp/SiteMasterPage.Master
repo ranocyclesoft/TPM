@@ -150,6 +150,12 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/activity/activity_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Activity</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>parameter/bank/bank_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Bank</p>

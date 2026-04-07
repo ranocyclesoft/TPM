@@ -106,7 +106,7 @@ Public Class users
                         Throw New Exception(strErrorMessage)
                     End If
                     Session("SuccessInfo") = "Succesfully deleted record of " + EventLabel + " from database."
-                    Response.Redirect(Page.Request.RawUrl, False)
+                    Response.Redirect("user_view")
                 Else
                     Throw New Exception(strErrorMessage)
                 End If

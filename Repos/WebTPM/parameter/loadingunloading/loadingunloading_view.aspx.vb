@@ -120,7 +120,7 @@ Public Class loadingunloading_view
                         Throw New Exception(strErrorMessage)
                     End If
                     Session("SuccessInfo") = "Succesfully deleted record of " + EventLabel + " from database."
-                    Response.Redirect(Page.Request.RawUrl, False)
+                    Response.Redirect("loadingunloading_view")
                 Else
                     Throw New Exception(strErrorMessage)
                 End If

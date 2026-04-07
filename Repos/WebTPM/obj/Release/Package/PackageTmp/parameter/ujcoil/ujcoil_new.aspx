@@ -10,14 +10,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New UJ Trucking</h1>
+                        <h1 class="m-0">New UJ Coil</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">UJ Trucking</a></li>
-                            <li class="breadcrumb-item active">UJ Trucking New</li>
+                            <li class="breadcrumb-item"><a href="#">UJ Coil</a></li>
+                            <li class="breadcrumb-item active">UJ Coil New</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -33,7 +33,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">UJ Trucking Information</h3>
+                        <h3 class="card-title">UJ Coil Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -54,10 +54,19 @@
                             <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblUJTruckingCode">UJ Trucking Code</label><br />
-                                    <asp:Label ID="lblUJTruckingCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
+                                    <label for="lblUJCoilCode">UJ Coil Code</label><br />
+                                    <asp:Label ID="lblUJCoilCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
+                                </div>
+                            </div>
+                             <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ddlType">Type</label>
+                                    <asp:DropDownList runat="server" ID="ddlType" CssClass="form-control select2">
+                                        <asp:ListItem Value="Standard" Selected="True">Standard</asp:ListItem>
+                                        <asp:ListItem Value="AM/NS">AM/NS</asp:ListItem>
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                             <div class="col-md-6">

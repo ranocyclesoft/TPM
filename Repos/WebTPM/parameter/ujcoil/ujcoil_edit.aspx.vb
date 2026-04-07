@@ -98,6 +98,7 @@ Public Class ujcoil_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cUJCoil.Pk = CInt(idDecrypted)
                 cUJCoil.Code = Trim(lblUJCoilCode.Text)
+                cUJCoil.Type = Trim(ddlType.SelectedValue)
                 cUJCoil.FkDestination = Trim(ddlDestination.SelectedValue)
                 cUJCoil.Price = Trim(txtPrice.Text)
                 cUJCoil.Description = Trim(txtDescription.Text)
@@ -113,13 +114,13 @@ Public Class ujcoil_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & lblUJCoilCode.Text
+                            cAuditTrail.Description = "Edit " & ddlType.SelectedValue & " & " & ddlDestination.SelectedItem.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + lblUJCoilCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + ddlType.SelectedValue & " & " & ddlDestination.SelectedItem.Text + " to database."
                             Response.Redirect("ujcoil_view")
                         Else
                             pnlWarning.Visible = True
@@ -128,7 +129,7 @@ Public Class ujcoil_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblUJCoilCode.Text + " Already Exist. Please insert different UJ Coil " + lblUJCoilCode.Text + "."
+                        lblWarning.Text = "" + ddlType.SelectedValue & " & " & ddlDestination.SelectedItem.Text + " already exist. Please insert different UJ Coil " + ddlType.SelectedValue & " & " & ddlDestination.SelectedItem.Text + "."
                         Exit Sub
                     End If
                 Else

@@ -106,7 +106,7 @@ Public Class activity_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtActivityName.Text + " Already Exist. Please update different name " + txtActivityName.Text + "."
+                        lblWarning.Text = txtActivityName.Text + " already exist. Please update different name " + txtActivityName.Text + "."
                         Exit Sub
                     End If
                 Else

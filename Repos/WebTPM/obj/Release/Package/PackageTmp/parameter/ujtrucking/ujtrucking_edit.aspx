@@ -60,7 +60,7 @@
                                 </div>
                             </div>
                              <div class="col-md-3">
-                                <div class="form-group">
+                                <div class="form-group" style="visibility:hidden">
                                     <label for="txtRegion">Region Number</label>
                                     <asp:TextBox ID="txtRegion" MaxLength="2" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
@@ -81,7 +81,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtUJ40">UJ 20</label>
+                                    <label for="txtUJ40">UJ 40</label>
                                     <asp:TextBox ID="txtUJ40" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div> 

@@ -57,6 +57,7 @@ Public Class driver_edit
             Dim cEmployee As New MsEmployee
             If cEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                dvData.RowFilter = "Name_Position = 'Driver' Or Name_Position = 'Supir'"
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
                 ddlEmployee.DataTextField = "Name_Employee"
@@ -135,7 +136,7 @@ Public Class driver_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtLicenseNo.Text + " Already Exist. Please update different Driver License No. " + txtLicenseNo.Text + "."
+                        lblWarning.Text = txtLicenseNo.Text + " already exist. Please update different Driver License No. " + txtLicenseNo.Text + "."
                         Exit Sub
                     End If
                 Else

@@ -102,7 +102,7 @@ Public Class destination_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtDestinationName.Text + " Already Exist. Please update different name " + txtDestinationName.Text + "."
+                        lblWarning.Text = txtDestinationName.Text + " already exist. Please update different name " + txtDestinationName.Text + "."
                         Exit Sub
                     End If
                 Else

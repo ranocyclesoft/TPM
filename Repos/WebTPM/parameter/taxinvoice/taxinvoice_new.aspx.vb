@@ -42,6 +42,9 @@ Public Class taxinvoice_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
+            If String.IsNullOrEmpty(txtTaxInvoiceNo.Text) Then
+                strErrorMessage += "Tax Invoice No. Must Be Filled In.<br />"
+            End If
             If String.IsNullOrEmpty(txtTaxInvoiceName.Text) Then
                 strErrorMessage += "Tax Invoice Name Must Be Filled In.<br />"
             End If
@@ -65,6 +68,7 @@ Public Class taxinvoice_new
                 End If
                 Dim cTaxInvoice As New MsTaxInvoice
                 cTaxInvoice.Code = Trim(strCode)
+                cTaxInvoice.TaxinvoiceNo = Trim(txtTaxInvoiceNo.Text)
                 cTaxInvoice.Name = Trim(txtTaxInvoiceName.Text)
                 cTaxInvoice.Description = Trim(txtDescription.Text)
                 cTaxInvoice.PICBy = Session("Username")
@@ -99,7 +103,7 @@ Public Class taxinvoice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtTaxInvoiceName.Text + " Already Exist. Please insert different name " + txtTaxInvoiceName.Text + "."
+                        lblWarning.Text = "" + txtTaxInvoiceName.Text + " already exist. Please insert different name " + txtTaxInvoiceName.Text + "."
                         Exit Sub
                     End If
                 Else

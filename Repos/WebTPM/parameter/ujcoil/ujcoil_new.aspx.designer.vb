@@ -68,13 +68,22 @@ Partial Public Class ujcoil_new
     Protected WithEvents lblsuccess As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''lblUJTruckingCode control.
+    '''lblUJCoilCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblUJTruckingCode As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents lblUJCoilCode As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''ddlType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''ddlDestination control.

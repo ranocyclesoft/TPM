@@ -226,7 +226,7 @@ Public Class approvalschema_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "Approval Schema Already Exist. Please Insert Different Approval Schema."
+                        lblWarning.Text = "Approval Schema already exist. Please Insert Different Approval Schema."
                     End If
                 Else
                     pnlWarning.Visible = True

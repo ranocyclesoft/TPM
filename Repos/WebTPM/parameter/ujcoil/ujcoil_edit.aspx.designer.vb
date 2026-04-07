@@ -77,6 +77,15 @@ Partial Public Class ujcoil_edit
     Protected WithEvents lblUJCoilCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
+    '''ddlType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''ddlDestination control.
     '''</summary>
     '''<remarks>

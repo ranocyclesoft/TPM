@@ -193,7 +193,7 @@ Public Class vehicle_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtVehicleCode.Text + " Already Exist. Please insert different Vehicle " + txtVehicleCode.Text + "."
+                        lblWarning.Text = "" + txtVehicleCode.Text + " already exist. Please insert different Vehicle " + txtVehicleCode.Text + "."
                         Exit Sub
                     End If
                 Else

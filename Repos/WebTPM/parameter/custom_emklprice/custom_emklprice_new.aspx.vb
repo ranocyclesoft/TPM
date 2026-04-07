@@ -153,7 +153,7 @@ Public Class custom_emklprice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblCustomEMKLPriceCode.Text + " Already Exist. Please insert different Custom EMKL price " + lblCustomEMKLPriceCode.Text + "."
+                        lblWarning.Text = "" + lblCustomEMKLPriceCode.Text + " already exist. Please insert different Custom EMKL price " + lblCustomEMKLPriceCode.Text + "."
                         Exit Sub
                     End If
                 Else

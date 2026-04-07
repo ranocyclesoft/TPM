@@ -205,7 +205,7 @@ Public Class approvalschema_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtApprovalSchemaName.Text + " Already Exist. Please update different name " + txtApprovalSchemaName.Text + "."
+                        lblWarning.Text = txtApprovalSchemaName.Text + " already exist. Please update different name " + txtApprovalSchemaName.Text + "."
                         Exit Sub
                     End If
                 Else

@@ -189,7 +189,7 @@ Public Class user_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "Username Already Exist. Please Insert Different Username."
+                        lblWarning.Text = "Username already exist. Please Insert Different Username."
                         Exit Sub
                     End If
                 Else

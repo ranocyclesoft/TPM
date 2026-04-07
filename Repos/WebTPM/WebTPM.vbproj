@@ -296,9 +296,6 @@
     <Content Include="parameter\uom\uom_edit.aspx" />
     <Content Include="parameter\uom\uom_new.aspx" />
     <Content Include="parameter\uom\uom_view.aspx" />
-    <Content Include="parameter\vehicleparkingprice\vehicleparkingprice_edit.aspx" />
-    <Content Include="parameter\vehicleparkingprice\vehicleparkingprice_new.aspx" />
-    <Content Include="parameter\vehicleparkingprice\vehicleparkingprice_view.aspx" />
     <Content Include="parameter\vehicle\vehicle_edit.aspx" />
     <Content Include="parameter\vehicle\vehicle_new.aspx" />
     <Content Include="parameter\vehicle\vehicle_view.aspx" />
@@ -2981,27 +2978,6 @@
     </Compile>
     <Compile Include="parameter\uom\uom_view.aspx.vb">
       <DependentUpon>uom_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
-    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_edit.aspx.designer.vb">
-      <DependentUpon>vehicleparkingprice_edit.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_edit.aspx.vb">
-      <DependentUpon>vehicleparkingprice_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
-    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_new.aspx.designer.vb">
-      <DependentUpon>vehicleparkingprice_new.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_new.aspx.vb">
-      <DependentUpon>vehicleparkingprice_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
-    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_view.aspx.designer.vb">
-      <DependentUpon>vehicleparkingprice_view.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="parameter\vehicleparkingprice\vehicleparkingprice_view.aspx.vb">
-      <DependentUpon>vehicleparkingprice_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\vehicle\vehicle_edit.aspx.designer.vb">

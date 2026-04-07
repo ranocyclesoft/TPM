@@ -101,7 +101,7 @@ Public Class uom_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtUOMName.Text + " Already Exist. Please update different name " + txtUOMName.Text + "."
+                        lblWarning.Text = txtUOMName.Text + " already exist. Please update different name " + txtUOMName.Text + "."
                         Exit Sub
                     End If
                 Else

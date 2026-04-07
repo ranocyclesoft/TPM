@@ -105,7 +105,7 @@ Public Class bank_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtBankName.Text + " Already Exist. Please update different bank name" + txtBankName.Text + "."
+                        lblWarning.Text = txtBankName.Text + " already exist. Please update different bank name" + txtBankName.Text + "."
                         Exit Sub
                     End If
                 Else

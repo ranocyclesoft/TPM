@@ -101,7 +101,7 @@ Public Class position_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtPositionName.Text + " Already Exist. Please update different name " + txtPositionName.Text + "."
+                        lblWarning.Text = txtPositionName.Text + " already exist. Please update different name " + txtPositionName.Text + "."
                         Exit Sub
                     End If
                 Else

@@ -139,7 +139,7 @@ Public Class counter_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + ddlModule.Text + " Already Exist. Please insert different modul name " + ddlModule.Text + "."
+                        lblWarning.Text = "" + ddlModule.Text + " already exist. Please insert different modul name " + ddlModule.Text + "."
                         Exit Sub
                     End If
                 Else

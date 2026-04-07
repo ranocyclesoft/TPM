@@ -14,7 +14,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -24,7 +24,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -34,7 +34,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     }
                 ]
@@ -114,8 +114,7 @@
                                             <thead>
                                                 <tr>
                                                     <th>Code</th>
-                                                    <th>Destination Name</th>
-                                                    <th>Area</th> 
+                                                    <th>Destination Name</th> 
                                                     <th>UJ 20</th> 
                                                     <th>UJ 40</th> 
                                                     <th>Description</th>
@@ -129,8 +128,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_UJTrucking") %></td>
-                                            <td><%# Eval("Name_Destination") %></td>
-                                            <td><%# Eval("Wilayah") %></td>
+                                            <td><%# Eval("Name_Destination") %></td> 
                                             <td><%# String.Format("{0, 0:n2}", Eval("UJ20")) %></td> 
                                              <td><%# String.Format("{0, 0:n2}", Eval("UJ40")) %></td> 
                                              <td><%# Eval("Description") %></td>

@@ -184,7 +184,7 @@ Public Class truckingprice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + ddlCustomerFrom.SelectedItem.Text + " Already Exist. Please insert different Trucking Price " + ddlCustomerFrom.SelectedItem.Text + "."
+                        lblWarning.Text = "" + ddlCustomerFrom.SelectedItem.Text + " already exist. Please insert different Trucking Price " + ddlCustomerFrom.SelectedItem.Text + "."
                         Exit Sub
                     End If
                 End If

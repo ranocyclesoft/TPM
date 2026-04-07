@@ -1,6 +1,46 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="userlock_view.aspx.vb" Inherits="WebTPM.userlock_view" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+     <script>  
+        $(function () {
+            $("#datatable").DataTable({
+                "lengthChange": false,
+                "autoWidth": true,
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: 'copy',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        text: 'excel',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all'
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        text: 'pdf',
+                        exportOptions: {
+                            modifier: {
+                                page: 'all',
+                            },
+                            columns: [0, 1, 2, 3, 4, 5, 6]
+                        }
+                    }
+                ]
+            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
+        }); 
+     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -16,7 +56,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Security</a></li>
-                            <li class="breadcrumb-item"><a href="userlock_view">User</a></li>
+                            <li class="breadcrumb-item"><a href="userlock_view">User Lock</a></li>
                             <li class="breadcrumb-item active">User Lock View</li>
                         </ol>
                     </div>

@@ -94,7 +94,7 @@ Public Class container_new
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = "" + strCode + " Already Exist. Please insert different name " + strCode + "."
+                    lblWarning.Text = "" + strCode + " already exist. Please insert different name " + strCode + "."
                     Exit Sub
                 End If
             Else

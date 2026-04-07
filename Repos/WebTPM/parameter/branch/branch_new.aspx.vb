@@ -113,7 +113,7 @@ Public Class branch_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtBranchName.Text + " Already Exist. Please insert different Branch name " + txtBranchName.Text + "."
+                        lblWarning.Text = "" + txtBranchName.Text + " already exist. Please insert different Branch name " + txtBranchName.Text + "."
                         Exit Sub
                     End If
                 Else

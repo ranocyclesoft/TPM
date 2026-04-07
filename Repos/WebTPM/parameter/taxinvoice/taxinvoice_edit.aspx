@@ -61,12 +61,18 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="txtTaxInvoiceNo">Tax Invoice No.</label>
+                                    <asp:TextBox ID="txtTaxInvoiceNo" MaxLength="25" runat="server" CssClass="form-control"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="row">                             
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtTaxInvoiceName">Tax Invoice Name</label>
                                     <asp:TextBox ID="txtTaxInvoiceName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                        </div> 
-                        <div class="row"> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

@@ -101,7 +101,7 @@ Public Class itemcategory_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtItemCategoryName_.Text + " Already Exist. Please update different name " + txtItemCategoryName_.Text + "."
+                        lblWarning.Text = txtItemCategoryName_.Text + " already exist. Please update different name " + txtItemCategoryName_.Text + "."
                         Exit Sub
                     End If
                 Else

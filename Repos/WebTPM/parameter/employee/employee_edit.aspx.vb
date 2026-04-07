@@ -255,7 +255,7 @@ Public Class employee_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtEmployeeName.Text + " Already Exist. Please update different name " + txtEmployeeName.Text + "."
+                        lblWarning.Text = txtEmployeeName.Text + " already exist. Please update different name " + txtEmployeeName.Text + "."
                         Exit Sub
                     End If
                 End If

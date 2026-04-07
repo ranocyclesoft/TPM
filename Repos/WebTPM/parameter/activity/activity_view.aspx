@@ -125,15 +125,15 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_PettyCash") %></td>
-                                            <td><%# Eval("Name_PettyCash") %></td>
+                                            <td><%# Eval("Code_Activity") %></td>
+                                            <td><%# Eval("Name_Activity") %></td>
                                             <td><%# Eval("Address") %></td> 
-                                            <td><%# String.Format("{0, 0:n2}", Eval("BudgetPrice")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("BugdetPrice")) %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_PettyCash") %>' CommandName="EditPettyCash" />
+                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Activity") %>' CommandName="EditActivity" />
                                                 | 
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_PettyCash") %>','<%# Eval("Name_PettyCash") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Activity") %>','<%# Eval("Name_Activity") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>
@@ -157,7 +157,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

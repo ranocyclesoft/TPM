@@ -101,7 +101,7 @@ Public Class destination_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtDestinationName.Text + " Already Exist. Please insert different name " + txtDestinationName.Text + "."
+                        lblWarning.Text = "" + txtDestinationName.Text + " already exist. Please insert different name " + txtDestinationName.Text + "."
                         Exit Sub
                     End If
                 Else

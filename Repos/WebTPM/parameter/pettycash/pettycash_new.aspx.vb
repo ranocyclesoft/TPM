@@ -101,7 +101,7 @@ Public Class pettycash_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtPettyCashName.Text + " Already Exist. Please insert different name " + txtPettyCashName.Text + "."
+                        lblWarning.Text = "" + txtPettyCashName.Text + " already exist. Please insert different name " + txtPettyCashName.Text + "."
                         Exit Sub
                     End If
                 Else

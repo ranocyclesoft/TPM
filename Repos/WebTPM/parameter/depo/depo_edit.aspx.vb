@@ -112,7 +112,7 @@ Public Class depo_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtDepoName.Text + " Already Exist. Please update different name " + txtDepoName.Text + "."
+                        lblWarning.Text = txtDepoName.Text + " already exist. Please update different name " + txtDepoName.Text + "."
                         Exit Sub
                     End If
                 Else

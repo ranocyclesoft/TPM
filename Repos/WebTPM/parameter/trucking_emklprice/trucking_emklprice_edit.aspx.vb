@@ -175,7 +175,7 @@ Public Class trucking_emklprice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblTruckingEMKLPriceCode.Text + " Already Exist. Please insert different Trucking EMKL Price " + lblTruckingEMKLPriceCode.Text + "."
+                        lblWarning.Text = "" + lblTruckingEMKLPriceCode.Text + " already exist. Please insert different Trucking EMKL Price " + lblTruckingEMKLPriceCode.Text + "."
                         Exit Sub
                     End If
                 End If

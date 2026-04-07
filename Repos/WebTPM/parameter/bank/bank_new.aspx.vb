@@ -104,7 +104,7 @@ Public Class bank_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtBankName.Text + " Already Exist. Please insert different bank name " + txtBankName.Text + "."
+                        lblWarning.Text = "" + txtBankName.Text + " already exist. Please insert different bank name " + txtBankName.Text + "."
                         Exit Sub
                     End If
                 Else

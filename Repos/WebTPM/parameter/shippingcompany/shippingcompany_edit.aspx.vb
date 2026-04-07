@@ -105,7 +105,7 @@ Public Class shippingcompany_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtShippingCompanyName.Text + " Already Exist. Please update different name " + txtShippingCompanyName.Text + "."
+                        lblWarning.Text = txtShippingCompanyName.Text + " already exist. Please update different name " + txtShippingCompanyName.Text + "."
                         Exit Sub
                     End If
                 Else

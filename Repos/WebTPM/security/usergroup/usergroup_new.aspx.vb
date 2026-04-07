@@ -136,7 +136,7 @@ Public Class usergroup_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "User group name Already Exist. Please Insert Different User group name."
+                        lblWarning.Text = "User group name already exist. Please Insert Different User group name."
                         Exit Sub
                     End If
                 Else

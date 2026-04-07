@@ -100,7 +100,7 @@ Public Class pettycash_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtPettyCashName.Text + " Already Exist. Please update different name " + txtPettyCashName.Text + "."
+                        lblWarning.Text = txtPettyCashName.Text + " already exist. Please update different name " + txtPettyCashName.Text + "."
                         Exit Sub
                     End If
                 Else

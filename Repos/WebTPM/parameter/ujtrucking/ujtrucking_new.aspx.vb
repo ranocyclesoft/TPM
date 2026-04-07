@@ -139,7 +139,7 @@ Public Class ujtrucking_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + strCode + " Already Exist. Please insert different UJ Trucking " + strCode + "."
+                        lblWarning.Text = "" + strCode + " already exist. Please insert different UJ Trucking " + strCode + "."
                         Exit Sub
                     End If
                 Else

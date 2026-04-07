@@ -103,7 +103,7 @@ Public Class goods_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtGoodsName.Text + " Already Exist. Please update different name " + txtGoodsName.Text + "."
+                        lblWarning.Text = txtGoodsName.Text + " already exist. Please update different name " + txtGoodsName.Text + "."
                         Exit Sub
                     End If
                 Else

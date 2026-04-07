@@ -9,14 +9,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Goods</h1>
+                        <h1 class="m-0">New Customer Goods</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Goods</a></li>
-                            <li class="breadcrumb-item active">Goods New</li>
+                            <li class="breadcrumb-item"><a href="#">Customer Goods</a></li>
+                            <li class="breadcrumb-item active">Customer Goods New</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -32,7 +32,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Goods Information</h3> 
+                        <h3 class="card-title">Customer Goods Information</h3> 
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -55,13 +55,13 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="lblGoodsCode">Goods Code</label><br />
+                                    <label for="lblGoodsCode">Customer Goods Code</label><br />
                                     <asp:Label ID="lblGoodsCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtGoodsName">Goods Name</label>
+                                    <label for="txtGoodsName">Customer Goods Name</label>
                                     <asp:TextBox ID="txtGoodsName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>

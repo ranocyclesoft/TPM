@@ -119,7 +119,7 @@ Public Class branch_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtBranchName.Text + " Already Exist. Please update different branch name" + txtBranchName.Text + "."
+                        lblWarning.Text = txtBranchName.Text + " already exist. Please update different branch name" + txtBranchName.Text + "."
                         Exit Sub
                     End If
                 Else

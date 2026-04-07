@@ -115,13 +115,13 @@ Public Class loadingunloading_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & lblLoadingUnLoadingCode.Text
+                            cAuditTrail.Description = "Edit " & ddlTruckingPrice.SelectedItem.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + lblLoadingUnLoadingCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + ddlTruckingPrice.SelectedItem.Text + " to database."
                             Response.Redirect("loadingunloading_view")
                         Else
                             pnlWarning.Visible = True
@@ -130,7 +130,7 @@ Public Class loadingunloading_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblLoadingUnLoadingCode.Text + " Already Exist. Please insert different Loading un Loading " + lblLoadingUnLoadingCode.Text + "."
+                        lblWarning.Text = "" + ddlTruckingPrice.SelectedItem.Text + " already exist. Please insert different Loading un Loading " + lblLoadingUnLoadingCode.Text + "."
                         Exit Sub
                     End If
                 End If

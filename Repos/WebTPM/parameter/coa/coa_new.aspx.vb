@@ -97,7 +97,7 @@ Public Class coa_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCOAName.Text + " Already Exist. Please insert different COA name " + txtCOAName.Text + "."
+                        lblWarning.Text = "" + txtCOAName.Text + " already exist. Please insert different COA name " + txtCOAName.Text + "."
                         Exit Sub
                     End If
                 Else

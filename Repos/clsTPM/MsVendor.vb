@@ -163,9 +163,8 @@ Public Class MsVendor
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
-            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = _Type
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Vendor_Check @Name, @Type"
+            SqlCmd.CommandText = "Vendor_Check @Name"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

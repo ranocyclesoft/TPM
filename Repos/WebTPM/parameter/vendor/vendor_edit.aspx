@@ -101,13 +101,13 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtAccNo">ACC No.</label>
+                                    <label for="txtAccNo">Acc. No.</label>
                                     <asp:TextBox ID="txtAccNo" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtAccName">Acc Name</label>
+                                    <label for="txtAccName">Acc. Name</label>
                                     <asp:TextBox ID="txtAccName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>

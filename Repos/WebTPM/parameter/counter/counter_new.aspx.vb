@@ -121,7 +121,7 @@ Public Class counter_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtExample.Text + " Already Exist. Please insert different module name."
+                        lblWarning.Text = "" + txtExample.Text + " already exist. Please insert different module name."
                         Exit Sub
                     End If
                 Else

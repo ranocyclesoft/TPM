@@ -1,11 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="user_edit.aspx.vb" Inherits="WebTPM.user_edit" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <script>
-        $(function () {
-            $('.select2').select2()
-        })
-    </script>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -106,7 +101,7 @@
                                 <div class="form-group">
                                     <label for="chbIsAdmin">Is SysAdmin </label>
                                     <br />
-                                    <input type="checkbox" runat="server" id="chbIsAdmin" name="my-checkbox" checked data-bootstrap-switch>
+                                    <input type="checkbox" runat="server" id="chbIsAdmin" name="my-checkbox" data-bootstrap-switch>
                                 </div>
                             </div>
                         </div>

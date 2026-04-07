@@ -9019,6 +9019,15 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="F:WebTPM.taxinvoice_edit._txtTaxInvoiceNo">
+<summary>
+txtTaxInvoiceNo control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
 <member name="F:WebTPM.taxinvoice_edit._txtTaxInvoiceName">
 <summary>
 txtTaxInvoiceName control.
@@ -9103,6 +9112,15 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.taxinvoice_new._lblInvoiceCode">
 <summary>
 lblInvoiceCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.taxinvoice_new._txtTaxInvoiceNo">
+<summary>
+txtTaxInvoiceNo control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -10333,6 +10351,15 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="F:WebTPM.ujcoil_edit._ddlType">
+<summary>
+ddlType control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
 <member name="F:WebTPM.ujcoil_edit._ddlDestination">
 <summary>
 ddlDestination control.
@@ -10423,9 +10450,18 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.ujcoil_new._lblUJTruckingCode">
+<member name="F:WebTPM.ujcoil_new._lblUJCoilCode">
 <summary>
-lblUJTruckingCode control.
+lblUJCoilCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.ujcoil_new._ddlType">
+<summary>
+ddlType control.
 </summary>
 <remarks>
 Auto-generated field.

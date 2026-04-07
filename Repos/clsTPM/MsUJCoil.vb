@@ -112,9 +112,11 @@ Public Class MsUJCoil
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
+
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = _Type
             SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "UJCoil_Check @FkDestination"
+            SqlCmd.CommandText = "UJCoil_Check @Type, @FkDestination"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

@@ -54,10 +54,19 @@
                             <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblUJTruckingCode">UJ Trucking Code</label><br />
-                                    <asp:Label ID="lblUJTruckingCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
+                                    <label for="lblUJCoilCode">UJ Coil Code</label><br />
+                                    <asp:Label ID="lblUJCoilCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
+                                </div>
+                            </div>
+                             <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ddlType">Type</label>
+                                    <asp:DropDownList runat="server" ID="ddlType" CssClass="form-control select2">
+                                        <asp:ListItem Value="Standard" Selected="True">Standard</asp:ListItem>
+                                        <asp:ListItem Value="AM/NS">AM/NS</asp:ListItem>
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                             <div class="col-md-6">

@@ -119,7 +119,7 @@ Public Class coa_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtCOAName.Text + " Already Exist. Please update different branch name" + txtCOAName.Text + "."
+                        lblWarning.Text = txtCOAName.Text + " already exist. Please update different branch name" + txtCOAName.Text + "."
                         Exit Sub
                     End If
                 Else

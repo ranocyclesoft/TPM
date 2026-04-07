@@ -100,7 +100,7 @@ Public Class location_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtLocationName.Text + " Already Exist. Please insert different name " + txtLocationName.Text + "."
+                        lblWarning.Text = "" + txtLocationName.Text + " already exist. Please insert different name " + txtLocationName.Text + "."
                         Exit Sub
                     End If
                 Else

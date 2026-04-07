@@ -110,7 +110,7 @@ Public Class ujngepok_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + ddlGarasi.SelectedItem.Text & " and " & ddlNgepok.SelectedItem.Text + " Already Exist. Please insert different UJ Ngepok " + ddlGarasi.SelectedItem.Text & " and " & ddlNgepok.SelectedItem.Text + "."
+                        lblWarning.Text = "" + ddlGarasi.SelectedItem.Text & " and " & ddlNgepok.SelectedItem.Text + " already exist. Please insert different UJ Ngepok " + ddlGarasi.SelectedItem.Text & " and " & ddlNgepok.SelectedItem.Text + "."
                         Exit Sub
                     End If
                 Else

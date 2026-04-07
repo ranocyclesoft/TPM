@@ -64,14 +64,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Goods List</h1>
+                        <h1 class="m-0">Customer Goods List</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="goods_view">Goods</a></li>
-                            <li class="breadcrumb-item active">Goods View</li>
+                            <li class="breadcrumb-item"><a href="goods_view">Customer Goods</a></li>
+                            <li class="breadcrumb-item active">Customer Goods View</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -114,7 +114,7 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>Goods Code</th>
+                                                    <th>Cust. Goods Code</th>
                                                     <th>Name</th>
                                                     <th>Description</th>
                                                     <th class="text-center">Action</th>
@@ -150,13 +150,13 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title">Confirm Delete Goods</h4>
+                            <h4 class="modal-title">Confirm Delete Customer Goods</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span> </strong>form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span> </strong>from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

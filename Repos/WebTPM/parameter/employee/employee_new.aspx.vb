@@ -222,7 +222,7 @@ Public Class employee_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "Employee Already Exist. Please Insert Different Employee."
+                        lblWarning.Text = "Employee already exist. Please Insert Different Employee."
                     End If
                 Else
                     pnlWarning.Visible = True

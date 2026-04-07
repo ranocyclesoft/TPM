@@ -103,7 +103,7 @@ Public Class brand_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtBrandName.Text + " Already Exist. Please insert different Brand name " + txtBrandName.Text + "."
+                        lblWarning.Text = "" + txtBrandName.Text + " already exist. Please insert different Brand name " + txtBrandName.Text + "."
                         Exit Sub
                     End If
                 Else

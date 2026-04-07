@@ -14,7 +14,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -24,7 +24,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -34,7 +34,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     }
                 ]
@@ -113,6 +113,8 @@
                                             <thead>
                                                 <tr>
                                                     <th>Code</th>  
+                                                    <th>Type</th>
+                                                    <th>Destination</th>
                                                     <th>Price</th> 
                                                     <th>Description</th>
                                                     <th class="text-center">Action</th>
@@ -125,6 +127,8 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_UJCoil") %></td> 
+                                            <td><%# Eval("Type_UJCoil") %></td> 
+                                            <td><%# Eval("Name_Destination") %></td> 
                                             <td><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>  
                                              <td><%# Eval("Description") %></td>
                                             <td class="text-center">

@@ -124,7 +124,7 @@ Public Class MsActivity
             SqlConn.Open()
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Activity_Check @Code"
+            SqlCmd.CommandText = "Activity_Check @Name"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -176,6 +176,8 @@ Public Class MsActivity
 
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Activity")) Then _Code = SqlDr("Code_Activity")
+                If Not IsDBNull(SqlDr("Address")) Then _Code = SqlDr("Address")
+                If Not IsDBNull(SqlDr("BugdetPrice")) Then _BudgetPrice = SqlDr("BugdetPrice")
                 If Not IsDBNull(SqlDr("Name_Activity")) Then _Name = SqlDr("Name_Activity")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
@@ -202,12 +204,14 @@ Public Class MsActivity
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
+            SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
+            SqlCmd.Parameters.Add("@BugdetPrice", SqlDbType.Decimal).Value = _BudgetPrice
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Activity_Insert @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Activity_Insert @Code, @Name, @Address, @BugdetPrice, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -234,12 +238,14 @@ Public Class MsActivity
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
+            SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
+            SqlCmd.Parameters.Add("@BugdetPrice", SqlDbType.Decimal).Value = _BudgetPrice
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Activity_Edit @Pk, @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Activity_Edit @Pk, @Code, @Name, @Address, @BugdetPrice, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

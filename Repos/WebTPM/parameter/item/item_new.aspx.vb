@@ -206,7 +206,7 @@ Public Class item_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = " " + txtItemName.Text + " Already Exist. Please Insert Different  " + txtItemName.Text + "."
+                        lblWarning.Text = " " + txtItemName.Text + " already exist. Please Insert Different  " + txtItemName.Text + "."
                     End If
                 Else
                     pnlWarning.Visible = True

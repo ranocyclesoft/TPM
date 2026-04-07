@@ -104,7 +104,7 @@ Public Class trailer_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblTrailerCode.Text + " Already Exist. Please insert different name " + lblTrailerCode.Text + "."
+                        lblWarning.Text = "" + lblTrailerCode.Text + " already exist. Please insert different name " + lblTrailerCode.Text + "."
                         Exit Sub
                     End If
                 Else

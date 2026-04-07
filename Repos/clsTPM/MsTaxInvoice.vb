@@ -5,6 +5,7 @@ Public Class MsTaxInvoice
 #Region "Variable"
     Dim _Pk As Int64
     Dim _Code As String
+    Dim _TaxInvoiceNo As String
     Dim _Name As String
     Dim _Description As String
     Dim _PICBranch As Int64
@@ -32,7 +33,14 @@ Public Class MsTaxInvoice
             _Code = value
         End Set
     End Property
-
+    Public Property TaxinvoiceNo() As String
+        Get
+            TaxinvoiceNo = _TaxInvoiceNo
+        End Get
+        Set(ByVal value As String)
+            _TaxInvoiceNo = value
+        End Set
+    End Property
     Public Property Name() As String
         Get
             Name = _Name
@@ -102,9 +110,9 @@ Public Class MsTaxInvoice
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@NoTaxInvoice", SqlDbType.VarChar, 25).Value = _TaxInvoiceNo
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TaxInvoice_Check @Code"
+            SqlCmd.CommandText = "TaxInvoice_Check @NoTaxInvoice"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -156,6 +164,7 @@ Public Class MsTaxInvoice
 
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_TaxInvoice")) Then _Code = SqlDr("Code_TaxInvoice")
+                If Not IsDBNull(SqlDr("No_TaxInvoice")) Then _TaxInvoiceNo = SqlDr("No_TaxInvoice")
                 If Not IsDBNull(SqlDr("Name_TaxInvoice")) Then _Name = SqlDr("Name_TaxInvoice")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
@@ -181,13 +190,14 @@ Public Class MsTaxInvoice
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@NoTaxInvoice", SqlDbType.VarChar, 25).Value = _TaxInvoiceNo
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TaxInvoice_Insert @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "TaxInvoice_Insert @Code, @NoTaxInvoice, @Name, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -213,13 +223,14 @@ Public Class MsTaxInvoice
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@NoTaxInvoice", SqlDbType.VarChar, 25).Value = _TaxInvoiceNo
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TaxInvoice_Edit @Pk, @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "TaxInvoice_Edit @Pk, @Code, @NoTaxInvoice, @Name, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

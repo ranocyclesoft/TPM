@@ -152,7 +152,7 @@ Public Class companyinfo_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCompanyInfoName.Text + " Already Exist. Please insert different Company Info name " + txtCompanyInfoName.Text + "."
+                        lblWarning.Text = "" + txtCompanyInfoName.Text + " already exist. Please insert different Company Info name " + txtCompanyInfoName.Text + "."
                         Exit Sub
                     End If
                 Else

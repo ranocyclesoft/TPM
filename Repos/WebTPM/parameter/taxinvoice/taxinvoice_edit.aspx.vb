@@ -26,6 +26,7 @@ Public Class taxinvoice_edit
                 cTaxInvoice.Pk = CInt(idDecrypted)
                 If cTaxInvoice.RetrieveTaxInvoice(strErrorMessage) Then
                     lblTaxInvoiceCode.Text = cTaxInvoice.Code
+                    txtTaxInvoiceNo.Text = cTaxInvoice.TaxinvoiceNo
                     txtTaxInvoiceName.Text = cTaxInvoice.Name
                     txtDescription.Text = cTaxInvoice.Description
                 Else
@@ -57,6 +58,9 @@ Public Class taxinvoice_edit
             lblWarning.Text = ""
 
             strErrorMessage = ""
+            If String.IsNullOrEmpty(txtTaxInvoiceNo.Text) Then
+                strErrorMessage += "Tax Invoice No. Must Be Filled In.<br />"
+            End If
             If String.IsNullOrEmpty(txtTaxInvoiceName.Text) Then
                 strErrorMessage += "Tax Invoice Name Must Be Filled In.<br />"
             End If
@@ -70,6 +74,7 @@ Public Class taxinvoice_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cTaxInvoice.Pk = CInt(idDecrypted)
                 cTaxInvoice.Code = Trim(lblTaxInvoiceCode.Text)
+                cTaxInvoice.TaxinvoiceNo = Trim(txtTaxInvoiceNo.Text)
                 cTaxInvoice.Name = Trim(txtTaxInvoiceName.Text)
                 cTaxInvoice.Description = Trim(txtDescription.Text)
                 cTaxInvoice.PICBy = Session("Username")
@@ -99,7 +104,7 @@ Public Class taxinvoice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtTaxInvoiceName.Text + " Already Exist. Please update different name " + txtTaxInvoiceName.Text + "."
+                        lblWarning.Text = txtTaxInvoiceName.Text + " already exist. Please update different name " + txtTaxInvoiceName.Text + "."
                         Exit Sub
                     End If
                 Else

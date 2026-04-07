@@ -14,7 +14,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -24,7 +24,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -34,7 +34,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     }
                 ]
@@ -113,12 +113,11 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>CoilPrice Price Code</th>
-                                                    <th>Customer Order</th>
+                                                    <th>UJ Coil Code</th>
+                                                    <th>Type</th>
                                                     <th>Destination Name</th>
-                                                    <th>Customer To</th>
-                                                    <th>Tonase Price</th>
-                                                    <th>Ritase Price</th> 
+                                                    <th>Price</th>
+                                                    <th>Description</th> 
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -129,12 +128,10 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_CoilPrice") %></td>
-                                            <td><%# Eval("Name_Customer") %></td>
-                                            <td><%# Eval("Name_Destination") %></td>
-                                            <td><%# Eval("CustomerTo") %></td>
-                                            
-                                            <td><%# String.Format("{0, 0:n2}", Eval("TonasePrice")) %></td>
-                                            <td><%# String.Format("{0, 0:n2}", Eval("RitasePrice")) %></td> 
+                                            <td><%# Eval("Type_CoilPrice") %></td>
+                                            <td><%# Eval("Name_Destination") %></td>                                             
+                                            <td><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>
+                                            <td><%# Eval("Description") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CoilPrice") %>' CommandName="EditCoilPrice" />
                                                 |

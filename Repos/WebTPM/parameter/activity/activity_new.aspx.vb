@@ -68,6 +68,7 @@ Public Class activity_new
                 Dim cActivity As New MsActivity
                 cActivity.Code = Trim(strCode)
                 cActivity.Name = Trim(txtActivityName.Text)
+                cActivity.Address = Trim(txtAddress.Text)
                 cActivity.BudgetPrice = Trim(txtBudgetPrice.Text)
                 cActivity.Description = Trim(txtDescription.Text)
                 cActivity.PICBy = Session("Username")
@@ -102,9 +103,13 @@ Public Class activity_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtActivityName.Text + " Already Exist. Please insert different Activity name " + txtActivityName.Text + "."
+                        lblWarning.Text = "" + txtActivityName.Text + " already exist. Please insert different Activity name " + txtActivityName.Text + "."
                         Exit Sub
                     End If
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
                 End If
             End If
         Catch ex As Exception

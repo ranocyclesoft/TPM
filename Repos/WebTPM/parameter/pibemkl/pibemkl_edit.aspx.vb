@@ -153,7 +153,7 @@ Public Class pibemkl_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblPIBEMKLCode.Text + " Already Exist. Please insert different PIB EMKL " + lblPIBEMKLCode.Text + "."
+                        lblWarning.Text = "" + lblPIBEMKLCode.Text + " already exist. Please insert different PIB EMKL " + lblPIBEMKLCode.Text + "."
                         Exit Sub
                     End If
                 Else

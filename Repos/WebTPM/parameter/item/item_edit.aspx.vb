@@ -211,7 +211,7 @@ Public Class item_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "Item Already Exist. Please Insert Different Item."
+                        lblWarning.Text = "Item already exist. Please Insert Different Item."
                     End If
                 Else
                     pnlWarning.Visible = True

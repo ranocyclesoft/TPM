@@ -106,7 +106,7 @@
                                 <div class="form-group">
                                     <label for="chbIsAdmin">Is SysAdmin </label>
                                     <br />
-                                    <input type="checkbox" runat="server" id="chbIsAdmin" name="my-checkbox" checked data-bootstrap-switch>
+                                    <input type="checkbox" runat="server" id="chbIsAdmin" name="my-checkbox" data-bootstrap-switch>
                                 </div>
                             </div>
                         </div>
