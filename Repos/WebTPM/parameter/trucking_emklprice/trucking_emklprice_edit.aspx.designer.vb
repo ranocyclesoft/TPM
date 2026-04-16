@@ -86,6 +86,15 @@ Partial Public Class trucking_emklprice_edit
     Protected WithEvents ddlCustomer As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''ddlSize control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''ddlDestination control.
     '''</summary>
     '''<remarks>
@@ -93,15 +102,6 @@ Partial Public Class trucking_emklprice_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''txtSize control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSize As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''ddlType control.
@@ -113,31 +113,22 @@ Partial Public Class trucking_emklprice_edit
     Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtFirstPrice control.
+    '''txtPrice control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtFirstPrice As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtNextPrice control.
+    '''txtMinTonase control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtNextPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtGroupPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtGroupPrice As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtMinTonase As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtDescription control.

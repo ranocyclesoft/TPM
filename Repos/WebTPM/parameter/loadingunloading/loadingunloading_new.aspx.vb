@@ -150,4 +150,19 @@ Public Class loadingunloading_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Protected Sub ddlTruckingPrice_OnSelectedIndexChanged(sender As Object, e As EventArgs)
+        Try
+            Dim cTruckingPrice As New MsTruckingPrice
+            cTruckingPrice.Pk = CInt(ddlTruckingPrice.SelectedValue)
+            If cTruckingPrice.RetrieveTruckingPrice(strErrorMessage) Then
+                lblCustomerTo.Text = cTruckingPrice.CustomerToName
+                lblExim.Text = cTruckingPrice.Exim
+                lblSize.Text = cTruckingPrice.Size
+                lblPrice.Text = String.Format("{0, 0:n2}", cTruckingPrice.Price)
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
 End Class

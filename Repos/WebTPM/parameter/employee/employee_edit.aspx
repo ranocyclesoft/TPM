@@ -2,14 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script>
-        $(function () {
-            $('.select2').select2()
-
-            //Date picker
-            $('#datePicker').datetimepicker({
-                format: 'DD MMM yyyy'
-            });
-
+        $(function () {  
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
@@ -193,7 +186,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlCashAdvanceType">CashAdvance Type</label>
+                                    <label for="ddlCashAdvanceType">Cash Advance Type</label>
                                     <asp:DropDownList ID="ddlCashAdvanceType" CssClass="form-control select2" runat="server">
                                         <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
                                         <asp:ListItem Value="Lift Off">Lift Off</asp:ListItem>

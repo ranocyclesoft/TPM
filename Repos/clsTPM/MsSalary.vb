@@ -149,9 +149,10 @@ Public Class MsSalary
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
+            SqlCmd.Parameters.Add("@DateSalary", SqlDbType.DateTime).Value = _DateSalary
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Salary_Check @Code"
+            SqlCmd.CommandText = "Salary_Check @FkEmployee, @DateSalary"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

@@ -15,7 +15,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -25,7 +25,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -35,7 +35,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     }
                 ]
@@ -110,9 +110,10 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Petty Cash Code</th>
-                                                    <th>Name</th> 
+                                                    <th>Name</th>
+                                                    <th>Limit</th>
                                                     <th>Description</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
@@ -123,8 +124,9 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_PettyCash") %></td>
-                                            <td><%# Eval("Name_PettyCash") %></td> 
+                                            <td class="text-center"><%# Eval("Code_PettyCash") %></td>
+                                            <td><%# Eval("Name_PettyCash") %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Limit")) %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_PettyCash") %>' CommandName="EditPettyCash" />
@@ -153,7 +155,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

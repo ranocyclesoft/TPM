@@ -106,6 +106,7 @@
     <Compile Include="EntityDiagrams.vb" />
     <Compile Include="HtmlToImage.vb" />
     <Compile Include="MsCoilPrice.vb" />
+    <Compile Include="MsBehandleEMKLPrice.vb" />
     <Compile Include="MsContainer.vb" />
     <Compile Include="MsTruckingEMKLPrice.vb" />
     <Compile Include="MsDriver.vb" />
@@ -118,6 +119,8 @@
     <Compile Include="MsTrailer.vb" />
     <Compile Include="MsTaxInvoice.vb" />
     <Compile Include="MsLoadingUnLoading.vb" />
+    <Compile Include="MsCommission.vb" />
+    <Compile Include="MsTruckingVedorPrice.vb" />
     <Compile Include="MsUJNgepok.vb" />
     <Compile Include="MsUJCoil.vb" />
     <Compile Include="MsUJTrucking.vb" />

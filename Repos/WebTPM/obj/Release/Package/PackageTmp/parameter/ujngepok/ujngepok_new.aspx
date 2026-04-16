@@ -83,13 +83,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtUJ20">UJ 20</label>
-                                    <asp:TextBox ID="txtUJ20" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtUJ20" MaxLength="20" runat="server" CssClass="form-control  text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtUJ40">UJ 40</label>
-                                    <asp:TextBox ID="txtUJ40" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtUJ40" MaxLength="20" runat="server" CssClass="form-control  text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div> 
                         </div>

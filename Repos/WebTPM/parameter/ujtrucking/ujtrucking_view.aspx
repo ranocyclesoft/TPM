@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="ujtrucking_view.aspx.vb" Inherits="WebTPM.ujtrucking_view" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <!-- Page specific script -->
+    <!-- Page specific script -->
     <script>   
         $(function () {
             $("#datatable").DataTable({
@@ -112,11 +113,11 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Code</th>
-                                                    <th>Destination Name</th> 
-                                                    <th>UJ 20</th> 
-                                                    <th>UJ 40</th> 
+                                                    <th>Destination Name</th>
+                                                    <th>UJ 20</th>
+                                                    <th>UJ 40</th>
                                                     <th>Description</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
@@ -127,11 +128,11 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_UJTrucking") %></td>
-                                            <td><%# Eval("Name_Destination") %></td> 
-                                            <td><%# String.Format("{0, 0:n2}", Eval("UJ20")) %></td> 
-                                             <td><%# String.Format("{0, 0:n2}", Eval("UJ40")) %></td> 
-                                             <td><%# Eval("Description") %></td>
+                                            <td class="text-center"><%# Eval("Code_UJTrucking") %></td>
+                                            <td><%# Eval("Name_Destination") %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("UJ20")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("UJ40")) %></td>
+                                            <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_UJTrucking") %>' CommandName="EditUJTrucking" />
                                                 |
@@ -159,7 +160,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong> from database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong>from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

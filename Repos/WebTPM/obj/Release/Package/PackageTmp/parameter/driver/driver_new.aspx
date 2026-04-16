@@ -1,6 +1,17 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="driver_new.aspx.vb" Inherits="WebTPM.driver_new" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <script>
+        $(function () {
+            $('#datePickerExpDate').datetimepicker({
+                minDate: 0,
+                minDate: new Date(),
+                disabledDates: [new Date(-1)],
+                ignoreReadonly: true,
+                format: 'DD MMM yyyy'
+            }); 
+        })
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -72,9 +83,9 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtLicenseExpDate">Exp. Date</label>
-                                    <div class="input-group date" id="datePicker" data-target-input="nearest">
-                                        <asp:TextBox runat="server" ID="txtLicenseExpDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
-                                        <div class="input-group-append" data-target="#datePicker" data-toggle="datetimepicker">
+                                    <div class="input-group date" id="datePickerExpDate" data-target-input="nearest">
+                                        <asp:TextBox runat="server" ID="txtLicenseExpDate" CssClass="form-control" data-target="#datePicker" ReadOnly="true"></asp:TextBox>
+                                        <div class="input-group-append" data-target="#datePickerExpDate" data-toggle="datetimepicker">
                                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                         </div>
                                     </div>

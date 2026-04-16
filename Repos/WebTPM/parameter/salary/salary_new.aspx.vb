@@ -125,7 +125,7 @@ Public Class salary_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & ddlEmployee.Text
+                            cAuditTrail.Description = "Create New " & ddlEmployee.SelectedItem.Text & " and salary date " + txtDateSalary.Text + "."
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
@@ -137,7 +137,7 @@ Public Class salary_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + ddlEmployee.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully saved " + ddlEmployee.SelectedItem.Text + " and salary date " + txtDateSalary.Text + " to database."
                             Response.Redirect("salary_view")
                         Else
                             pnlWarning.Visible = True
@@ -146,7 +146,7 @@ Public Class salary_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + ddlEmployee.Text + " already exist. Please insert different Salary Code " + ddlEmployee.Text + "."
+                        lblWarning.Text = "Employee Name " + ddlEmployee.SelectedItem.Text + " and salary date " + txtDateSalary.Text + " already exist. Please insert different Employee Name " + ddlEmployee.SelectedItem.Text + " and salary date " + txtDateSalary.Text + "."
                         Exit Sub
                     End If
                 End If

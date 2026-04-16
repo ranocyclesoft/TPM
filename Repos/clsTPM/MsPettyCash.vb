@@ -7,6 +7,7 @@ Public Class MsPettyCash
     Dim _Pk As Int64
     Dim _Code As String
     Dim _Name As String
+    Dim _Limit As Decimal
     Dim _Description As String
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -42,7 +43,14 @@ Public Class MsPettyCash
             _Name = value
         End Set
     End Property
-
+    Public Property Limit() As Decimal
+        Get
+            Limit = _Limit
+        End Get
+        Set(ByVal value As Decimal)
+            _Limit = value
+        End Set
+    End Property
     Public Property Description() As String
         Get
             Description = _Description
@@ -103,9 +111,9 @@ Public Class MsPettyCash
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "PettyCash_Check @Code"
+            SqlCmd.CommandText = "PettyCash_Check @Name"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -157,6 +165,7 @@ Public Class MsPettyCash
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_PettyCash")) Then _Code = SqlDr("Code_PettyCash")
                 If Not IsDBNull(SqlDr("Name_PettyCash")) Then _Name = SqlDr("Name_PettyCash")
+                If Not IsDBNull(SqlDr("Limit")) Then _Limit = SqlDr("Limit")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -182,12 +191,13 @@ Public Class MsPettyCash
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
+            SqlCmd.Parameters.Add("@Limit", SqlDbType.Decimal).Value = _Limit
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "PettyCash_Insert @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "PettyCash_Insert @Code, @Name,@Limit, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -216,12 +226,13 @@ Public Class MsPettyCash
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 100).Value = _Name
+            SqlCmd.Parameters.Add("@Limit", SqlDbType.Decimal).Value = _Limit
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "PettyCash_Edit @Pk, @Code, @Name, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "PettyCash_Edit @Pk, @Code, @Name, @Limit, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

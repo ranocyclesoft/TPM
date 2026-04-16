@@ -83,7 +83,7 @@ Public Class trailer_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & lblTrailerCode.Text
+                            cAuditTrail.Description = "Create New " & txtKIRNo.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
@@ -95,7 +95,7 @@ Public Class trailer_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + lblTrailerCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully saved " + txtKIRNo.Text + " to database."
                             Response.Redirect("trailer_view")
                         Else
                             pnlWarning.Visible = True
@@ -104,7 +104,7 @@ Public Class trailer_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblTrailerCode.Text + " already exist. Please insert different name " + lblTrailerCode.Text + "."
+                        lblWarning.Text = "KIR No. " + txtKIRNo.Text + " already exist. Please insert different KIR No. " + txtKIRNo.Text + "."
                         Exit Sub
                     End If
                 Else

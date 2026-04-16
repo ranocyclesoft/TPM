@@ -144,7 +144,7 @@
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Vehicle") %>' CommandName="EditVehicle" />
                                                 |
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Vehicle") %>','<%# Eval("Registered_Name") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Vehicle") %>','<%# Eval("Code_Vehicle") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>
@@ -168,7 +168,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong> from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

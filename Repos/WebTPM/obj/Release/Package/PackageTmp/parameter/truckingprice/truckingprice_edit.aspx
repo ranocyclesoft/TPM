@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="truckingprice_edit.aspx.vb" Inherits="WebTPM.truckingprice_edit" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -33,7 +33,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Trucking Price Information</h3> 
+                        <h3 class="card-title">Trucking Price Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -84,7 +84,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlExim">Exim</label>                                    
+                                    <label for="ddlExim">Exim</label>
                                     <asp:DropDownList runat="server" ID="ddlExim" CssClass="form-control select2">
                                         <asp:ListItem Value="EXPORT" Selected="True">EXPORT</asp:ListItem>
                                         <asp:ListItem Value="IMPORT">IMPORT</asp:ListItem>
@@ -93,18 +93,22 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtSize">Size</label>
-                                    <asp:TextBox ID="txtSize" MaxLength="3" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                    <label for="ddlSize">Size</label>
+                                    <asp:DropDownList ID="ddlSize" runat="server" CssClass="form-control select2">
+                                        <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
+                                        <asp:ListItem Value="40">40</asp:ListItem>
+                                        <asp:ListItem Value="45">45</asp:ListItem>
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtPrice">Price</label>
-                                    <asp:TextBox ID="txtPrice" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtPrice" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">                            
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>
@@ -115,7 +119,7 @@
                                 <div class="form-group">
                                     <label for="chbIsNgepok">Is Ngepok </label>
                                     <br />
-                                    <input type="checkbox" runat="server" id="chbIsNgepok" name="my-checkbox" checked data-bootstrap-switch>
+                                    <input type="checkbox" runat="server" id="chbIsNgepok" name="my-checkbox" data-bootstrap-switch>
                                 </div>
                             </div>
                         </div>

@@ -136,13 +136,13 @@ Public Class salary_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & ddlEmployee.Text
+                            cAuditTrail.Description = "Edit " & ddlEmployee.SelectedItem.Text & " and salary date " + txtDateSalary.Text + "."
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + ddlEmployee.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + ddlEmployee.SelectedItem.Text + " and salary date " + txtDateSalary.Text + " to database."
                             Response.Redirect("salary_view")
                         Else
                             pnlWarning.Visible = True

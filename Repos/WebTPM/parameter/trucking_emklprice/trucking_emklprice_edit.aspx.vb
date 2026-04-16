@@ -29,11 +29,10 @@ Public Class trucking_emklprice_edit
                     lblTruckingEMKLPriceCode.Text = cTruckingEMKLPrice.Code
                     ddlCustomer.SelectedValue = cTruckingEMKLPrice.FkCustomer
                     ddlDestination.SelectedValue = cTruckingEMKLPrice.FkDestination
-                    txtSize.Text = cTruckingEMKLPrice.Size
+                    ddlSize.SelectedValue = cTruckingEMKLPrice.Size
                     ddlType.SelectedValue = cTruckingEMKLPrice.Type
-                    txtFirstPrice.Text = String.Format("{0, 0:n2}", cTruckingEMKLPrice.FirstPrice)
-                    txtNextPrice.Text = String.Format("{0, 0:n2}", cTruckingEMKLPrice.NextPrice)
-                    txtGroupPrice.Text = String.Format("{0, 0:n2}", cTruckingEMKLPrice.GroupPrice)
+                    txtPrice.Text = String.Format("{0, 0:n2}", cTruckingEMKLPrice.Price)
+                    txtMinTonase.Text = cTruckingEMKLPrice.MinTonase
                     txtDescription.Text = cTruckingEMKLPrice.Description
                 Else
                     pnlWarning.Visible = True
@@ -118,18 +117,13 @@ Public Class trucking_emklprice_edit
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "Destination From Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtSize.Text) Then
-                strErrorMessage += "Size Must Be Filled In.<br />"
+            If String.IsNullOrEmpty(txtPrice.Text) Then
+                strErrorMessage += "Price Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtFirstPrice.Text) Then
-                strErrorMessage += "Price First Must Be Filled In.<br />"
+            If String.IsNullOrEmpty(txtMinTonase.Text) Then
+                strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtNextPrice.Text) Then
-                strErrorMessage += "Price Next Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtGroupPrice.Text) Then
-                strErrorMessage += "Group Price Must Be Filled In.<br />"
-            End If
+
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -143,11 +137,10 @@ Public Class trucking_emklprice_edit
                 cTruckingEMKLPrice.Code = Trim(lblTruckingEMKLPriceCode.Text)
                 cTruckingEMKLPrice.FkCustomer = Trim(ddlCustomer.SelectedValue)
                 cTruckingEMKLPrice.FkDestination = Trim(ddlDestination.SelectedValue)
-                cTruckingEMKLPrice.Size = Trim(txtSize.Text)
+                cTruckingEMKLPrice.Size = Trim(ddlSize.SelectedValue)
                 cTruckingEMKLPrice.Type = Trim(ddlType.SelectedValue)
-                cTruckingEMKLPrice.FirstPrice = Trim(txtFirstPrice.Text)
-                cTruckingEMKLPrice.NextPrice = Trim(txtNextPrice.Text)
-                cTruckingEMKLPrice.GroupPrice = Trim(txtGroupPrice.Text)
+                cTruckingEMKLPrice.Price = Trim(txtPrice.Text)
+                cTruckingEMKLPrice.MinTonase = Trim(txtMinTonase.Text)
                 cTruckingEMKLPrice.Description = Trim(txtDescription.Text)
                 cTruckingEMKLPrice.PICBy = Session("Username")
                 cTruckingEMKLPrice.PICBranch = Session("BranchId")
@@ -160,13 +153,13 @@ Public Class trucking_emklprice_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & lblTruckingEMKLPriceCode.Text
+                            cAuditTrail.Description = "Edit " & ddlCustomer.SelectedItem.Text & " and Size " + ddlSize.SelectedValue
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + lblTruckingEMKLPriceCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + " to database."
                             Response.Redirect("trucking_emklprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -175,7 +168,7 @@ Public Class trucking_emklprice_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblTruckingEMKLPriceCode.Text + " already exist. Please insert different Trucking EMKL Price " + lblTruckingEMKLPriceCode.Text + "."
+                        lblWarning.Text = "Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + " already exist. Please insert different Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + "."
                         Exit Sub
                     End If
                 End If

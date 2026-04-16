@@ -28,10 +28,14 @@ Public Class coa_edit
                     txtCOACode.Text = cCOA.Code
                     txtCOAName.Text = cCOA.Name
                     txtCOAMasterCode.Text = cCOA.MasterCode
-                    txtCOALevel.Text = cCOA.COALevel
-                    ddlCOAType.SelectedValue = cCOA.COAType
+                    ddlCOALevel.SelectedValue = cCOA.COALevel
+                    If cCOA.COAType = 1 Then
+                        rdoCOAType.SelectedValue = 1
+                    Else
+                        rdoCOAType.SelectedValue = 2
+                    End If
                     ddlCOAReport.SelectedValue = cCOA.COAReport
-                    txtCOAPosition.Text = cCOA.COAPosition
+                    rbCOAPosition.SelectedValue = cCOA.COAPosition
                     txtCOADebet.Text = cCOA.COADebit
                     txtCOACredit.Text = cCOA.COACredit
                 Else
@@ -68,10 +72,6 @@ Public Class coa_edit
             If String.IsNullOrEmpty(txtCOAName.Text) Then
                 strErrorMessage += "COA Name Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtCOALevel.Text) Then
-                strErrorMessage += "COA Level Must Be Filled In.<br />"
-            End If
-
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -86,10 +86,10 @@ Public Class coa_edit
                 cCOA.Code = Trim(txtCOACode.Text)
                 cCOA.Name = Trim(txtCOAName.Text)
                 cCOA.MasterCode = Trim(txtCOAMasterCode.Text)
-                cCOA.COALevel = Trim(txtCOALevel.Text)
-                cCOA.COAType = Trim(ddlCOAType.SelectedValue)
+                cCOA.COALevel = Trim(ddlCOALevel.SelectedValue)
+                cCOA.COAType = Trim(rdoCOAType.SelectedValue)
                 cCOA.COAReport = Trim(ddlCOAReport.SelectedValue)
-                cCOA.COAPosition = Trim(txtCOAPosition.Text)
+                cCOA.COAPosition = Trim(rbCOAPosition.SelectedValue)
                 cCOA.COADebit = txtCOADebet.Text
                 cCOA.COACredit = txtCOACredit.Text
                 cCOA.PICBy = Session("Username")
@@ -111,7 +111,7 @@ Public Class coa_edit
                                 Exit Sub
                             End If
                             Session("SuccessInfo") = "Succesfully update saved " + txtCOAName.Text + " to database."
-                            Response.Redirect("coa_view.aspx")
+                            Response.Redirect("coa_view")
                         Else
                             pnlWarning.Visible = True
                             lblWarning.Text = strErrorMessage
@@ -119,7 +119,7 @@ Public Class coa_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = txtCOAName.Text + " already exist. Please update different branch name" + txtCOAName.Text + "."
+                        lblWarning.Text = "COA Name " + txtCOAName.Text + " already exist. Please update different COA name" + txtCOAName.Text + "."
                         Exit Sub
                     End If
                 Else

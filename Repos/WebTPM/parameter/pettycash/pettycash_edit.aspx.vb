@@ -27,6 +27,7 @@ Public Class pettycash_edit
                 If cPettyCash.RetrievePettyCash(strErrorMessage) Then
                     lblPettyCashCode.Text = cPettyCash.Code
                     txtPettyCashName.Text = cPettyCash.Name
+                    txtLimit.Text = String.Format("{0, 0:n2}", cPettyCash.Limit)
                     txtDescription.Text = cPettyCash.Description
                 Else
                     pnlWarning.Visible = True
@@ -57,9 +58,11 @@ Public Class pettycash_edit
 
             strErrorMessage = ""
             If String.IsNullOrEmpty(txtPettyCashName.Text) Then
-                strErrorMessage += "PettyCash Name Must Be Filled In.<br />"
+                strErrorMessage += "Petty Cash Name Must Be Filled In.<br />"
             End If
-
+            If String.IsNullOrEmpty(txtLimit.Text) Then
+                strErrorMessage += "Limit Must Be Filled In.<br />"
+            End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -71,6 +74,7 @@ Public Class pettycash_edit
 
                 cPettyCash.Pk = CInt(idDecrypted)
                 cPettyCash.Code = Trim(lblPettyCashCode.Text)
+                cPettyCash.Limit = Trim(txtLimit.Text)
                 cPettyCash.Name = Trim(txtPettyCashName.Text)
                 cPettyCash.Description = Trim(txtDescription.Text)
                 cPettyCash.PICBy = Session("Username")

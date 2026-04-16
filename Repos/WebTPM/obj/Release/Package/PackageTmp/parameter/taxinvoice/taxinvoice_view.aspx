@@ -113,8 +113,9 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Tax Invoice Code</th>
+                                                    <th>Tax Invoice No</th>
                                                     <th>Name</th>
                                                     <th>Description</th>
                                                     <th class="text-center">Action</th>
@@ -126,7 +127,8 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_TaxInvoice") %></td>
+                                            <td class="text-center"><%# Eval("Code_TaxInvoice") %></td>
+                                            <td class="text-center"><%# Eval("No_TaxInvoice") %></td>
                                             <td><%# Eval("Name_TaxInvoice") %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
@@ -156,7 +158,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong> from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

@@ -118,9 +118,8 @@
                                                     <th>Destination Name</th>
                                                     <th>Size</th>
                                                     <th>Type</th>
-                                                    <th>First Price</th>
-                                                    <th>Next Price</th> 
-                                                    <th>Group Price</th>
+                                                    <th>Price</th> 
+                                                    <th>Min. Tonase</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -130,14 +129,13 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_TruckingEMKLPrice") %></td>
+                                            <td class="text-center"><%# Eval("Code_TruckingEMKLPrice") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
                                             <td><%# Eval("Name_Destination") %></td>
                                             <td class="text-center"><%# Eval("Size") %></td>
                                             <td class="text-center"><%# Eval("Type") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("First_Price")) %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Next_Price")) %></td>                                             
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Group_Price")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>  
+                                            <td class="text-center"><%# Eval("MinTonase") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_TruckingEMKLPrice") %>' CommandName="EditTruckingEMKLPrice" />
                                                 |

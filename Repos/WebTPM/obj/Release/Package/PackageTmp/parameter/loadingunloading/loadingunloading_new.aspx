@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="loadingunloading_new.aspx.vb" Inherits="WebTPM.loadingunloading_new" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -32,7 +33,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Loading Un Loading Information</h3> 
+                        <h3 class="card-title">Loading Un Loading Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -62,23 +63,43 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlTruckingPrice">Trucking Price</label>
-                                    <asp:DropDownList runat="server" ID="ddlTruckingPrice" CssClass="form-control select2"></asp:DropDownList>
+                                    <asp:DropDownList runat="server" ID="ddlTruckingPrice" CssClass="form-control select2" OnSelectedIndexChanged="ddlTruckingPrice_OnSelectedIndexChanged"  AutoPostBack="True"></asp:DropDownList>
                                 </div>
                             </div>
-                        </div> 
-                        <div class="row"> 
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="lblCustomerTo">Customer To</label><br />
+                                 <asp:Label runat="server" id="lblCustomerTo"></asp:label>
+                            </div>
+                            <div class="col-md-6">                                
+                                <label for="lblExim">Exim</label><br />
+                                 <asp:Label for="lblExim" runat="server" id="lblExim"></asp:label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="lblSize">Size</label><br />
+                                 <asp:Label for="lblSize" runat="server" id="lblSize"></asp:label>
+                            </div>
+                            <div class="col-md-6">                                
+                                <label for="lblPrice">Price</label><br />
+                                 <asp:Label for="lblPrice" runat="server" id="lblPrice"></asp:label>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtBudgetPrice">Budget Price</label>
                                     <asp:TextBox ID="txtBudgetPrice" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
-                            </div>                           
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
-                            </div> 
+                            </div>
                         </div>
                         <!-- /.row -->
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />

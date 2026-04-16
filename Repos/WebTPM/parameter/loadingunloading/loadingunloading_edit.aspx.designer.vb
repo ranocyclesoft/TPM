@@ -86,6 +86,42 @@ Partial Public Class loadingunloading_edit
     Protected WithEvents ddlTruckingPrice As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''lblCustomerTo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblCustomerTo As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''lblExim control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblExim As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''lblSize control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblSize As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''lblPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblPrice As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
     '''txtBudgetPrice control.
     '''</summary>
     '''<remarks>

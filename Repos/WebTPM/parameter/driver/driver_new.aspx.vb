@@ -113,13 +113,13 @@ Public Class driver_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & txtLicenseNo.Text
+                            cAuditTrail.Description = "Create New " & ddlEmployee.SelectedItem.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + txtLicenseNo.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully saved " + ddlEmployee.SelectedItem.Text + " to database."
                             Response.Redirect("driver_view")
                         Else
                             pnlWarning.Visible = True
@@ -128,7 +128,7 @@ Public Class driver_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtLicenseNo.Text + " already exist. Please insert different Driver License No. " + txtLicenseNo.Text + "."
+                        lblWarning.Text = "Driver License No. " + txtLicenseNo.Text + " or Driver Name " + ddlEmployee.SelectedItem.Text + " already exist. Please insert different Driver License No. " + txtLicenseNo.Text + " or Driver Name " + ddlEmployee.SelectedItem.Text + "."
                         Exit Sub
                     End If
                 Else

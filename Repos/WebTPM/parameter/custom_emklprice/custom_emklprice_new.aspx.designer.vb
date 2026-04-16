@@ -50,13 +50,13 @@ Partial Public Class custom_emklprice_new
     Protected WithEvents lblWarning As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''Div1 control.
+    '''pnlSuccess control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents Div1 As Global.System.Web.UI.HtmlControls.HtmlGenericControl
+    Protected WithEvents pnlSuccess As Global.System.Web.UI.HtmlControls.HtmlGenericControl
 
     '''<summary>
     '''lblsuccess control.
@@ -86,13 +86,22 @@ Partial Public Class custom_emklprice_new
     Protected WithEvents ddlCustomer As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtSize control.
+    '''ddlSize control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtSize As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''pnlNonLCL control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlNonLCL As Global.System.Web.UI.WebControls.Panel
 
     '''<summary>
     '''txtCustomFirst control.
@@ -113,6 +122,15 @@ Partial Public Class custom_emklprice_new
     Protected WithEvents txtCustomNext As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''pnlLCL control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlLCL As Global.System.Web.UI.WebControls.Panel
+
+    '''<summary>
     '''txtLCLFirst control.
     '''</summary>
     '''<remarks>
@@ -131,13 +149,13 @@ Partial Public Class custom_emklprice_new
     Protected WithEvents txtLCLNext As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtGroupPrice control.
+    '''txtMinTonase control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtGroupPrice As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtMinTonase As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtDescription control.

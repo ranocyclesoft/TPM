@@ -20,6 +20,13 @@ Public Class custom_emklprice_new
 
             If Not Page.IsPostBack Then
                 LoadCustomer()
+                If ddlSize.SelectedValue = "LCL" Then
+                    pnlLCL.Enabled = True
+                    pnlNonLCL.Enabled = False
+                Else
+                    pnlLCL.Enabled = False
+                    pnlNonLCL.Enabled = True
+                End If
                 If Not Page.IsPostBack Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.PICBy = Session("Username")
@@ -73,23 +80,23 @@ Public Class custom_emklprice_new
             If ddlCustomer.SelectedValue = "0" Then
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtSize.Text) Then
-                strErrorMessage += "Size Must Be Filled In.<br />"
+            If ddlSize.SelectedValue = "LCL" Then
+                If String.IsNullOrEmpty(txtLCLFirst.Text) Then
+                    strErrorMessage += "LCL First Must Be Filled In.<br />"
+                End If
+                If String.IsNullOrEmpty(txtLCLNext.Text) Then
+                    strErrorMessage += "LCL Next Must Be Filled In.<br />"
+                End If
+            Else
+                If String.IsNullOrEmpty(txtCustomFirst.Text) Then
+                    strErrorMessage += "Customer First Must Be Filled In.<br />"
+                End If
+                If String.IsNullOrEmpty(txtCustomNext.Text) Then
+                    strErrorMessage += "Customer Next Must Be Filled In.<br />"
+                End If
             End If
-            If String.IsNullOrEmpty(txtCustomFirst.Text) Then
-                strErrorMessage += "Customer First Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtCustomNext.Text) Then
-                strErrorMessage += "Customer Next Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtLCLFirst.Text) Then
-                strErrorMessage += "LCL First Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtLCLNext.Text) Then
-                strErrorMessage += "LCL Next Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtGroupPrice.Text) Then
-                strErrorMessage += "Group Price Must Be Filled In.<br />"
+            If String.IsNullOrEmpty(txtMinTonase.Text) Then
+                strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
@@ -113,12 +120,12 @@ Public Class custom_emklprice_new
                 Dim cCustomEMKLPrice As New MsCustomEMKLPrice
                 cCustomEMKLPrice.Code = Trim(strCode)
                 cCustomEMKLPrice.FkCustomer = Trim(ddlCustomer.SelectedValue)
-                cCustomEMKLPrice.Size = Trim(txtSize.Text)
+                cCustomEMKLPrice.Size = Trim(ddlSize.SelectedValue)
                 cCustomEMKLPrice.CustomFirst = Trim(txtCustomFirst.Text)
                 cCustomEMKLPrice.CustomNext = Trim(txtCustomNext.Text)
                 cCustomEMKLPrice.LCLFirst = Trim(txtLCLFirst.Text)
                 cCustomEMKLPrice.LCLTo = Trim(txtLCLNext.Text)
-                cCustomEMKLPrice.GroupPrice = Trim(txtGroupPrice.Text)
+                cCustomEMKLPrice.MinTonase = Trim(txtMinTonase.Text)
 
                 cCustomEMKLPrice.Description = Trim(txtDescription.Text)
                 cCustomEMKLPrice.PICBy = Session("Username")
@@ -132,7 +139,7 @@ Public Class custom_emklprice_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & lblCustomEMKLPriceCode.Text
+                            cAuditTrail.Description = "Create New " & ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
@@ -144,7 +151,7 @@ Public Class custom_emklprice_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + lblCustomEMKLPriceCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully saved " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + " to database."
                             Response.Redirect("custom_emklprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -153,13 +160,31 @@ Public Class custom_emklprice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblCustomEMKLPriceCode.Text + " already exist. Please insert different Custom EMKL price " + lblCustomEMKLPriceCode.Text + "."
+                        lblWarning.Text = "Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + " already exist. Please insert different Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + "."
                         Exit Sub
                     End If
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub ddlSize_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlSize.SelectedIndexChanged
+        Try
+            If ddlSize.SelectedValue = "LCL" Then
+                pnlLCL.Enabled = True
+                pnlNonLCL.Enabled = False
+                txtCustomFirst.Text = 0
+                txtCustomNext.Text = 0
+            Else
+                txtLCLFirst.Text = 0
+                txtLCLNext.Text = 0
+                pnlLCL.Enabled = False
+                pnlNonLCL.Enabled = True
             End If
         Catch ex As Exception
             pnlAlert.Visible = True

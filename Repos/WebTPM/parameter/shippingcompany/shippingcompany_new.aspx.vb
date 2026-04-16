@@ -45,7 +45,7 @@ Public Class shippingcompany_new
 
             strErrorMessage = ""
             If String.IsNullOrEmpty(txtShippingCompanyName.Text) Then
-                strErrorMessage += "ShippingCompany Name Must Be Filled In.<br />"
+                strErrorMessage += "Shipping Company Name Must Be Filled In.<br />"
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
@@ -71,6 +71,7 @@ Public Class shippingcompany_new
                 cShippingCompany.Name = Trim(txtShippingCompanyName.Text)
                 cShippingCompany.Phone = Trim(txtPhone.Text)
                 cShippingCompany.Address = Trim(txtAddress.Text)
+                cShippingCompany.Email = Trim(txtEmail.Text)
                 cShippingCompany.Description = Trim(txtDescription.Text)
                 cShippingCompany.PICBy = Session("Username")
                 cShippingCompany.PICBranch = Session("BranchId")

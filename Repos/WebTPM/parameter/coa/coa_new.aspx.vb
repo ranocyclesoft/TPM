@@ -52,9 +52,6 @@ Public Class coa_new
             If String.IsNullOrEmpty(txtCOAName.Text) Then
                 strErrorMessage += "COA Name Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtCOALevel.Text) Then
-                strErrorMessage += "COA Level Must Be Filled In.<br />"
-            End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -65,10 +62,10 @@ Public Class coa_new
                 cCOA.Code = Trim(txtCOACode.Text)
                 cCOA.Name = Trim(txtCOAName.Text)
                 cCOA.MasterCode = Trim(txtCOAMasterCode.Text)
-                cCOA.COALevel = Trim(txtCOALevel.Text)
-                cCOA.COAType = Trim(ddlCOAType.SelectedValue)
+                cCOA.COALevel = Trim(ddlCOALevel.SelectedValue)
+                cCOA.COAType = Trim(rdoCOAType.SelectedValue)
                 cCOA.COAReport = Trim(ddlCOAReport.SelectedValue)
-                cCOA.COAPosition = Trim(txtCOAPosition.Text)
+                cCOA.COAPosition = rbCOAPosition.SelectedValue
                 cCOA.COADebit = txtCOADebet.Text
                 cCOA.COACredit = txtCOACredit.Text
                 cCOA.PICBy = Session("Username")
@@ -97,7 +94,7 @@ Public Class coa_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + txtCOAName.Text + " already exist. Please insert different COA name " + txtCOAName.Text + "."
+                        lblWarning.Text = "COA Name " + txtCOAName.Text + " already exist. Please insert different COA name " + txtCOAName.Text + "."
                         Exit Sub
                     End If
                 Else

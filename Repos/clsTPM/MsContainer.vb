@@ -108,9 +108,10 @@ Public Class MsContainer
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@Garage", SqlDbType.VarChar, 10).Value = _Garage
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 6).Value = _Size
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Container_Check @Code"
+            SqlCmd.CommandText = "Container_Check @Size, @Garage"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

@@ -86,15 +86,6 @@ Partial Public Class depo_new
     Protected WithEvents txtDepoName As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtAddress control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtAddress As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''txtRefundDuration control.
     '''</summary>
     '''<remarks>
@@ -120,6 +111,15 @@ Partial Public Class depo_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtRevisiDuration As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtAddress control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtAddress As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtDescription control.

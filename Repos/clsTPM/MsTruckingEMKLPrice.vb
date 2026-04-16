@@ -9,9 +9,8 @@ Public Class MsTruckingEMKLPrice
     Dim _FkDestination
     Dim _Size As String
     Dim _Type As String
-    Dim _FirstPrice As Decimal
-    Dim _NextPrice As Decimal
-    Dim _GroupPrice As Decimal
+    Dim _Price As Decimal
+    Dim _MinTonase As Int16
     Dim _Description As String
 
     Dim _PICBranch As Int64
@@ -55,20 +54,12 @@ Public Class MsTruckingEMKLPrice
             _FkDestination = value
         End Set
     End Property
-    Public Property FirstPrice() As Decimal
+    Public Property Price() As Decimal
         Get
-            FirstPrice = _FirstPrice
+            Price = _Price
         End Get
         Set(ByVal value As Decimal)
-            _FirstPrice = value
-        End Set
-    End Property
-    Public Property NextPrice() As Decimal
-        Get
-            NextPrice = _NextPrice
-        End Get
-        Set(ByVal value As Decimal)
-            _NextPrice = value
+            _Price = value
         End Set
     End Property
     Public Property Size() As String
@@ -87,12 +78,12 @@ Public Class MsTruckingEMKLPrice
             _Type = value
         End Set
     End Property
-    Public Property GroupPrice() As Decimal
+    Public Property MinTonase() As Decimal
         Get
-            GroupPrice = _GroupPrice
+            MinTonase = _MinTonase
         End Get
         Set(ByVal value As Decimal)
-            _GroupPrice = value
+            _MinTonase = value
         End Set
     End Property
     Public Property Description() As String
@@ -149,9 +140,10 @@ Public Class MsTruckingEMKLPrice
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_Check @Code"
+            SqlCmd.CommandText = "TruckingEMKLPrice_Check @FkCustomer, @Size"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -207,10 +199,9 @@ Public Class MsTruckingEMKLPrice
                 If Not IsDBNull(SqlDr("Fk_Destination")) Then _FkDestination = SqlDr("Fk_Destination")
                 If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
                 If Not IsDBNull(SqlDr("Type")) Then _Type = SqlDr("Type")
-                If Not IsDBNull(SqlDr("First_Price")) Then _FirstPrice = SqlDr("First_Price")
-                If Not IsDBNull(SqlDr("Next_Price")) Then _NextPrice = SqlDr("Next_Price")
+                If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")
 
-                If Not IsDBNull(SqlDr("Group_Price")) Then _GroupPrice = SqlDr("Group_Price")
+                If Not IsDBNull(SqlDr("MinTonase")) Then _MinTonase = SqlDr("MinTonase")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -240,16 +231,15 @@ Public Class MsTruckingEMKLPrice
             SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
             SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _Type
 
-            SqlCmd.Parameters.Add("@FirstPrice", SqlDbType.Decimal).Value = _FirstPrice
-            SqlCmd.Parameters.Add("@NextPrice", SqlDbType.Decimal).Value = _NextPrice
-            SqlCmd.Parameters.Add("@GroupPrice", SqlDbType.Decimal).Value = _GroupPrice
+            SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _Price
+            SqlCmd.Parameters.Add("@MinTonase", SqlDbType.Int).Value = _MinTonase
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_Insert @Code, @FkCustomer, @FkDestination, @Size, @type, @FirstPrice, @NextPrice, @GroupPrice, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "TruckingEMKLPrice_Insert @Code, @FkCustomer, @FkDestination, @Size, @type, @Price, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -279,17 +269,15 @@ Public Class MsTruckingEMKLPrice
             SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
             SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
             SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _Type
-
-            SqlCmd.Parameters.Add("@FirstPrice", SqlDbType.Decimal).Value = _FirstPrice
-            SqlCmd.Parameters.Add("@NextPrice", SqlDbType.Decimal).Value = _NextPrice
-            SqlCmd.Parameters.Add("@GroupPrice", SqlDbType.Decimal).Value = _GroupPrice
+            SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _Price
+            SqlCmd.Parameters.Add("@MinTonase", SqlDbType.Int).Value = _MinTonase
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_Edit @Pk, @Code, @FkCustomer, @FkDestination, @Size, @type, @FirstPrice, @NextPrice, @GroupPrice, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "TruckingEMKLPrice_Edit @Pk, @Code, @FkCustomer, @FkDestination, @Size, @type, @Price, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
 
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()

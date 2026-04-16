@@ -252,6 +252,12 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/trucking_vendorprice/trucking_vendorprice_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Trucking Vendor Price</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>parameter/coilprice/coilprice_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Coil Price</p>
@@ -338,7 +344,7 @@
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>parameter/goods/goods_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Goods</p>
+                                            <p>Cust. Goods</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
@@ -363,6 +369,18 @@
                                         <a href="<%=ResolveUrl("~") %>parameter/salary/salary_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Salary</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/commission/commission_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Commission</p>
+                                        </a>
+                                    </li>
+                                     <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>parameter/behandle_emklprice/behandle_emklprice_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Behandle EMKL Price</p>
                                         </a>
                                     </li>
                                 </ul>

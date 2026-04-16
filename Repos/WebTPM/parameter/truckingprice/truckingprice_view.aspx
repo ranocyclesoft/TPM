@@ -132,14 +132,14 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_TruckingPrice") %></td>
+                                            <td class="text-center"><%# Eval("Code_TruckingPrice") %></td>
                                             <td><%# Eval("Customer_Order") %></td>
                                             <td><%# Eval("Name_Destination") %></td>
                                             <td><%# Eval("Customer_To") %></td>
 
                                             <td><%# Eval("Exim") %></td>
-                                            <td><%# Eval("Size") %></td>
-                                            <td><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>
+                                            <td class="text-center"><%# Eval("Size") %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>
                                             <td><%# Eval("Status_Ngepok") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_TruckingPrice") %>' CommandName="EditTruckingPrice" />

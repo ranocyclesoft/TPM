@@ -14,7 +14,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -24,7 +24,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -34,7 +34,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     }
                 ]
@@ -112,10 +112,11 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
-                                                    <th>Shipping Company Code</th>
+                                                <tr class="text-center">
+                                                    <th>Shipping Comp. Code</th>
                                                     <th>Name</th>
-                                                    <th>Description</th>
+                                                    <th>Phone</th>
+                                                    <th>Address</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -125,9 +126,10 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_ShippingCompany") %></td>
+                                            <td class="text-center"><%# Eval("Code_ShippingCompany") %></td>
                                             <td><%# Eval("Name_ShippingCompany") %></td>
-                                            <td><%# Eval("Description") %></td>
+                                            <td><%# Eval("Phone") %></td>
+                                            <td><%# Eval("Address") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_ShippingCompany") %>' CommandName="EditShippingCompany" />
                                                 |
@@ -149,7 +151,7 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title">Confirm Delete ShippingCompany</h4>
+                            <h4 class="modal-title">Confirm Delete Shipping Company</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>

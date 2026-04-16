@@ -32,7 +32,7 @@
             <div class="container-fluid">
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">COA Information</h3> 
+                        <h3 class="card-title">COA Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -77,7 +77,17 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtCOALevel">COA Level</label>
-                                    <asp:TextBox ID="txtCOALevel" MaxLength="1" runat="server" onkeypress='return $.common.isNumberKey(event)' CssClass="form-control"></asp:TextBox>
+                                    <asp:DropDownList ID="ddlCOALevel" runat="server" CssClass="form-control select2">
+                                        <asp:ListItem Selected="True" Value="1">1</asp:ListItem>
+                                        <asp:ListItem Value="2">2</asp:ListItem>
+                                        <asp:ListItem Value="3">3</asp:ListItem>
+                                        <asp:ListItem Value="4">4</asp:ListItem>
+                                        <asp:ListItem Value="5">5</asp:ListItem>
+                                        <asp:ListItem Value="6">6</asp:ListItem>
+                                        <asp:ListItem Value="7">7</asp:ListItem>
+                                        <asp:ListItem Value="8">8</asp:ListItem>
+                                        <asp:ListItem Value="9">9</asp:ListItem>
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                         </div>
@@ -85,10 +95,10 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlCOAType">COA Type</label>
-                                    <asp:DropDownList ID="ddlCOAType" CssClass="form-control select2" runat="server" Style="width: 100%;">
-                                        <asp:ListItem Value="1">Master</asp:ListItem>
-                                        <asp:ListItem Value="2">Transaction</asp:ListItem>
-                                    </asp:DropDownList>
+                                    <asp:RadioButtonList ID="rdoCOAType" runat="server" RepeatDirection="Horizontal">
+                                        <asp:ListItem Text="&nbsp&nbsp Master &nbsp" Value="1" Selected="True"></asp:ListItem>
+                                        <asp:ListItem Text="&nbsp&nbsp Transaction" Value="2"></asp:ListItem>
+                                    </asp:RadioButtonList>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -102,22 +112,25 @@
                             </div>
                         </div>
                         <div class="row">
-                              <div class="col-md-6">
-                                 <div class="form-group">
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtCOAPosition">COA Position</label>
-                                    <asp:TextBox ID="txtCOAPosition" MaxLength="1" runat="server"  CssClass="form-control"></asp:TextBox>
+                                    <asp:RadioButtonList ID="rbCOAPosition" runat="server" RepeatDirection="Horizontal">
+                                        <asp:ListItem Text="&nbsp&nbsp Debet &nbsp" Value=" Debet" Selected="True"></asp:ListItem>
+                                        <asp:ListItem Text="&nbsp&nbsp Credit" Value="Credit"></asp:ListItem>
+                                    </asp:RadioButtonList>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtCOADebet">COA Debit</label>
-                                    <asp:TextBox ID="txtCOADebet" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"  CssClass="form-control text-right" Text="0"></asp:TextBox>
+                                    <asp:TextBox ID="txtCOADebet" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" CssClass="form-control text-right" Text="0"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtCOACredit">COA Credit</label>
-                                    <asp:TextBox ID="txtCOACredit" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"  CssClass="form-control text-right" Text="0"></asp:TextBox>
+                                    <asp:TextBox ID="txtCOACredit" MaxLength="18" runat="server" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" CssClass="form-control text-right" Text="0"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

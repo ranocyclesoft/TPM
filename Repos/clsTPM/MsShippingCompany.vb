@@ -7,6 +7,7 @@ Public Class MsShippingCompany
     Dim _Code As String
     Dim _Name As String
     Dim _Address As String
+    Dim _Email As String
     Dim _Phone As String
     Dim _Description As String
     Dim _PICBranch As Int64
@@ -49,6 +50,14 @@ Public Class MsShippingCompany
         End Get
         Set(ByVal value As String)
             _Address = value
+        End Set
+    End Property
+    Public Property Email() As String
+        Get
+            Email = _Email
+        End Get
+        Set(ByVal value As String)
+            _Email = value
         End Set
     End Property
     Public Property Phone() As String
@@ -122,9 +131,9 @@ Public Class MsShippingCompany
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "ShippingCompany_Check @Code"
+            SqlCmd.CommandText = "ShippingCompany_Check @Name"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -179,6 +188,7 @@ Public Class MsShippingCompany
                 If Not IsDBNull(SqlDr("Name_ShippingCompany")) Then _Name = SqlDr("Name_ShippingCompany")
                 If Not IsDBNull(SqlDr("Phone")) Then _Phone = SqlDr("Phone")
                 If Not IsDBNull(SqlDr("Address")) Then _Address = SqlDr("Address")
+                If Not IsDBNull(SqlDr("Email")) Then _Email = SqlDr("Email")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -205,13 +215,14 @@ Public Class MsShippingCompany
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
+            SqlCmd.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = _Email
             SqlCmd.Parameters.Add("@Phone", SqlDbType.VarChar, 15).Value = _Phone
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "ShippingCompany_Insert @Code, @Name, @Address, @Phone, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "ShippingCompany_Insert @Code, @Name, @Address, @Email, @Phone, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -239,13 +250,14 @@ Public Class MsShippingCompany
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
+            SqlCmd.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = _Email
             SqlCmd.Parameters.Add("@Phone", SqlDbType.VarChar, 15).Value = _Phone
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "ShippingCompany_Edit @Pk, @Code, @Name, @Address, @Phone, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "ShippingCompany_Edit @Pk, @Code, @Name, @Address, @Email, @Phone, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

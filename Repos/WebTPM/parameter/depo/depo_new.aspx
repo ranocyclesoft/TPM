@@ -54,48 +54,64 @@
                             <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="lblDepoCode">Depo Code</label><br />
                                     <asp:Label ID="lblDepoCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtDepoName">Depo Name</label>
                                     <asp:TextBox ID="txtDepoName" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row">                            
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="txtRefundDuration">Refund Duration</label>
+                                    <asp:TextBox ID="txtRefundDuration" MaxLength="3" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label for="txtRefundDuration">&nbsp</label><br />
+                                    <label for="txtRefundDuration">days</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="txtReprintDuration">Reprint Duration</label>
+                                    <asp:TextBox ID="txtReprintDuration" MaxLength="3" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label for="txtReprintDuration">&nbsp</label><br />
+                                    <label for="txtReprintDuration">days</label>
+                                </div>
+                            </div>                                                       
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="txtRevisiDuration">Revisi Duration</label>
+                                    <asp:TextBox ID="txtRevisiDuration" MaxLength="3" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label for="txtRevisiDuration">&nbsp</label><br />
+                                    <label for="txtRevisiDuration">days</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtAddress">Address</label>
-                                    <asp:TextBox ID="txtAddress" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtAddress" MaxLength="250" runat="server" CssClass="form-control" TextMode="MultiLine"></asp:TextBox>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="txtRefundDuration">Refund Duration</label>
-                                    <asp:TextBox ID="txtRefundDuration" MaxLength="10" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
-                                </div>
-                            </div>
-                        </div>
-                         <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="txtReprintDuration">Reprint Duration</label>
-                                    <asp:TextBox ID="txtReprintDuration" MaxLength="10" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="txtRevisiDuration">Revisi Duration</label>
-                                    <asp:TextBox ID="txtRevisiDuration" MaxLength="10" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
+                            </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

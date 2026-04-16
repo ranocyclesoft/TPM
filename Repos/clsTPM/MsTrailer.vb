@@ -107,9 +107,9 @@ Public Class MsTrailer
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@KIRNo", SqlDbType.VarChar, 50).Value = _KIRNo
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Trailer_Check @Code"
+            SqlCmd.CommandText = "Trailer_Check @KIRNo"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

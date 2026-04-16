@@ -8,6 +8,7 @@ Public Class MsTruckingPrice
     Dim _FkCustomerFrom As Int64
     Dim _FkDestination As Int64
     Dim _FkCustomerTo As Int64
+    Dim _CustomerToName As String
     Dim _Exim As String
     Dim _Size As String
     Dim _Price As Decimal
@@ -54,6 +55,14 @@ Public Class MsTruckingPrice
         End Get
         Set(ByVal value As Int64)
             _FkCustomerTo = value
+        End Set
+    End Property
+    Public Property CustomerToName() As String
+        Get
+            CustomerToName = _CustomerToName
+        End Get
+        Set(ByVal value As String)
+            _CustomerToName = value
         End Set
     End Property
     Public Property FkDestination() As Int64
@@ -220,6 +229,7 @@ Public Class MsTruckingPrice
                 If Not IsDBNull(SqlDr("Fk_CustomerFrom")) Then _FkCustomerFrom = SqlDr("Fk_CustomerFrom")
                 If Not IsDBNull(SqlDr("Fk_Destination")) Then _FkDestination = SqlDr("Fk_Destination")
                 If Not IsDBNull(SqlDr("Fk_CustomerTo")) Then _FkCustomerTo = SqlDr("Fk_CustomerTo")
+                If Not IsDBNull(SqlDr("Name_Customer")) Then _CustomerToName = SqlDr("Name_Customer")
                 If Not IsDBNull(SqlDr("Exim")) Then _Exim = SqlDr("Exim")
                 If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
                 If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")

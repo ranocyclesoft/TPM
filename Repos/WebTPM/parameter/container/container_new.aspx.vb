@@ -73,7 +73,7 @@ Public Class container_new
                         cAuditTrail.PICBy = Session("Username")
                         cAuditTrail.PICDate = Date.Now
                         cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                        cAuditTrail.Description = "Create New " & strCode
+                        cAuditTrail.Description = "Create New " & ddlSize.SelectedItem.Text
                         If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                             pnlWarning.Visible = True
                             lblWarning.Text = strErrorMessage
@@ -94,7 +94,7 @@ Public Class container_new
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = "" + strCode + " already exist. Please insert different name " + strCode + "."
+                    lblWarning.Text = "Garage " + ddlGarage.SelectedItem.Text + " and Garage " + ddlSize.SelectedItem.Text + " already exist. Please insert different Size " + ddlSize.SelectedItem.Text + " and Garage " + ddlGarage.SelectedItem.Text + "."
                     Exit Sub
                 End If
             Else

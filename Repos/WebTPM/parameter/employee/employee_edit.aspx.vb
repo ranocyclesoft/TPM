@@ -185,6 +185,14 @@ Public Class employee_edit
             If String.IsNullOrEmpty(txtEmployeeName.Text) Then
                 strErrorMessage += "Employee Name Must Be Filled In.<br />"
             End If
+            If String.IsNullOrEmpty(txtNIK.Text) Then
+                strErrorMessage += "NIK Must Be Filled In.<br />"
+            Else
+                Dim charCount As Integer = txtNIK.Text.Length
+                If charCount < 16 Then
+                    strErrorMessage += "NIK Must Be 16 digit character.<br />"
+                End If
+            End If
             If ddlPosition.SelectedValue = "0" Then
                 strErrorMessage += "No Position Selected.<br />"
             End If

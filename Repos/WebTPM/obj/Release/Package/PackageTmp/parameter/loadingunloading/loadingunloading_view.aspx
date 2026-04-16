@@ -63,14 +63,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Loading UnLoading List</h1>
+                        <h1 class="m-0">Loading Un Loading List</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="loadingunloading_view">Loading UnLoading</a></li>
-                            <li class="breadcrumb-item active">Loading UnLoading View</li>
+                            <li class="breadcrumb-item"><a href="loadingunloading_view">Loading Un Loading</a></li>
+                            <li class="breadcrumb-item active">Loading Un Loading View</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -113,7 +113,8 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>Loading UnLoading Code</th>
+                                                    <th>Loading Un Loading Code</th>
+                                                    <th>Trucking Price Name</th>
                                                     <th>Trucking Price</th> 
                                                     <th>Budget Price</th>
                                                     <th>Description</th>
@@ -127,8 +128,9 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_Loading") %></td>
-                                            <td><%# String.Format("{0, 0:n2}", Eval("TruckingPrice")) %></td> 
-                                            <td><%# String.Format("{0, 0:n2}", Eval("Budget_Price")) %></td> 
+                                            <td><%# Eval("TruckingPriceName") %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("TruckingPrice")) %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Budget_Price")) %></td> 
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Loading") %>' CommandName="EditLoadingUnloading" />
@@ -157,7 +159,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong> form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong> from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

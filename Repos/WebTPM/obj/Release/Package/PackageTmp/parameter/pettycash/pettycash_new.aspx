@@ -69,6 +69,12 @@
                         <div class="row"> 
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="txtLimit">Limit</label>
+                                    <asp:TextBox ID="txtLimit" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtDescription">Description</label>
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>

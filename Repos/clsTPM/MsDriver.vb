@@ -122,9 +122,10 @@ Public Class MsDriver
         Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
+            SqlCmd.Parameters.Add("@DrivingLicenseNo", SqlDbType.VarChar, 16).Value = _DrivingLicenseNo
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Driver_Check @Code"
+            SqlCmd.CommandText = "Driver_Check @FkEmployee, @DrivingLicenseNo"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

@@ -71,7 +71,7 @@ Public Class vendor_new
             If String.IsNullOrEmpty(txtVendorName.Text) Then
                 strErrorMessage += "Vendor Name Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(ddlVendorType.SelectedValue) Then
+            If ddlVendorType.SelectedValue = "0" Then
                 strErrorMessage += "Vendor Type Must Be Filled In.<br />"
             End If
             If ddlBank.SelectedValue = "0" Then

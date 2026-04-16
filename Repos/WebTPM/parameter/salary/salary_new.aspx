@@ -1,7 +1,17 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="salary_new.aspx.vb" Inherits="WebTPM.salary_new" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-
+    <script>
+        $(function () {
+            $('#datePickerSalary').datetimepicker({
+                minDate: 0,
+                minDate: new Date(),
+                disabledDates: [new Date(-1)],
+                ignoreReadonly: true,
+                format: 'DD MMM yyyy'
+            });
+        })
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -72,9 +82,9 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDateSalary">Date Salary</label>
-                                    <div class="input-group date" id="datePicker" data-target-input="nearest">
-                                        <asp:TextBox runat="server" ID="txtDateSalary" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
-                                        <div class="input-group-append" data-target="#datePicker" data-toggle="datetimepicker">
+                                    <div class="input-group date" id="datePickerSalary" data-target-input="nearest">
+                                        <asp:TextBox runat="server" ID="txtDateSalary" CssClass="form-control" data-target="#datePickerSalary"></asp:TextBox>
+                                        <div class="input-group-append" data-target="#datePickerSalary" data-toggle="datetimepicker">
                                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                         </div>
                                     </div>
@@ -83,21 +93,21 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtBasicSalary">Basic Salary</label>
-                                    <asp:TextBox ID="txtBasicSalary" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtBasicSalary" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
-                             <div class="col-md-6">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMealAllowance">Meal Allowance</label>
-                                    <asp:TextBox ID="txtMealAllowance" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtMealAllowance" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtInsentiveAllowance">Insentive Allowance</label>
-                                    <asp:TextBox ID="txtInsentiveAllowance" MaxLength="20" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtInsentiveAllowance" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
@@ -108,12 +118,13 @@
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                             <div class="col-md-6">
+                            <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="chbIsWeekly">Is Weekly </label> <br />
+                                    <label for="chbIsWeekly">Is Weekly </label>
+                                    <br />
                                     <input type="checkbox" runat="server" id="chbIsWeekly" name="my-checkbox" data-bootstrap-switch>
                                 </div>
-                            </div> 
+                            </div>
                         </div>
                         <!-- /.row -->
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />

@@ -44,7 +44,10 @@ Public Class pettycash_new
 
             strErrorMessage = ""
             If String.IsNullOrEmpty(txtPettyCashName.Text) Then
-                strErrorMessage += "PettyCash Name Must Be Filled In.<br />"
+                strErrorMessage += "Petty Cash Name Must Be Filled In.<br />"
+            End If
+            If String.IsNullOrEmpty(txtLimit.Text) Then
+                strErrorMessage += "Limit Must Be Filled In.<br />"
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
@@ -68,6 +71,7 @@ Public Class pettycash_new
                 Dim cPettyCash As New MsPettyCash
                 cPettyCash.Code = Trim(strCode)
                 cPettyCash.Name = Trim(txtPettyCashName.Text)
+                cPettyCash.Limit = Trim(txtLimit.Text)
                 cPettyCash.Description = Trim(txtDescription.Text)
                 cPettyCash.PICBy = Session("Username")
                 cPettyCash.PICBranch = Session("BranchId")

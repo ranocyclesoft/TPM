@@ -101,17 +101,11 @@ Public Class trucking_emklprice_new
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "Destination From Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtSize.Text) Then
-                strErrorMessage += "Size Must Be Filled In.<br />"
+            If String.IsNullOrEmpty(txtPrice.Text) Then
+                strErrorMessage += "Price Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtFirstPrice.Text) Then
-                strErrorMessage += "Price First Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtNextPrice.Text) Then
-                strErrorMessage += "Price Next Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtGroupPrice.Text) Then
-                strErrorMessage += "Group Price Must Be Filled In.<br />"
+            If String.IsNullOrEmpty(txtMinTonase.Text) Then
+                strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
@@ -136,11 +130,10 @@ Public Class trucking_emklprice_new
                 cTruckingEMKLPrice.Code = Trim(strCode)
                 cTruckingEMKLPrice.FkCustomer = Trim(ddlCustomer.SelectedValue)
                 cTruckingEMKLPrice.FkDestination = Trim(ddlDestination.SelectedValue)
-                cTruckingEMKLPrice.Size = Trim(txtSize.Text)
+                cTruckingEMKLPrice.Size = Trim(ddlSize.SelectedValue)
                 cTruckingEMKLPrice.Type = Trim(ddlType.SelectedValue)
-                cTruckingEMKLPrice.FirstPrice = Trim(txtFirstPrice.Text)
-                cTruckingEMKLPrice.NextPrice = Trim(txtNextPrice.Text)
-                cTruckingEMKLPrice.GroupPrice = Trim(txtGroupPrice.Text)
+                cTruckingEMKLPrice.Price = Trim(txtPrice.Text)
+                cTruckingEMKLPrice.MinTonase = Trim(txtMinTonase.Text)
                 cTruckingEMKLPrice.Description = Trim(txtDescription.Text)
 
                 cTruckingEMKLPrice.PICBy = Session("Username")
@@ -154,7 +147,7 @@ Public Class trucking_emklprice_new
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Create New " & strCode
+                            cAuditTrail.Description = "Create New " & ddlCustomer.SelectedItem.Text & " and Size " + ddlSize.SelectedValue
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
@@ -166,7 +159,7 @@ Public Class trucking_emklprice_new
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                             End If
-                            Session("SuccessInfo") = "Succesfully saved " + strCode + " to database."
+                            Session("SuccessInfo") = "Succesfully saved Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + " to database."
                             Response.Redirect("trucking_emklprice_view")
                         Else
                             pnlWarning.Visible = True
@@ -175,7 +168,7 @@ Public Class trucking_emklprice_new
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + strCode + " already exist. Please insert different Trucking EMKL price " + strCode + "."
+                        lblWarning.Text = "Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + " already exist. Please insert different Customer Name " + ddlCustomer.SelectedItem.Text + " and Size " + ddlSize.SelectedValue + "."
                         Exit Sub
                     End If
                 Else

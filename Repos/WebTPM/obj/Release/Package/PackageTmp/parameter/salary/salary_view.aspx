@@ -14,7 +14,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -24,7 +24,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -34,7 +34,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     }
                 ]
@@ -110,10 +110,13 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Salary Code</th>
                                                     <th>Employee Name</th>
-                                                    <th>Description</th> 
+                                                    <th>Date</th>
+                                                    <th>Basic Salary</th> 
+                                                    <th>Meal Allowance</th> 
+                                                    <th>Insentive Allowance</th> 
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -123,13 +126,16 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_Salary") %></td>
-                                            <td><%# Eval("Name_Employee") %></td>
-                                            <td><%# Eval("Description") %></td> 
+                                            <td class="text-center"><%# Eval("Code_Salary") %></td>
+                                            <td><%# Eval("Name_Employee") %></td>              
+                                            <td class="text-center"><%# Eval("Date_Salary", "{0:dd MMM yyyy}") %></td>                        
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Basic_Salary")) %></td>  
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Meal_Allowance")) %></td>  
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Insentive_Allowance")) %></td>  
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Salary") %>' CommandName="EditSalary" />
                                                 |
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Salary") %>','<%# Eval("Name_Employee") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Salary") %>','<%# Eval("Code_Salary") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>
@@ -153,7 +159,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp form database?</p>
+                            <p>Are you sure delete Salary Code <strong><span id="lblName"></span></strong>&nbsp from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

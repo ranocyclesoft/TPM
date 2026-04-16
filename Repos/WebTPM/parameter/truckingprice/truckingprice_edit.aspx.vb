@@ -32,7 +32,7 @@ Public Class truckingprice_edit
                     ddlDestination.SelectedValue = cTruckingPrice.FkDestination
                     ddlCustomerTo.SelectedValue = cTruckingPrice.FkCustomerTo
                     ddlExim.SelectedValue = cTruckingPrice.Exim
-                    txtSize.Text = cTruckingPrice.Size
+                    ddlSize.SelectedValue = cTruckingPrice.Size
                     txtPrice.Text = String.Format("{0, 0:n2}", cTruckingPrice.Price)
                     txtDescription.Text = cTruckingPrice.Description
                     If cTruckingPrice.IsNgepok Then
@@ -137,9 +137,6 @@ Public Class truckingprice_edit
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "Destination Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtSize.Text) Then
-                strErrorMessage += "Size Must Be Filled In.<br />"
-            End If
             If String.IsNullOrEmpty(txtPrice.Text) Then
                 strErrorMessage += "Price Must Be Filled In.<br />"
             End If
@@ -159,7 +156,7 @@ Public Class truckingprice_edit
                 cTruckingPrice.FkDestination = Trim(ddlDestination.SelectedValue)
                 cTruckingPrice.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
                 cTruckingPrice.Exim = Trim(ddlExim.SelectedValue)
-                cTruckingPrice.Size = Trim(txtSize.Text)
+                cTruckingPrice.Size = Trim(ddlSize.SelectedValue)
                 cTruckingPrice.Price = Trim(txtPrice.Text)
                 If chbIsNgepok.Checked Then
                     cTruckingPrice.IsNgepok = True
@@ -178,7 +175,7 @@ Public Class truckingprice_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & ddlCustomerFrom.Text
+                            cAuditTrail.Description = "Edit " & ddlCustomerFrom.SelectedItem.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage

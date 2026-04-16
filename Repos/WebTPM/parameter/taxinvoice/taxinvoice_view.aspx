@@ -113,7 +113,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Tax Invoice Code</th>
                                                     <th>Tax Invoice No</th>
                                                     <th>Name</th>
@@ -127,8 +127,8 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_TaxInvoice") %></td>
-                                            <td><%# Eval("No_TaxInvoice") %></td>
+                                            <td class="text-center"><%# Eval("Code_TaxInvoice") %></td>
+                                            <td class="text-center"><%# Eval("No_TaxInvoice") %></td>
                                             <td><%# Eval("Name_TaxInvoice") %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">

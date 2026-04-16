@@ -113,7 +113,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Customer Code</th>
                                                     <th>Name</th> 
                                                     <th>Address</th>
@@ -131,12 +131,12 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_Customer") %></td>
+                                            <td class="text-center"><%# Eval("Code_Customer") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
                                             <td><%# Eval("Address_Customer") %></td>
                                             <td><%# Eval("Phone") %></td>
                                             <td><%# Eval("PIC_Name") %></td>
-                                            <td><%# Eval("Letter_Head") %></td> 
+                                            <td class="text-center"><%# Eval("Letter_Head") %></td> 
                                             <td><%# Eval("NPWPNo") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton ID="NPWPDoc" runat="server" Text="Download" CommandName="NPWPDoc" CommandArgument='<%# Eval("NPWPDocument") %>' />

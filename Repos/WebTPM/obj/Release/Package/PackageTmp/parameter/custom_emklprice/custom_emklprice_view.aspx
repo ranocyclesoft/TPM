@@ -112,7 +112,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Code</th>
                                                     <th>Customer Name</th>
                                                     <th>Size</th>
@@ -121,7 +121,7 @@
                                                     <th>Customer Next</th>
                                                     <th>LCL First</th>
                                                     <th>LCL To</th>
-                                                    <th>Price</th>
+                                                    <th>Min. Tonase</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -131,7 +131,7 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_CustomEMKL") %></td>
+                                            <td class="text-center"><%# Eval("Code_CustomEMKL") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
                                             <td class="text-center"><%# Eval("Size") %></td>
                                             <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Custom_First")) %></td>
@@ -139,7 +139,7 @@
 
                                             <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("LCL_First")) %></td>
                                             <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("LCL_To")) %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Group_Price")) %></td>
+                                            <td class="text-center"><%# Eval("MinTonase") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CustomEMKL") %>' CommandName="EditCustomEMKL" />
                                                 |
@@ -167,7 +167,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span></strong>&nbsp from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

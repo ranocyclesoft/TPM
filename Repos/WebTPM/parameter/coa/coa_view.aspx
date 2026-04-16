@@ -114,12 +114,12 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th>COA Code</th>
+                                                    <th class="text-center">COA Code</th>
                                                     <th>COA Name</th>
-                                                    <th>COA Master Code</th>
-                                                    <th>COA Level</th>
-                                                    <th>COA Type</th>
-                                                    <th>COA Report</th>
+                                                    <th class="text-center">COA Master Code</th>
+                                                    <th class="text-center">COA Level</th>
+                                                    <th class="text-center">COA Type</th>
+                                                    <th class="text-center">COA Report</th>
                                                     <th>COA Position</th>
                                                     <th class="text-right">COA Debet</th>
                                                     <th class="text-right">COA Credit</th> 
@@ -132,7 +132,7 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_COA") %></td>
+                                            <td class="text-center"><%# Eval("Code_COA") %></td>
                                             <td><%# Eval("Name_COA") %></td>
                                             <td class="text-center"><%# Eval("MasterCode_COA") %></td>
                                             <td class="text-center"><%# Eval("Level_COA") %></td>

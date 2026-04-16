@@ -95,22 +95,22 @@ Partial Public Class coa_edit
     Protected WithEvents txtCOAMasterCode As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtCOALevel control.
+    '''ddlCOALevel control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtCOALevel As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents ddlCOALevel As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlCOAType control.
+    '''rdoCOAType control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlCOAType As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents rdoCOAType As Global.System.Web.UI.WebControls.RadioButtonList
 
     '''<summary>
     '''ddlCOAReport control.
@@ -122,13 +122,13 @@ Partial Public Class coa_edit
     Protected WithEvents ddlCOAReport As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtCOAPosition control.
+    '''rbCOAPosition control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtCOAPosition As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents rbCOAPosition As Global.System.Web.UI.WebControls.RadioButtonList
 
     '''<summary>
     '''txtCOADebet control.

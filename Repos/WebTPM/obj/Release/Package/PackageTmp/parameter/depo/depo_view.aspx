@@ -113,7 +113,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Depo Code</th>
                                                     <th>Name</th>
                                                     <th>Address</th>
@@ -130,12 +130,12 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_Depo") %></td>
+                                            <td class="text-center"><%# Eval("Code_Depo") %></td>
                                             <td><%# Eval("Name_Depo") %></td>
                                             <td><%# Eval("Address") %></td>
-                                            <td><%# Eval("Refund_Duration") %></td>
-                                            <td><%# Eval("Reprint_Duration") %></td>
-                                            <td><%# Eval("Reprint_Duration") %></td>
+                                            <td class="text-center"><%# Eval("Refund_Duration") %></td>
+                                            <td class="text-center"><%# Eval("Reprint_Duration") %></td>
+                                            <td class="text-center"><%# Eval("Reprint_Duration") %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Depo") %>' CommandName="EditDepo" />
@@ -164,7 +164,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete <strong><span id="lblName"></span> </strong>form database?</p>
+                            <p>Are you sure delete <strong><span id="lblName"></span> </strong>from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

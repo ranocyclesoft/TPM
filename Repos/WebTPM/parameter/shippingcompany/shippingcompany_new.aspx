@@ -75,12 +75,18 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtPhone">Phone Number</label>
-                                    <asp:TextBox ID="txtPhone" MaxLength="15" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                    <label for="txtEmail">Email</label>
+                                    <asp:TextBox ID="txtEmail" TextMode="Email" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtPhone">Phone Number</label>
+                                    <asp:TextBox ID="txtPhone" MaxLength="15" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>
@@ -90,7 +96,7 @@
                         </div>
                         <!-- /.row -->
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                        <a href="location_view" class="btn btn-secondary">Back</a>
+                        <a href="shippingcompany_view" class="btn btn-secondary">Back</a>
                     </div>
                 </div>
                 <!-- /.card -->

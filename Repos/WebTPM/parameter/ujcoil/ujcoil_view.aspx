@@ -111,7 +111,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Code</th>  
                                                     <th>Type</th>
                                                     <th>Destination</th>
@@ -126,10 +126,10 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_UJCoil") %></td> 
-                                            <td><%# Eval("Type_UJCoil") %></td> 
+                                            <td  class="text-center"><%# Eval("Code_UJCoil") %></td> 
+                                            <td  class="text-center"><%# Eval("Type_UJCoil") %></td> 
                                             <td><%# Eval("Name_Destination") %></td> 
-                                            <td><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>  
+                                            <td  class="text-right"><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>  
                                              <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_UJCoil") %>' CommandName="EditUJCoil" />

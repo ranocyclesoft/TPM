@@ -200,6 +200,9 @@
     <Content Include="parameter\bank\bank_edit.aspx" />
     <Content Include="parameter\bank\bank_new.aspx" />
     <Content Include="parameter\bank\bank_view.aspx" />
+    <Content Include="parameter\behandle_emklprice\behandle_emklprice_edit.aspx" />
+    <Content Include="parameter\behandle_emklprice\behandle_emklprice_new.aspx" />
+    <Content Include="parameter\behandle_emklprice\behandle_emklprice_view.aspx" />
     <Content Include="parameter\branch\branch_edit.aspx" />
     <Content Include="parameter\branch\branch_new.aspx" />
     <Content Include="parameter\branch\branch_view.aspx" />
@@ -212,6 +215,9 @@
     <Content Include="parameter\coilprice\coilprice_edit.aspx" />
     <Content Include="parameter\coilprice\coilprice_new.aspx" />
     <Content Include="parameter\coilprice\coilprice_view.aspx" />
+    <Content Include="parameter\commission\commission_edit.aspx" />
+    <Content Include="parameter\commission\commission_new.aspx" />
+    <Content Include="parameter\commission\commission_view.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_edit.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_new.aspx" />
     <Content Include="parameter\companyinfo\companyinfo_view.aspx" />
@@ -284,6 +290,9 @@
     <Content Include="parameter\trucking_emklprice\trucking_emklprice_edit.aspx" />
     <Content Include="parameter\trucking_emklprice\trucking_emklprice_new.aspx" />
     <Content Include="parameter\trucking_emklprice\trucking_emklprice_view.aspx" />
+    <Content Include="parameter\trucking_vendorprice\trucking_vendorprice_edit.aspx" />
+    <Content Include="parameter\trucking_vendorprice\trucking_vendorprice_new.aspx" />
+    <Content Include="parameter\trucking_vendorprice\trucking_vendorprice_view.aspx" />
     <Content Include="parameter\ujcoil\ujcoil_edit.aspx" />
     <Content Include="parameter\ujcoil\ujcoil_new.aspx" />
     <Content Include="parameter\ujcoil\ujcoil_view.aspx" />
@@ -2308,6 +2317,27 @@
       <DependentUpon>bank_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="parameter\behandle_emklprice\behandle_emklprice_edit.aspx.designer.vb">
+      <DependentUpon>behandle_emklprice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\behandle_emklprice\behandle_emklprice_edit.aspx.vb">
+      <DependentUpon>behandle_emklprice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\behandle_emklprice\behandle_emklprice_new.aspx.designer.vb">
+      <DependentUpon>behandle_emklprice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\behandle_emklprice\behandle_emklprice_new.aspx.vb">
+      <DependentUpon>behandle_emklprice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\behandle_emklprice\behandle_emklprice_view.aspx.designer.vb">
+      <DependentUpon>behandle_emklprice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\behandle_emklprice\behandle_emklprice_view.aspx.vb">
+      <DependentUpon>behandle_emklprice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="parameter\branch\branch_edit.aspx.designer.vb">
       <DependentUpon>branch_edit.aspx</DependentUpon>
     </Compile>
@@ -2390,6 +2420,27 @@
     </Compile>
     <Compile Include="parameter\coilprice\coilprice_view.aspx.vb">
       <DependentUpon>coilprice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\commission\commission_edit.aspx.designer.vb">
+      <DependentUpon>commission_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\commission\commission_edit.aspx.vb">
+      <DependentUpon>commission_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\commission\commission_new.aspx.designer.vb">
+      <DependentUpon>commission_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\commission\commission_new.aspx.vb">
+      <DependentUpon>commission_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\commission\commission_view.aspx.designer.vb">
+      <DependentUpon>commission_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\commission\commission_view.aspx.vb">
+      <DependentUpon>commission_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\companyinfo\companyinfo_edit.aspx.designer.vb">
@@ -2894,6 +2945,27 @@
     </Compile>
     <Compile Include="parameter\trucking_emklprice\trucking_emklprice_view.aspx.vb">
       <DependentUpon>trucking_emklprice_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trucking_vendorprice\trucking_vendorprice_edit.aspx.designer.vb">
+      <DependentUpon>trucking_vendorprice_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trucking_vendorprice\trucking_vendorprice_edit.aspx.vb">
+      <DependentUpon>trucking_vendorprice_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trucking_vendorprice\trucking_vendorprice_new.aspx.designer.vb">
+      <DependentUpon>trucking_vendorprice_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trucking_vendorprice\trucking_vendorprice_new.aspx.vb">
+      <DependentUpon>trucking_vendorprice_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="parameter\trucking_vendorprice\trucking_vendorprice_view.aspx.designer.vb">
+      <DependentUpon>trucking_vendorprice_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\trucking_vendorprice\trucking_vendorprice_view.aspx.vb">
+      <DependentUpon>trucking_vendorprice_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="parameter\ujcoil\ujcoil_edit.aspx.designer.vb">
