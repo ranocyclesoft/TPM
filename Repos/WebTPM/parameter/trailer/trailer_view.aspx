@@ -112,7 +112,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Trailer Code</th> 
                                                     <th>KIR NO.</th> 
                                                     <th>KIR Exp. Date</th>
@@ -126,9 +126,9 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_Trailer") %></td> 
+                                            <td class="text-center"><%# Eval("Code_Trailer") %></td> 
                                             <td><%# Eval("KIRNo") %></td>
-                                            <td><%# Convert.ToDateTime(Eval("KIR_ExpiredDate")).ToString("dd MMM yyyy") %></td>
+                                            <td class="text-center"><%# Convert.ToDateTime(Eval("KIR_ExpiredDate")).ToString("dd MMM yyyy") %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Trailer") %>' CommandName="EditTrailer" /> |

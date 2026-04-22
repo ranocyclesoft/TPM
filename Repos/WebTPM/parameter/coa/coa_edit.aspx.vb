@@ -36,8 +36,8 @@ Public Class coa_edit
                     End If
                     ddlCOAReport.SelectedValue = cCOA.COAReport
                     rbCOAPosition.SelectedValue = cCOA.COAPosition
-                    txtCOADebet.Text = cCOA.COADebit
-                    txtCOACredit.Text = cCOA.COACredit
+                    txtCOADebet.Text = String.Format("{0, 0:n2}", cCOA.COADebit)
+                    txtCOACredit.Text = String.Format("{0, 0:n2}", cCOA.COACredit)
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage

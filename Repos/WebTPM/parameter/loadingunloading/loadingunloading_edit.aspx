@@ -76,6 +76,7 @@
                                  <asp:Label for="lblExim" runat="server" id="lblExim"></asp:label>
                             </div>
                         </div>
+                        <br />
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="lblSize">Size</label><br />
@@ -86,6 +87,7 @@
                                  <asp:Label for="lblPrice" runat="server" id="lblPrice"></asp:label>
                             </div>
                         </div>
+                        <br />
                         <div class="row"> 
                             <div class="col-md-6">
                                 <div class="form-group">

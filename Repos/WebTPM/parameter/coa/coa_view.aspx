@@ -113,17 +113,17 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
-                                                    <th class="text-center">COA Code</th>
+                                                <tr class="text-center">
+                                                    <th>COA Code</th>
                                                     <th>COA Name</th>
-                                                    <th class="text-center">COA Master Code</th>
-                                                    <th class="text-center">COA Level</th>
-                                                    <th class="text-center">COA Type</th>
-                                                    <th class="text-center">COA Report</th>
+                                                    <th>COA Master Code</th>
+                                                    <th>COA Level</th>
+                                                    <th>COA Type</th>
+                                                    <th>COA Report</th>
                                                     <th>COA Position</th>
-                                                    <th class="text-right">COA Debet</th>
-                                                    <th class="text-right">COA Credit</th> 
-                                                    <th class="text-center">Action</th>
+                                                    <th>COA Debet</th>
+                                                    <th>COA Credit</th> 
+                                                    <th>Action</th>
                                                 </tr>
                                             </thead>
 

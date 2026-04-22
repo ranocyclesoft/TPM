@@ -87,7 +87,7 @@ Public Class pibemkl_edit
 
                 Dim li As ListItem = New ListItem()
                 li.Text = "Please Select"
-                li.Value = "0"
+                li.Value = ""
                 ddlItem.Items.Insert(0, li)
             Else
                 pnlWarning.Visible = True
@@ -138,13 +138,13 @@ Public Class pibemkl_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & lblPIBEMKLCode.Text
+                            cAuditTrail.Description = "Edit " & ddlCustomer.SelectedItem.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + lblPIBEMKLCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + ddlCustomer.SelectedItem.Text + " to database."
                             Response.Redirect("pibemkl_view")
                         Else
                             pnlWarning.Visible = True
@@ -153,7 +153,7 @@ Public Class pibemkl_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblPIBEMKLCode.Text + " already exist. Please insert different PIB EMKL " + lblPIBEMKLCode.Text + "."
+                        lblWarning.Text = "Customer " + ddlCustomer.SelectedItem.Text + " already exist. Please insert different Customer " + lblPIBEMKLCode.Text + "."
                         Exit Sub
                     End If
                 Else
