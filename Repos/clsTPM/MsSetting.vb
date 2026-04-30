@@ -4,7 +4,6 @@ Imports NPOI.Util.Collections
 
 Public Class MsSetting
 #Region "Variable"
-    'agassia = Configuration.secure.Descrpty(ConfigurationManager.ConnectionStrings("TPMConnectionString").ToString()).ConnectionString
     Private logger As NLog.Logger = NLog.LogManager.GetCurrentClassLogger()
 #End Region
 

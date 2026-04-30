@@ -2,20 +2,15 @@
 
 Public Class SysAuditTrail
 #Region "Variable"
-    'agassia = Configuration.secure.Descrpty(ConfigurationManager.ConnectionStrings("TPMConnectionString").ToString()).ToString
     Dim _Type As String
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
     Dim _PICBy As String
     Dim _PICDate As DateTime
-    Dim _Description As String
     Dim _Page As String
-    Dim _SearchCount As Integer
-    Dim _OrderTerm As String
-    Dim _dtSearch1 As String
-    Dim _dtSearch2 As String
-    Dim _SearchTerm As String
-    Dim _CurrentPage As Integer
+    Dim _Description As String
+    Dim _DateFrom As DateTime
+    Dim _DateTo As DateTime
 #End Region
 
 #Region "Property"
@@ -81,58 +76,20 @@ Public Class SysAuditTrail
             _Page = value
         End Set
     End Property
-
-    Public Property SearchCount() As Integer
+    Public Property DateFrom() As DateTime
         Get
-            SearchCount = _SearchCount
+            DateFrom = _DateFrom
         End Get
-        Set(ByVal value As Integer)
-            _SearchCount = value
+        Set(ByVal value As DateTime)
+            _DateFrom = value
         End Set
     End Property
-
-    Public Property dtSearch2() As String
+    Public Property DateTo() As DateTime
         Get
-            dtSearch2 = _dtSearch2
+            DateTo = _DateTo
         End Get
-        Set(ByVal value As String)
-            _dtSearch2 = value
-        End Set
-    End Property
-
-    Public Property dtSearch1() As String
-        Get
-            dtSearch1 = _dtSearch1
-        End Get
-        Set(ByVal value As String)
-            _dtSearch1 = value
-        End Set
-    End Property
-
-    Public Property SearchTerm() As String
-        Get
-            SearchTerm = _SearchTerm
-        End Get
-        Set(ByVal value As String)
-            _SearchTerm = value
-        End Set
-    End Property
-
-    Public Property CurrentPage() As Integer
-        Get
-            CurrentPage = _CurrentPage
-        End Get
-        Set(ByVal value As Integer)
-            _CurrentPage = value
-        End Set
-    End Property
-
-    Public Property OrderTerm() As String
-        Get
-            OrderTerm = _OrderTerm
-        End Get
-        Set(ByVal value As String)
-            _OrderTerm = value
+        Set(ByVal value As DateTime)
+            _DateTo = value
         End Set
     End Property
 #End Region
@@ -143,11 +100,10 @@ Public Class SysAuditTrail
         Dim SqlCmd As New SqlCommand
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
+            SqlCmd.Parameters.Add("@DateFrom", SqlDbType.DateTime).Value = _DateFrom
+            SqlCmd.Parameters.Add("@DateTo", SqlDbType.DateTime).Value = _DateTo
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "AuditTrailAccess_RetrieveAll @SearchTerm, @CurrentPage, @OrderTerm"
+            SqlCmd.CommandText = "AuditTrailAccess_RetrieveAll @DateFrom, @DateTo"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
@@ -160,67 +116,15 @@ Public Class SysAuditTrail
             SqlConn.Close()
         End Try
     End Function
-
-    Public Function RetrieveAccessTrailSearch(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@DateFrom", SqlDbType.VarChar, 10).Value = _dtSearch1
-            SqlCmd.Parameters.Add("@DateTo", SqlDbType.VarChar, 10).Value = _dtSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "AuditTrailAccess_RetrieveBySearch @DateFrom, @DateTo, @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
     Public Function RetrieveActionTrail(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "AuditTrailAction_RetrieveAll @SearchTerm, @CurrentPage, @OrderTerm"
-            SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-
-    Public Function RetrieveActionTrailSearch(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlCmd.Parameters.Add("@DateFrom", SqlDbType.VarChar, 10).Value = _dtSearch1
-            SqlCmd.Parameters.Add("@DateTo", SqlDbType.VarChar, 10).Value = _dtSearch2
-            SqlCmd.Parameters.Add("@SearchTerm", SqlDbType.VarChar, 500).Value = _SearchTerm
-            SqlCmd.Parameters.Add("@CurrentPage", SqlDbType.Int).Value = _CurrentPage
-            SqlCmd.Parameters.Add("@OrderTerm", SqlDbType.VarChar, 100).Value = _OrderTerm
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "AuditTrailAction_RetrieveBySearch @DateFrom, @DateTo, @SearchTerm, @CurrentPage, @OrderTerm"
+            SqlCmd.Parameters.Add("@DateFrom", SqlDbType.DateTime).Value = _DateFrom
+            SqlCmd.Parameters.Add("@DateTo", SqlDbType.DateTime).Value = _DateTo
+            SqlCmd.CommandText = "AuditTrailAction_RetrieveAll @DateFrom, @DateTo"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)

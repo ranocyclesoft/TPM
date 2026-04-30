@@ -10,7 +10,7 @@
         "projectUniqueName": "D:\\SOURCE\\Repos\\clsTPM\\clsTPM.vbproj",
         "projectName": "clsTPM",
         "projectPath": "D:\\SOURCE\\Repos\\clsTPM\\clsTPM.vbproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\Rano's\\.nuget\\packages\\",
         "outputPath": "D:\\SOURCE\\Repos\\clsTPM\\obj\\",
         "projectStyle": "PackageReference",
         "skipContentFileWrite": true,
@@ -18,7 +18,7 @@
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Rano's\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

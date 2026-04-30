@@ -10,7 +10,7 @@ Public Class custom_emklprice_edit
             If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
-                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
                         If Not Row.Item("isAdd_GroupAccess") Then
                             Response.Redirect("~/access_denied")
                         End If
@@ -35,9 +35,12 @@ Public Class custom_emklprice_edit
                     txtMinTonase.Text = cCustomEMKLPrice.MinTonase
                     txtDescription.Text = cCustomEMKLPrice.Description
                     If cCustomEMKLPrice.Size = "LCL" Then
+                        txtMinTonase.Enabled = True
                         pnlLCL.Enabled = True
                         pnlNonLCL.Enabled = False
                     Else
+                        txtMinTonase.Text = 0
+                        txtMinTonase.Enabled = False
                         pnlLCL.Enabled = False
                         pnlNonLCL.Enabled = True
                     End If
@@ -176,9 +179,12 @@ Public Class custom_emklprice_edit
                 pnlNonLCL.Enabled = False
                 txtCustomFirst.Text = 0
                 txtCustomNext.Text = 0
+                txtMinTonase.Enabled = True
             Else
                 txtLCLFirst.Text = 0
                 txtLCLNext.Text = 0
+                txtMinTonase.Text = 0
+                txtMinTonase.Enabled = False
                 pnlLCL.Enabled = False
                 pnlNonLCL.Enabled = True
             End If

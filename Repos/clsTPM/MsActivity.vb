@@ -176,7 +176,7 @@ Public Class MsActivity
 
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Activity")) Then _Code = SqlDr("Code_Activity")
-                If Not IsDBNull(SqlDr("Address")) Then _Code = SqlDr("Address")
+                If Not IsDBNull(SqlDr("Address")) Then _Address = SqlDr("Address")
                 If Not IsDBNull(SqlDr("BugdetPrice")) Then _BudgetPrice = SqlDr("BugdetPrice")
                 If Not IsDBNull(SqlDr("Name_Activity")) Then _Name = SqlDr("Name_Activity")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")

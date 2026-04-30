@@ -70,11 +70,14 @@
                             <span class="badge badge-info">
                                 <asp:Label ID="lblUser" runat="server"></asp:Label></span>
                         </a>
-                        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                        <div class="dropdown-menu dropdown-menu-right">
                             <div class="dropdown-divider"></div>
-                            <a href="#" class="dropdown-item">
-                                <i class="fas fa-user mr-2"></i>Akun Saya            
-                            </a>
+                            <div class="text-center">
+
+                                <a href="<%=ResolveUrl("~") %>security/myaccount/myaccount" class="dropdown-item">
+                                    <i class="fas fa-user mr-2"></i>My Account           
+                                </a>
+                            </div>
                             <div class="dropdown-divider"></div>
                             <asp:Button ID="btnLogOut" CssClass="dropdown-item dropdown-footer" runat="server" Text="Logout" />
                         </div>
@@ -579,9 +582,9 @@
             $('#datePicker').datetimepicker({
                 format: 'DD MMM yyyy'
             });
-             
+
             document.querySelectorAll(".nav-link").forEach((link) => {
-                if (link.href === window.location.href) { 
+                if (link.href === window.location.href) {
                     link.classList.add("active");
 
 

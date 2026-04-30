@@ -71,7 +71,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtSize">Size</label>
-                                    <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2">
+                                    <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" OnSelectedIndexChanged="ddlSize_OnSelectedIndexChanged" AutoPostBack="true">
                                         <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
                                         <asp:ListItem Value="40">40</asp:ListItem>
                                         <asp:ListItem Value="LCL">LCL</asp:ListItem>
@@ -106,7 +106,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMinTonase">Minimal Tonase</label>
-                                    <asp:TextBox ID="txtMinTonase" MaxLength="1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtMinTonase" MaxLength="1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" Enabled="false"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">

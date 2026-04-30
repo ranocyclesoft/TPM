@@ -8,7 +8,7 @@ Public Class custom_emklprice_new
             If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
-                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
                         If Not Row.Item("isAdd_GroupAccess") Then
                             Response.Redirect("~/access_denied")
                         End If
@@ -87,6 +87,9 @@ Public Class custom_emklprice_new
                 If String.IsNullOrEmpty(txtLCLNext.Text) Then
                     strErrorMessage += "LCL Next Must Be Filled In.<br />"
                 End If
+                If String.IsNullOrEmpty(txtMinTonase.Text) Then
+                    strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
+                End If
             Else
                 If String.IsNullOrEmpty(txtCustomFirst.Text) Then
                     strErrorMessage += "Customer First Must Be Filled In.<br />"
@@ -94,9 +97,6 @@ Public Class custom_emklprice_new
                 If String.IsNullOrEmpty(txtCustomNext.Text) Then
                     strErrorMessage += "Customer Next Must Be Filled In.<br />"
                 End If
-            End If
-            If String.IsNullOrEmpty(txtMinTonase.Text) Then
-                strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
@@ -180,9 +180,12 @@ Public Class custom_emklprice_new
                 pnlNonLCL.Enabled = False
                 txtCustomFirst.Text = 0
                 txtCustomNext.Text = 0
+                txtMinTonase.Enabled = True
             Else
                 txtLCLFirst.Text = 0
                 txtLCLNext.Text = 0
+                txtMinTonase.Text = 0
+                txtMinTonase.Enabled = False
                 pnlLCL.Enabled = False
                 pnlNonLCL.Enabled = True
             End If

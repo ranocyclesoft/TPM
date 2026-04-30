@@ -9,7 +9,7 @@ Public Class user_edit
             If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
-                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
                         If Not Row.Item("isAdd_GroupAccess") Then
                             Response.Redirect("~/home/dashboard")
                         End If
@@ -181,7 +181,7 @@ Public Class user_edit
                                 Exit Sub
                             End If
                             Session("SuccessInfo") = "Succesfully update saved " + lblUsername.Text + " to database."
-                            Response.Redirect("user_view.aspx")
+                            Response.Redirect("user_view")
                         Else
                             pnlWarning.Visible = True
                             lblWarning.Text = strErrorMessage

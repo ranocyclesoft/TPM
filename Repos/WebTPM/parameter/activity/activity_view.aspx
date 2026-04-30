@@ -110,7 +110,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Activity Code</th>
                                                     <th>Name</th>
                                                     <th>Address</th>
@@ -125,7 +125,7 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_Activity") %></td>
+                                            <td class="text-center"><%# Eval("Code_Activity") %></td>
                                             <td><%# Eval("Name_Activity") %></td>
                                             <td><%# Eval("Address") %></td> 
                                             <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("BugdetPrice")) %></td>

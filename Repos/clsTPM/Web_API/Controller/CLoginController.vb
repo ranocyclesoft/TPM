@@ -84,9 +84,6 @@ Public Class CLoginController
                     Else
                         MessageDiffer = "User Is In Use. Login Attempt Not Allowed. ETL : " & differ & " More Minute(s)"
                     End If
-
-                    Throw New Exception(MessageDiffer)
-
                 Else
 
                     cUser.LastLogin = Date.Now()
@@ -186,7 +183,7 @@ Public Class CLoginController
 
                 End If
             End If
-            Return (Routes, Returnresult, String.Empty)
+            Return (Routes, Returnresult, MessageDiffer)
         Catch ex As Exception
             logger.Error(ex)
             Return (0, New LoginStruct.Result(), ex.Message)

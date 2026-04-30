@@ -112,7 +112,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr>
+                                                <tr class="text-center">
                                                     <th>Employee Code</th>
                                                     <th>Name</th>
                                                     <th>Nick Name</th>

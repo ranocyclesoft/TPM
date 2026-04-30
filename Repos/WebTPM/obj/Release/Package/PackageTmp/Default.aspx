@@ -37,12 +37,12 @@
                     <div class="alert alert-danger alert-dismissible" id="pnlAlert" runat="server" visible="false">
                         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h5><i class="icon fas fa-ban"></i>Alert!</h5>
-                        <asp:Label runat="server" ID="lblAlert"></asp:Label>               
-                    </div> 
+                        <asp:Label runat="server" ID="lblAlert"></asp:Label>
+                    </div>
                     <div class="alert alert-warning alert-dismissible" id="pnlWarning" runat="server" visible="false">
                         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
-                        <asp:Label runat="server" ID="lblWarning"></asp:Label>               
+                        <asp:Label runat="server" ID="lblWarning"></asp:Label>
                     </div>
                     <div class="input-group mb-3">
                         <asp:TextBox ID="txtUsername" CssClass="form-control" runat="server" placeholder="Username" AutoComplete="Off" AutoCompleteType="Disabled"></asp:TextBox>
@@ -62,6 +62,7 @@
                     </div>
                     <div class="row">
                         <div class="col-8">
+                            <asp:LinkButton ID="lnkForgotPassword" runat="server">Forgot Password</asp:LinkButton>
                             <%--<div class="icheck-primary">
                                 <input type="checkbox" id="remember">
                                 <label for="remember">
@@ -126,17 +127,16 @@
             toastr.error('Lorem ipsum dolor sit amet, consetetur sadipscing elitr.')
         }
     </script>
-
-      <!-- HTML Coverage For Traxia Mobility Service -->
-        <style>
-            .fullbg {
-                background-image: url("<%=ResolveUrl("~") %>dist/img/tpm_truck2.jpg");  
-               -webkit-background-size: cover;
-                -moz-background-size: cover;
-                -o-background-size: cover;
-                background-size:cover;
-            }
-        </style>
+     
+    <style>
+        .fullbg {
+            background-image: url("<%=ResolveUrl("~") %>dist/img/tpm_truck2.jpg");
+            -webkit-background-size: cover;
+            -moz-background-size: cover;
+            -o-background-size: cover;
+            background-size: cover;
+        }
+    </style>
 </body>
 </html>
 

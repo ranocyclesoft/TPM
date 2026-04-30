@@ -156,7 +156,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtLimitCash">Limit Cash Receipt</label>
-                                    <asp:TextBox ID="txtLimitCash" runat="server" MaxLength="15" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtLimitCash" runat="server" MaxLength="15" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

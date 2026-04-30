@@ -10,7 +10,7 @@ Public Class activity_edit
             If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
-                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
                         If Not Row.Item("isAdd_GroupAccess") Then
                             Response.Redirect("~/home/dashboard")
                         End If
@@ -29,7 +29,7 @@ Public Class activity_edit
                     lblActivityCode.Text = cActivity.Code
                     txtActivityName.Text = cActivity.Name
                     txtAddress.Text = cActivity.Address
-                    txtBudgetPrice.Text = cActivity.BudgetPrice
+                    txtBudgetPrice.Text = String.Format("{0, 0:n2}", cActivity.BudgetPrice)
                     txtDescription.Text = cActivity.Description
                 Else
                     pnlWarning.Visible = True

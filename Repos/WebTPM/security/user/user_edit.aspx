@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="user_edit.aspx.vb" Inherits="WebTPM.user_edit" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -34,7 +34,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">User Information</h3> 
+                        <h3 class="card-title">User Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -51,24 +51,24 @@
 
                         <div class="alert alert-success alert-dismissible" id="Div1" runat="server" visible="false">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h5><i class="icon fas fa-exclamation-triangle"></i>success</h5>
+                            <h5><i class="icon fas fa-check"></i>success</h5>
                             <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="InputUsername">User Name</label><br />
-                                    <asp:label ID="lblUsername"  runat="server" ></asp:label>
+                                    <asp:Label ID="lblUsername" runat="server"></asp:Label>
                                 </div>
-                            </div> 
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlEmployee">Employee</label>
                                     <asp:DropDownList ID="ddlEmployee" CssClass="form-control select2" runat="server"></asp:DropDownList>
                                 </div>
                             </div>
-                        </div> 
-                       <%-- <div class="row">
+                        </div>
+                        <%-- <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="Password">Password</label>
@@ -110,6 +110,7 @@
                         <a href="user_view" class="btn btn-secondary">Back</a>
                     </div>
                 </div>
+            </div>
         </section>
 
     </div>

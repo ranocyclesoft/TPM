@@ -5,21 +5,21 @@
     <RestoreTool Condition=" '$(RestoreTool)' == '' ">NuGet</RestoreTool>
     <ProjectAssetsFile Condition=" '$(ProjectAssetsFile)' == '' ">$(MSBuildThisFileDirectory)project.assets.json</ProjectAssetsFile>
     <NuGetPackageRoot Condition=" '$(NuGetPackageRoot)' == '' ">$(UserProfile)\.nuget\packages\</NuGetPackageRoot>
-    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\User\.nuget\packages\;C:\Program Files (x86)\Microsoft Visual Studio\Shared\NuGetPackages</NuGetPackageFolders>
+    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\Rano's\.nuget\packages\;C:\Program Files (x86)\Microsoft Visual Studio\Shared\NuGetPackages</NuGetPackageFolders>
     <NuGetProjectStyle Condition=" '$(NuGetProjectStyle)' == '' ">PackageReference</NuGetProjectStyle>
-    <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">5.11.4</NuGetToolVersion>
+    <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">5.11.7</NuGetToolVersion>
   </PropertyGroup>
   <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
-    <SourceRoot Include="C:\Users\User\.nuget\packages\" />
+    <SourceRoot Include="C:\Users\Rano's\.nuget\packages\" />
     <SourceRoot Include="C:\Program Files (x86)\Microsoft Visual Studio\Shared\NuGetPackages\" />
   </ItemGroup>
   <PropertyGroup>
     <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
-    <PkgTelerik_DataAccess_Fluent Condition=" '$(PkgTelerik_DataAccess_Fluent)' == '' ">C:\Users\User\.nuget\packages\telerik.dataaccess.fluent\2018.0.1127.1</PkgTelerik_DataAccess_Fluent>
-    <PkgOpenAccess_CodeFirst Condition=" '$(PkgOpenAccess_CodeFirst)' == '' ">C:\Users\User\.nuget\packages\openaccess.codefirst\2013.1.219.3</PkgOpenAccess_CodeFirst>
-    <PkgMicrosoft_SqlServer_Types Condition=" '$(PkgMicrosoft_SqlServer_Types)' == '' ">C:\Users\User\.nuget\packages\microsoft.sqlserver.types\14.0.314.76</PkgMicrosoft_SqlServer_Types>
-    <PkgMicrosoft_ReportingServices_ReportViewerControl_WebForms Condition=" '$(PkgMicrosoft_ReportingServices_ReportViewerControl_WebForms)' == '' ">C:\Users\User\.nuget\packages\microsoft.reportingservices.reportviewercontrol.webforms\150.1620.0</PkgMicrosoft_ReportingServices_ReportViewerControl_WebForms>
+    <PkgTelerik_DataAccess_Fluent Condition=" '$(PkgTelerik_DataAccess_Fluent)' == '' ">C:\Users\Rano's\.nuget\packages\telerik.dataaccess.fluent\2018.0.1127.1</PkgTelerik_DataAccess_Fluent>
+    <PkgOpenAccess_CodeFirst Condition=" '$(PkgOpenAccess_CodeFirst)' == '' ">C:\Users\Rano's\.nuget\packages\openaccess.codefirst\2013.1.219.3</PkgOpenAccess_CodeFirst>
+    <PkgMicrosoft_SqlServer_Types Condition=" '$(PkgMicrosoft_SqlServer_Types)' == '' ">C:\Users\Rano's\.nuget\packages\microsoft.sqlserver.types\14.0.314.76</PkgMicrosoft_SqlServer_Types>
+    <PkgMicrosoft_ReportingServices_ReportViewerControl_WebForms Condition=" '$(PkgMicrosoft_ReportingServices_ReportViewerControl_WebForms)' == '' ">C:\Users\Rano's\.nuget\packages\microsoft.reportingservices.reportviewercontrol.webforms\150.1620.0</PkgMicrosoft_ReportingServices_ReportViewerControl_WebForms>
   </PropertyGroup>
 </Project>

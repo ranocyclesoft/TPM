@@ -113,7 +113,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMinTonase">Minimal Tonase</label>
-                                    <asp:TextBox ID="txtMinTonase" MaxLength="1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                    <asp:TextBox ID="txtMinTonase" MaxLength="1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' Enabled="false"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">

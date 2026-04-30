@@ -84,7 +84,7 @@
                                 <div class="form-group">
                                     <label for="txtLicenseExpDate">Exp. Date</label>
                                     <div class="input-group date" id="datePickerExpDate" data-target-input="nearest">
-                                        <asp:TextBox runat="server" ID="txtLicenseExpDate" CssClass="form-control" data-target="#datePicker" ReadOnly="true"></asp:TextBox>
+                                        <asp:TextBox runat="server" ID="txtLicenseExpDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                         <div class="input-group-append" data-target="#datePickerExpDate" data-toggle="datetimepicker">
                                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                         </div>

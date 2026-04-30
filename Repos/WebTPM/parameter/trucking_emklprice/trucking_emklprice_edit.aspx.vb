@@ -10,7 +10,7 @@ Public Class trucking_emklprice_edit
             If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
-                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
                         If Not Row.Item("isAdd_GroupAccess") Then
                             Response.Redirect("~/access_denied")
                         End If
@@ -34,6 +34,13 @@ Public Class trucking_emklprice_edit
                     txtPrice.Text = String.Format("{0, 0:n2}", cTruckingEMKLPrice.Price)
                     txtMinTonase.Text = cTruckingEMKLPrice.MinTonase
                     txtDescription.Text = cTruckingEMKLPrice.Description
+
+                    If ddlSize.SelectedValue = "LCL" Then
+                        txtMinTonase.Enabled = True
+                    Else
+                        txtMinTonase.Text = 0
+                        txtMinTonase.Enabled = False
+                    End If
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
@@ -172,6 +179,19 @@ Public Class trucking_emklprice_edit
                         Exit Sub
                     End If
                 End If
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub ddlSize_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlSize.SelectedIndexChanged
+        Try
+            If ddlSize.SelectedValue = "LCL" Then
+                txtMinTonase.Enabled = True
+            Else
+                txtMinTonase.Text = 0
+                txtMinTonase.Enabled = False
             End If
         Catch ex As Exception
             pnlAlert.Visible = True

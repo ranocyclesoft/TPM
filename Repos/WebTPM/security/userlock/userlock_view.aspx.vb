@@ -28,7 +28,7 @@ Public Class userlock_view
             If Not CType(Session("isSysAdmin"), Boolean) Then
                 If Not Session("Menu") Is Nothing Then
                     Dim dsData As DataSet = Session("Menu")
-                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
                         If Not Row.Item("isView_GroupAccess") Then
                             Response.Redirect("~/home/dashboard")
                         Else
@@ -85,34 +85,35 @@ Public Class userlock_view
                 lnkID.Text = "Disabled"
             End If
 
-            Response.Redirect("UserLock_View")
         ElseIf e.CommandName = "IsNotUse" Then
             Dim rowIndex As Integer = Convert.ToInt32(e.CommandArgument)
             Dim row As GridViewRow = e.Item.DataItem
             Dim Pk_User As String = commandArgs(0)
-            If (lnkID2.Text = "Set Not In Use") Then
+            If (lnkID2.Text = "Is Not In Used") Then
                 SetInUseOrNot(Pk_User, False)
             Else
                 SetInUseOrNot(Pk_User, True)
             End If
         End If
+        Session("SuccessInfo") = "Succesfully update saved  " + lnkID2.Text + " to database."
+        Response.Redirect("userLock_view")
     End Sub
 
     Sub EnabledDisabledUser(PkUser As Int32, IsDisabled As Boolean)
         Try
             Dim cUser As New SysUser
             cUser.Pk = PkUser
-            cUser.PICBy = Session("UserPK")
+            cUser.PICBy = Session("Username")
             cUser.PICDate = Date.Now
             cUser.isDisabled = IsDisabled
 
             If cUser.EditLockUnlock(strErrorMessage) Then
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.Type = "Lock Unlock User"
-                cAuditTrail.PICBy = Session("UserPK")
+                cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
-                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx"
-                cAuditTrail.Description = "Lock User " & PkUser
+                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx"
+                cAuditTrail.Description = "Lock User " & Session("Username")
                 If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                     Throw New Exception(strErrorMessage)
                 End If
@@ -131,17 +132,17 @@ Public Class userlock_view
         Try
             Dim cUser As New SysUser
             cUser.Pk = PkUser
-            cUser.PICBy = Session("UserPK")
+            cUser.PICBy = Session("Username")
             cUser.PICDate = Date.Now
             cUser.isInUsed = IsUse
 
             If cUser.EditIsInUse(strErrorMessage) Then
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.Type = "Is Not Use User"
-                cAuditTrail.PICBy = Session("UserPK")
+                cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
-                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx"
-                cAuditTrail.Description = "Is Not Use User " & PkUser
+                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx"
+                cAuditTrail.Description = "Is Not Use User " & Session("Username")
                 If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage

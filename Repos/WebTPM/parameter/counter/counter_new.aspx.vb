@@ -9,7 +9,7 @@ Public Class counter_new
                 If Not CType(Session("isSysAdmin"), Boolean) Then
                     If Not Session("Menu") Is Nothing Then
                         Dim dsData As DataSet = Session("Menu")
-                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx'")
+                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
                             If Not Row.Item("isAdd_GroupAccess") Then
                                 Response.Redirect("~/access_denied")
                             End If
@@ -107,7 +107,7 @@ Public Class counter_new
                             cAuditTrail.Type = "Create New"
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
-                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_View.aspx"
+                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx"
                             cAuditTrail.Description = "Create New Page " & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & " With Reference Code " & txtExample.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 Throw New Exception(strErrorMessage)

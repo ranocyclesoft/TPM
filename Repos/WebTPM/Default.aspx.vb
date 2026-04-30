@@ -33,7 +33,7 @@ Public Class _Default
                 Select Case TLres.RRoute
                     Case 0
                         pnlWarning.Visible = True
-                        lblWarning.Text = "Username or Password is incorrect."
+                        lblWarning.Text = TLres.Message
                     Case 1
                         Session("GroupId") = TLres.Result.FkUserGroup
                         Session("UserPk") = TLres.Result.PkLogin
@@ -48,20 +48,28 @@ Public Class _Default
                         Session("Menu") = TLres.Result.LoginMenu
                         Response.Redirect("home/dashboard")
                     Case 2
-                        Response.Redirect("ChangeForgotPassword.aspx?ID=" & txtUsername.Text.Trim())
+                        Response.Redirect("changeforgotpassword.aspx?ID=" & txtUsername.Text.Trim())
                     Case 3
-                        Response.Redirect("ChangePassword")
+                        Response.Redirect("changepassword")
                     Case 4
                         Session("UserExpired") = TLres.Result.Username
                         Session("PasswordExpired") = TLres.Result.Password
                         Session("SaltExpired") = TLres.Result.PasswordSalt
-                        Response.Redirect("ChangeExpiredPassword")
+                        Response.Redirect("changeexpiredpassword")
                 End Select
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = "Username or Password is incorrect."
             End If
 
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub lnkForgotPassword_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles lnkForgotPassword.Click
+        Try
+            Response.Redirect("changeforgotpassword.aspx?ID=" & txtUsername.Text.Trim())
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
