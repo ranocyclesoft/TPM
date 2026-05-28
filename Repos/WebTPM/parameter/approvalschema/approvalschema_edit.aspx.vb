@@ -7,19 +7,19 @@ Public Class approvalschema_edit
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
-            If Not Page.IsPostBack Then
-                If Not CType(Session("isSysAdmin"), Boolean) Then
-                    If Not Session("Menu") Is Nothing Then
-                        Dim dsData As DataSet = Session("Menu")
-                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
-                            If Not Row.Item("isAdd_GroupAccess") Then
-                                Response.Redirect("~/access_denied")
-                            End If
-                        Next
-                    Else
-                        Response.Redirect("~/default")
-                    End If
+            If Not CType(Session("isSysAdmin"), Boolean) Then
+                If Not Session("Menu") Is Nothing Then
+                    Dim dsData As DataSet = Session("Menu")
+                    For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
+                        If Not Row.Item("isAdd_GroupAccess") Then
+                            Response.Redirect("~/access_denied")
+                        End If
+                    Next
+                Else
+                    Response.Redirect("~/default")
                 End If
+            End If
+            If Not Page.IsPostBack Then
                 LoadItemCategory()
                 LoadBranch()
                 LoadApprovalType()

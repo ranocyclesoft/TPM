@@ -378,25 +378,25 @@ Public Class MsApprovalSchema
             End While
 
             SqlDr.Close()
-
-            For i As Integer = 0 To _dtDetail.Rows.Count - 1
-                If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Level_ApprovalSchemaDetail").ToString) Then
-                    SqlCmd = New SqlCommand
-                    SqlCmd.Transaction = SqlTransc
-                    SqlCmd.Parameters.Add("@FkApprovalSchema", SqlDbType.BigInt).Value = _Pk
-                    SqlCmd.Parameters.Add("@Level", SqlDbType.Int).Value = _dtDetail.Rows(i).Item("Level_ApprovalSchemaDetail").ToString
-                    SqlCmd.Parameters.Add("@ApproverBranch", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("ApproverBranch_ApprovalSchemaDetail").ToString
-                    SqlCmd.Parameters.Add("@ApproverPosition", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("ApproverPosition_ApprovalSchemaDetail").ToString
-                    SqlCmd.Parameters.Add("@AlternateBranch", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("AlternateBranch_ApprovalSchemaDetail").ToString
-                    SqlCmd.Parameters.Add("@AlternatePosition", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("AlternatePosition_ApprovalSchemaDetail").ToString
-                    SqlCmd.Parameters.Add("@MaxPlafond", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("MaxPlafond_ApprovalSchemaDetail").ToString
-                    SqlCmd.CommandType = CommandType.Text
-                    SqlCmd.CommandText = "ApprovalSchemaDetail_Insert @FkApprovalSchema, @Level, @ApproverBranch, @ApproverPosition, @AlternateBranch, @AlternatePosition, @MaxPlafond"
-                    SqlCmd.Connection = SqlConn
-                    SqlCmd.ExecuteNonQuery()
-                End If
-            Next
-
+            If _Pk > 0 Then
+                For i As Integer = 0 To _dtDetail.Rows.Count - 1
+                    If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Level_ApprovalSchemaDetail").ToString) Then
+                        SqlCmd = New SqlCommand
+                        SqlCmd.Transaction = SqlTransc
+                        SqlCmd.Parameters.Add("@FkApprovalSchema", SqlDbType.BigInt).Value = _Pk
+                        SqlCmd.Parameters.Add("@Level", SqlDbType.Int).Value = _dtDetail.Rows(i).Item("Level_ApprovalSchemaDetail").ToString
+                        SqlCmd.Parameters.Add("@ApproverBranch", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("ApproverBranch_ApprovalSchemaDetail").ToString
+                        SqlCmd.Parameters.Add("@ApproverPosition", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("ApproverPosition_ApprovalSchemaDetail").ToString
+                        SqlCmd.Parameters.Add("@AlternateBranch", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("AlternateBranch_ApprovalSchemaDetail").ToString
+                        SqlCmd.Parameters.Add("@AlternatePosition", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("AlternatePosition_ApprovalSchemaDetail").ToString
+                        SqlCmd.Parameters.Add("@MaxPlafond", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("MaxPlafond_ApprovalSchemaDetail").ToString
+                        SqlCmd.CommandType = CommandType.Text
+                        SqlCmd.CommandText = "ApprovalSchemaDetail_Insert @FkApprovalSchema, @Level, @ApproverBranch, @ApproverPosition, @AlternateBranch, @AlternatePosition, @MaxPlafond"
+                        SqlCmd.Connection = SqlConn
+                        SqlCmd.ExecuteNonQuery()
+                    End If
+                Next
+            End If
             SqlTransc.Commit()
             Return True
         Catch ex As Exception

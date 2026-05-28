@@ -114,10 +114,10 @@
                                             <thead>
                                                 <tr>
                                                     <th>UJ Coil Code</th>
-                                                    <th>Type</th>
                                                     <th>Destination Name</th>
-                                                    <th>Price</th>
-                                                    <th>Description</th> 
+                                                    <th>To</th>
+                                                    <th>Tonase Price</th>
+                                                    <th>Ritase Price</th> 
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -128,10 +128,10 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_CoilPrice") %></td>
-                                            <td><%# Eval("Type_CoilPrice") %></td>
-                                            <td><%# Eval("Name_Destination") %></td>                                             
-                                            <td><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>
-                                            <td><%# Eval("Description") %></td> 
+                                            <td><%# Eval("Name_Destination") %></td>    
+                                            <td><%# Eval("CustomerTo") %></td>                                            
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("TonasePrice")) %></td>                                                        
+                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("RitasePrice")) %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CoilPrice") %>' CommandName="EditCoilPrice" />
                                                 |

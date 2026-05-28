@@ -1,0 +1,202 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\SOURCE\\Repos\\WebTPM\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{07A2A394-D890-4DAF-A450-58E7AAD43F17}|..\\clsTPM\\clsTPM.vbproj|d:\\source\\repos\\clstpm\\commonly.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|d:\\source\\repos\\webtpm\\default.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|solutionrelative:default.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07A2A394-D890-4DAF-A450-58E7AAD43F17}|..\\clsTPM\\clsTPM.vbproj|d:\\source\\repos\\clstpm\\msuserforgotpassword.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07A2A394-D890-4DAF-A450-58E7AAD43F17}|..\\clsTPM\\clsTPM.vbproj|d:\\source\\repos\\clstpm\\msbrand.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07A2A394-D890-4DAF-A450-58E7AAD43F17}|..\\clsTPM\\clsTPM.vbproj|d:\\source\\repos\\clstpm\\trorderemkl.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|D:\\SOURCE\\Repos\\WebTPM\\import\\orderemkl_new.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|solutionrelative:import\\orderemkl_new.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|D:\\SOURCE\\Repos\\WebTPM\\import\\orderemkl_new.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|solutionrelative:import\\orderemkl_new.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|D:\\SOURCE\\Repos\\WebTPM\\parameter\\approvalschema\\approvalschema_new.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|solutionrelative:parameter\\approvalschema\\approvalschema_new.aspx.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{07A2A394-D890-4DAF-A450-58E7AAD43F17}|..\\clsTPM\\clsTPM.vbproj|d:\\source\\repos\\clstpm\\msapprovalschema.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|D:\\SOURCE\\Repos\\WebTPM\\parameter\\ujtrucking\\ujtrucking_view.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|solutionrelative:parameter\\ujtrucking\\ujtrucking_view.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|D:\\SOURCE\\Repos\\WebTPM\\parameter\\approvalschema\\approvalschema_new.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{F639EBCC-8F98-4EB2-B242-DE63F1FAEDD0}|WebTPM.vbproj|solutionrelative:parameter\\approvalschema\\approvalschema_new.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Default.aspx.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\WebTPM\\Default.aspx.vb",
+              "RelativeDocumentMoniker": "Default.aspx.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\WebTPM\\Default.aspx.vb",
+              "RelativeToolTip": "Default.aspx.vb",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwAYAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-13T04:57:02.607Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Commonly.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\clsTPM\\Commonly.vb",
+              "RelativeDocumentMoniker": "..\\clsTPM\\Commonly.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\clsTPM\\Commonly.vb",
+              "RelativeToolTip": "..\\clsTPM\\Commonly.vb",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAABsAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-13T04:49:26.701Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MsBrand.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\clsTPM\\MsBrand.vb",
+              "RelativeDocumentMoniker": "..\\clsTPM\\MsBrand.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\clsTPM\\MsBrand.vb",
+              "RelativeToolTip": "..\\clsTPM\\MsBrand.vb",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAQwGgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-13T04:46:46.226Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MsUserForgotPassword.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\clsTPM\\MsUserForgotPassword.vb",
+              "RelativeDocumentMoniker": "..\\clsTPM\\MsUserForgotPassword.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\clsTPM\\MsUserForgotPassword.vb",
+              "RelativeToolTip": "..\\clsTPM\\MsUserForgotPassword.vb",
+              "ViewState": "AgIAANgAAAAAAAAAAAAmwOEAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-13T04:32:43.022Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MsApprovalSchema.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\clsTPM\\MsApprovalSchema.vb",
+              "RelativeDocumentMoniker": "..\\clsTPM\\MsApprovalSchema.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\clsTPM\\MsApprovalSchema.vb",
+              "RelativeToolTip": "..\\clsTPM\\MsApprovalSchema.vb",
+              "ViewState": "AgIAAHMBAAAAAAAAAAAswI8BAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-13T03:30:51.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ujtrucking_view.aspx",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\WebTPM\\parameter\\ujtrucking\\ujtrucking_view.aspx",
+              "RelativeDocumentMoniker": "parameter\\ujtrucking\\ujtrucking_view.aspx",
+              "ToolTip": "D:\\SOURCE\\Repos\\WebTPM\\parameter\\ujtrucking\\ujtrucking_view.aspx",
+              "RelativeToolTip": "parameter\\ujtrucking\\ujtrucking_view.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-05-12T09:01:08.653Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TrOrderEMKL.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\clsTPM\\TrOrderEMKL.vb",
+              "RelativeDocumentMoniker": "..\\clsTPM\\TrOrderEMKL.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\clsTPM\\TrOrderEMKL.vb",
+              "RelativeToolTip": "..\\clsTPM\\TrOrderEMKL.vb",
+              "ViewState": "AgIAAMQBAAAAAAAAAAAYwNsBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-12T04:31:33.934Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "approvalschema_new.aspx.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\WebTPM\\parameter\\approvalschema\\approvalschema_new.aspx.vb",
+              "RelativeDocumentMoniker": "parameter\\approvalschema\\approvalschema_new.aspx.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\WebTPM\\parameter\\approvalschema\\approvalschema_new.aspx.vb",
+              "RelativeToolTip": "parameter\\approvalschema\\approvalschema_new.aspx.vb",
+              "ViewState": "AgIAALAAAAAAAAAAAAAuwLwAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-12T03:55:08.791Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "orderemkl_new.aspx.vb",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\WebTPM\\import\\orderemkl_new.aspx.vb",
+              "RelativeDocumentMoniker": "import\\orderemkl_new.aspx.vb",
+              "ToolTip": "D:\\SOURCE\\Repos\\WebTPM\\import\\orderemkl_new.aspx.vb",
+              "RelativeToolTip": "import\\orderemkl_new.aspx.vb",
+              "ViewState": "AgIAAMEAAAAAAAAAAAAkwNEAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2026-05-11T03:02:24.037Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "orderemkl_new.aspx",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\WebTPM\\import\\orderemkl_new.aspx",
+              "RelativeDocumentMoniker": "import\\orderemkl_new.aspx",
+              "ToolTip": "D:\\SOURCE\\Repos\\WebTPM\\import\\orderemkl_new.aspx",
+              "RelativeToolTip": "import\\orderemkl_new.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-05-11T03:02:21.628Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "approvalschema_new.aspx",
+              "DocumentMoniker": "D:\\SOURCE\\Repos\\WebTPM\\parameter\\approvalschema\\approvalschema_new.aspx",
+              "RelativeDocumentMoniker": "parameter\\approvalschema\\approvalschema_new.aspx",
+              "ToolTip": "D:\\SOURCE\\Repos\\WebTPM\\parameter\\approvalschema\\approvalschema_new.aspx",
+              "RelativeToolTip": "parameter\\approvalschema\\approvalschema_new.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-05-11T03:02:02.538Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

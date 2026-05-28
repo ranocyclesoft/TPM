@@ -1,0 +1,725 @@
+﻿Imports System.Configuration
+Imports System.Data.SqlClient
+
+Public Class TrOrderEMKL
+#Region "Variable"
+    Dim _Pk As Int64
+    Dim _Code As String
+    Dim _DateOrderDocument As DateTime
+    Dim _FkCustomerFrom As Int64
+    Dim _NameCustomerPartners As String
+    Dim _FkShip As Int64
+    Dim _FkCustomerTo As Int64
+    Dim _Track As String
+    Dim _DateReceivedDocument As DateTime
+    Dim _ETAShip As DateTime
+    Dim _DateMessangerReport As DateTime
+    Dim _FkEmployee As Int64
+    Dim _TypeContainer As String
+    Dim _AJUNo As String
+    Dim _FkItem As Int64
+    Dim _BLNo As String
+    Dim _InvoiceNo As String
+    Dim _SPPB As String
+    Dim _SPBL As String
+    Dim _SPJM As String
+    Dim _TotalTruckingPrice As Decimal
+    Dim _TotalTruckingEMKLPrice As Decimal
+    Dim _TotalCustomEMKLPrice As Decimal
+    Dim _TotalBehandleEMKLPrice As Decimal
+    Dim _Status As String
+    Dim _Description As String
+
+    Dim _dtDetail As DataTable
+    Dim _PkOrderContainer As Int64
+    Dim _FkDestination As Int64
+    Dim _Type As String
+    Dim _ContainerNo As String
+    Dim _TruckingPrice As Decimal
+    Dim _TruckingEMKLPrice As Decimal
+    Dim _CustomEMKLPrice As Decimal
+    Dim _BehandleEMKLPrice As Decimal
+
+    Dim _StartDate As DateTime
+    Dim _FinishDate As DateTime
+    Dim _PICBranch As Int64
+    Dim _PICPosition As Int64
+    Dim _PICBy As String
+    Dim _Result As Integer
+#End Region
+
+#Region "Property"
+    Public Property Pk() As Int64
+        Get
+            Pk = _Pk
+        End Get
+        Set(ByVal value As Int64)
+            _Pk = value
+        End Set
+    End Property
+
+    Public Property Code() As String
+        Get
+            Code = _Code
+        End Get
+        Set(ByVal value As String)
+            _Code = value
+        End Set
+    End Property
+
+    Public Property DateOrderDocument() As DateTime
+        Get
+            DateOrderDocument = _DateOrderDocument
+        End Get
+        Set(ByVal value As DateTime)
+            _DateOrderDocument = value
+        End Set
+    End Property
+
+    Public Property FkCustomerFrom() As Int64
+        Get
+            FkCustomerFrom = _FkCustomerFrom
+        End Get
+        Set(ByVal value As Int64)
+            _FkCustomerFrom = value
+        End Set
+    End Property
+    Public Property NameCustomerPartners() As String
+        Get
+            NameCustomerPartners = _NameCustomerPartners
+        End Get
+        Set(ByVal value As String)
+            _NameCustomerPartners = value
+        End Set
+    End Property
+    Public Property FkShip() As Int64
+        Get
+            FkShip = _FkShip
+        End Get
+        Set(ByVal value As Int64)
+            _FkShip = value
+        End Set
+    End Property
+    Public Property FkCustomerTo() As Int64
+        Get
+            FkCustomerTo = _FkCustomerTo
+        End Get
+        Set(ByVal value As Int64)
+            _FkCustomerTo = value
+        End Set
+    End Property
+    Public Property Track() As String
+        Get
+            Track = _Track
+        End Get
+        Set(ByVal value As String)
+            _Track = value
+        End Set
+    End Property
+    Public Property DateReceivedDocument() As DateTime
+        Get
+            DateReceivedDocument = _DateReceivedDocument
+        End Get
+        Set(ByVal value As DateTime)
+            _DateReceivedDocument = value
+        End Set
+    End Property
+    Public Property ETAShip() As DateTime
+        Get
+            ETAShip = _ETAShip
+        End Get
+        Set(ByVal value As DateTime)
+            _ETAShip = value
+        End Set
+    End Property
+    Public Property DateMessangerReport() As DateTime
+        Get
+            DateMessangerReport = _DateMessangerReport
+        End Get
+        Set(ByVal value As DateTime)
+            _DateMessangerReport = value
+        End Set
+    End Property
+    Public Property FkEmployee() As Decimal
+        Get
+            FkEmployee = _FkEmployee
+        End Get
+        Set(ByVal value As Decimal)
+            _FkEmployee = value
+        End Set
+    End Property
+    Public Property TypeContainer() As String
+        Get
+            TypeContainer = _TypeContainer
+        End Get
+        Set(ByVal value As String)
+            _TypeContainer = value
+        End Set
+    End Property
+    Public Property AJUNo() As String
+        Get
+            AJUNo = _AJUNo
+        End Get
+        Set(ByVal value As String)
+            _AJUNo = value
+        End Set
+    End Property
+    Public Property FkItem() As Int64
+        Get
+            FkItem = _FkItem
+        End Get
+        Set(ByVal value As Int64)
+            _FkItem = value
+        End Set
+    End Property
+    Public Property BLNo() As String
+        Get
+            BLNo = _BLNo
+        End Get
+        Set(ByVal value As String)
+            _BLNo = value
+        End Set
+    End Property
+    Public Property InvoiceNo() As String
+        Get
+            InvoiceNo = _InvoiceNo
+        End Get
+        Set(ByVal value As String)
+            _InvoiceNo = value
+        End Set
+    End Property
+    Public Property SPPB() As String
+        Get
+            SPPB = _SPPB
+        End Get
+        Set(ByVal value As String)
+            _SPPB = value
+        End Set
+    End Property
+    Public Property SPBL() As String
+        Get
+            SPBL = _SPBL
+        End Get
+        Set(ByVal value As String)
+            _SPBL = value
+        End Set
+    End Property
+    Public Property SPJM() As String
+        Get
+            SPJM = _SPJM
+        End Get
+        Set(ByVal value As String)
+            _SPJM = value
+        End Set
+    End Property
+    Public Property TotalTruckingPrice() As Decimal
+        Get
+            TotalTruckingPrice = _TotalTruckingPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _TotalTruckingPrice = value
+        End Set
+    End Property
+    Public Property TotalTruckingEMKLPrice() As Decimal
+        Get
+            TotalTruckingEMKLPrice = _TotalTruckingEMKLPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _TotalTruckingEMKLPrice = value
+        End Set
+    End Property
+    Public Property TotalCustomEMKLPrice() As Decimal
+        Get
+            TotalCustomEMKLPrice = _TotalCustomEMKLPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _TotalCustomEMKLPrice = value
+        End Set
+    End Property
+    Public Property TotalBehandleEMKLPrice() As Decimal
+        Get
+            TotalBehandleEMKLPrice = _TotalBehandleEMKLPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _TotalBehandleEMKLPrice = value
+        End Set
+    End Property
+    Public Property Status() As String
+        Get
+            Status = _Status
+        End Get
+        Set(ByVal value As String)
+            _Status = value
+        End Set
+    End Property
+    Public Property Description() As String
+        Get
+            Description = _Description
+        End Get
+        Set(ByVal value As String)
+            _Description = value
+        End Set
+    End Property
+    Public Property PkOrderContainer() As Int64
+        Get
+            PkOrderContainer = _PkOrderContainer
+        End Get
+        Set(ByVal value As Int64)
+            _PkOrderContainer = value
+        End Set
+    End Property
+    Public Property FkDestination() As Int64
+        Get
+            FkDestination = _FkDestination
+        End Get
+        Set(ByVal value As Int64)
+            _FkDestination = value
+        End Set
+    End Property
+    Public Property Type() As String
+        Get
+            Type = _Type
+        End Get
+        Set(ByVal value As String)
+            _Type = value
+        End Set
+    End Property
+    Public Property ContainerNo() As String
+        Get
+            ContainerNo = _ContainerNo
+        End Get
+        Set(ByVal value As String)
+            _ContainerNo = value
+        End Set
+    End Property
+    Public Property TruckingPrice() As Decimal
+        Get
+            TruckingPrice = _TruckingPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _TruckingPrice = value
+        End Set
+    End Property
+    Public Property TruckingEMKLPrice() As Decimal
+        Get
+            TruckingEMKLPrice = _TruckingEMKLPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _TruckingEMKLPrice = value
+        End Set
+    End Property
+    Public Property CustomEMKLPrice() As Decimal
+        Get
+            CustomEMKLPrice = _CustomEMKLPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _CustomEMKLPrice = value
+        End Set
+    End Property
+    Public Property BehandleEMKLPrice() As Decimal
+        Get
+            BehandleEMKLPrice = _BehandleEMKLPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _BehandleEMKLPrice = value
+        End Set
+    End Property
+    Public Property StartDate() As DateTime
+        Get
+            StartDate = _StartDate
+        End Get
+        Set(ByVal value As DateTime)
+            _StartDate = value
+        End Set
+    End Property
+    Public Property FinishDate() As DateTime
+        Get
+            FinishDate = _FinishDate
+        End Get
+        Set(ByVal value As DateTime)
+            _FinishDate = value
+        End Set
+    End Property
+    Public Property dtDetail() As DataTable
+        Get
+            dtDetail = _dtDetail
+        End Get
+        Set(ByVal value As DataTable)
+            _dtDetail = value
+        End Set
+    End Property
+    Public Property PICBranch() As Int64
+        Get
+            PICBranch = _PICBranch
+        End Get
+        Set(ByVal value As Int64)
+            _PICBranch = value
+        End Set
+    End Property
+
+    Public Property PICPosition() As Int64
+        Get
+            PICPosition = _PICPosition
+        End Get
+        Set(ByVal value As Int64)
+            _PICPosition = value
+        End Set
+    End Property
+
+    Public Property PICBy() As String
+        Get
+            PICBy = _PICBy
+        End Get
+        Set(ByVal value As String)
+            _PICBy = value
+        End Set
+    End Property
+
+    Public Property Result() As Int64
+        Get
+            Result = _Result
+        End Get
+        Set(ByVal value As Int64)
+            _Result = value
+        End Set
+    End Property
+
+#End Region
+
+#Region "Retrieve"
+    Public Function RetrieveOrderEMKL(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = _StartDate
+            SqlCmd.Parameters.Add("@FinishDate", SqlDbType.DateTime).Value = _FinishDate
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderEMKL_RetrieveAll @StartDate, @FinishDate"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
+    Public Function RetrieveOrderEMKLDispatcher(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderEMKL_RetrieveAll_Dispatcher"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
+    Public Function RetrieveOrderEMKL(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderEMKL_RetrieveByPk @Pk"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_OrderEMKL")) Then _Code = SqlDr("Code_OrderEMKL")
+                If Not IsDBNull(SqlDr("Date_OrderDocument")) Then _DateOrderDocument = SqlDr("Date_OrderDocument")
+                If Not IsDBNull(SqlDr("Fk_CustomerFrom")) Then _FkCustomerFrom = SqlDr("Fk_CustomerFrom")
+                If Not IsDBNull(SqlDr("Name_CustomerPartners")) Then _NameCustomerPartners = SqlDr("Name_CustomerPartners")
+                If Not IsDBNull(SqlDr("Fk_Ship")) Then _FkShip = SqlDr("Fk_Ship")
+                If Not IsDBNull(SqlDr("Fk_CustomerTo")) Then _FkCustomerTo = SqlDr("Fk_CustomerTo")
+
+                If Not IsDBNull(SqlDr("Track")) Then _Track = SqlDr("Track")
+                If Not IsDBNull(SqlDr("Date_ReceivedDocument")) Then _DateReceivedDocument = SqlDr("Date_ReceivedDocument")
+                If Not IsDBNull(SqlDr("ETA_Ship")) Then _ETAShip = SqlDr("ETA_Ship")
+                If Not IsDBNull(SqlDr("Date_MessangerReport")) Then _DateMessangerReport = SqlDr("Date_MessangerReport")
+                If Not IsDBNull(SqlDr("Fk_Employee")) Then _FkEmployee = SqlDr("Fk_Employee")
+                If Not IsDBNull(SqlDr("Type_Container")) Then _TypeContainer = SqlDr("Type_Container")
+                If Not IsDBNull(SqlDr("AJU_No")) Then _AJUNo = SqlDr("AJU_No")
+                If Not IsDBNull(SqlDr("Fk_Item")) Then _FkItem = SqlDr("Fk_Item")
+                If Not IsDBNull(SqlDr("BLNo")) Then _BLNo = SqlDr("BLNo")
+                If Not IsDBNull(SqlDr("Invoice_No")) Then _InvoiceNo = SqlDr("Invoice_No")
+                If Not IsDBNull(SqlDr("SPPB")) Then _SPPB = SqlDr("SPPB")
+                If Not IsDBNull(SqlDr("SPBL")) Then _SPBL = SqlDr("SPBL")
+                If Not IsDBNull(SqlDr("SPJM")) Then _SPJM = SqlDr("SPJM")
+                If Not IsDBNull(SqlDr("TotalTrucking_Price")) Then _TotalTruckingPrice = SqlDr("TotalTrucking_Price")
+                If Not IsDBNull(SqlDr("TotalTruckingEMKL_Price")) Then _TotalTruckingEMKLPrice = SqlDr("TotalTruckingEMKL_Price")
+                If Not IsDBNull(SqlDr("TotalCustomEMKL_Price")) Then _TotalCustomEMKLPrice = SqlDr("TotalCustomEMKL_Price")
+                If Not IsDBNull(SqlDr("TotalBehandleEMKL_Price")) Then _TotalBehandleEMKLPrice = SqlDr("TotalBehandleEMKL_Price")
+                If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+    Public Function RetrieveOrderDetail(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@fkOrder", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderContainerDetail_RetrieveByPk @fkOrder"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
+    Public Function RetrieveOrderDetailByOrderEMKL(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@fkOrder", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderContainerDetail_RetrieveByOrderEMKL @fkOrder"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+#End Region
+
+#Region "Insert"
+    Public Function CreateOrderEMKL(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
+            SqlCmd.Parameters.Add("@DateOrderDocument", SqlDbType.DateTime).Value = _DateOrderDocument
+            SqlCmd.Parameters.Add("@FkCustomerFrom", SqlDbType.BigInt).Value = _FkCustomerFrom
+            SqlCmd.Parameters.Add("@NameCustomerPartners", SqlDbType.VarChar, 50).Value = _NameCustomerPartners
+            SqlCmd.Parameters.Add("@FkShip", SqlDbType.BigInt).Value = _FkShip
+
+            SqlCmd.Parameters.Add("@FkCustomerTo", SqlDbType.BigInt).Value = _FkCustomerTo
+            SqlCmd.Parameters.Add("@Track", SqlDbType.VarChar, 20).Value = _Track
+            SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
+            SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime).Value = _ETAShip
+            SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
+
+            SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
+            SqlCmd.Parameters.Add("@TypeContainer", SqlDbType.VarChar, 50).Value = _TypeContainer
+            SqlCmd.Parameters.Add("@AJUNo", SqlDbType.VarChar, 20).Value = _AJUNo
+            SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _FkItem
+            SqlCmd.Parameters.Add("@BLNo", SqlDbType.VarChar, 50).Value = _BLNo
+
+            SqlCmd.Parameters.Add("@InvoiceNo", SqlDbType.VarChar, 50).Value = _InvoiceNo
+            SqlCmd.Parameters.Add("@SPPB", SqlDbType.VarChar, 50).Value = _SPPB
+            SqlCmd.Parameters.Add("@SPBL", SqlDbType.VarChar, 50).Value = _SPBL
+            SqlCmd.Parameters.Add("@SPJM", SqlDbType.VarChar, 50).Value = _SPJM
+            SqlCmd.Parameters.Add("@TotalTruckingPrice", SqlDbType.Decimal).Value = _TotalTruckingPrice
+
+            SqlCmd.Parameters.Add("@TotalTruckingEMKLPrice", SqlDbType.Decimal).Value = _TotalTruckingEMKLPrice
+            SqlCmd.Parameters.Add("@TotalCustomEMKLPrice", SqlDbType.Decimal).Value = _TotalCustomEMKLPrice
+            SqlCmd.Parameters.Add("@TotalBehandleEMKLPrice", SqlDbType.Decimal).Value = _TotalBehandleEMKLPrice
+            SqlCmd.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = _Status
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
+
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderEMKL_Insert @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, @FkShip, @FkCustomerTo, @Track, 
+                                @DateReceivedDocument, @ETAShip, @DateMessangerReport, @FkEmployee, @TypeContainer, @AJUNo, @FkItem, @BLNo, 
+                                @InvoiceNo, @SPPB, @SPBL,@SPJM, @TotalTruckingPrice, @TotalTruckingEMKLPrice, @TotalCustomEMKLPrice, @TotalBehandleEMKLPrice, 
+                                @Status, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Result")) Then _Pk = SqlDr("Result")
+            End While
+
+            SqlDr.Close()
+            If _Pk > 0 Then
+                For i As Integer = 0 To _dtDetail.Rows.Count - 1
+                    If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Fk_Destination").ToString) Then
+                        SqlCmd = New SqlCommand
+                        SqlCmd.Transaction = SqlTransc
+                        SqlCmd.Parameters.Add("@FkOrderEMKL", SqlDbType.BigInt).Value = _Pk
+                        SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = CInt(_dtDetail.Rows(i).Item("Fk_Destination").ToString)
+                        SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Type").ToString
+                        SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                        SqlCmd.Parameters.Add("@TruckingPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Trucking_Price").ToString)
+                        SqlCmd.Parameters.Add("@TruckingEMKLPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("TruckingEMKL_Price").ToString)
+                        SqlCmd.Parameters.Add("@CustomEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("CustomEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("CustomEMKL_Price").ToString))
+                        SqlCmd.Parameters.Add("@BehandleEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("BehandleEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("BehandleEMKL_Price").ToString))
+
+                        SqlCmd.CommandType = CommandType.Text
+                        SqlCmd.CommandText = "OrderContainer_Insert @FkOrderEMKL, @FkDestination, @Type, @ContainerNo, @TruckingPrice, @TruckingEMKLPrice, @CustomEMKLPrice, @BehandleEMKLPrice"
+                        SqlCmd.Connection = SqlConn
+                        SqlCmd.ExecuteNonQuery()
+                    End If
+                Next
+            End If
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+#End Region
+
+#Region "Edit"
+    Public Function EditOrderEMKL(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
+            SqlCmd.Parameters.Add("@DateOrderDocument", SqlDbType.DateTime).Value = _DateOrderDocument
+            SqlCmd.Parameters.Add("@FkCustomerFrom", SqlDbType.BigInt).Value = _FkCustomerFrom
+            SqlCmd.Parameters.Add("@NameCustomerPartners", SqlDbType.VarChar, 50).Value = _NameCustomerPartners
+
+            SqlCmd.Parameters.Add("@FkShip", SqlDbType.BigInt).Value = _FkShip
+            SqlCmd.Parameters.Add("@FkCustomerTo", SqlDbType.BigInt).Value = _FkCustomerTo
+            SqlCmd.Parameters.Add("@Track", SqlDbType.VarChar, 20).Value = _Track
+            SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
+            SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime).Value = _ETAShip
+
+            SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
+            SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
+            SqlCmd.Parameters.Add("@TypeContainer", SqlDbType.VarChar, 50).Value = _TypeContainer
+            SqlCmd.Parameters.Add("@AJUNo", SqlDbType.VarChar, 20).Value = _AJUNo
+            SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _FkItem
+
+            SqlCmd.Parameters.Add("@BLNo", SqlDbType.VarChar, 50).Value = _BLNo
+            SqlCmd.Parameters.Add("@InvoiceNo", SqlDbType.VarChar, 50).Value = _InvoiceNo
+            SqlCmd.Parameters.Add("@SPPB", SqlDbType.VarChar, 50).Value = _SPPB
+            SqlCmd.Parameters.Add("@SPBL", SqlDbType.VarChar, 50).Value = _SPBL
+            SqlCmd.Parameters.Add("@SPJM", SqlDbType.VarChar, 50).Value = _SPJM
+
+            SqlCmd.Parameters.Add("@TotalTruckingPrice", SqlDbType.Decimal).Value = _TotalTruckingPrice
+            SqlCmd.Parameters.Add("@TotalTruckingEMKLPrice", SqlDbType.Decimal).Value = _TotalTruckingEMKLPrice
+            SqlCmd.Parameters.Add("@TotalCustomEMKLPrice", SqlDbType.Decimal).Value = _TotalCustomEMKLPrice
+            SqlCmd.Parameters.Add("@TotalBehandleEMKLPrice", SqlDbType.Decimal).Value = _TotalBehandleEMKLPrice
+            SqlCmd.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = _Status
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
+
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderEMKL_Edit @Pk, @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, @FkShip, @FkCustomerTo, @Track, 
+                                @DateReceivedDocument, @ETAShip, @DateMessangerReport, @FkEmployee, @TypeContainer, @AJUNo, @FkItem, @BLNo, 
+                                @InvoiceNo, @SPPB, @SPBL,@SPJM, @TotalTruckingPrice, @TotalTruckingEMKLPrice, @TotalCustomEMKLPrice, @TotalBehandleEMKLPrice, 
+                                @Status, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.Connection = SqlConn
+            SqlCmd.ExecuteNonQuery()
+
+            For i As Integer = 0 To _dtDetail.Rows.Count - 1
+                If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Fk_Destination").ToString) Then
+                    SqlCmd = New SqlCommand
+                    SqlCmd.Transaction = SqlTransc
+                    SqlCmd.Parameters.Add("@FkOrderEMKL", SqlDbType.BigInt).Value = _Pk
+                    SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = CInt(_dtDetail.Rows(i).Item("Fk_Destination").ToString)
+                    SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Type").ToString
+                    SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                    SqlCmd.Parameters.Add("@TruckingPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Trucking_Price").ToString)
+                    SqlCmd.Parameters.Add("@TruckingEMKLPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("TruckingEMKL_Price").ToString)
+                    SqlCmd.Parameters.Add("@CustomEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("CustomEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("CustomEMKL_Price").ToString))
+                    SqlCmd.Parameters.Add("@BehandleEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("BehandleEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("BehandleEMKL_Price").ToString))
+
+
+                    SqlCmd.CommandType = CommandType.Text
+                    SqlCmd.CommandText = "OrderContainer_Insert @FkOrderEMKL, @FkDestination, @Type, @ContainerNo, @TruckingPrice, @TruckingEMKLPrice, @CustomEMKLPrice, @BehandleEMKLPrice"
+                    SqlCmd.Connection = SqlConn
+                    SqlCmd.ExecuteNonQuery()
+                End If
+            Next
+
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+#End Region
+
+#Region "Delete"
+    Public Function RemoveOrderEMKL(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderEMKL_Delete @Pk, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.Connection = SqlConn
+            SqlCmd.ExecuteNonQuery()
+
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+#End Region
+End Class

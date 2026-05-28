@@ -65,8 +65,16 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Dapper.dll</HintPath>
+    </Reference>
     <Reference Include="Ionic.Zip">
       <HintPath>DLL\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Release\NLog.dll</HintPath>
     </Reference>
     <Reference Include="NPOI">
       <HintPath>DLL\NPOI.dll</HintPath>
@@ -88,6 +96,15 @@
     <Reference Include="System.Data.DataSetExtensions">
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
     </Reference>
+    <Reference Include="Telerik.OpenAccess">
+      <HintPath>DLL\Telerik.OpenAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.OpenAccess.35.Extensions">
+      <HintPath>DLL\Telerik.OpenAccess.35.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.OpenAccess.Runtime">
+      <HintPath>DLL\Telerik.OpenAccess.Runtime.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Import Include="Microsoft.VisualBasic" />
@@ -103,11 +120,15 @@
     <Compile Include="clsGenBarcode.vb">
     </Compile>
     <Compile Include="Commonly.vb" />
+    <Compile Include="EMail.vb" />
     <Compile Include="EntityDiagrams.vb" />
     <Compile Include="HtmlToImage.vb" />
     <Compile Include="MsCoilPrice.vb" />
     <Compile Include="MsBehandleEMKLPrice.vb" />
     <Compile Include="MsContainer.vb" />
+    <Compile Include="MsSetting.vb" />
+    <Compile Include="TrOrderTruckingCoil.vb" />
+    <Compile Include="TrOrderEMKL.vb" />
     <Compile Include="MsTruckingEMKLPrice.vb" />
     <Compile Include="MsDriver.vb" />
     <Compile Include="MsDepo.vb" />
@@ -137,15 +158,12 @@
     <Compile Include="MsCustomer.vb" />
     <Compile Include="MsEmployee.vb" />
     <Compile Include="MsMainGroup.vb" />
-    <Compile Include="MsSetting.vb" />
     <Compile Include="MsVehicle.vb" />
     <Compile Include="NetworkHandle.vb" />
     <Compile Include="OverrideVariable.vb" />
     <Compile Include="ParameterWindow.vb" />
     <Compile Include="PrintHelper.vb" />
-    <Compile Include="ReportServerCredentials.vb" />
     <Compile Include="Secure.vb" />
-    <Compile Include="EMail.vb" />
     <Compile Include="Encryption.vb" />
     <Compile Include="TPMDAL\Ms_ApprovalSchemaDetail.generated.vb">
       <SubType>Code</SubType>

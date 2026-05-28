@@ -186,7 +186,7 @@ Public Class approvalschema_new
             End If
             Dim dtApproval As New DataTable
             dtApproval = ViewState("ApprovalSchema_New.dtApproval")
-            If dtApproval.Rows.Count < 1 Then
+            If dtApproval.Rows.Count <= 1 Then
                 strErrorMessage += "Approval Level Detail Must be Filled In.<br />"
             End If
 
@@ -219,7 +219,7 @@ Public Class approvalschema_new
                                 Throw New Exception(strErrorMessage)
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtApprovalSchemaName.Text + " to database."
-                            Response.Redirect("ApprovalSchema_View")
+                            Response.Redirect("approvalschema_view")
                         Else
                             pnlWarning.Visible = True
                             lblWarning.Text = strErrorMessage
@@ -276,25 +276,25 @@ Public Class approvalschema_new
         btnDelete = e.Item.FindControl("lbDelete")
         Dim itemIndex As Integer = e.Item.ItemIndex
 
-        If e.CommandName = "AddLevel" Then
-            strErrorMessage = ""
-            pnlWarning.Visible = False
-            lblWarning.Text = ""
-            pnlAlert.Visible = False
-            lblAlert.Text = ""
-            If ddlBranch.SelectedValue = 0 Then
-                strErrorMessage += "Branch Level Must Be Filled In.<br />"
-            End If
-            If ddlPosition.SelectedValue = 0 Then
-                strErrorMessage += "Position Level Must Be Filled In.<br />"
-            End If
-            If ddlAlternateBranch.SelectedValue = 0 Then
-                strErrorMessage += "Alternate Branch Must Be Filled In.<br />"
-            End If
-            If ddlAlternatePosition.SelectedValue = 0 Then
-                strErrorMessage += "Alternate Position Must Be Filled In.<br />"
-            End If
+        strErrorMessage = ""
+        pnlWarning.Visible = False
+        lblWarning.Text = ""
+        pnlAlert.Visible = False
+        lblAlert.Text = ""
+        If ddlBranch.SelectedValue = 0 Then
+            strErrorMessage += "Branch Level Must Be Filled In.<br />"
+        End If
+        If ddlPosition.SelectedValue = 0 Then
+            strErrorMessage += "Position Level Must Be Filled In.<br />"
+        End If
+        If ddlAlternateBranch.SelectedValue = 0 Then
+            strErrorMessage += "Alternate Branch Must Be Filled In.<br />"
+        End If
+        If ddlAlternatePosition.SelectedValue = 0 Then
+            strErrorMessage += "Alternate Position Must Be Filled In.<br />"
+        End If
 
+        If e.CommandName = "AddLevel" Then
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage

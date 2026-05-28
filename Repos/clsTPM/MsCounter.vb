@@ -178,6 +178,32 @@ Public Class MsCounter
             SqlConn.Close()
         End Try
     End Function
+
+    Public Function RunningNumberRoman(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim sqldr As SqlDataReader
+
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@Module", SqlDbType.VarChar, 50).Value = _Module
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "sp_RunningNumber_Roman @Module"
+            SqlCmd.Connection = SqlConn
+            sqldr = SqlCmd.ExecuteReader
+
+
+            While sqldr.Read
+                If Not IsDBNull(sqldr("Result")) Then _AutoNumber = sqldr("Result")
+            End While
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function CheckCounter(ByRef strErrorMessage As String) As Integer
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand

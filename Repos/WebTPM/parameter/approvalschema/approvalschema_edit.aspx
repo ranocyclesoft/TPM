@@ -3,8 +3,6 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
      <script>
          $(function () {
-             $('.select2').select2()
-
              $("#datatable").DataTable({
                  "lengthChange": false,
                  "autoWidth": true
@@ -129,7 +127,6 @@
 
                             <ItemTemplate>
                                 <tr>
-                                    <asp:HiddenField ID="hdnMaxPlafond" runat="server" Value='<%# Eval("Level_ApprovalSchemaDetail") %>' />
                                     <asp:HiddenField ID="hdnBranchID" runat="server" Value='<%# Eval("ApproverBranch_ApprovalSchemaDetail") %>' />
                                     <asp:HiddenField ID="hdnPositionID" runat="server" Value='<%# Eval("ApproverPosition_ApprovalSchemaDetail") %>' />
                                     <asp:HiddenField ID="hdnAlternateBranchID" runat="server" Value='<%# Eval("AlternateBranch_ApprovalSchemaDetail") %>' />

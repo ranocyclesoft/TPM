@@ -134,6 +134,9 @@
     <Content Include="changeexpiredpassword.aspx" />
     <Content Include="changeforgotpassword.aspx" />
     <Content Include="changepassword.aspx" />
+    <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx" />
+    <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx" />
+    <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx" />
     <Content Include="dist\img\tpm_truck.jpg" />
     <Content Include="dist\img\tpm_truck2.jpg" />
     <Content Include="dist\js\common.js" />
@@ -194,6 +197,9 @@
     <Content Include="dist\js\pages\dashboard2.js" />
     <Content Include="dist\js\pages\dashboard3.js" />
     <Content Include="Global.asax" />
+    <Content Include="import\orderemkl_edit.aspx" />
+    <Content Include="import\orderemkl_new.aspx" />
+    <Content Include="import\orderemkl_view.aspx" />
     <Content Include="parameter\activity\activity_edit.aspx" />
     <Content Include="parameter\activity\activity_new.aspx" />
     <Content Include="parameter\activity\activity_view.aspx" />
@@ -2245,6 +2251,27 @@
       <DependentUpon>changepassword.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx.designer.vb">
+      <DependentUpon>order_truckingcoil_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx.vb">
+      <DependentUpon>order_truckingcoil_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx.designer.vb">
+      <DependentUpon>order_truckingcoil_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx.vb">
+      <DependentUpon>order_truckingcoil_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx.designer.vb">
+      <DependentUpon>order_truckingcoil_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx.vb">
+      <DependentUpon>order_truckingcoil_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="home\dashboard.aspx.designer.vb">
       <DependentUpon>dashboard.aspx</DependentUpon>
     </Compile>
@@ -2261,6 +2288,27 @@
     </Compile>
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="import\orderemkl_edit.aspx.designer.vb">
+      <DependentUpon>orderemkl_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="import\orderemkl_edit.aspx.vb">
+      <DependentUpon>orderemkl_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="import\orderemkl_new.aspx.designer.vb">
+      <DependentUpon>orderemkl_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="import\orderemkl_new.aspx.vb">
+      <DependentUpon>orderemkl_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="import\orderemkl_view.aspx.designer.vb">
+      <DependentUpon>orderemkl_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="import\orderemkl_view.aspx.vb">
+      <DependentUpon>orderemkl_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">

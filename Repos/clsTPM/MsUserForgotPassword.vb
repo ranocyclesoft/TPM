@@ -272,67 +272,67 @@ Public Class MsUserForgotPassword
 
     End Function
 
-    Public Sub SendToEmail(ByVal userName As String)
-        Try
-            c.InitializeSMTP()
-        Catch ex As Exception
-            logger.Error(ex)
-            Throw ex
-        End Try
-        Dim emailAddress As String = ""
-        Dim subject As String = "Forgot Password"
-        Dim body As String = ""
-        Try
-            Dim ds As DataSet = RetrieveUser(userName)
-            If ds.Tables(0).Rows.Count > 0 Then
+    'Public Sub SendToEmail(ByVal userName As String)
+    '    Try
+    '        'c.InitializeSMTP()
+    '    Catch ex As Exception
+    '        logger.Error(ex)
+    '        Throw ex
+    '    End Try
+    '    Dim emailAddress As String = ""
+    '    Dim subject As String = "Forgot Password"
+    '    Dim body As String = ""
+    '    Try
+    '        Dim ds As DataSet = RetrieveUser(userName)
+    '        If ds.Tables(0).Rows.Count > 0 Then
 
-                emailAddress = ds.Tables(0).Rows(0)("Email_User")
-                body = CreateBodyEmail(userName, emailAddress)
+    '            emailAddress = ds.Tables(0).Rows(0)("Email_User")
+    '            body = CreateBodyEmail(userName, emailAddress)
 
-                Dim emailNotify As New EMail
-                With emailNotify
-                    .Sender = Commonly.EmailSender
-                    .Recipient = emailAddress
-                    .Subject = subject
-                    .IsBodyHtml = CBool(Commonly.IsBodyHtml)
-                    .Body = body
-                End With
+    '            Dim emailNotify As New EMail
+    '            With emailNotify
+    '                .Sender = Commonly.EmailSender
+    '                .Recipient = emailAddress
+    '                .Subject = subject
+    '                .IsBodyHtml = CBool(Commonly.IsBodyHtml)
+    '                .Body = body
+    '            End With
 
-                emailNotify.SendEmail()
-            End If
-        Catch ex As Exception
-            logger.Error(ex)
-            Throw ex
-        End Try
+    '            emailNotify.SendEmail()
+    '        End If
+    '    Catch ex As Exception
+    '        logger.Error(ex)
+    '        Throw ex
+    '    End Try
 
-    End Sub
+    'End Sub
 
-    Public Sub SendToAlternateEmail(ByVal emailAddress As String, ByVal userName As String)
-        Dim subject As String = "Forgot Password"
-        Dim body As String = ""
+    'Public Sub SendToAlternateEmail(ByVal emailAddress As String, ByVal userName As String)
+    '    Dim subject As String = "Forgot Password"
+    '    Dim body As String = ""
 
-        Try
-            Dim ds As DataSet = RetrieveUser(userName)
-            If ds.Tables(0).Rows.Count > 0 Then
-                emailAddress = ds.Tables(0).Rows(0)("Email_User")
-                body = CreateBodyEmail(userName, emailAddress)
+    '    Try
+    '        Dim ds As DataSet = RetrieveUser(userName)
+    '        If ds.Tables(0).Rows.Count > 0 Then
+    '            emailAddress = ds.Tables(0).Rows(0)("Email_User")
+    '            body = CreateBodyEmail(userName, emailAddress)
 
-                Dim emailNotify As New EMail
-                With emailNotify
-                    .Sender = ConfigurationManager.AppSettings("EmailSender").ToString()
-                    .Recipient = emailAddress
-                    .Subject = subject
-                    .IsBodyHtml = CBool(ConfigurationManager.AppSettings("IsBodyHtml").ToString())
-                    .Body = body
-                End With
+    '            Dim emailNotify As New EMail
+    '            With emailNotify
+    '                .Sender = ConfigurationManager.AppSettings("EmailSender").ToString()
+    '                .Recipient = emailAddress
+    '                .Subject = subject
+    '                .IsBodyHtml = CBool(ConfigurationManager.AppSettings("IsBodyHtml").ToString())
+    '                .Body = body
+    '            End With
 
-                emailNotify.SendEmail()
-            End If
-        Catch ex As Exception
-            logger.Error(ex)
-            Throw
-        End Try
-    End Sub
+    '            emailNotify.SendEmail()
+    '        End If
+    '    Catch ex As Exception
+    '        logger.Error(ex)
+    '        Throw
+    '    End Try
+    'End Sub
     Private Function CreateBodyEmail(ByVal userName As String, ByVal emailAddress As String) As String
         Dim ForgotUrl As String = System.Configuration.ConfigurationManager.AppSettings("UrlForgotPass")
         Dim sBody As String = ""
