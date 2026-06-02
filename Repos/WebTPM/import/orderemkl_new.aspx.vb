@@ -355,6 +355,20 @@ Public Class orderemkl_new
         If txtTruckingEMKLPrice.Text = "" Then
             strErrorMessage += "Trucking EMKL Price Must Be Filled In.<br />"
         End If
+        If txtContainerNo.Text.Length < 11 Then
+            strErrorMessage += "Container No Must Be 11 Character.<br />"
+        End If
+
+        Dim parsedValue As Integer
+        If Integer.TryParse(txtContainerNo.Text.Substring(7, 0), parsedValue) Then
+            ' Success: parsedValue now holds the numeric integer
+            strErrorMessage = "Valid integer: " & parsedValue.ToString()
+        End If
+
+        Dim StringValue As String = "^[a-zA-Z\s]+$"
+        If Not Regex.IsMatch(txtContainerNo.Text.Substring(0, 4), StringValue) Then
+            strErrorMessage = "Please enter letters only on 4 first container number"
+        End If
 
         Dim lblTtlTruckingPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingPrice"), Label).Text
         Dim lblTotalTruckingEMKLPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingEMKLPrice"), Label).Text

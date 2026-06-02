@@ -106,7 +106,7 @@ Public Class order_truckingcoil_view
                 cTrOrderTruckingCoil.PICBy = Session("Username")
                 cTrOrderTruckingCoil.PICBranch = Session("BranchId")
                 cTrOrderTruckingCoil.PICPosition = Session("PositionId")
-                If cTrOrderTruckingCoil.RetrieveOrderTruckingCoil(strErrorMessage) Then
+                If cTrOrderTruckingCoil.RemoveOrderTruckingCoil(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Delete"
                     cAuditTrail.PICBy = Session("Username")
@@ -117,7 +117,7 @@ Public Class order_truckingcoil_view
                         Throw New Exception(strErrorMessage)
                     End If
                     Session("SuccessInfo") = "Succesfully deleted record of " + EventLabel + " from database."
-                    Response.Redirect(Page.Request.RawUrl, False)
+                    Response.Redirect("order_truckingcoil_view")
                 Else
                     Throw New Exception(strErrorMessage)
                 End If
@@ -129,12 +129,12 @@ Public Class order_truckingcoil_view
     End Sub
     Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
         'object source, RepeaterCommandEventArgs e
-        If e.CommandName = "EditOrderEMKL" Then
+        If e.CommandName = "EditOrder" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
 
             'navigate to edit page with secure query string.
-            Response.Redirect("orderemkl_edit.aspx?id=" + ID)
+            Response.Redirect("order_truckingcoil_edit.aspx?id=" + ID)
         End If
     End Sub
 

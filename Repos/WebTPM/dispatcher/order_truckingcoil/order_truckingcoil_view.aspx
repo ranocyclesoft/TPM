@@ -181,7 +181,7 @@
                                             <td><%# Eval("AJU_No") %></td>
                                             <td><%# Eval("Status") %></td>
                                             <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="EditOrderEMKL" />
+                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="EditOrder" />
                                                 | 
                                                 <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_OrderTruckingCoil") %>','<%# Eval("Code_Order") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>

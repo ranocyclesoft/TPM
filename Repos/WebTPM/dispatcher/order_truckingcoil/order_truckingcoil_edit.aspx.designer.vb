@@ -77,15 +77,6 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents txtExecuteDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlImportOrderNo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlImportOrderNo As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''ddlServiceOrderType control.
     '''</summary>
     '''<remarks>
@@ -95,13 +86,22 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents ddlServiceOrderType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''DropDownList1 control.
+    '''ddlEMKLType control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents DropDownList1 As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents ddlEMKLType As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''ddlImportOrderNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlImportOrderNo As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''ddlGarasi control.
@@ -167,13 +167,13 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents ddlNgepokType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlCustomer control.
+    '''ddlDestination control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlCustomer As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtSize control.
@@ -275,6 +275,15 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents txtEscorterd As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtMel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtMel As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''txtPocketMoney control.
     '''</summary>
     '''<remarks>
@@ -309,6 +318,24 @@ Partial Public Class order_truckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''rptData control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rptData As Global.System.Web.UI.WebControls.Repeater
+
+    '''<summary>
+    '''rptData2 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rptData2 As Global.System.Web.UI.WebControls.Repeater
 
     '''<summary>
     '''btnSave control.

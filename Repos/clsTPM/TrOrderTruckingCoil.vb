@@ -76,7 +76,7 @@ Public Class TrOrderTruckingCoil
     End Property
     Public Property ExecuteDateOrder() As DateTime
         Get
-            _ExecuteDateOrder = _ExecuteDateOrder
+            ExecuteDateOrder = _ExecuteDateOrder
         End Get
         Set(ByVal value As DateTime)
             _ExecuteDateOrder = value
@@ -425,7 +425,6 @@ Public Class TrOrderTruckingCoil
                 If Not IsDBNull(SqlDr("Date_Order")) Then _DateOrder = SqlDr("Date_Order")
                 If Not IsDBNull(SqlDr("ExecuteDate_Order")) Then _ExecuteDateOrder = SqlDr("ExecuteDate_Order")
                 If Not IsDBNull(SqlDr("ImportOrder_No")) Then _ImportOrderNo = SqlDr("ImportOrder_No")
-                If Not IsDBNull(SqlDr("Container_No")) Then _ContainerNo = SqlDr("Container_No")
                 If Not IsDBNull(SqlDr("Type_ServiceOrder")) Then _TypeServiceOrder = SqlDr("Type_ServiceOrder")
                 If Not IsDBNull(SqlDr("Type_EMKL")) Then _TypeEMKL = SqlDr("Type_EMKL")
                 If Not IsDBNull(SqlDr("Garasi")) Then _Garasi = SqlDr("Garasi")
@@ -450,12 +449,33 @@ Public Class TrOrderTruckingCoil
                 If Not IsDBNull(SqlDr("Charge_Stay")) Then _ChargeStay = SqlDr("Charge_Stay")
                 If Not IsDBNull(SqlDr("Escorterd")) Then _Escorterd = SqlDr("Escorterd")
                 If Not IsDBNull(SqlDr("Mel")) Then _Mel = SqlDr("Mel")
-                If Not IsDBNull(SqlDr("Pocket_Money")) Then _PocketMoney = SqlDr("TotalTrucking_Price")
+                If Not IsDBNull(SqlDr("Pocket_Money")) Then _PocketMoney = SqlDr("Pocket_Money")
                 If Not IsDBNull(SqlDr("UJ_Price")) Then _UJPrice = SqlDr("UJ_Price")
                 If Not IsDBNull(SqlDr("UJ_RefundPrice")) Then _UJRefundPrice = SqlDr("UJ_RefundPrice")
                 If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
+    Public Function RetrieveOrderTruckingCoilDetail(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@fkOrder", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderTruckingCoilDetail_RetrieveByPk @fkOrder"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
 
             Return True
         Catch ex As Exception
@@ -536,7 +556,7 @@ Public Class TrOrderTruckingCoil
                         SqlCmd = New SqlCommand
                         SqlCmd.Transaction = SqlTransc
                         SqlCmd.Parameters.Add("@FkOrderTruckingCoil", SqlDbType.BigInt).Value = _Pk
-                        SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 11).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                        SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
                         SqlCmd.CommandType = CommandType.Text
 
                         SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo"
@@ -575,7 +595,7 @@ Public Class TrOrderTruckingCoil
 
             SqlCmd.Parameters.Add("@TypeEMKL", SqlDbType.VarChar, 25).Value = _TypeEMKL
             SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 10).Value = _Garasi
-            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.BigInt).Value = _FkDriver
+            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.Int).Value = _FkDriver
             SqlCmd.Parameters.Add("@isConductor", SqlDbType.Bit).Value = _isConductor
 
             SqlCmd.Parameters.Add("@FkVehicle", SqlDbType.BigInt).Value = _FkVehicle
@@ -590,7 +610,7 @@ Public Class TrOrderTruckingCoil
             SqlCmd.Parameters.Add("@AJUNo", SqlDbType.VarChar, 50).Value = _AJUNo
             SqlCmd.Parameters.Add("@OrderNo", SqlDbType.VarChar, 50).Value = _OrderNo
 
-            SqlCmd.Parameters.Add("@FkDepo	", SqlDbType.Int).Value = _FkDepo
+            SqlCmd.Parameters.Add("@FkDepo", SqlDbType.Int).Value = _FkDepo
             SqlCmd.Parameters.Add("@LoadingPrice", SqlDbType.Decimal).Value = _LoadingPrice
             SqlCmd.Parameters.Add("@Rounduse", SqlDbType.Decimal).Value = _Rounduse
             SqlCmd.Parameters.Add("@isOvertime", SqlDbType.Bit).Value = _isOvertime
@@ -611,7 +631,7 @@ Public Class TrOrderTruckingCoil
 
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "OrderTruckingCoil_Edit @Pk, @Code, @Date, @ExecuteDate, @ImportOrderNo, @TypeServiceOrder, @TypeEMKL, @Garasi, @FkDriver, @isConductor, @FkVehicle, @FkCustomerFrom, @FkCustomerTo, 
-                                        @NgepokType, @FkCustomer, @Size, @Heavy, @TypeCoil, @AJUNo, @OrderNo, @FkDepo, @LoadingPrice, @Rounduse, @isOvertime, @Overtime, @ChargeStay, @Escorterd, @Mel, @PocketMoney, @UJPrice @UJRefundPrice, 
+                                        @NgepokType, @FkDestination, @Size, @Heavy, @TypeCoil, @AJUNo, @OrderNo, @FkDepo, @LoadingPrice, @Rounduse, @isOvertime, @Overtime, @ChargeStay, @Escorterd, @Mel, @PocketMoney, @UJPrice, @UJRefundPrice, 
                                         @Status, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
 
@@ -622,7 +642,7 @@ Public Class TrOrderTruckingCoil
                     SqlCmd = New SqlCommand
                     SqlCmd.Transaction = SqlTransc
                     SqlCmd.Parameters.Add("@FkOrderTruckingCoil", SqlDbType.BigInt).Value = _Pk
-                    SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 11).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                    SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
                     SqlCmd.CommandType = CommandType.Text
 
                     SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo"

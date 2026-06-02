@@ -586,7 +586,7 @@ Public Class TrOrderEMKL
                         SqlCmd.Parameters.Add("@FkOrderEMKL", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = CInt(_dtDetail.Rows(i).Item("Fk_Destination").ToString)
                         SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Type").ToString
-                        SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                        SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
                         SqlCmd.Parameters.Add("@TruckingPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Trucking_Price").ToString)
                         SqlCmd.Parameters.Add("@TruckingEMKLPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("TruckingEMKL_Price").ToString)
                         SqlCmd.Parameters.Add("@CustomEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("CustomEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("CustomEMKL_Price").ToString))
@@ -669,7 +669,7 @@ Public Class TrOrderEMKL
                     SqlCmd.Parameters.Add("@FkOrderEMKL", SqlDbType.BigInt).Value = _Pk
                     SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = CInt(_dtDetail.Rows(i).Item("Fk_Destination").ToString)
                     SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Type").ToString
-                    SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                    SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
                     SqlCmd.Parameters.Add("@TruckingPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Trucking_Price").ToString)
                     SqlCmd.Parameters.Add("@TruckingEMKLPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("TruckingEMKL_Price").ToString)
                     SqlCmd.Parameters.Add("@CustomEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("CustomEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("CustomEMKL_Price").ToString))

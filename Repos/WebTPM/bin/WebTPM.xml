@@ -307,15 +307,6 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.order_truckingcoil_edit._ddlImportOrderNo">
-<summary>
-ddlImportOrderNo control.
-</summary>
-<remarks>
-Auto-generated field.
-To modify move field declaration from designer file to code-behind file.
-</remarks>
-</member>
 <member name="F:WebTPM.order_truckingcoil_edit._ddlServiceOrderType">
 <summary>
 ddlServiceOrderType control.
@@ -325,9 +316,18 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.order_truckingcoil_edit._DropDownList1">
+<member name="F:WebTPM.order_truckingcoil_edit._ddlEMKLType">
 <summary>
-DropDownList1 control.
+ddlEMKLType control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.order_truckingcoil_edit._ddlImportOrderNo">
+<summary>
+ddlImportOrderNo control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -397,9 +397,9 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
-<member name="F:WebTPM.order_truckingcoil_edit._ddlCustomer">
+<member name="F:WebTPM.order_truckingcoil_edit._ddlDestination">
 <summary>
-ddlCustomer control.
+ddlDestination control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -505,6 +505,15 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="F:WebTPM.order_truckingcoil_edit._txtMel">
+<summary>
+txtMel control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
 <member name="F:WebTPM.order_truckingcoil_edit._txtPocketMoney">
 <summary>
 txtPocketMoney control.
@@ -535,6 +544,24 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.order_truckingcoil_edit._txtDescription">
 <summary>
 txtDescription control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.order_truckingcoil_edit._rptData">
+<summary>
+rptData control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.order_truckingcoil_edit._rptData2">
+<summary>
+rptData2 control.
 </summary>
 <remarks>
 Auto-generated field.
@@ -859,6 +886,15 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.order_truckingcoil_new._rptData">
 <summary>
 rptData control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.order_truckingcoil_new._rptData2">
+<summary>
+rptData2 control.
 </summary>
 <remarks>
 Auto-generated field.

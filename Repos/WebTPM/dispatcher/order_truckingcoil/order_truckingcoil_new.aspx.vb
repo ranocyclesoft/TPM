@@ -26,6 +26,12 @@ Public Class order_truckingcoil_new
                 lblWarning.Text = Session("WarningInfo").ToString()
                 Session("WarningInfo") = ""
             End If
+            If Not String.IsNullOrEmpty(Session("AlertInfo")) Then
+                pnlAlert.Visible = True
+                lblAlert.Text = Session("AlertInfo").ToString()
+
+                Session("AlertInfo") = ""
+            End If
             If Not Page.IsPostBack Then
                 LoadCustomer()
                 LoadDriver()
@@ -217,8 +223,8 @@ Public Class order_truckingcoil_new
         dtDetail.Rows.Add()
         ViewState("Detail_New.dtDetail") = dtDetail
 
-        rptData.DataSource = dtDetail
-        rptData.DataBind()
+        rptData2.DataSource = dtDetail
+        rptData2.DataBind()
     End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
@@ -296,7 +302,7 @@ Public Class order_truckingcoil_new
                 cOrderTruckingCoil.Code = Trim(strCode)
                 cOrderTruckingCoil.DateOrder = Trim(txtOrderDate.Text)
                 cOrderTruckingCoil.ExecuteDateOrder = Trim(txtExecuteDate.Text)
-                cOrderTruckingCoil.ImportOrderNo = Trim(ddlImportOrderNo.SelectedValue)
+                cOrderTruckingCoil.ImportOrderNo = IIf(String.IsNullOrWhiteSpace(ddlImportOrderNo.SelectedValue), 0, Trim(ddlImportOrderNo.SelectedValue))
                 cOrderTruckingCoil.TypeServiceOrder = Trim(ddlServiceOrderType.SelectedValue)
                 cOrderTruckingCoil.TypeEMKL = Trim(ddlEMKLType.SelectedValue)
                 cOrderTruckingCoil.Garasi = Trim(ddlGarasi.SelectedValue)
@@ -333,6 +339,7 @@ Public Class order_truckingcoil_new
                 cOrderTruckingCoil.UJRefundPrice = txtUJRefundPrice.Text
                 cOrderTruckingCoil.Status = "On Process"
                 cOrderTruckingCoil.Description = Trim(txtDescription.Text)
+                cOrderTruckingCoil.dtDetail = dtDetail
                 cOrderTruckingCoil.PICBy = Session("Username")
                 cOrderTruckingCoil.PICBranch = Session("BranchId")
                 cOrderTruckingCoil.PICPosition = Session("PositionId")
@@ -364,9 +371,29 @@ Public Class order_truckingcoil_new
         Try
             If ddlEMKLType.SelectedValue = "Internal" Then
                 LoadOrderEMKL()
+
+                ViewState("Detail_New.dtDetail") = ""
+                Dim dtDetail As New DataTable
+                dtDetail.Columns.Add("No")
+                dtDetail.Columns.Add("Container_No")
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+
+                rptData2.DataSource = dtDetail
+                rptData2.DataBind()
             Else
                 txtAJUNo.Text = ""
                 ddlImportOrderNo.Items.Clear()
+
+                ViewState("Detail_New.dtDetail") = ""
+                Dim dtDetail As New DataTable
+                dtDetail.Columns.Add("No")
+                dtDetail.Columns.Add("Container_No")
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+
+                rptData.DataSource = dtDetail
+                rptData.DataBind()
             End If
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -507,6 +534,122 @@ Public Class order_truckingcoil_new
             ddlContainer.SelectedValue = IIf(hdnContainer.Value = "", 0, hdnContainer.Value)
 
             If ddlContainer.SelectedValue = 0 Then
+                btnDelete.Visible = False
+                btnEdit.Visible = False
+            Else
+                btnAdd.Visible = False
+            End If
+        End If
+    End Sub
+
+    Protected Sub rptData2_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData2.ItemCommand
+
+        Dim txtContainer As TextBox
+        Dim btnAdd As LinkButton
+        Dim btnEdit As LinkButton
+        Dim btnDelete As LinkButton
+        txtContainer = e.Item.FindControl("txtContainerNo")
+        btnAdd = e.Item.FindControl("lbAdd")
+        btnEdit = e.Item.FindControl("lbEdit")
+        btnDelete = e.Item.FindControl("lbDelete")
+        Dim itemIndex As Integer = e.Item.ItemIndex
+        Dim dtDetail As New DataTable
+        dtDetail = ViewState("Detail_New.dtDetail")
+
+        If String.IsNullOrWhiteSpace(txtContainer.Text) Then
+            strErrorMessage += "Container No Must Be Filled In.<br />"
+        End If
+
+        If txtContainer.Text.Length < 11 Then
+            strErrorMessage += "Container No Must Be 11 Character.<br />"
+        End If
+
+        Dim parsedValue As Integer
+        If Integer.TryParse(txtContainer.Text.Substring(7, 0), parsedValue) Then
+            ' Success: parsedValue now holds the numeric integer
+            strErrorMessage = "Valid integer: " & parsedValue.ToString()
+        End If
+
+        Dim StringValue As String = "^[a-zA-Z\s]+$"
+        If Not Regex.IsMatch(txtContainer.Text.Substring(0, 4), StringValue) Then
+            strErrorMessage = "Please enter letters only on 4 first container number"
+        End If
+
+
+        StringValue = txtContainer.Text.Substring(0, 4)
+
+        If e.CommandName = "Add" Then
+            If Not String.IsNullOrEmpty(strErrorMessage) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            Else
+                If String.IsNullOrEmpty(dtDetail.Rows(0).Item(0).ToString) Then
+                    btnDelete.Visible = True
+                    btnEdit.Visible = True
+                    btnAdd.Visible = False
+                End If
+                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = txtContainer.Text
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+                rptData2.DataSource = dtDetail
+                rptData2.DataBind()
+            End If
+        ElseIf e.CommandName = "Edit" Then
+            If Not String.IsNullOrEmpty(strErrorMessage) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            Else
+
+                If String.IsNullOrEmpty(dtDetail.Rows(0).Item(0).ToString) Then
+                    btnDelete.Visible = True
+                    btnEdit.Visible = True
+                    btnAdd.Visible = False
+                End If
+                dtDetail.Rows.RemoveAt(itemIndex)
+                dtDetail.Rows(itemIndex).Item("No") = dtDetail.Rows.Count
+                dtDetail.Rows(itemIndex).Item("Container_No") = txtContainer.Text
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+                rptData2.DataSource = dtDetail
+                rptData2.DataBind()
+            End If
+        Else
+            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
+            If dtDetail.Rows.Count = 0 Then
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+                rptData2.DataSource = dtDetail
+                rptData2.DataBind()
+                btnDelete.Visible = False
+                btnEdit.Visible = False
+            Else
+                For i As Integer = 0 To dtDetail.Rows.Count - 1
+                    dtDetail.Rows(i).Item("No") = i + 1
+                Next
+                ViewState("Detail_New.dtDetail") = dtDetail
+                rptData2.DataSource = dtDetail
+                rptData2.DataBind()
+            End If
+        End If
+    End Sub
+
+    Protected Sub rptData2_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData2.ItemDataBound
+        'object source, RepeaterCommandEventArgs e
+        If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
+            Dim txtContainer As TextBox
+            Dim btnAdd As LinkButton
+            Dim btnEdit As LinkButton
+            Dim btnDelete As LinkButton
+            txtContainer = e.Item.FindControl("txtContainerNo")
+            btnAdd = e.Item.FindControl("lbAdd")
+            btnEdit = e.Item.FindControl("lbEdit")
+            btnDelete = e.Item.FindControl("lbDelete")
+            Dim itemIndex As Integer = e.Item.ItemIndex
+            Dim dtDetail As New DataTable
+            dtDetail = ViewState("Detail_New.dtDetail")
+
+            If String.IsNullOrWhiteSpace(txtContainer.Text) Then
                 btnDelete.Visible = False
                 btnEdit.Visible = False
             Else
