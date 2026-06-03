@@ -134,6 +134,9 @@
     <Content Include="changeexpiredpassword.aspx" />
     <Content Include="changeforgotpassword.aspx" />
     <Content Include="changepassword.aspx" />
+    <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx" />
+    <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_update.aspx" />
+    <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_view.aspx" />
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx" />
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx" />
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx" />
@@ -2250,6 +2253,27 @@
     <Compile Include="changepassword.aspx.vb">
       <DependentUpon>changepassword.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx.designer.vb">
+      <DependentUpon>finishing_truckingcoil_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx.vb">
+      <DependentUpon>finishing_truckingcoil_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_update.aspx.designer.vb">
+      <DependentUpon>finishing_truckingcoil_update.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_update.aspx.vb">
+      <DependentUpon>finishing_truckingcoil_update.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_view.aspx.designer.vb">
+      <DependentUpon>finishing_truckingcoil_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_view.aspx.vb">
+      <DependentUpon>finishing_truckingcoil_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx.designer.vb">
       <DependentUpon>order_truckingcoil_edit.aspx</DependentUpon>

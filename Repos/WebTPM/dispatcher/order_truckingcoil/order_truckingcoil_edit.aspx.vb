@@ -409,11 +409,11 @@ Public Class order_truckingcoil_edit
                 cOrderTruckingCoil.PICPosition = Session("PositionId")
                 If cOrderTruckingCoil.EditOrderTruckingCoil(strErrorMessage) Then
                     Dim cAuditTrail As New SysAuditTrail
-                    cAuditTrail.Type = "Create New"
+                    cAuditTrail.Type = "Edit"
                     cAuditTrail.PICBy = Session("Username")
                     cAuditTrail.PICDate = Date.Now
                     cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & lblOrderCode.Text
+                    cAuditTrail.Description = "Edit " & lblOrderCode.Text
                     If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                         Throw New Exception(strErrorMessage)
                     End If

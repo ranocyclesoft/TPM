@@ -425,7 +425,7 @@
                                         </a>
                                     </li> 
                                     <li class="nav-item">
-                                        <a href="<%=ResolveUrl("~") %>dispatcher/order_truckingcoil/finishingtrukckingcoil_view" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>dispatcher/finishing_truckingcoil/finishing_truckingcoil_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Finishing Trucking & Coil</p>
                                         </a>

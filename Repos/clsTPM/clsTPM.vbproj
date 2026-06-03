@@ -127,6 +127,7 @@
     <Compile Include="MsBehandleEMKLPrice.vb" />
     <Compile Include="MsContainer.vb" />
     <Compile Include="MsSetting.vb" />
+    <Compile Include="TrFinishingTruckingCoil.vb" />
     <Compile Include="TrOrderTruckingCoil.vb" />
     <Compile Include="TrOrderEMKL.vb" />
     <Compile Include="MsTruckingEMKLPrice.vb" />

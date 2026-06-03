@@ -382,7 +382,7 @@
                                                         <tr>
                                                             <td><%# Eval("No") %></td>
                                                             <td>
-                                                                <asp:TextBox ID="txtContainerNo" runat="server" CssClass="form-control" MaxLength="11" Text='<%# Eval("Container_No") %>'></asp:TextBox> 
+                                                                <asp:TextBox ID="txtContainerNo" runat="server" CssClass="form-control" MaxLength="11" Text='<%# Eval("Container_No") %>'></asp:TextBox>
 
                                                             </td>
                                                             <td class="text-center">
@@ -409,6 +409,7 @@
                         </div>
                     </div>
                 </div>
+            </div>
         </section>
     </div>
 </asp:Content>

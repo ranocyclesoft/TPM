@@ -39,6 +39,12 @@ Public Class TrOrderTruckingCoil
     Dim _Description As String
     Dim _dtDetail As DataTable
 
+    Dim _Driver As String
+    Dim _Vehicle As String
+    Dim _CustomerOrder As String
+    Dim _CustomerTo As String
+    Dim _Destination As String
+
     Dim _StartDate As DateTime
     Dim _FinishDate As DateTime
     Dim _PICBranch As Int64
@@ -323,6 +329,47 @@ Public Class TrOrderTruckingCoil
             _Description = value
         End Set
     End Property
+    Public Property Driver() As String
+        Get
+            Driver = _Driver
+        End Get
+        Set(ByVal value As String)
+            _Driver = value
+        End Set
+    End Property
+
+    Public Property Vehicle() As String
+        Get
+            Vehicle = _Vehicle
+        End Get
+        Set(ByVal value As String)
+            _Vehicle = value
+        End Set
+    End Property
+    Public Property CustomerOrder() As String
+        Get
+            CustomerOrder = _CustomerOrder
+        End Get
+        Set(ByVal value As String)
+            _CustomerOrder = value
+        End Set
+    End Property
+    Public Property CustomerTo() As String
+        Get
+            CustomerTo = _CustomerTo
+        End Get
+        Set(ByVal value As String)
+            _CustomerTo = value
+        End Set
+    End Property
+    Public Property Destination() As String
+        Get
+            Destination = _Destination
+        End Get
+        Set(ByVal value As String)
+            _Destination = value
+        End Set
+    End Property
     Public Property dtDetail() As DataTable
         Get
             dtDetail = _dtDetail
@@ -407,7 +454,25 @@ Public Class TrOrderTruckingCoil
             SqlConn.Close()
         End Try
     End Function
+    Public Function RetrieveOrderTruckingCoilFinishing(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderTruckingCoil_RetrieveAll_Finishing"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
 
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function RetrieveOrderTruckingCoil(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
@@ -454,6 +519,12 @@ Public Class TrOrderTruckingCoil
                 If Not IsDBNull(SqlDr("UJ_RefundPrice")) Then _UJRefundPrice = SqlDr("UJ_RefundPrice")
                 If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+
+                If Not IsDBNull(SqlDr("Driver")) Then _Driver = SqlDr("Driver")
+                If Not IsDBNull(SqlDr("Vehicle")) Then _Vehicle = SqlDr("Vehicle")
+                If Not IsDBNull(SqlDr("CustomerOrder")) Then _CustomerOrder = SqlDr("CustomerOrder")
+                If Not IsDBNull(SqlDr("CustomerTo")) Then _CustomerTo = SqlDr("CustomerTo")
+                If Not IsDBNull(SqlDr("Destination")) Then _Destination = SqlDr("Destination")
             End While
 
             Return True

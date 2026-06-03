@@ -47,6 +47,18 @@ Public Class order_truckingcoil_view
                 lblsuccess.Text = Session("SuccessInfo").ToString()
                 Session("SuccessInfo") = ""
             End If
+            If Not String.IsNullOrEmpty(Session("WarningInfo")) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = Session("WarningInfo").ToString()
+
+                Session("WarningInfo") = ""
+            End If
+            If Not String.IsNullOrEmpty(Session("AlertInfo")) Then
+                pnlAlert.Visible = True
+                lblAlert.Text = Session("AlertInfo").ToString()
+
+                Session("AlertInfo") = ""
+            End If
             If Not Page.IsPostBack Then
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
