@@ -415,8 +415,9 @@ Public Class orderemkl_new
                     btnEdit.Visible = True
                     btnAdd.Visible = False
                 End If
-                dtContainer.Rows.RemoveAt(itemIndex)
-                dtContainer.Rows(itemIndex).Item("No") = dtContainer.Rows.Count
+                For i As Integer = 0 To dtContainer.Rows.Count - 1
+                    dtContainer.Rows(i).Item("No") = i + 1
+                Next
                 dtContainer.Rows(itemIndex).Item("Fk_Destination") = ddlDestination.SelectedValue
                 dtContainer.Rows(itemIndex).Item("Type") = ddlType.SelectedValue
                 dtContainer.Rows(itemIndex).Item("Container_No") = Trim(txtContainerNo.Text)
@@ -424,7 +425,6 @@ Public Class orderemkl_new
                 dtContainer.Rows(itemIndex).Item("TruckingEMKL_Price") = Trim(txtTruckingEMKLPrice.Text)
                 dtContainer.Rows(itemIndex).Item("CustomEMKL_Price") = Trim(txtCustomEMKLPrice.Text)
                 dtContainer.Rows(itemIndex).Item("BehandleEMKL_Price") = Trim(txtBehandleEMKLPrice.Text)
-                dtContainer.Rows.Add()
                 ViewState("ContainerDetail_New.dtContainer") = dtContainer
                 rptData.DataSource = dtContainer
                 rptData.DataBind()

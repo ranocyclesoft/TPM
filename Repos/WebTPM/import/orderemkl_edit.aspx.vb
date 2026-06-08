@@ -459,6 +459,9 @@ Public Class orderemkl_edit
                     btnEdit.Visible = True
                     btnAdd.Visible = False
                 End If
+                For i As Integer = 0 To dtContainer.Rows.Count - 1
+                    dtContainer.Rows(i).Item("No") = i + 1
+                Next
                 dtContainer.Rows(itemIndex).Item("Fk_Destination") = ddlDestination.SelectedValue
                 dtContainer.Rows(itemIndex).Item("Type") = ddlType.SelectedValue
                 dtContainer.Rows(itemIndex).Item("Container_No") = Trim(txtContainerNo.Text)

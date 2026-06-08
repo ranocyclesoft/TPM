@@ -44,6 +44,7 @@ Public Class TrOrderTruckingCoil
     Dim _CustomerOrder As String
     Dim _CustomerTo As String
     Dim _Destination As String
+    Dim _DeliveryStatus As String
 
     Dim _StartDate As DateTime
     Dim _FinishDate As DateTime
@@ -321,6 +322,15 @@ Public Class TrOrderTruckingCoil
             _Status = value
         End Set
     End Property
+    Public Property DeliveryStatus() As String
+        Get
+            DeliveryStatus = _DeliveryStatus
+        End Get
+        Set(ByVal value As String)
+            _DeliveryStatus = value
+        End Set
+    End Property
+
     Public Property Description() As String
         Get
             Description = _Description
@@ -556,6 +566,27 @@ Public Class TrOrderTruckingCoil
             SqlConn.Close()
         End Try
     End Function
+
+    Public Function OrderTruckingCoilHistory(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderTruckingCoilHistory_RetrieveByPk @Pk"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
 #End Region
 
 #Region "Insert"
@@ -722,6 +753,33 @@ Public Class TrOrderTruckingCoil
                 End If
             Next
 
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
+    Public Function EditOrderTruckingCoilDeliveryStatus(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@DeliveryStatus", SqlDbType.VarChar, 1).Value = _DeliveryStatus
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderTruckingCoil_DeliveryStatus @Pk, @DeliveryStatus, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.Connection = SqlConn
+            SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()
             Return True
         Catch ex As Exception

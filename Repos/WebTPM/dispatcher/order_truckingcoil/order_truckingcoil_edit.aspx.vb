@@ -536,10 +536,10 @@ Public Class order_truckingcoil_edit
                     btnEdit.Visible = True
                     btnAdd.Visible = False
                 End If
-                dtDetail.Rows.RemoveAt(itemIndex)
-                dtDetail.Rows(itemIndex).Item("No") = dtDetail.Rows.Count
+                For i As Integer = 0 To dtDetail.Rows.Count - 1
+                    dtDetail.Rows(i).Item("No") = i + 1
+                Next
                 dtDetail.Rows(itemIndex).Item("Container_No") = ddlContainer.SelectedItem.Text
-                dtDetail.Rows.Add()
                 ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
@@ -638,9 +638,6 @@ Public Class order_truckingcoil_edit
             strErrorMessage = "Please enter letters only on 4 first container number"
         End If
 
-
-        StringValue = txtContainer.Text.Substring(0, 4)
-
         If e.CommandName = "Add" Then
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -669,10 +666,11 @@ Public Class order_truckingcoil_edit
                     btnEdit.Visible = True
                     btnAdd.Visible = False
                 End If
-                dtDetail.Rows.RemoveAt(itemIndex)
+                For i As Integer = 0 To dtDetail.Rows.Count - 1
+                    dtDetail.Rows(i).Item("No") = i + 1
+                Next
                 dtDetail.Rows(itemIndex).Item("No") = dtDetail.Rows.Count
                 dtDetail.Rows(itemIndex).Item("Container_No") = txtContainer.Text
-                dtDetail.Rows.Add()
                 ViewState("Detail_New.dtDetail") = dtDetail
                 rptData2.DataSource = dtDetail
                 rptData2.DataBind()

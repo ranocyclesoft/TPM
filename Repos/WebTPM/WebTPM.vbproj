@@ -134,6 +134,8 @@
     <Content Include="changeexpiredpassword.aspx" />
     <Content Include="changeforgotpassword.aspx" />
     <Content Include="changepassword.aspx" />
+    <Content Include="dispatcher\deliverystatus\deliverystatus_view.aspx" />
+    <Content Include="dispatcher\deliverystatus\orderstatus_view.aspx" />
     <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx" />
     <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_update.aspx" />
     <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_view.aspx" />
@@ -2223,6 +2225,9 @@
     <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="vehiclechecker\vehiclechecker_edit.aspx" />
+    <Content Include="vehiclechecker\vehiclechecker_new.aspx" />
+    <Content Include="vehiclechecker\vehiclechecker_view.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -2253,6 +2258,20 @@
     <Compile Include="changepassword.aspx.vb">
       <DependentUpon>changepassword.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\deliverystatus\deliverystatus_view.aspx.designer.vb">
+      <DependentUpon>deliverystatus_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\deliverystatus\deliverystatus_view.aspx.vb">
+      <DependentUpon>deliverystatus_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\deliverystatus\orderstatus_view.aspx.designer.vb">
+      <DependentUpon>orderstatus_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\deliverystatus\orderstatus_view.aspx.vb">
+      <DependentUpon>orderstatus_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx.designer.vb">
       <DependentUpon>finishing_truckingcoil_edit.aspx</DependentUpon>
@@ -3283,6 +3302,27 @@
     <Compile Include="SiteMasterPage.Master.vb">
       <DependentUpon>SiteMasterPage.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="vehiclechecker\vehiclechecker_edit.aspx.designer.vb">
+      <DependentUpon>vehiclechecker_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="vehiclechecker\vehiclechecker_edit.aspx.vb">
+      <DependentUpon>vehiclechecker_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="vehiclechecker\vehiclechecker_new.aspx.designer.vb">
+      <DependentUpon>vehiclechecker_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="vehiclechecker\vehiclechecker_new.aspx.vb">
+      <DependentUpon>vehiclechecker_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="vehiclechecker\vehiclechecker_view.aspx.designer.vb">
+      <DependentUpon>vehiclechecker_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="vehiclechecker\vehiclechecker_view.aspx.vb">
+      <DependentUpon>vehiclechecker_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>

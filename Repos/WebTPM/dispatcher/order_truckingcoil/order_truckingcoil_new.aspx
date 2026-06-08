@@ -403,10 +403,10 @@
                                     <!-- /.card -->
                                 </div>
                             </div>
-                            <br />
-                            <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                            <a href="order_truckingcoil_view" class="btn btn-secondary">Back</a>
                         </div>
+                        <br />
+                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                        <a href="order_truckingcoil_view" class="btn btn-secondary">Back</a>
                     </div>
                 </div>
             </div>
