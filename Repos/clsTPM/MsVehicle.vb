@@ -19,6 +19,7 @@ Public Class MsVehicle
     Dim _STIDExpiredDate As DateTime
     Dim _Status As Boolean
     Dim _Description As String
+    Dim _Size As String
 
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -160,7 +161,14 @@ Public Class MsVehicle
             _Description = value
         End Set
     End Property
-
+    Public Property Size() As String
+        Get
+            Size = _Size
+        End Get
+        Set(ByVal value As String)
+            _Size = value
+        End Set
+    End Property
     Public Property PICBranch() As Int64
         Get
             PICBranch = _PICBranch
@@ -278,6 +286,7 @@ Public Class MsVehicle
                 If Not IsDBNull(SqlDr("STID_ExpiredDate")) Then _STIDExpiredDate = SqlDr("STID_ExpiredDate")
                 If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+                If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
             End While
 
             Return True
@@ -288,7 +297,6 @@ Public Class MsVehicle
             SqlConn.Close()
         End Try
     End Function
-
 #End Region
 
 #Region "Insert"
