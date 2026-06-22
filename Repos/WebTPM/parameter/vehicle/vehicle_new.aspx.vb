@@ -159,6 +159,8 @@ Public Class vehicle_new
                 cVehicle.FkTailer = Trim(ddlTrailer.SelectedValue)
                 cVehicle.FkContainer = Trim(ddlContainer.SelectedValue)
                 cVehicle.MachineNo = Trim(txtMachineNo.Text)
+                cVehicle.FrameNo = Trim(txtFrameNo.Text)
+                cVehicle.Type = Trim(ddlType.Text)
                 cVehicle.STID = Trim(txtSTID.Text)
                 cVehicle.STIDExpiredDate = Trim(txtSTNKExpDate.Text)
                 If chbStatus.Checked = True Then

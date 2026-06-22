@@ -15,6 +15,8 @@ Public Class MsVehicle
     Dim _FkTrailer As Int64
     Dim _FkContainer As Int64
     Dim _MachineNo As String
+    Dim _FrameNo As String
+    Dim _Type As String
     Dim _STID As String
     Dim _STIDExpiredDate As DateTime
     Dim _Status As Boolean
@@ -127,6 +129,22 @@ Public Class MsVehicle
         End Get
         Set(ByVal value As String)
             _MachineNo = value
+        End Set
+    End Property
+    Public Property FrameNo() As String
+        Get
+            FrameNo = _FrameNo
+        End Get
+        Set(ByVal value As String)
+            _FrameNo = value
+        End Set
+    End Property
+    Public Property Type() As String
+        Get
+            Type = _Type
+        End Get
+        Set(ByVal value As String)
+            _Type = value
         End Set
     End Property
     Public Property STID() As String
@@ -282,6 +300,8 @@ Public Class MsVehicle
                 If Not IsDBNull(SqlDr("Fk_Trailer")) Then _FkTrailer = SqlDr("Fk_Trailer")
                 If Not IsDBNull(SqlDr("Fk_Container")) Then _FkContainer = SqlDr("Fk_Container")
                 If Not IsDBNull(SqlDr("MachineNo")) Then _MachineNo = SqlDr("MachineNo")
+                If Not IsDBNull(SqlDr("FrameNo")) Then _FrameNo = SqlDr("FrameNo")
+                If Not IsDBNull(SqlDr("Type")) Then _Type = SqlDr("Type")
                 If Not IsDBNull(SqlDr("STID")) Then _STID = SqlDr("STID")
                 If Not IsDBNull(SqlDr("STID_ExpiredDate")) Then _STIDExpiredDate = SqlDr("STID_ExpiredDate")
                 If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
@@ -319,6 +339,8 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@FkTrailer", SqlDbType.BigInt).Value = _FkTrailer
             SqlCmd.Parameters.Add("@FkContainer", SqlDbType.BigInt).Value = _FkContainer
             SqlCmd.Parameters.Add("@MachineNo", SqlDbType.VarChar, 50).Value = _MachineNo
+            SqlCmd.Parameters.Add("@FrameNo", SqlDbType.VarChar, 50).Value = _FrameNo
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = _Type
             SqlCmd.Parameters.Add("@STID", SqlDbType.VarChar, 20).Value = _STID
             SqlCmd.Parameters.Add("@STIDExpiredDate", SqlDbType.DateTime).Value = _STIDExpiredDate
             SqlCmd.Parameters.Add("@Status", SqlDbType.Bit).Value = _Status
@@ -328,7 +350,7 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Vehicle_Insert @Code, @RegisteredName, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage , @FkTrailer, @FkContainer, @MachineNo, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Vehicle_Insert @Code, @RegisteredName, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage , @FkTrailer, @FkContainer, @MachineNo, @FrameNo, @Type, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()
@@ -367,6 +389,8 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@FkTrailer", SqlDbType.BigInt).Value = _FkTrailer
             SqlCmd.Parameters.Add("@FkContainer", SqlDbType.BigInt).Value = _FkContainer
             SqlCmd.Parameters.Add("@MachineNo", SqlDbType.VarChar, 50).Value = _MachineNo
+            SqlCmd.Parameters.Add("@FrameNo", SqlDbType.VarChar, 50).Value = _FrameNo
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = _Type
             SqlCmd.Parameters.Add("@STID", SqlDbType.VarChar, 20).Value = _STID
             SqlCmd.Parameters.Add("@STIDExpiredDate", SqlDbType.DateTime).Value = _STIDExpiredDate
             SqlCmd.Parameters.Add("@Status", SqlDbType.Bit).Value = _Status
@@ -377,7 +401,7 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Vehicle_Edit @Pk, @Code, @RegisteredName, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage, @FkTrailer, @FkContainer, @MachineNo, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Vehicle_Edit @Pk, @Code, @RegisteredName, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage, @FkTrailer, @FkContainer, @MachineNo, @FrameNo, @Type, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()

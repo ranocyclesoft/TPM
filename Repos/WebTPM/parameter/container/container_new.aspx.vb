@@ -44,24 +44,24 @@ Public Class container_new
 
             strErrorMessage = ""
 
+            'Dim strCode As String
 
-            Dim strCode As String
+            'Dim cCounter As New MsCounter
+            'cCounter.Module_ = "Container"
 
-            Dim cCounter As New MsCounter
-            cCounter.Module_ = "Container"
-
-            If cCounter.RunningNumber(strErrorMessage) Then
-                strCode = cCounter.AutoNumber
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-                Exit Sub
-            End If
+            'If cCounter.RunningNumber(strErrorMessage) Then
+            '    strCode = cCounter.AutoNumber
+            'Else
+            '    pnlWarning.Visible = True
+            '    lblWarning.Text = strErrorMessage
+            '    Exit Sub
+            'End If
             Dim cContainer As New MsContainer
-            cContainer.Code = Trim(strCode)
+            cContainer.Code = Trim(txtContainerCode.Text)
             cContainer.Size = Trim(ddlSize.SelectedValue)
             cContainer.Garage = Trim(ddlGarage.SelectedValue)
             cContainer.Description = Trim(txtDescription.Text)
+
             cContainer.PICBy = Session("Username")
             cContainer.PICBranch = Session("BranchId")
             cContainer.PICPosition = Session("PositionId")
@@ -79,13 +79,7 @@ Public Class container_new
                             lblWarning.Text = strErrorMessage
                             Exit Sub
                         End If
-                        'set counter 
-                        If cCounter.SetCounter(strErrorMessage) Then
-                        Else
-                            pnlWarning.Visible = True
-                            lblWarning.Text = strErrorMessage
-                        End If
-                        Session("SuccessInfo") = "Succesfully saved " + strCode + " to database."
+                        Session("SuccessInfo") = "Succesfully saved " + txtContainerCode.Text + " to database."
                         Response.Redirect("container_view")
                     Else
                         pnlWarning.Visible = True

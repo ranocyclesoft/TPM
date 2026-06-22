@@ -41,7 +41,8 @@ Public Class finishing_truckingcoil_edit
                 cFinishingTruckingCoil.Pk = CInt(idDecrypted)
                 If cFinishingTruckingCoil.RetrieveFinishingTruckingCoil(strErrorMessage) Then
                     hdnPkOrderTruckingCoil.Value = cFinishingTruckingCoil.FkOrderTruckingCoil
-                    ddlContainerNo.SelectedValue = cFinishingTruckingCoil.ContainerNo
+                    loadOrderTruckingCoil(hdnPkOrderTruckingCoil.Value)
+                    ddlContainerNo.SelectedItem.Text = cFinishingTruckingCoil.ContainerNo
                     txtReturnDate.Text = cFinishingTruckingCoil.DateReturn.ToString("dd MMMM yyyy")
 
                     txtLiftOnOff.Text = String.Format("{0, 0:n2}", cFinishingTruckingCoil.LiftOnOff)
@@ -77,7 +78,6 @@ Public Class finishing_truckingcoil_edit
                         chkSPPB.Checked = False
                     End If
                 End If
-                loadOrderTruckingCoil(hdnPkOrderTruckingCoil.Value)
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -112,7 +112,7 @@ Public Class finishing_truckingcoil_edit
             If cOrderTruckingCoil.RetrieveOrderTruckingCoilDetail(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ddlContainerNo.DataSource = dvData
-                ddlContainerNo.DataValueField = "Container_No"
+                ddlContainerNo.DataValueField = "Fk_OrderTruckingCoil"
                 ddlContainerNo.DataTextField = "Container_No"
                 ddlContainerNo.DataBind()
 
@@ -184,7 +184,7 @@ Public Class finishing_truckingcoil_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cFinishingTruckingCoil.Pk = CInt(idDecrypted)
                 cFinishingTruckingCoil.FkOrderTruckingCoil = CInt(hdnPkOrderTruckingCoil.Value)
-                cFinishingTruckingCoil.ContainerNo = Trim(ddlContainerNo.SelectedValue)
+                cFinishingTruckingCoil.ContainerNo = Trim(ddlContainerNo.SelectedItem.Text)
                 cFinishingTruckingCoil.DateReturn = Trim(txtReturnDate.Text)
                 cFinishingTruckingCoil.LiftOnOff = Trim(txtLiftOnOff.Text)
                 cFinishingTruckingCoil.UnloadingPrice = Trim(txtUnloadingPrice.Text)

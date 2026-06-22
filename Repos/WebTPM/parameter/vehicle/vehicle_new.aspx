@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script>
-        $(function () { 
+        $(function () {
             $('#KIRDatePicker').datetimepicker({
                 format: 'DD MMM yyyy'
             });
@@ -70,12 +70,12 @@
                                     <asp:TextBox ID="txtVehicleCode" MaxLength="10" runat="server" CssClass="form-control" placeholder="B 1234 CDE"></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-6"> 
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlRegisteredName">Registered Name</label>
                                     <asp:DropDownList ID="ddlRegisteredName" CssClass="form-control select2" runat="server">
                                         <asp:ListItem Selected="True" Value="OWN VEHICLE">OWN VEHICLE</asp:ListItem>
-                                         <asp:ListItem Value="OWN OTHER">OWN OTHER</asp:ListItem> 
+                                        <asp:ListItem Value="OWN OTHER">OWN OTHER</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
                             </div>
@@ -127,8 +127,8 @@
                                     <label for="ddlGarage">Garage</label>
                                     <asp:DropDownList ID="ddlGarage" CssClass="form-control select2" runat="server">
                                         <asp:ListItem Selected="True" Value="TPM">TPM</asp:ListItem>
-                                         <asp:ListItem Value="TPE">TPE</asp:ListItem>
-                                         <asp:ListItem Value="COIL">COIL</asp:ListItem>
+                                        <asp:ListItem Value="TPE">TPE</asp:ListItem>
+                                        <asp:ListItem Value="COIL">COIL</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
                             </div>
@@ -141,7 +141,6 @@
                             </div>
                         </div>
                         <div class="row">
-                            
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlContainer">Container</label>
@@ -156,7 +155,32 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row"> 
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtFrameNo">Frame No</label>
+                                    <asp:TextBox ID="txtFrameNo" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlType">Type</label>
+                                    <asp:DropDownList ID="ddlType" CssClass="form-control select2" runat="server">
+                                        <asp:ListItem>City Car & LCGC</asp:ListItem>
+                                        <asp:ListItem>Crossover</asp:ListItem>
+                                        <asp:ListItem>Hatchback</asp:ListItem>
+                                        <asp:ListItem>Mobil Sport (Sports Car & Coupe)</asp:ListItem>
+                                        <asp:ListItem>Mobil Listrik (EV) & Hybrid</asp:ListItem>
+                                        <asp:ListItem>Mobil Komersial (Pickup & Blind Van)</asp:ListItem>
+                                        <asp:ListItem>MPV (Multi Purpose Vehicle)</asp:ListItem>
+                                        <asp:ListItem>SUV (Sport Utility Vehicle)</asp:ListItem>
+                                        <asp:ListItem>Sedan</asp:ListItem> 
+                                        <asp:ListItem>Truck</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtSTID">STID</label>
@@ -173,7 +197,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">                            
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

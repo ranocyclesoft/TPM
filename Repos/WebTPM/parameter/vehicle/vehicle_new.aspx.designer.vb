@@ -167,6 +167,24 @@ Partial Public Class vehicle_new
     Protected WithEvents txtMachineNo As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtFrameNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtFrameNo As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''txtSTID control.
     '''</summary>
     '''<remarks>

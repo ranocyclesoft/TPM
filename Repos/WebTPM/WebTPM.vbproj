@@ -136,6 +136,9 @@
     <Content Include="changepassword.aspx" />
     <Content Include="dispatcher\deliverystatus\deliverystatus_view.aspx" />
     <Content Include="dispatcher\deliverystatus\orderstatus_view.aspx" />
+    <Content Include="dispatcher\dispatcherletter\dispatcherletter_edit.aspx" />
+    <Content Include="dispatcher\dispatcherletter\dispatcherletter_new.aspx" />
+    <Content Include="dispatcher\dispatcherletter\dispatcherletter_view.aspx" />
     <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx" />
     <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_update.aspx" />
     <Content Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_view.aspx" />
@@ -205,6 +208,12 @@
     <Content Include="import\orderemkl_edit.aspx" />
     <Content Include="import\orderemkl_new.aspx" />
     <Content Include="import\orderemkl_view.aspx" />
+    <Content Include="mechanic\repair\repair_edit.aspx" />
+    <Content Include="mechanic\repair\repair_new.aspx" />
+    <Content Include="mechanic\repair\repair_view.aspx" />
+    <Content Include="mechanic\sparepartrequest\sparepartrequest_edit.aspx" />
+    <Content Include="mechanic\sparepartrequest\sparepartrequest_new.aspx" />
+    <Content Include="mechanic\sparepartrequest\sparepartrequest_view.aspx" />
     <Content Include="parameter\activity\activity_edit.aspx" />
     <Content Include="parameter\activity\activity_new.aspx" />
     <Content Include="parameter\activity\activity_view.aspx" />
@@ -2273,6 +2282,27 @@
       <DependentUpon>orderstatus_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="dispatcher\dispatcherletter\dispatcherletter_edit.aspx.designer.vb">
+      <DependentUpon>dispatcherletter_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\dispatcherletter\dispatcherletter_edit.aspx.vb">
+      <DependentUpon>dispatcherletter_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\dispatcherletter\dispatcherletter_new.aspx.designer.vb">
+      <DependentUpon>dispatcherletter_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\dispatcherletter\dispatcherletter_new.aspx.vb">
+      <DependentUpon>dispatcherletter_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="dispatcher\dispatcherletter\dispatcherletter_view.aspx.designer.vb">
+      <DependentUpon>dispatcherletter_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dispatcher\dispatcherletter\dispatcherletter_view.aspx.vb">
+      <DependentUpon>dispatcherletter_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx.designer.vb">
       <DependentUpon>finishing_truckingcoil_edit.aspx</DependentUpon>
     </Compile>
@@ -2351,6 +2381,48 @@
     </Compile>
     <Compile Include="import\orderemkl_view.aspx.vb">
       <DependentUpon>orderemkl_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="mechanic\repair\repair_edit.aspx.designer.vb">
+      <DependentUpon>repair_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="mechanic\repair\repair_edit.aspx.vb">
+      <DependentUpon>repair_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="mechanic\repair\repair_new.aspx.designer.vb">
+      <DependentUpon>repair_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="mechanic\repair\repair_new.aspx.vb">
+      <DependentUpon>repair_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="mechanic\repair\repair_view.aspx.designer.vb">
+      <DependentUpon>repair_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="mechanic\repair\repair_view.aspx.vb">
+      <DependentUpon>repair_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="mechanic\sparepartrequest\sparepartrequest_edit.aspx.designer.vb">
+      <DependentUpon>sparepartrequest_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="mechanic\sparepartrequest\sparepartrequest_edit.aspx.vb">
+      <DependentUpon>sparepartrequest_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="mechanic\sparepartrequest\sparepartrequest_new.aspx.designer.vb">
+      <DependentUpon>sparepartrequest_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="mechanic\sparepartrequest\sparepartrequest_new.aspx.vb">
+      <DependentUpon>sparepartrequest_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="mechanic\sparepartrequest\sparepartrequest_view.aspx.designer.vb">
+      <DependentUpon>sparepartrequest_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="mechanic\sparepartrequest\sparepartrequest_view.aspx.vb">
+      <DependentUpon>sparepartrequest_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
@@ -3489,7 +3561,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="dist\uploadfile\" />
-    <Folder Include="Models\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

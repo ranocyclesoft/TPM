@@ -548,6 +548,8 @@ Public Class order_truckingcoil_new
         Dim btnAdd As LinkButton
         Dim btnEdit As LinkButton
         Dim btnDelete As LinkButton
+        Dim parsedValue As Integer
+        Dim StringValue As String = "^[a-zA-Z\s]+$"
         txtContainer = e.Item.FindControl("txtContainerNo")
         btnAdd = e.Item.FindControl("lbAdd")
         btnEdit = e.Item.FindControl("lbEdit")
@@ -559,24 +561,18 @@ Public Class order_truckingcoil_new
         If String.IsNullOrWhiteSpace(txtContainer.Text) Then
             strErrorMessage += "Container No Must Be Filled In.<br />"
         End If
-
-        If txtContainer.Text.Length < 11 Then
-            strErrorMessage += "Container No Must Be 11 Character.<br />"
+        If Not String.IsNullOrWhiteSpace(txtContainer.Text) Then
+            If txtContainer.Text.Length < 11 Then
+                strErrorMessage += "Container No Must Be 11 Character.<br />"
+            End If
+            If Integer.TryParse(txtContainer.Text.Substring(7, 0), parsedValue) Then
+                ' Success: parsedValue now holds the numeric integer
+                strErrorMessage = "Valid integer: " & parsedValue.ToString()
+            End If
+            If Not Regex.IsMatch(txtContainer.Text.Substring(0, 4), StringValue) Then
+                strErrorMessage = "Please enter letters only on 4 first container number"
+            End If
         End If
-
-        Dim parsedValue As Integer
-        If Integer.TryParse(txtContainer.Text.Substring(7, 0), parsedValue) Then
-            ' Success: parsedValue now holds the numeric integer
-            strErrorMessage = "Valid integer: " & parsedValue.ToString()
-        End If
-
-        Dim StringValue As String = "^[a-zA-Z\s]+$"
-        If Not Regex.IsMatch(txtContainer.Text.Substring(0, 4), StringValue) Then
-            strErrorMessage = "Please enter letters only on 4 first container number"
-        End If
-
-
-        StringValue = txtContainer.Text.Substring(0, 4)
 
         If e.CommandName = "Add" Then
             If Not String.IsNullOrEmpty(strErrorMessage) Then

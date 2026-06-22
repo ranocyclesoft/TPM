@@ -38,6 +38,8 @@ Public Class vehicle_edit
                     ddlTrailer.SelectedValue = cVehicle.FkTailer
                     ddlContainer.SelectedValue = cVehicle.FkContainer
                     txtMachineNo.Text = cVehicle.MachineNo
+                    txtFrameNo.Text = cVehicle.FrameNo
+                    ddlType.SelectedItem.Text = cVehicle.Type
                     txtSTID.Text = cVehicle.STID
                     txtSTIDExpDate.Text = cVehicle.STIDExpiredDate.ToString("dd MMMM yyyy")
                     If cVehicle.Status Then
@@ -187,6 +189,8 @@ Public Class vehicle_edit
                 cVehicle.FkTailer = Trim(ddlTrailer.SelectedValue)
                 cVehicle.FkContainer = Trim(ddlContainer.SelectedValue)
                 cVehicle.MachineNo = Trim(txtMachineNo.Text)
+                cVehicle.FrameNo = Trim(txtFrameNo.Text)
+                cVehicle.Type = Trim(ddlType.Text)
                 cVehicle.STID = Trim(txtSTID.Text)
                 cVehicle.STIDExpiredDate = Trim(txtSTNKExpDate.Text)
                 If chbStatus.Checked = True Then
