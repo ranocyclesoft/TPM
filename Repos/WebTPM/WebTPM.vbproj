@@ -2237,6 +2237,10 @@
     <Content Include="vehiclechecker\vehiclechecker_edit.aspx" />
     <Content Include="vehiclechecker\vehiclechecker_new.aspx" />
     <Content Include="vehiclechecker\vehiclechecker_view.aspx" />
+    <Content Include="warehouse\stocksparepart\stocksparepart_detail.aspx" />
+    <Content Include="warehouse\stocksparepart\stocksparepart_edit.aspx" />
+    <Content Include="warehouse\stocksparepart\stocksparepart_new.aspx" />
+    <Content Include="warehouse\stocksparepart\stocksparepart_view.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -3394,6 +3398,34 @@
     </Compile>
     <Compile Include="vehiclechecker\vehiclechecker_view.aspx.vb">
       <DependentUpon>vehiclechecker_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_detail.aspx.designer.vb">
+      <DependentUpon>stocksparepart_detail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_detail.aspx.vb">
+      <DependentUpon>stocksparepart_detail.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_edit.aspx.designer.vb">
+      <DependentUpon>stocksparepart_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_edit.aspx.vb">
+      <DependentUpon>stocksparepart_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_new.aspx.designer.vb">
+      <DependentUpon>stocksparepart_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_new.aspx.vb">
+      <DependentUpon>stocksparepart_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_view.aspx.designer.vb">
+      <DependentUpon>stocksparepart_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="warehouse\stocksparepart\stocksparepart_view.aspx.vb">
+      <DependentUpon>stocksparepart_view.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
   </ItemGroup>

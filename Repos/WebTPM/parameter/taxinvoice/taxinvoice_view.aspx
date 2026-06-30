@@ -15,7 +15,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -25,7 +25,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -35,7 +35,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2]
+                            columns: [0, 1, 2, 3]
                         }
                     }
                 ]

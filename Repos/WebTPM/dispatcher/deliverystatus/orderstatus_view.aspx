@@ -27,7 +27,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -37,7 +37,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -47,7 +47,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     }
                 ]
@@ -169,7 +169,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td class="text-center"><%# Eval("Code_Order") %></td>
-                                            <td><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
+                                            <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
                                             <td><%# Eval("Driver") %></td>
                                             <td><%# Eval("Vehicle") %></td>
                                             <td><%# Eval("CustomerOrder") %></td> 

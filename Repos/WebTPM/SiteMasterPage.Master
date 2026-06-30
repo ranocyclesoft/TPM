@@ -475,6 +475,29 @@
                                     </li> 
                                 </ul>
                             </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="nav-icon fas fa-book"></i>
+                                    <p>
+                                        Warehouse               
+                                    <i class="fas fa-angle-left right"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>warehouse/stocksparepart/stocksparepart_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Stock Sparepart</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>warehouse/incominggoods/incominggoods_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Incoming Goods</p>
+                                        </a>
+                                    </li> 
+                                </ul>
+                            </li>
                             <%-- <li class="nav-header">REPORT</li>
                         <li class="nav-item">
                             <a href="../../iframe.html" class="nav-link">
