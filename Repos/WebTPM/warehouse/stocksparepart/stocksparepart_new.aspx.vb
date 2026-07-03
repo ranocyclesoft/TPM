@@ -97,21 +97,27 @@ Public Class stocksparepart_new
                 cStockSparepart.PICBy = Session("Username")
                 cStockSparepart.PICBranch = Session("BranchId")
                 cStockSparepart.PICPosition = Session("PositionId")
-                If cStockSparepart.CreateStockSparepart(strErrorMessage) Then
-                    Dim cAuditTrail As New SysAuditTrail
-                    cAuditTrail.Type = "Create New"
-                    cAuditTrail.PICBy = Session("Username")
-                    cAuditTrail.PICDate = Date.Now
-                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & ddlItem.Text
-                    If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                        Throw New Exception(strErrorMessage)
+                If cStockSparepart.CheckStockSparepart(strErrorMessage) Then
+                    If cStockSparepart.CreateStockSparepart(strErrorMessage) Then
+                        Dim cAuditTrail As New SysAuditTrail
+                        cAuditTrail.Type = "Create New"
+                        cAuditTrail.PICBy = Session("Username")
+                        cAuditTrail.PICDate = Date.Now
+                        cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                        cAuditTrail.Description = "Create New " & ddlItem.Text
+                        If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
+                            Throw New Exception(strErrorMessage)
+                        End If
+                        Session("SuccessInfo") = "Succesfully saved " + ddlItem.Text + " to database."
+                        Response.Redirect("stocksparepart_view")
+                    Else
+                        pnlWarning.Visible = True
+                        lblWarning.Text = strErrorMessage
+                        Exit Sub
                     End If
-                    Session("SuccessInfo") = "Succesfully saved " + ddlItem.Text + " to database."
-                    Response.Redirect("stocksparepart_view")
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
+                    lblWarning.Text = "" + ddlItem.Text + " already exist. Please insert different item name " + ddlItem.Text + "."
                     Exit Sub
                 End If
 

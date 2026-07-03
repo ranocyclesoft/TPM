@@ -1,6 +1,5 @@
 ﻿Imports System.Configuration
 Imports System.Data.SqlClient
-
 Public Class TrStockSparepart
 #Region "Variable"
     Dim _Pk As Int64
@@ -24,6 +23,7 @@ Public Class TrStockSparepart
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
     Dim _PICBy As String
+    Dim _Result As Integer
 #End Region
 
 #Region "Property"
@@ -173,10 +173,43 @@ Public Class TrStockSparepart
             _PICBy = value
         End Set
     End Property
+    Public Property Result() As Int64
+        Get
+            Result = _Result
+        End Get
+        Set(ByVal value As Int64)
+            _Result = value
+        End Set
+    End Property
 
 #End Region
 
 #Region "Retrieve"
+
+    Public Function CheckStockSparepart(ByRef strErrorMessage As String) As Integer
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _FkItem
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "StockSparepart_Check @FkItem"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Result")) Then _Result = SqlDr("Result")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function RetrieveStockSparepart(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand

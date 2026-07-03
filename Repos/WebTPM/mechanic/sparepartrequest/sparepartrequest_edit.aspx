@@ -134,7 +134,7 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label for="txtQty">Qty</label>
-                                    <asp:TextBox ID="txtQty" runat="server" CssClass="form-control" MaxLength="3" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                    <asp:TextBox ID="txtQty" runat="server" CssClass="form-control" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                                 <asp:HiddenField runat="server" id="hdnNo"/>
                             </div>

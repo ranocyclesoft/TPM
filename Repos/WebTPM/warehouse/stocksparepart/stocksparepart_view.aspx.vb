@@ -127,7 +127,7 @@ Public Class stocksparepart_view
                         Throw New Exception(strErrorMessage)
                     End If
                     Session("SuccessInfo") = "Succesfully deleted record of " + EventLabel + " from database."
-                    Response.Redirect("StockSparepart_view")
+                    Response.Redirect("stocksparepart_view")
                 Else
                     Throw New Exception(strErrorMessage)
                 End If

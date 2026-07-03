@@ -128,6 +128,7 @@
     <Compile Include="MsContainer.vb" />
     <Compile Include="MsSetting.vb" />
     <Compile Include="TrFinishingTruckingCoil.vb" />
+    <Compile Include="TrGoodsReceived.vb" />
     <Compile Include="TrRepair.vb" />
     <Compile Include="TrStockSparepart.vb" />
     <Compile Include="TrSparepartRequest.vb" />
