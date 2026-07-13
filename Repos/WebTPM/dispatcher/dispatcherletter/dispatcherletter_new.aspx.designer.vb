@@ -185,13 +185,31 @@ Partial Public Class dispatcherletter_new
     Protected WithEvents txtRefundDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtContainerNo control.
+    '''txtFirst3 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtContainerNo As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtFirst3 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtU control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtU As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtLast7 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtLast7 As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''ddlSize control.

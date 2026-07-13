@@ -226,39 +226,38 @@ Public Class dispatcherletter_edit
     End Sub
     Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
         Try
-
-            Dim parsedValue As Integer
-            Dim StringValue As String = "^[a-zA-Z\s]+$"
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_Edit.dtDetail")
 
-            If String.IsNullOrWhiteSpace(txtContainerNo.Text) Then
-                strErrorMessage += "Container No Be Filled In.<br />"
+            If String.IsNullOrWhiteSpace(txtFirst3.Text) Then
+                strErrorMessage += "First Container No. Be Filled In.<br />"
             End If
-            If Not String.IsNullOrWhiteSpace(txtContainerNo.Text) Then
-                If txtContainerNo.Text.Length < 11 Then
-                    strErrorMessage += "Container No Must Be 11 Character.<br />"
+            If Not String.IsNullOrWhiteSpace(txtFirst3.Text) Then
+                If txtFirst3.Text.Length < 3 Then
+                    strErrorMessage += "First Container No. Must Be 3 Character.<br />"
                 End If
-                If Integer.TryParse(txtContainerNo.Text.Substring(7, 0), parsedValue) Then
-                    ' Success: parsedValue now holds the numeric integer
-                    strErrorMessage = "Valid integer: " & parsedValue.ToString()
-                End If
-                If Not Regex.IsMatch(txtContainerNo.Text.Substring(0, 4), StringValue) Then
-                    strErrorMessage = "Please enter letters only on 4 first container number"
+            End If
+            If String.IsNullOrWhiteSpace(txtLast7.Text) Then
+                strErrorMessage += "Last Container No. Be Filled In.<br />"
+            End If
+            If Not String.IsNullOrWhiteSpace(txtLast7.Text) Then
+                If txtLast7.Text.Length < 7 Then
+                    strErrorMessage += "Last Container No. Must Be 7 Character.<br />"
                 End If
             End If
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
-
+                Dim containerNo As String
+                containerNo = txtFirst3.Text & "" & txtU.Text & "" & txtLast7.Text
                 ' cek item id ready, if not ready add new else update
-                dtDetail.Select("Container_No = '" & txtContainerNo.Text & "'")
+                dtDetail.Select("Container_No = '" & containerNo & "'")
                 If dtDetail.Rows.Count > 1 Then
                     'delete table by fk item lalu insert kembali
                     ' Define the target ID to delete 
                     ' Find the row using the Primary Key
-                    Dim targetRow() As DataRow = dtDetail.Select("Container_No = '" & txtContainerNo.Text & "'")
+                    Dim targetRow() As DataRow = dtDetail.Select("Container_No = '" & containerNo & "'")
                     ' Verify a matching row was found before deleting
                     If targetRow.Length > 0 Then
                         For Each row As DataRow In targetRow
@@ -269,16 +268,16 @@ Public Class dispatcherletter_edit
                         End If
 
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = txtContainerNo.Text
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
                     Else
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = txtContainerNo.Text
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
                     End If
                 Else
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = txtContainerNo.Text
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
                 End If
 
@@ -288,7 +287,8 @@ Public Class dispatcherletter_edit
                 ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
-                txtContainerNo.Text = ""
+                txtFirst3.Text = ""
+                txtLast7.Text = ""
             End If
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -433,7 +433,8 @@ Public Class dispatcherletter_edit
         dtDetail = ViewState("Detail_Edit.dtDetail")
 
         If e.CommandName = "Edit" Then
-            txtContainerNo.Text = lblContainerNo.Text
+            txtFirst3.Text = lblContainerNo.Text.Substring(0, 3)
+            txtLast7.Text = Right(lblContainerNo.Text, 7)
             ddlSize.SelectedValue = lblSize.Text
             hdnNo.Value = lblNo.Text
         Else

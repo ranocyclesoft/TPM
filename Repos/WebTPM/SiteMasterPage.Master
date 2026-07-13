@@ -439,7 +439,7 @@
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>dispatcher/dispatcherletter/dispatcherletter_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Dispatcher Letter</p>
+                                            <p>Letter</p>
                                         </a>
                                     </li>
                                 </ul>
@@ -491,33 +491,36 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="<%=ResolveUrl("~") %>warehouse/incominggoods/incominggoods_view" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>warehouse/goodsreceived/goodsreceived_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Incoming Goods</p>
+                                            <p>Goods Received</p>
                                         </a>
                                     </li> 
                                 </ul>
                             </li>
-                            <%-- <li class="nav-header">REPORT</li>
-                        <li class="nav-item">
-                            <a href="../../iframe.html" class="nav-link">
-                                <i class="nav-icon fas fa-ellipsis-h"></i>
-                                <p>Tabbed IFrame Plugin</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="https://adminlte.io/docs/3.1/" class="nav-link">
-                                <i class="nav-icon fas fa-file"></i>
-                                <p>Documentation</p>
-                            </a>
-                        </li>
-                        <li class="nav-header">MULTI LEVEL EXAMPLE</li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="fas fa-circle nav-icon"></i>
-                                <p>Level 1</p>
-                            </a>
-                        </li> --%>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="nav-icon fas fa-book"></i>
+                                    <p>
+                                        Admin Trucking               
+                                    <i class="fas fa-angle-left right"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>admintrucking/order_truckingcoil/order_admtruckingcoil_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Order Trucking & Coil</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>admintrucking/order_truckingcoil/finishing_admtruckingcoil_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Finishing Trucking & Coil</p>
+                                        </a>
+                                    </li> 
+                                </ul>
+                            </li>
                         </ul>
                     </nav>
                     <!-- /.sidebar-menu -->

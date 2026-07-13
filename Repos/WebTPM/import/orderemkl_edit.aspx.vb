@@ -404,16 +404,20 @@ Public Class orderemkl_edit
         End If
 
         Dim parsedValue As Integer
-        If Integer.TryParse(txtContainerNo.Text.Substring(7, 0), parsedValue) Then
-            ' Success: parsedValue now holds the numeric integer
-            strErrorMessage = "Valid integer: " & parsedValue.ToString()
-        End If
-
         Dim StringValue As String = "^[a-zA-Z\s]+$"
-        If Not Regex.IsMatch(txtContainerNo.Text.Substring(0, 4), StringValue) Then
-            strErrorMessage = "Please enter letters only on 4 first container number"
+        If Not String.IsNullOrWhiteSpace(txtContainerNo.Text) Then
+            If txtContainerNo.Text.Length < 11 Then
+                strErrorMessage += "Container No Must Be 11 Character.<br />"
+            Else
+                If Integer.TryParse(txtContainerNo.Text.Substring(7, 0), parsedValue) Then
+                    ' Success: parsedValue now holds the numeric integer
+                    strErrorMessage = "Valid integer: " & parsedValue.ToString()
+                End If
+            End If
+            If Not Regex.IsMatch(txtContainerNo.Text.Substring(0, 4), StringValue) Then
+                strErrorMessage = "Please enter letters only on 4 first container number"
+            End If
         End If
-
         Dim lblTtlTruckingPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingPrice"), Label).Text
         Dim lblTotalTruckingEMKLPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingEMKLPrice"), Label).Text
         Dim lblTotalCustomEMKLPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalCustomEMKLPrice"), Label).Text

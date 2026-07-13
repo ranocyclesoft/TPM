@@ -762,6 +762,36 @@ Public Class TrOrderTruckingCoil
             SqlConn.Close()
         End Try
     End Function
+    Public Function EditOrderAdminTruckingCoil(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@UJPrice", SqlDbType.Decimal).Value = _UJPrice
+
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderAdminTruckingCoil_Edit @Pk, @UJPrice, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.Connection = SqlConn
+
+            SqlCmd.ExecuteNonQuery()
+
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
 
     Public Function EditOrderTruckingCoilDeliveryStatus(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)

@@ -329,6 +329,60 @@ Partial Public Class order_truckingcoil_new
     Protected WithEvents rptData As Global.System.Web.UI.WebControls.Repeater
 
     '''<summary>
+    '''pnlExternal control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlExternal As Global.System.Web.UI.WebControls.Panel
+
+    '''<summary>
+    '''txtFirst3 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtFirst3 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtU control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtU As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtLast7 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtLast7 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''hdnNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hdnNo As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
+    '''btnAdd control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
     '''rptData2 control.
     '''</summary>
     '''<remarks>

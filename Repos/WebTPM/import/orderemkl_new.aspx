@@ -276,7 +276,7 @@
                                         </asp:DropDownList>
                                     </td>
                                     <td>
-                                        <asp:TextBox ID="txtContainerNo" runat="server" CssClass="form-control" MaxLength="11" Text='<%# Eval("Container_No") %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtContainerNo" runat="server" CssClass="form-control" MaxLength="11" Text='<%# Eval("Container_No") %>'></asp:TextBox></td> 
                                     <td>
                                         <asp:TextBox ID="txtTruckingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("Trucking_Price")) %>'></asp:TextBox></td>
                                     <td>

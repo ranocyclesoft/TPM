@@ -17,7 +17,28 @@
             });
         })
 
-        function toggleVisibility() { 
+        function isLetterKey(evt) {
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            // Allow uppercase (65-90), lowercase (97-122), and space (32)
+            if ((charCode > 64 && charCode < 91) || (charCode > 96 && charCode < 123) || charCode == 32) {
+                return true;
+            }
+            return false;
+        }
+
+        function convertToUpper(textbox) {
+            // Stores current cursor position to prevent cursor jumping
+            const start = textbox.selectionStart;
+            const end = textbox.selectionEnd;
+
+            // Convert text to uppercase
+            textbox.value = textbox.value.toUpperCase();
+
+            // Restore cursor position
+            textbox.setSelectionRange(start, end);
+        }
+
+        function toggleVisibility() {
             // Fetch the ASP.NET DropDownList by its ClientID
             var ddl = document.getElementById('<%= ddlSubject.ClientID %>');
             var selectedValue = ddl.options[ddl.selectedIndex].value;
@@ -205,17 +226,40 @@
                             <div class="card-header">
                                 <h3 class="card-title">Item Details</h3>
                             </div>
-                            <br />
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-2"> 
+                                    <label for="txtFirst3">
+                                        <br /> 
+                                        Container No.</label>
+                                </div>
+                                <div class="col-md-1">
                                     <div class="form-group">
-                                        <label for="txtContainerNo">Container No</label>
-                                        <asp:TextBox ID="txtContainerNo" runat="server" CssClass="form-control" MaxLength="11"></asp:TextBox>
+                                        <label for="txtFirst3">&nbsp</label>
+                                        <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" onkeypress="return isLetterKey(event)" onkeyup="convertToUpper(this)"></asp:TextBox>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <div class="form-group">
+                                        <label for="txtU">&nbsp</label>
+                                        <asp:TextBox ID="txtU" runat="server" CssClass="form-control" disabled="True">U</asp:TextBox>
                                     </div>
                                 </div>
                                 <div class="col-md-2">
                                     <div class="form-group">
-                                        <label for="ddlSize">Size</label>
+                                        <label for="txtLast7">&nbsp</label>
+                                        <asp:TextBox ID="txtLast7" runat="server" CssClass="form-control" MaxLength="7" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-2"> 
+                                    <label for="Size">
+                                        <br /> 
+                                        Size</label>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="ddlSize">&nbsp</label>
                                         <asp:DropDownList ID="ddlSize" runat="server" CssClass="form-control select2">
                                             <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
                                             <asp:ListItem Value="40">40</asp:ListItem>

@@ -19,6 +19,13 @@
             $("#datatable").DataTable({
                 "lengthChange": false,
                 "autoWidth": true,
+                "bStateSave": true,
+                "fnStateSave": function (oSettings, oData) {
+                    localStorage.setItem('datatable', JSON.stringify(oData));
+                },
+                "fnStateLoad": function (oSettings) {
+                    return JSON.parse(localStorage.getItem('datatable'));
+                },
                 "buttons": [
                     {
                         extend: 'copy',
@@ -51,7 +58,7 @@
                         }
                     }
                 ]
-            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
+            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)'); 
         });
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
@@ -155,7 +162,7 @@
                                             <thead>
                                                 <tr class="text-center">
                                                     <th>Code</th>
-                                                    <th>Dispatcher Letter Date</th>
+                                                    <th>Letter Date</th>
                                                     <th>Garasi</th>
                                                     <th>Refund Date</th>
                                                     <th>Vehicle</th>  
