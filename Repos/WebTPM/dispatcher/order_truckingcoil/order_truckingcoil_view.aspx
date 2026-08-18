@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="order_truckingcoil_view.aspx.vb" Inherits="WebTPM.order_truckingcoil_view" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <!-- Page specific script -->
+    <!-- Page specific script -->
     <script>    
         $(function () {
             $('#datePickerDateFrom').datetimepicker({
@@ -17,8 +18,9 @@
             });
 
             $("#datatable").DataTable({
+                "responsive": true,
                 "lengthChange": false,
-                "autoWidth": true,
+                "autoWidth": false,
                 "buttons": [
                     {
                         extend: 'copy',
@@ -98,10 +100,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card table-responsive">
-                            <div class="card-header">
-                                <a href="order_truckingcoil_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
-                                <br />
-                                <br />
+                            <div class="card-header"> 
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -125,9 +124,14 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-3" style="margin-top: 32px">
+                                    <div class="col-md-1" style="margin-top: 32px">
                                         <div class="form-group">
                                             <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2" style="margin-top: 32px">
+                                        <div class="form-group">
+                                            <a href="order_truckingcoil_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
                                         </div>
                                     </div>
                                 </div>
@@ -155,17 +159,17 @@
                                             <thead>
                                                 <tr class="text-center">
                                                     <th>Date Order</th>
-                                                     <th>Container</th>
+                                                    <th>Container</th>
                                                     <th>Driver</th>
-                                                    <th>Vehicle</th> 
+                                                    <th>Vehicle</th>
                                                     <th>Customer Order</th>
                                                     <th>Customer To</th>
                                                     <th>Size</th>
-                                                    <th>AJU No.</th> 
+                                                    <th>AJU No.</th>
                                                     <th>Status</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
-                                            </thead> 
+                                            </thead>
                                             <tbody>
                                     </HeaderTemplate>
 
@@ -175,7 +179,7 @@
                                             <td><%# Eval("Container_No") %></td>
                                             <td><%# Eval("Driver") %></td>
                                             <td><%# Eval("Vehicle") %></td>
-                                            <td><%# Eval("CustomerOrder") %></td> 
+                                            <td><%# Eval("CustomerOrder") %></td>
                                             <td><%# Eval("CustomerTo") %></td>
                                             <td><%# Eval("Size") %></td>
                                             <td><%# Eval("AJU_No") %></td>

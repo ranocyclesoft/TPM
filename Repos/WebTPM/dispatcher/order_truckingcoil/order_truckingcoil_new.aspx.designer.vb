@@ -86,6 +86,15 @@ Partial Public Class order_truckingcoil_new
     Protected WithEvents ddlServiceOrderType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''UpdatePanel1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''ddlEMKLType control.
     '''</summary>
     '''<remarks>
@@ -93,6 +102,15 @@ Partial Public Class order_truckingcoil_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlEMKLType As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanel2 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel2 As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlImportOrderNo control.
@@ -372,6 +390,24 @@ Partial Public Class order_truckingcoil_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents hdnNo As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
+    '''ddlSize control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''HiddenField1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents HiddenField1 As Global.System.Web.UI.WebControls.HiddenField
 
     '''<summary>
     '''btnAdd control.

@@ -18,8 +18,9 @@
             });
 
             $("#datatable").DataTable({
+                "responsive": true,
                 "lengthChange": false,
-                "autoWidth": true,
+                "autoWidth": false,
                 "buttons": [
                     {
                         extend: 'copy',
@@ -172,7 +173,7 @@
                                             <td><%# Eval("Name_Vendor") %></td>
                                             <td><%# Eval("Code_Note") %></td>
                                             <td class="text-center"><%# Eval("TotalQty") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("TotalPrice")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("TotalPrice")) %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_GoodsReceived") %>' CommandName="EditGoodsReceived" />
                                                 | 

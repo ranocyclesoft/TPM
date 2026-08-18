@@ -7,7 +7,8 @@
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy'
+                format: 'DD MMM yyyy',
+                defaultDate: new Date()
             });
             $('#RefundDate').datetimepicker({
                 minDate: 0,
@@ -298,7 +299,6 @@
                                             <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
                                         <td>
                                             <asp:Label ID="lblSize" Width="400px" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label></td>
-                                        </td>
                                         <td class="text-center">
                                             <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
                                             <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />

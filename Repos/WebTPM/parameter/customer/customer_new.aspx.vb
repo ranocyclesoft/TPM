@@ -148,6 +148,7 @@ Public Class customer_new
                 cCustomer.FkBankDebitNote2 = IIf(ddlBankDebitNote2.SelectedValue = "", 0, ddlBankDebitNote2.SelectedValue)
                 cCustomer.AccCompanyDebitNote2 = Trim(txtAccCompanyDebitNote2.Text)
                 cCustomer.NPWPNo = Trim(txtNPWP.Text)
+                cCustomer.Email = Trim(txtEmail.Text)
                 If chbPPh.Checked Then
                     cCustomer.PPh = True
                 Else

@@ -33,10 +33,12 @@ Public Class repair_new
                 Session("AlertInfo") = ""
             End If
             If Not Page.IsPostBack Then
-                LoadDriver()
-                LoadVehicle()
+                SparepartRequest()
+                LoadVehicleChecker()
                 LoadEmployee()
                 LoadLocation()
+
+                ddlVehicleChecker.Attributes.Add("disabled", "disabled")
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -52,47 +54,21 @@ Public Class repair_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadVehicle()
+    Private Sub LoadVehicleChecker()
         Try
             Dim dsData As New DataSet
-            Dim cMsVehicle As New MsVehicle
-            If cMsVehicle.RetrieveVehicle(dsData, strErrorMessage) Then
+            Dim cTrVehicleChecker As New TrVehicleChecker
+            If cTrVehicleChecker.RetrieveVehicleCheckerApproved(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-
-                ddlVehicle.DataSource = dvData
-                ddlVehicle.DataValueField = "Pk_Vehicle"
-                ddlVehicle.DataTextField = "Code_Vehicle"
-                ddlVehicle.DataBind()
+                ddlVehicleChecker.DataSource = dvData
+                ddlVehicleChecker.DataValueField = "Pk_VehicleChecker"
+                ddlVehicleChecker.DataTextField = "Code_Vehicle"
+                ddlVehicleChecker.DataBind()
 
                 Dim li As ListItem = New ListItem()
                 li.Text = "Please Select"
                 li.Value = "0"
-                ddlVehicle.Items.Insert(0, li)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
-    Private Sub LoadDriver()
-        Try
-            Dim dsData As New DataSet
-            Dim cMsDriver As New MsDriver
-            If cMsDriver.RetrieveDriver(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-
-                ddlDriver.DataSource = dvData
-                ddlDriver.DataValueField = "Pk_Driver"
-                ddlDriver.DataTextField = "Name_Employee"
-                ddlDriver.DataBind()
-
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = "0"
-                ddlDriver.Items.Insert(0, li)
+                ddlVehicleChecker.Items.Insert(0, li)
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
@@ -152,18 +128,96 @@ Public Class repair_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Protected Sub ddlVehicle_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlVehicle.SelectedIndexChanged
+
+    Private Sub SparepartRequest()
         Try
             Dim dsData As New DataSet
-            Dim cMsVehicle As New MsVehicle
-            cMsVehicle.Pk = CInt(ddlVehicle.SelectedValue)
-            If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
-                lblGarage.Text = cMsVehicle.Garage
-                lblSize.Text = cMsVehicle.Size
+            Dim cTrSparepartRequest As New TrSparepartRequest
+            If cTrSparepartRequest.RetrieveSparepartRequestRepair(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                ddlSparepartRequest.DataSource = dvData
+                ddlSparepartRequest.DataValueField = "Pk_SparepartRequest"
+                ddlSparepartRequest.DataTextField = "Code_SparepartRequest"
+                ddlSparepartRequest.DataBind()
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlSparepartRequest.Items.Insert(0, li)
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub ddlVehicleChecker_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlVehicleChecker.SelectedIndexChanged
+        Try
+            Dim dsData As New DataSet
+            Dim cMsVehicle As New MsVehicle
+            Dim cMsDriver As New MsDriver
+            Dim cMsEmployee As New MsEmployee
+            Dim cTrVehicleChecker As New TrVehicleChecker
+            cTrVehicleChecker.Pk = CInt(ddlVehicleChecker.SelectedValue)
+            If cTrVehicleChecker.RetrieveVehicleChecker(strErrorMessage) Then
+                cMsVehicle.Pk = cTrVehicleChecker.FkVehicle
+                If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
+                    lblGarage.Text = cMsVehicle.Garage
+                    lblSize.Text = cMsVehicle.Size
+                End If
+                cMsDriver.Pk = cTrVehicleChecker.FkDriver
+                If cMsDriver.RetrieveDriver(strErrorMessage) Then
+                    cMsEmployee.Pk = cMsDriver.FkEmployee
+                    If cMsEmployee.RetrieveEmployeePK(strErrorMessage) Then
+                        lblDriver.Text = cMsEmployee.NameEmployee
+                    End If
+                End If
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+            ddlSparepartRequest.SelectedValue = "0"
+            ddlSparepartRequest.Attributes.Add("disabled", "disabled")
+
+            ddlVehicleChecker.Attributes.Remove("disabled")
+            UpdatePanel2.Update()
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", "fillLabel('" + cMsVehicle.Size + "', '" + cMsVehicle.Garage + "');", True)
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub ddlSparepartRequest_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlSparepartRequest.SelectedIndexChanged
+        Try
+            Dim CtrSparepartRequest As New TrSparepartRequest
+            Dim cTrVehicleChecker As New TrVehicleChecker
+            Dim cMsDriver As New MsDriver
+            Dim cMsEmployee As New MsEmployee
+            CtrSparepartRequest.Pk = ddlSparepartRequest.SelectedValue
+            If CtrSparepartRequest.RetrieveSparepartRequest(strErrorMessage) Then
+                cTrVehicleChecker.Pk = CtrSparepartRequest.FkVehicleChecker
+                If cTrVehicleChecker.RetrieveVehicleChecker(strErrorMessage) Then
+                    cMsDriver.Pk = cTrVehicleChecker.FkDriver
+                    If cMsDriver.RetrieveDriver(strErrorMessage) Then
+                        cMsEmployee.Pk = cMsDriver.FkEmployee
+                        If cMsEmployee.RetrieveEmployeePK(strErrorMessage) Then
+                            lblDriver.Text = cMsEmployee.NameEmployee
+                        End If
+                    End If
+                End If
+            End If
+
+            ddlVehicleChecker.SelectedValue = "0"
+            ddlVehicleChecker.Attributes.Add("disabled", "disabled")
+
+            ddlSparepartRequest.Attributes.Remove("disabled")
+            lblSize.Text = ""
+            lblGarage.Text = ""
+            lblDriver.Text = ""
+            UpdatePanel1.Update()
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", "unFillLabel();", True)
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -175,11 +229,12 @@ Public Class repair_new
             If String.IsNullOrEmpty(txtRepairDate.Text) Then
                 strErrorMessage += "Repair Date Must Be Filled In.<br />"
             End If
-            If ddlVehicle.SelectedValue = "0" Then
-                strErrorMessage += "No Vehicle Selected.<br />"
-            End If
-            If ddlDriver.SelectedValue = "0" Then
-                strErrorMessage += "No Driver Selected.<br />"
+            If ddlSparepartRequest.SelectedValue <> "0" Or String.IsNullOrWhiteSpace(ddlSparepartRequest.SelectedValue) Then
+                'set Vechilce checker null
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlSparepartRequest.Items.Insert(0, li)
             End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "No Employee Selected.<br />"
@@ -207,8 +262,8 @@ Public Class repair_new
 
                 cTrRepair.Code = strCode
                 cTrRepair.DateRepair = txtRepairDate.Text
-                cTrRepair.FkVehicle = ddlVehicle.SelectedValue
-                cTrRepair.FkDriver = ddlDriver.SelectedValue
+                cTrRepair.FkSparepartRequest = ddlSparepartRequest.SelectedValue
+                cTrRepair.FkVehicleChecker = ddlVehicleChecker.SelectedValue
                 cTrRepair.FkEmployee = ddlEmployee.SelectedValue
                 cTrRepair.Description = Trim(txtDescription.Text)
                 cTrRepair.FkLocation = ddlLocation.SelectedValue

@@ -154,26 +154,31 @@ Public Class finishing_truckingcoil_view
             Dim btnEdit As LinkButton = e.Item.FindControl("btnEdit")
             Dim btnUpdate As LinkButton = e.Item.FindControl("btnUpdate")
             Dim lngID As Int32 = 0
+            Dim lblStatus As Label = e.Item.FindControl("lblStatus")
 
-            If Not String.IsNullOrEmpty(btnDelete.CommandArgument) Then
-                lngID = CInt(btnDelete.CommandArgument)
-                cTrFinishingTruckingCoil.Fk = lngID
-                If cTrFinishingTruckingCoil.RetrieveFinishingTruckingCoilByFk(strErrorMessage) Then
-                    If cTrFinishingTruckingCoil.Pk > 0 Then
-                        btnDelete.Visible = True
-                        btnUpdate.Visible = False
-                    Else
-                        btnDelete.Visible = False
-                        btnUpdate.Visible = True
-                    End If
-                End If
-            End If
+            'If Not String.IsNullOrEmpty(btnDelete.CommandArgument) Then
+            '    lngID = CInt(btnDelete.CommandArgument)
+            '    cTrFinishingTruckingCoil.Fk = lngID
+            '    If cTrFinishingTruckingCoil.RetrieveFinishingTruckingCoilByFk(strErrorMessage) Then
+            '        If cTrFinishingTruckingCoil.Pk > 0 Then
+            '            btnDelete.Visible = True
+            '            btnUpdate.Visible = False
+            '        Else
+            '            btnDelete.Visible = False
+            '            btnUpdate.Visible = True
+            '        End If
+            '    End If
+            'End If
 
             If Not String.IsNullOrEmpty(btnEdit.CommandArgument) Then
                 lngID = CInt(btnEdit.CommandArgument)
                 If lngID = 0 Then
                     btnEdit.Visible = False
                 End If
+            End If
+
+            If Not String.IsNullOrWhiteSpace(lblStatus.Text) Then
+                btnUpdate.Visible = False
             End If
         End If
     End Sub

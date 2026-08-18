@@ -239,7 +239,11 @@ Public Class dispatcherletter_new
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
                     Else
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                        If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
+                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
+                        Else
+                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                        End If
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
                     End If
@@ -427,6 +431,11 @@ Public Class dispatcherletter_new
             txtLast7.Text = Right(lblContainerNo.Text, 7)
             ddlSize.SelectedValue = lblSize.Text
             hdnNo.Value = lblNo.Text
+
+            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
+            ViewState("Detail_New.dtDetail") = dtDetail
+            rptData.DataSource = dtDetail
+            rptData.DataBind()
         Else
             dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
             If dtDetail.Rows.Count = 0 Then
@@ -462,7 +471,6 @@ Public Class dispatcherletter_new
             lblSize = e.Item.FindControl("lblSize")
             btnEdit = e.Item.FindControl("lbEdit")
             btnDelete = e.Item.FindControl("lbDelete")
-            Dim itemIndex As Integer = e.Item.ItemIndex
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_New.dtDetail")
 

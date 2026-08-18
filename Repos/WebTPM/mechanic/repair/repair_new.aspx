@@ -2,14 +2,52 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">
+
         $(function () {
             $('#RepairDate').datetimepicker({
                 minDate: 0,
-                //minDate: new Date(),
+                minDate: new Date(),
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy'
             });
+            var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>');
+            var ddlVehicleChecker = document.getElementById('<%= ddlVehicleChecker.ClientID %>');
+            if (ddlSparepartRequest.disabled == false) {
+                $("#chbSparepart").prop("checked", true);
+            } else {
+                $("#chbSparepart").prop("checked", false);
+            }
         })
+
+        function isSparepart() {
+            var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>');
+            var ddlVehicleChecker = document.getElementById('<%= ddlVehicleChecker.ClientID %>');
+            var chk = $("#chbSparepart");
+            var IsChecked = chk[0].checked;
+            if (IsChecked) {
+                ddlSparepartRequest.disabled = false;
+                ddlVehicleChecker.disabled = true;
+                $("#chbSparepart").prop("checked", true);
+            }
+            else {
+                ddlSparepartRequest.disabled = true;
+                ddlVehicleChecker.disabled = false;
+                $("#chbSparepart").prop("checked", false);
+            }
+        }
+
+        function fillLabel(size, garage) {
+            document.getElementById('lblSize').innerHTML = size;
+            document.getElementById('lblGarage').innerText = garage; 
+            $('.select2').select2();
+        }
+
+        function unFillLabel() {
+            document.getElementById('lblSize').innerHTML = '';
+            document.getElementById('lblGarage').innerText = '';
+            $('.select2').select2();
+        }
+
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -76,38 +114,63 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="ddlVehicle">Vehicle</label>
-                                    <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicle_OnSelectedIndexChanged">
-                                    </asp:DropDownList>
+                                    <label for="chbSparepart">Is Sparepart </label>
+                                    <br />
+                                    <div class="icheck-primary d-inline" onclick="isSparepart()">
+                                        <input type="checkbox" id="chbSparepart" name="chkOverTime">
+                                        <label for="chbSparepart">
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-4">
+                                <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="SpartpartRequest">Sparepart Request</label>
+                                            <asp:DropDownList ID="ddlSparepartRequest" CssClass="form-control select2" runat="server" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlSparepartRequest_OnSelectedIndexChanged"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                            <div class="col-md-4">
+                                <asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlVehicleChecker">Vehicle Checker</label>
+                                            <asp:DropDownList runat="server" ID="ddlVehicleChecker" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicleChecker_OnSelectedIndexChanged">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                            <div class="col-md-1">
                                 <div class="form-group">
                                     <label for="lblSize">Size</label><br />
-                                    <asp:Label ID="lblSize" Width="400px" runat="server" Height="18px"></asp:Label>
+                                    <asp:Label ID="lblSize" Width="400px" runat="server" Height="18px" ClientIDMode="Static"></asp:Label>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-1">
                                 <div class="form-group">
                                     <label for="lblGarage">Garage</label><br />
-                                    <asp:Label ID="lblGarage" Width="400px" runat="server" Height="18px"></asp:Label>
+                                    <asp:Label ID="lblGarage" Width="400px" runat="server" Height="18px" ClientIDMode="Static"></asp:Label>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">                            
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="lblDriver">Driver</label><br />
+                                    <asp:Label ID="lblDriver" Width="400px" runat="server" Height="18px"></asp:Label>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlEmployee">Mechanic</label>
                                     <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
                                     </asp:DropDownList>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlDriver">Driver</label>
-                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
                         </div>

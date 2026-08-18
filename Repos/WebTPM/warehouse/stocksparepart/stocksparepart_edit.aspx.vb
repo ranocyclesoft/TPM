@@ -123,7 +123,7 @@ Public Class stocksparepart_edit
                         If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                             Throw New Exception(strErrorMessage)
                         End If
-                        Session("SuccessInfo") = "Succesfully update saved " + ddlItem.Text + " to database."
+                        Session("SuccessInfo") = "Succesfully update saved " + ddlItem.SelectedItem.Text + " to database."
                         Response.Redirect("stocksparepart_view")
                     Else
                         pnlWarning.Visible = True
@@ -132,7 +132,7 @@ Public Class stocksparepart_edit
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = "" + ddlItem.Text + " already exist. Please insert different item name " + ddlItem.Text + "."
+                    lblWarning.Text = "" + ddlItem.Text + " already exist. Please insert different item name " + ddlItem.SelectedItem.Text + "."
                     Exit Sub
                 End If
             End If

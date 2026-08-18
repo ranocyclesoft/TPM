@@ -18,8 +18,9 @@
             });
 
             $("#datatable").DataTable({
+                "responsive": true, 
                 "lengthChange": false,
-                "autoWidth": true,
+                "autoWidth": false,
                 "buttons": [
                     {
                         extend: 'copy',
@@ -28,7 +29,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
                         }
                     },
                     {
@@ -38,7 +39,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
                         }
                     },
                     {
@@ -48,7 +49,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
                         }
                     }
                 ]
@@ -183,12 +184,12 @@
 
                                             <td class="text-center"><%# Eval("Size") %></td>
                                             <td><%# Eval("AJU_No") %></td>
-                                            <td class="text-center"><%# Eval("Status") %></td>
+                                            <td class="text-center"><asp:Label ID="lblStatus" Text='<%# Eval("Status") %>' runat="server" Height="18px"></asp:Label></td>
                                             <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnUpdate" Text="Update" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="UpdateFinishing" />
+                                                <asp:LinkButton runat="server" ID="btnUpdate" Text="Add |" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="UpdateFinishing" />
                                              
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="| Edit" CommandArgument='<%# Eval("Pk_FinishingTruckingCoil") %>' CommandName="EditFinishing" />
-                                                <asp:LinkButton runat="server" ID="btnDelete" Text="| Delete" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="DeleteFinishing" />
+                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit |" CommandArgument='<%# Eval("Pk_FinishingTruckingCoil") %>' CommandName="EditFinishing" />
+                                                <asp:LinkButton runat="server" ID="btnDelete" Text="Delete" CommandArgument='<%# Eval("Pk_FinishingTruckingCoil") %>' CommandName="DeleteFinishing" />
                                             </td>
                                         </tr>
                                     </ItemTemplate>

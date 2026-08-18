@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props" Condition="Exists('packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" />
   <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -51,18 +52,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\AjaxControlToolkit.dll</HintPath>
     </Reference>
-    <Reference Include="AspNet.ScriptManager.jQuery, Version=3.7.1.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="clsTPM, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\AspNet.ScriptManager.jQuery.dll</HintPath>
-    </Reference>
-    <Reference Include="clsTPM">
       <HintPath>..\clsTPM\bin\Debug\clsTPM.dll</HintPath>
-    </Reference>
-    <Reference Include="dsTPM">
-      <HintPath>..\dsTPM\bin\Debug\dsTPM.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
@@ -82,11 +74,11 @@
     <Reference Include="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1652.0\lib\net40\Microsoft.ReportViewer.WebForms.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.SqlServer.Server, Version=1.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.SqlServer.Server.1.0.0\lib\net46\Microsoft.SqlServer.Server.dll</HintPath>
+    <Reference Include="Microsoft.SqlServer.Types, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.SqlServer.Types.160.1000.6\lib\net462\Microsoft.SqlServer.Types.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>packages\NLog.6.0.6\lib\net46\NLog.dll</HintPath>
@@ -107,6 +99,11 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Import Include="Microsoft.VisualBasic" />
@@ -133,6 +130,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="access_denied.aspx" />
+    <Content Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_edit.aspx" />
+    <Content Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_view.aspx" />
+    <Content Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_new.aspx" />
+    <Content Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_view.aspx" />
     <Content Include="admintrucking\order_truckingcoil\order_admtruckingcoil_edit.aspx" />
     <Content Include="admintrucking\order_truckingcoil\order_admtruckingcoil_view.aspx" />
     <Content Include="changeexpiredpassword.aspx" />
@@ -149,8 +150,6 @@
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx" />
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx" />
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx" />
-    <Content Include="dist\img\tpm_truck.jpg" />
-    <Content Include="dist\img\tpm_truck2.jpg" />
     <Content Include="dist\js\common.js" />
     <Content Include="home\dashboard.aspx" />
     <Content Include="Default.aspx" />
@@ -272,8 +271,8 @@
     <Content Include="parameter\driver\driver_new.aspx" />
     <Content Include="parameter\driver\driver_view.aspx" />
     <Content Include="parameter\employee\employee_edit.aspx" />
-    <Content Include="parameter\employee\employee_view.aspx" />
     <Content Include="parameter\employee\employee_new.aspx" />
+    <Content Include="parameter\employee\employee_view.aspx" />
     <Content Include="parameter\goods\goods_edit.aspx" />
     <Content Include="parameter\goods\goods_new.aspx" />
     <Content Include="parameter\goods\goods_view.aspx" />
@@ -283,8 +282,8 @@
     <Content Include="parameter\item\item_edit.aspx" />
     <Content Include="parameter\item\item_new.aspx" />
     <Content Include="parameter\item\item_view.aspx" />
-    <Content Include="parameter\loadingunloading\loadingunloading_new.aspx" />
     <Content Include="parameter\loadingunloading\loadingunloading_edit.aspx" />
+    <Content Include="parameter\loadingunloading\loadingunloading_new.aspx" />
     <Content Include="parameter\loadingunloading\loadingunloading_view.aspx" />
     <Content Include="parameter\location\location_edit.aspx" />
     <Content Include="parameter\location\location_new.aspx" />
@@ -2209,38 +2208,12 @@
     <Content Include="plugins\uplot\uPlot.iife.js" />
     <Content Include="plugins\uplot\uPlot.iife.min.js" />
     <Content Include="plugins\uplot\uPlot.min.css" />
-    <None Include="packages.config" />
-    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
-    <Content Include="Scripts\jquery-3.7.1.js" />
-    <Content Include="Scripts\jquery-3.7.1.min.js" />
-    <Content Include="Scripts\jquery-3.7.1.slim.js" />
-    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
-    <Content Include="security\audittrail\accessaudittrail_view.aspx" />
-    <Content Include="security\audittrail\transactionaudittrail_view.aspx" />
-    <Content Include="security\loginpolicy\loginpolicy_edit.aspx" />
-    <Content Include="security\loginpolicy\loginpolicy_view.aspx" />
-    <Content Include="security\myaccount\myaccount.aspx" />
     <Content Include="security\usergroup\usergroup_edit.aspx" />
     <Content Include="security\usergroup\usergroup_new.aspx" />
     <Content Include="security\usergroup\usergroup_view.aspx" />
-    <Content Include="security\userlock\userlock_view.aspx" />
     <Content Include="security\user\user_edit.aspx" />
     <Content Include="security\user\user_new.aspx" />
     <Content Include="security\user\user_view.aspx" />
-    <Content Include="SqlServerTypes\Loader.cs" />
-    <Content Include="SqlServerTypes\readme.htm" />
-    <Content Include="SqlServerTypes\x64\msvcr120.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SqlServerTypes\x86\msvcr120.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <Content Include="vehiclechecker\vehiclechecker_edit.aspx" />
     <Content Include="vehiclechecker\vehiclechecker_new.aspx" />
     <Content Include="vehiclechecker\vehiclechecker_view.aspx" />
@@ -2261,19 +2234,47 @@
       <DependentUpon>access_denied.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_edit.aspx.designer.vb">
+      <DependentUpon>finishing_admtruckingcoil_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_edit.aspx.vb">
+      <DependentUpon>finishing_admtruckingcoil_edit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_view.aspx.designer.vb">
+      <DependentUpon>finishing_admtruckingcoil_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_view.aspx.vb">
+      <DependentUpon>finishing_admtruckingcoil_view.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_new.aspx.designer.vb">
+      <DependentUpon>invoice_truckingcoil_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_new.aspx.vb">
+      <DependentUpon>invoice_truckingcoil_new.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_view.aspx.designer.vb">
+      <DependentUpon>invoice_truckingcoil_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_view.aspx.vb">
+      <DependentUpon>invoice_truckingcoil_view.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="admintrucking\order_truckingcoil\order_admtruckingcoil_edit.aspx.designer.vb">
       <DependentUpon>order_admtruckingcoil_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="admintrucking\order_truckingcoil\order_admtruckingcoil_edit.aspx.vb">
       <DependentUpon>order_admtruckingcoil_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="admintrucking\order_truckingcoil\order_admtruckingcoil_view.aspx.designer.vb">
       <DependentUpon>order_admtruckingcoil_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="admintrucking\order_truckingcoil\order_admtruckingcoil_view.aspx.vb">
       <DependentUpon>order_admtruckingcoil_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="changeexpiredpassword.aspx.designer.vb">
       <DependentUpon>changeexpiredpassword.aspx</DependentUpon>
@@ -2301,77 +2302,77 @@
     </Compile>
     <Compile Include="dispatcher\deliverystatus\deliverystatus_view.aspx.vb">
       <DependentUpon>deliverystatus_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\deliverystatus\orderstatus_view.aspx.designer.vb">
       <DependentUpon>orderstatus_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\deliverystatus\orderstatus_view.aspx.vb">
       <DependentUpon>orderstatus_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\dispatcherletter\dispatcherletter_edit.aspx.designer.vb">
       <DependentUpon>dispatcherletter_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\dispatcherletter\dispatcherletter_edit.aspx.vb">
       <DependentUpon>dispatcherletter_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\dispatcherletter\dispatcherletter_new.aspx.designer.vb">
       <DependentUpon>dispatcherletter_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\dispatcherletter\dispatcherletter_new.aspx.vb">
       <DependentUpon>dispatcherletter_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\dispatcherletter\dispatcherletter_view.aspx.designer.vb">
       <DependentUpon>dispatcherletter_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\dispatcherletter\dispatcherletter_view.aspx.vb">
       <DependentUpon>dispatcherletter_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx.designer.vb">
       <DependentUpon>finishing_truckingcoil_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_edit.aspx.vb">
       <DependentUpon>finishing_truckingcoil_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_update.aspx.designer.vb">
       <DependentUpon>finishing_truckingcoil_update.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_update.aspx.vb">
       <DependentUpon>finishing_truckingcoil_update.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_view.aspx.designer.vb">
       <DependentUpon>finishing_truckingcoil_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\finishing_truckingcoil\finishing_truckingcoil_view.aspx.vb">
       <DependentUpon>finishing_truckingcoil_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx.designer.vb">
       <DependentUpon>order_truckingcoil_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx.vb">
       <DependentUpon>order_truckingcoil_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx.designer.vb">
       <DependentUpon>order_truckingcoil_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx.vb">
       <DependentUpon>order_truckingcoil_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx.designer.vb">
       <DependentUpon>order_truckingcoil_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx.vb">
       <DependentUpon>order_truckingcoil_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="home\dashboard.aspx.designer.vb">
       <DependentUpon>dashboard.aspx</DependentUpon>
@@ -2395,77 +2396,77 @@
     </Compile>
     <Compile Include="import\orderemkl_edit.aspx.vb">
       <DependentUpon>orderemkl_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="import\orderemkl_new.aspx.designer.vb">
       <DependentUpon>orderemkl_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="import\orderemkl_new.aspx.vb">
       <DependentUpon>orderemkl_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="import\orderemkl_view.aspx.designer.vb">
       <DependentUpon>orderemkl_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="import\orderemkl_view.aspx.vb">
       <DependentUpon>orderemkl_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\repair\repair_edit.aspx.designer.vb">
       <DependentUpon>repair_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\repair\repair_edit.aspx.vb">
       <DependentUpon>repair_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\repair\repair_new.aspx.designer.vb">
       <DependentUpon>repair_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\repair\repair_new.aspx.vb">
       <DependentUpon>repair_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\repair\repair_view.aspx.designer.vb">
       <DependentUpon>repair_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\repair\repair_view.aspx.vb">
       <DependentUpon>repair_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_approval_detail.aspx.designer.vb">
       <DependentUpon>sparepartrequest_approval_detail.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_approval_detail.aspx.vb">
       <DependentUpon>sparepartrequest_approval_detail.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_approval_view.aspx.designer.vb">
       <DependentUpon>sparepartrequest_approval_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_approval_view.aspx.vb">
       <DependentUpon>sparepartrequest_approval_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_edit.aspx.designer.vb">
       <DependentUpon>sparepartrequest_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_edit.aspx.vb">
       <DependentUpon>sparepartrequest_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_new.aspx.designer.vb">
       <DependentUpon>sparepartrequest_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_new.aspx.vb">
       <DependentUpon>sparepartrequest_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_view.aspx.designer.vb">
       <DependentUpon>sparepartrequest_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="mechanic\sparepartrequest\sparepartrequest_view.aspx.vb">
       <DependentUpon>sparepartrequest_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
@@ -2850,18 +2851,18 @@
       <DependentUpon>employee_edit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="parameter\employee\employee_view.aspx.designer.vb">
-      <DependentUpon>employee_view.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="parameter\employee\employee_view.aspx.vb">
-      <DependentUpon>employee_view.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="parameter\employee\employee_new.aspx.designer.vb">
       <DependentUpon>employee_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="parameter\employee\employee_new.aspx.vb">
       <DependentUpon>employee_new.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="parameter\employee\employee_view.aspx.designer.vb">
+      <DependentUpon>employee_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\employee\employee_view.aspx.vb">
+      <DependentUpon>employee_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="parameter\goods\goods_edit.aspx.designer.vb">
@@ -2927,18 +2928,18 @@
       <DependentUpon>item_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="parameter\loadingunloading\loadingunloading_new.aspx.designer.vb">
-      <DependentUpon>loadingunloading_new.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="parameter\loadingunloading\loadingunloading_new.aspx.vb">
-      <DependentUpon>loadingunloading_new.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
     <Compile Include="parameter\loadingunloading\loadingunloading_edit.aspx.designer.vb">
       <DependentUpon>loadingunloading_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="parameter\loadingunloading\loadingunloading_edit.aspx.vb">
       <DependentUpon>loadingunloading_edit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_new.aspx.designer.vb">
+      <DependentUpon>loadingunloading_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="parameter\loadingunloading\loadingunloading_new.aspx.vb">
+      <DependentUpon>loadingunloading_new.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="parameter\loadingunloading\loadingunloading_view.aspx.designer.vb">
@@ -3326,41 +3327,6 @@
       <DependentUpon>vendor_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="security\audittrail\accessaudittrail_view.aspx.designer.vb">
-      <DependentUpon>accessaudittrail_view.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="security\audittrail\accessaudittrail_view.aspx.vb">
-      <DependentUpon>accessaudittrail_view.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="security\audittrail\transactionaudittrail_view.aspx.designer.vb">
-      <DependentUpon>transactionaudittrail_view.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="security\audittrail\transactionaudittrail_view.aspx.vb">
-      <DependentUpon>transactionaudittrail_view.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="security\loginpolicy\loginpolicy_edit.aspx.designer.vb">
-      <DependentUpon>loginpolicy_edit.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="security\loginpolicy\loginpolicy_edit.aspx.vb">
-      <DependentUpon>loginpolicy_edit.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="security\loginpolicy\loginpolicy_view.aspx.designer.vb">
-      <DependentUpon>loginpolicy_view.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="security\loginpolicy\loginpolicy_view.aspx.vb">
-      <DependentUpon>loginpolicy_view.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="security\myaccount\myaccount.aspx.designer.vb">
-      <DependentUpon>myaccount.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="security\myaccount\myaccount.aspx.vb">
-      <DependentUpon>myaccount.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
-    </Compile>
     <Compile Include="security\usergroup\usergroup_edit.aspx.designer.vb">
       <DependentUpon>usergroup_edit.aspx</DependentUpon>
     </Compile>
@@ -3380,13 +3346,6 @@
     </Compile>
     <Compile Include="security\usergroup\usergroup_view.aspx.vb">
       <DependentUpon>usergroup_view.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="security\userlock\userlock_view.aspx.designer.vb">
-      <DependentUpon>userlock_view.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="security\userlock\userlock_view.aspx.vb">
-      <DependentUpon>userlock_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="security\user\user_edit.aspx.designer.vb">
@@ -3422,70 +3381,70 @@
     </Compile>
     <Compile Include="vehiclechecker\vehiclechecker_edit.aspx.vb">
       <DependentUpon>vehiclechecker_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="vehiclechecker\vehiclechecker_new.aspx.designer.vb">
       <DependentUpon>vehiclechecker_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="vehiclechecker\vehiclechecker_new.aspx.vb">
       <DependentUpon>vehiclechecker_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="vehiclechecker\vehiclechecker_view.aspx.designer.vb">
       <DependentUpon>vehiclechecker_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="vehiclechecker\vehiclechecker_view.aspx.vb">
       <DependentUpon>vehiclechecker_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="warehouse\goodsreceived\goodsreceived_edit.aspx.designer.vb">
       <DependentUpon>goodsreceived_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="warehouse\goodsreceived\goodsreceived_edit.aspx.vb">
       <DependentUpon>goodsreceived_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="warehouse\goodsreceived\goodsreceived_new.aspx.designer.vb">
       <DependentUpon>goodsreceived_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="warehouse\goodsreceived\goodsreceived_new.aspx.vb">
       <DependentUpon>goodsreceived_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="warehouse\goodsreceived\goodsreceived_view.aspx.designer.vb">
       <DependentUpon>goodsreceived_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="warehouse\goodsreceived\goodsreceived_view.aspx.vb">
       <DependentUpon>goodsreceived_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_detail.aspx.designer.vb">
       <DependentUpon>stocksparepart_detail.aspx</DependentUpon>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_detail.aspx.vb">
       <DependentUpon>stocksparepart_detail.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_edit.aspx.designer.vb">
       <DependentUpon>stocksparepart_edit.aspx</DependentUpon>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_edit.aspx.vb">
       <DependentUpon>stocksparepart_edit.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_new.aspx.designer.vb">
       <DependentUpon>stocksparepart_new.aspx</DependentUpon>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_new.aspx.vb">
       <DependentUpon>stocksparepart_new.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_view.aspx.designer.vb">
       <DependentUpon>stocksparepart_view.aspx</DependentUpon>
     </Compile>
     <Compile Include="warehouse\stocksparepart\stocksparepart_view.aspx.vb">
       <DependentUpon>stocksparepart_view.aspx</DependentUpon>
-      <SubType>ASPXCodebehind</SubType>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -3523,6 +3482,7 @@
       <CustomToolNamespace>My</CustomToolNamespace>
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
+    <None Include="packages.config" />
     <Content Include="plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.css.map" />
     <Content Include="plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.min.css.map" />
     <Content Include="plugins\bootstrap-colorpicker\js\bootstrap-colorpicker.js.map" />
@@ -3639,8 +3599,6 @@
     <Content Include="plugins\summernote\summernote.min.js.map" />
     <Content Include="plugins\toastr\toastr.js.map" />
     <Content Include="SiteMasterPage.Master" />
-    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
-    <Content Include="Scripts\jquery-3.7.1.min.map" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -3649,9 +3607,8 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="admintrucking\finishing_truckingcoil\" />
     <Folder Include="App_Data\" />
-    <Folder Include="dist\uploadfile\" />
+    <Folder Include="Models\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -3698,6 +3655,7 @@
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props'))" />
   </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

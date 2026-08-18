@@ -18,8 +18,9 @@
             });
 
             $("#datatable").DataTable({
+                "responsive": true,
                 "lengthChange": false,
-                "autoWidth": true,
+                "autoWidth": false,
                 "buttons": [
                     {
                         extend: 'copy',
@@ -158,8 +159,7 @@
                                                     <th>Code</th>
                                                     <th>Date</th> 
                                                     <th>Vehicle</th>
-                                                    <th>Size</th>
-                                                    <th>Mechanic</th>
+                                                    <th>Size</th> 
                                                     <th>WH. Staff</th>
                                                     <th>Status</th>
                                                     <th class="text-center">Action</th>
@@ -173,8 +173,7 @@
                                             <td class="text-center"><%# Eval("Code_Sparepartrequest") %></td>
                                             <td class="text-center"><%# Eval("Date_Sparepartrequest", "{0:dd MMM yyyy}") %></td> 
                                             <td class="text-center"><%# Eval("Code_Vehicle") %></td>
-                                            <td class="text-center"><%# Eval("Size") %></td>
-                                            <td><%# Eval("Name_Employee") %></td>
+                                            <td class="text-center"><%# Eval("Size") %></td> 
                                             <td><%# Eval("Staff") %></td>
                                             <td class="text-center"><%# Eval("Status") %></td>
                                             <td class="text-center">

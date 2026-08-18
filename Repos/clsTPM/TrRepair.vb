@@ -6,8 +6,9 @@ Public Class TrRepair
     Dim _Pk As Int64
     Dim _Code As String
     Dim _DateRepair As DateTime
-    Dim _FkVehicle As Int64
-    Dim _FkDriver As Int64
+    Dim _isSparepartRequest As Boolean
+    Dim _FkSparepartRequest As Int64
+    Dim _FkVehicleChecker As Int64
     Dim _FkEmployee As Int64
     Dim _FkLocation As Int64
     Dim _Description As String
@@ -29,7 +30,6 @@ Public Class TrRepair
             _Pk = value
         End Set
     End Property
-
     Public Property Code() As String
         Get
             Code = _Code
@@ -38,7 +38,6 @@ Public Class TrRepair
             _Code = value
         End Set
     End Property
-
     Public Property DateRepair() As DateTime
         Get
             DateRepair = _DateRepair
@@ -47,21 +46,28 @@ Public Class TrRepair
             _DateRepair = value
         End Set
     End Property
-
-    Public Property FkVehicle() As Int64
+    Public Property isSparepartRequest() As Boolean
         Get
-            FkVehicle = _FkVehicle
+            isSparepartRequest = _isSparepartRequest
         End Get
-        Set(ByVal value As Int64)
-            _FkVehicle = value
+        Set(ByVal value As Boolean)
+            _isSparepartRequest = value
         End Set
     End Property
-    Public Property FkDriver() As Int64
+    Public Property FkSparepartRequest() As Int64
         Get
-            FkDriver = _FkDriver
+            FkSparepartRequest = _FkSparepartRequest
         End Get
         Set(ByVal value As Int64)
-            _FkDriver = value
+            _FkSparepartRequest = value
+        End Set
+    End Property
+    Public Property FkVehicleChecker() As Int64
+        Get
+            FkVehicleChecker = _FkVehicleChecker
+        End Get
+        Set(ByVal value As Int64)
+            _FkVehicleChecker = value
         End Set
     End Property
     Public Property Description() As String
@@ -180,8 +186,8 @@ Public Class TrRepair
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Repair")) Then _Code = SqlDr("Code_Repair")
                 If Not IsDBNull(SqlDr("Date_Repair")) Then _DateRepair = SqlDr("Date_Repair")
-                If Not IsDBNull(SqlDr("Fk_Vehicle")) Then _FkVehicle = SqlDr("Fk_Vehicle")
-                If Not IsDBNull(SqlDr("Fk_Driver")) Then _FkDriver = SqlDr("Fk_Driver")
+                If Not IsDBNull(SqlDr("Fk_VehicleChecker")) Then _FkVehicleChecker = SqlDr("Fk_VehicleChecker")
+                If Not IsDBNull(SqlDr("Fk_SparepartRequest")) Then _FkSparepartRequest = SqlDr("Fk_SparepartRequest")
                 If Not IsDBNull(SqlDr("Fk_Employee")) Then _FkEmployee = SqlDr("Fk_Employee")
                 If Not IsDBNull(SqlDr("Fk_Location")) Then _FkLocation = SqlDr("Fk_Location")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
@@ -210,8 +216,13 @@ Public Class TrRepair
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Date", SqlDbType.DateTime).Value = _DateRepair
-            SqlCmd.Parameters.Add("@FkVehicle", SqlDbType.Int).Value = _FkVehicle
-            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.Int).Value = _FkDriver
+            If _FkSparepartRequest > 0 Then
+                SqlCmd.Parameters.Add("@isSparepart", SqlDbType.Bit).Value = 1
+            Else
+                SqlCmd.Parameters.Add("@isSparepart", SqlDbType.Bit).Value = 0
+            End If
+            SqlCmd.Parameters.Add("@FkSparepartRequest", SqlDbType.BigInt).Value = _FkSparepartRequest
+            SqlCmd.Parameters.Add("@FkVehicleChecker", SqlDbType.BigInt).Value = _FkVehicleChecker
             SqlCmd.Parameters.Add("@FkEmploye", SqlDbType.Int).Value = _FkEmployee
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@FkLocation", SqlDbType.Int).Value = _FkLocation
@@ -220,7 +231,7 @@ Public Class TrRepair
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Repair_Insert @Code, @Date, @FkVehicle, @FkDriver, @FkEmploye, @Description, @FkLocation, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Repair_Insert @Code, @Date, @isSparepart, @FkSparepartRequest, @FkVehicleChecker, @FkEmploye, @Description, @FkLocation, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()
@@ -246,9 +257,14 @@ Public Class TrRepair
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@Date", SqlDbType.DateTime).Value = _DateRepair
-            SqlCmd.Parameters.Add("@FkVehicle", SqlDbType.Int).Value = _FkVehicle
-            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.Int).Value = _FkDriver
-            SqlCmd.Parameters.Add("@FkEmploye", SqlDbType.Int).Value = _FkEmployee
+            If _FkSparepartRequest > 0 Then
+                SqlCmd.Parameters.Add("@isSparepart", SqlDbType.Bit).Value = 1
+            Else
+                SqlCmd.Parameters.Add("@isSparepart", SqlDbType.Bit).Value = 0
+            End If
+            SqlCmd.Parameters.Add("@FkSparepartRequest", SqlDbType.BigInt).Value = _FkSparepartRequest
+            SqlCmd.Parameters.Add("@FkVehicleChecker", SqlDbType.BigInt).Value = _FkVehicleChecker
+            SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.Int).Value = _FkEmployee
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@FkLocation", SqlDbType.Int).Value = _FkLocation
 
@@ -256,7 +272,7 @@ Public Class TrRepair
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Repair_Edit @Pk, @Code, @Date, @FkVehicle, @FkDriver, @FkEmploye, @Description, @FkLocation, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Repair_Edit @Pk, @Code, @Date, @isSparepart, @FkSparepartRequest, @FkVehicleChecker, @FkEmployee, @Description, @FkLocation, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

@@ -17,8 +17,9 @@
             });
 
             $("#datatable").DataTable({
+                "responsive": true,
                 "lengthChange": false,
-                "autoWidth": true,
+                "autoWidth": false,
                 "buttons": [
                     {
                         extend: 'copy',

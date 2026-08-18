@@ -92,10 +92,16 @@
                                     <asp:TextBox ID="txtAddress" MaxLength="250" runat="server" TextMode="MultiLine" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtPhone">Phone</label>
                                     <asp:TextBox ID="txtPhone" runat="server" MaxLength="15" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="txtEmail">Email Adress</label>
+                                    <asp:TextBox ID="txtEmail" runat="server" MaxLength="15" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

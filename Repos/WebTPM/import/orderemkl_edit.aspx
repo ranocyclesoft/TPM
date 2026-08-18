@@ -276,13 +276,13 @@
                                     <td>
                                         <asp:TextBox ID="txtContainerNo" runat="server" CssClass="form-control" MaxLength="50" Text='<%# Eval("Container_No") %>'></asp:TextBox></td>
                                     <td>
-                                        <asp:TextBox ID="txtTruckingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("Trucking_Price")) %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtTruckingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n0}", Eval("Trucking_Price")) %>'></asp:TextBox></td>
                                     <td>
-                                        <asp:TextBox ID="txtTruckingEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("TruckingEMKL_Price")) %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtTruckingEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n0}", Eval("TruckingEMKL_Price")) %>'></asp:TextBox></td>
                                     <td>
-                                        <asp:TextBox ID="txtCustomEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("CustomEMKL_Price")) %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtCustomEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n0}", Eval("CustomEMKL_Price")) %>'></asp:TextBox></td>
                                     <td>
-                                        <asp:TextBox ID="txtBehandleEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("BehandleEMKL_Price")) %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtBehandleEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n0}", Eval("BehandleEMKL_Price")) %>'></asp:TextBox></td>
                                     <td class="text-center">
                                         <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="AddContainer" />
                                         <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="EditContainer" />
@@ -292,11 +292,8 @@
                             </ItemTemplate>
                             <FooterTemplate>
                                 </tbody>
-                                 <tr class="text-right">
-                                     <td></td>
-                                     <td></td>
-                                     <td></td>
-                                     <td><strong>Total:</strong></td>
+                                 <tr class="text-right"> 
+                                     <td colspan="4"><strong>Total:</strong></td>
                                      <td>
                                          <asp:Label ID="lblTotalTruckingPrice" runat="server"/>
                                      </td>

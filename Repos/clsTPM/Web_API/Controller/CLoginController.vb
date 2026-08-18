@@ -42,7 +42,6 @@ Public Class CLoginController
 
             Try
                 UserlastIpAddress = c.CekLastLoginUser(Usernames).FirstOrDefault().Value.FirstOrDefault().Key
-                Dim test As String = HttpContext.Current.Request.Cookies("LoginTry").Value
             Catch ex As Exception
 
             End Try
@@ -100,9 +99,6 @@ Public Class CLoginController
                         Returnresult.isSysAdmin = cUser.isSysAdmin
                         Returnresult.LastLogin = cUser.LastLogin
                         Routes = 1
-                        'Else
-                        '    Throw New Exception(strErrorMessage)
-                        'End If
                     Else
                         Throw New Exception(strErrorMessage)
                     End If

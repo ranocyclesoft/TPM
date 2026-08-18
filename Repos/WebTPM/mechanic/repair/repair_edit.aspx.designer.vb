@@ -68,13 +68,40 @@ Partial Public Class repair_edit
     Protected WithEvents txtRepairDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlVehicle control.
+    '''UpdatePanel1 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlVehicle As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlSparepartRequest control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlSparepartRequest As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanel2 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel2 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlVehicleChecker control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlVehicleChecker As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''lblSize control.
@@ -95,6 +122,15 @@ Partial Public Class repair_edit
     Protected WithEvents lblGarage As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
+    '''lblDriver control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblDriver As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
     '''ddlEmployee control.
     '''</summary>
     '''<remarks>
@@ -102,15 +138,6 @@ Partial Public Class repair_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlEmployee As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlDriver control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlDriver As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''ddlLocation control.

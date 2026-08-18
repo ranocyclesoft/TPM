@@ -10,6 +10,7 @@ Public Class MsCustomer
     Dim _Name As String
     Dim _Address As String
     Dim _Phone As String
+    Dim _Email As String
     Dim _PICName As String
     Dim _LetterHead As String
     Dim _FkBankInvoice As Int64
@@ -71,6 +72,15 @@ Public Class MsCustomer
         End Get
         Set(ByVal value As String)
             _Phone = value
+        End Set
+    End Property
+
+    Public Property Email() As String
+        Get
+            Email = _Email
+        End Get
+        Set(ByVal value As String)
+            _Email = value
         End Set
     End Property
 
@@ -276,6 +286,7 @@ Public Class MsCustomer
                 If Not IsDBNull(SqlDr("NPWPNo")) Then _NPWPNo = SqlDr("NPWPNo")
                 If Not IsDBNull(SqlDr("NPWPDocument")) Then _NPWPDoc = SqlDr("NPWPDocument")
                 If Not IsDBNull(SqlDr("PPH")) Then _PPh = SqlDr("PPH")
+                If Not IsDBNull(SqlDr("Email")) Then _Email = SqlDr("Email")
             End While
 
             Return True
@@ -315,13 +326,14 @@ Public Class MsCustomer
             SqlCmd.Parameters.Add("@NPWPNo", SqlDbType.VarChar, 16).Value = _NPWPNo
             SqlCmd.Parameters.Add("@NPWPDocument", SqlDbType.VarChar, 100).Value = _NPWPDoc
             SqlCmd.Parameters.Add("@PPh", SqlDbType.Bit).Value = _PPh
+            SqlCmd.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = _Email
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Customer_Insert @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PPh, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Customer_Insert @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PPh, @Email, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -371,12 +383,13 @@ Public Class MsCustomer
             SqlCmd.Parameters.Add("@NPWPNo", SqlDbType.VarChar, 16).Value = _NPWPNo
             SqlCmd.Parameters.Add("@NPWPDocument", SqlDbType.VarChar, 100).Value = _NPWPDoc
             SqlCmd.Parameters.Add("@PPh", SqlDbType.Bit).Value = _PPh
+            SqlCmd.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = _Email
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Customer_Edit @Pk, @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PPh, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Customer_Edit @Pk, @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PPh, @Email, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

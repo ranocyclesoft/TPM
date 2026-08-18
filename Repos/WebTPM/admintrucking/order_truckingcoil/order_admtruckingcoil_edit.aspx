@@ -38,14 +38,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Admin Trucking Coil Edit</h1>
+                        <h1 class="m-0">Admin Trucking Coil</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
                             <li class="breadcrumb-item"><a href="order_truckingcoil_view">Admin Trucking Coil</a></li>
-                            <li class="breadcrumb-item active">Admin Trucking Coil Edit</li>
+                            <li class="breadcrumb-item active">Admin Trucking Coil Update</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -208,13 +208,13 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblLoadingPrice">Loading Price</label><br />
+                                    <label for="lblLoadingPrice">Uang Muat</label><br />
                                     <asp:Label ID="lblLoadingPrice" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblRounduse">Rounduse</label><br />
+                                    <label for="lblRounduse">Uang Rounduse</label><br />
                                     <asp:Label ID="lblRounduse" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
@@ -226,7 +226,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblOverTimePrice">Over Time Price</label><br />
+                                    <label for="lblOverTimePrice">Uang Lembur</label><br />
                                     <asp:Label ID="lblOverTimePrice" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
@@ -240,34 +240,50 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblEscorterd">Escorterd (Kawalan)</label><br />
+                                    <label for="lblEscorterd">Uang Kawalan</label><br />
                                     <asp:Label ID="lblEscorterd" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblMel">Mel</label><br />
+                                    <label for="lblMel">Uang Mel</label><br />
                                     <asp:Label ID="lblMel" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblPocketMoney">Pocket Money</label><br />
+                                    <label for="lblPocketMoney">Uang Jalan</label><br />
                                     <asp:Label ID="lblPocketMoney" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtUJPrice">UJ Price</label><br />
-                                    <asp:TextBox ID="txtUJPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
+                                    <label for="lblUJPrice">UJ yg diberi</label><br />
+                                    <asp:Label ID="lblUJPrice" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblUJRefundPrice">UJ Refund Price</label><br />
+                                    <label for="lblUJRefundPrice">UJ yg dikembalikan</label><br />
                                     <asp:Label ID="lblUJRefundPrice" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="txtVendorPrice">Vendor Price</label>
+                                    <asp:TextBox ID="txtVendorPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="txtPrice">Vendor Price</label>
+                                    <asp:TextBox ID="txtPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="lblDescription">Description</label><br />
@@ -293,13 +309,14 @@
                                         <div class="tab-content" id="custom-tabs-one-tabContent">
                                             <div class="tab-pane fade show active" id="custom-tabs-one-internal" role="tabpanel" aria-labelledby="custom-tabs-one-home-tab">
                                                 <asp:Panel ID="pnlInternal" runat="server" Visible="false">
-                                                    <asp:Repeater runat="server" ID="rptData">
+                                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
                                                         <HeaderTemplate>
                                                             <table id="datatable" class="table table-striped table-bordered">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No</th>
                                                                         <th>Container No.</th>
+                                                                        <th class="text-center">Action</th>
                                                                     </tr>
                                                                 </thead>
 
@@ -312,6 +329,11 @@
                                                                 <td><%# Eval("No") %></td>
                                                                 <td>
                                                                     <asp:DropDownList ID="ddlContainer" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
+                                                                <td class="text-center">
+                                                                    <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="Add" />
+                                                                    <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
+                                                                    <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
+                                                                </td>
                                                             </tr>
                                                         </ItemTemplate>
                                                         <FooterTemplate>
@@ -323,13 +345,65 @@
                                             </div>
                                             <div class="tab-pane fade show" id="custom-tabs-one-external" role="tabpanel" aria-labelledby="custom-tabs-one-profile-tab">
                                                 <asp:Panel ID="pnlExternal" runat="server" Visible="false">
-                                                    <asp:Repeater runat="server" ID="rptData2">
+                                                    <div class="row">
+                                                        <div class="col-md-2">
+                                                            <label for="txtFirst3">
+                                                                <br />
+                                                                Container No.</label>
+                                                        </div>
+                                                        <div class="col-md-1">
+                                                            <div class="form-group">
+                                                                <label for="txtFirst3">&nbsp</label>
+                                                                <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" onkeypress="return isLetterKey(event)" onkeyup="convertToUpper(this)"></asp:TextBox>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-1">
+                                                            <div class="form-group">
+                                                                <label for="txtU">&nbsp</label>
+                                                                <asp:TextBox ID="txtU" runat="server" CssClass="form-control" disabled="True">U</asp:TextBox>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-2">
+                                                            <div class="form-group">
+                                                                <label for="txtLast7">&nbsp</label>
+                                                                <asp:TextBox ID="txtLast7" runat="server" CssClass="form-control" MaxLength="7" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                                            </div>
+                                                        </div>
+                                                        <asp:HiddenField runat="server" ID="hdnNo" />
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-2">
+                                                            <label for="Size">
+                                                                <br />
+                                                                Size</label>
+                                                        </div>
+                                                        <div class="col-md-2">
+                                                            <div class="form-group">
+                                                                <label for="ddlSize">&nbsp</label>
+                                                                <asp:DropDownList ID="ddlSize" runat="server" CssClass="form-control select2">
+                                                                    <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
+                                                                    <asp:ListItem Value="40">40</asp:ListItem>
+                                                                    <asp:ListItem Value="45">45</asp:ListItem>
+                                                                    <asp:ListItem Value="Tonase">Tonase</asp:ListItem>
+                                                                    <asp:ListItem Value="Ritase">Ritase</asp:ListItem>
+                                                                </asp:DropDownList>
+                                                            </div>
+
+                                                            <asp:HiddenField runat="server" ID="HiddenField1" />
+                                                        </div>
+                                                    </div>
+                                                    <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
+                                                    <br />
+                                                    <br />
+                                                    <asp:Repeater runat="server" ID="rptData2" OnItemCommand="rptData2_ItemCommand" OnItemDataBound="rptData2_ItemDataBound">
                                                         <HeaderTemplate>
                                                             <table id="datatable2" class="table table-striped table-bordered">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No</th>
                                                                         <th>Container No.</th>
+                                                                        <th>Size</th>
+                                                                        <th class="text-center">Action</th>
                                                                     </tr>
                                                                 </thead>
 
@@ -338,10 +412,17 @@
 
                                                         <ItemTemplate>
                                                             <tr>
-                                                                <td><%# Eval("No") %></td>
                                                                 <td>
-                                                                    <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
-                                                                </td> 
+                                                                    <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
+                                                                <td>
+                                                                    <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label>
+                                                                </td>
+                                                                <td>
+                                                                    <asp:Label ID="lblSize" Width="400px" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label>
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
+                                                                </td>
                                                             </tr>
                                                         </ItemTemplate>
                                                         <FooterTemplate>
@@ -359,7 +440,7 @@
                         </div>
                         <br />
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                        <a href="order_admintruckingcoil_view" class="btn btn-secondary">Back</a>
+                        <a href="order_admtruckingcoil_view" class="btn btn-secondary">Back</a>
                     </div>
                 </div>
             </div>

@@ -12,25 +12,29 @@
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy'
+                format: 'DD MMM yyyy',
+                defaultDate: new Date()
             });
             $('#ReceivedDocumentDate').datetimepicker({
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy'
+                format: 'DD MMM yyyy',
+                defaultDate: new Date()
             });
             $('#ETAShip').datetimepicker({
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy'
+                format: 'DD MMM yyyy',
+                defaultDate: new Date()
             });
             $('#DateMessagerReport').datetimepicker({
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy'
+                format: 'DD MMM yyyy',
+                defaultDate: new Date()
             });
             $('[data-mask]').inputmask();
         })
@@ -295,10 +299,7 @@
                             <FooterTemplate>
                                 </tbody>
                                  <tr class="text-right">
-                                     <td></td>
-                                     <td></td>
-                                     <td></td>
-                                     <td><strong>Total:</strong></td>
+                                     <td colspan="4"><strong>Total:</strong></td>
                                      <td>
                                          <asp:Label ID="lblTotalTruckingPrice" runat="server" />
                                      </td>

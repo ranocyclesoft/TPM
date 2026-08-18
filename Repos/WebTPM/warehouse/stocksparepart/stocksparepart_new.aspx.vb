@@ -104,11 +104,11 @@ Public Class stocksparepart_new
                         cAuditTrail.PICBy = Session("Username")
                         cAuditTrail.PICDate = Date.Now
                         cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                        cAuditTrail.Description = "Create New " & ddlItem.Text
+                        cAuditTrail.Description = "Create New " & ddlItem.SelectedItem.Text
                         If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                             Throw New Exception(strErrorMessage)
                         End If
-                        Session("SuccessInfo") = "Succesfully saved " + ddlItem.Text + " to database."
+                        Session("SuccessInfo") = "Succesfully saved " + ddlItem.SelectedItem.Text + " to database."
                         Response.Redirect("stocksparepart_view")
                     Else
                         pnlWarning.Visible = True
@@ -117,7 +117,7 @@ Public Class stocksparepart_new
                     End If
                 Else
                     pnlWarning.Visible = True
-                    lblWarning.Text = "" + ddlItem.Text + " already exist. Please insert different item name " + ddlItem.Text + "."
+                    lblWarning.Text = "" + ddlItem.Text + " already exist. Please insert different item name " + ddlItem.SelectedItem.Text + "."
                     Exit Sub
                 End If
 

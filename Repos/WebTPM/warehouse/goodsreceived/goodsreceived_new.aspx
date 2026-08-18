@@ -7,7 +7,8 @@
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy'
+                format: 'DD MMM yyyy',
+                defaultDate: new Date()
             });
         })
     </script>

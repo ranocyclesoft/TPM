@@ -457,10 +457,10 @@ Public Class orderemkl_new
             ttlBehandleEMKL_Price = 0
         End If
 
-        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingPrice"), Label).Text = String.Format("{0, 0:n2}", ttlTrucking_Price)
-        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingEMKLPrice"), Label).Text = String.Format("{0, 0:n2}", ttlTruckingEMKL_Price)
-        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalCustomEMKLPrice"), Label).Text = String.Format("{0, 0:n2}", ttlCustomEMKL_Price)
-        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalBehandleEMKLPrice"), Label).Text = String.Format("{0, 0:n2}", ttlBehandleEMKL_Price)
+        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingPrice"), Label).Text = String.Format("{0, 0:n0}", ttlTrucking_Price)
+        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalTruckingEMKLPrice"), Label).Text = String.Format("{0, 0:n0}", ttlTruckingEMKL_Price)
+        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalCustomEMKLPrice"), Label).Text = String.Format("{0, 0:n0}", ttlCustomEMKL_Price)
+        TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalBehandleEMKLPrice"), Label).Text = String.Format("{0, 0:n0}", ttlBehandleEMKL_Price)
 
     End Sub
     Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound

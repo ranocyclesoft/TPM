@@ -77,6 +77,7 @@ Public Class customer_edit
                     txtCustomerName.Text = cCustomer.Name
                     txtAddress.Text = cCustomer.Address
                     txtPhone.Text = cCustomer.Phone
+                    txtEmail.Text = cCustomer.Email
                     txtPICName.Text = cCustomer.PICName
                     ddlLetterHead.SelectedValue = cCustomer.LetterHead
                     If cCustomer.FkBankInvoice > 0 Then
@@ -172,6 +173,7 @@ Public Class customer_edit
                 cCustomer.FkBankDebitNote2 = IIf(ddlBankDebitNote2.SelectedValue = "", 0, ddlBankDebitNote2.SelectedValue)
                 cCustomer.AccCompanyDebitNote2 = Trim(txtAccCompanyDebitNote2.Text)
                 cCustomer.NPWPNo = Trim(txtNPWP.Text)
+                cCustomer.Email = Trim(txtEmail.Text)
 
                 If Not String.IsNullOrWhiteSpace(sFileName) Then
                     cCustomer.NPWPDoc = sFileName

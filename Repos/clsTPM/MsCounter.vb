@@ -11,7 +11,7 @@ Public Class MsCounter
     Dim _Counter As Integer
     Dim _First As String
     Dim _Middle As String
-    Dim _CompanyCode As String
+    Dim _CustCode As String = ""
     Dim _Digit As Integer
 
     Dim _PICBranch As Integer
@@ -85,12 +85,12 @@ Public Class MsCounter
         End Set
     End Property
 
-    Public Property CompanyCode() As String
+    Public Property CustCode() As String
         Get
-            CompanyCode = _CompanyCode
+            CustCode = _CustCode
         End Get
         Set(ByVal value As String)
-            _CompanyCode = value
+            _CustCode = value
         End Set
     End Property
     Public Property Last() As String
@@ -187,8 +187,9 @@ Public Class MsCounter
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@Module", SqlDbType.VarChar, 50).Value = _Module
+            SqlCmd.Parameters.Add("@CustCode", SqlDbType.VarChar, 20).Value = _CustCode
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "sp_RunningNumber_Roman @Module"
+            SqlCmd.CommandText = "sp_RunningNumber_Roman @Module, @CustCode"
             SqlCmd.Connection = SqlConn
             sqldr = SqlCmd.ExecuteReader
 

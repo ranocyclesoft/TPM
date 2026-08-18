@@ -32,6 +32,15 @@ Partial Public Class SiteMasterPage
     Protected WithEvents form1 As Global.System.Web.UI.HtmlControls.HtmlForm
 
     '''<summary>
+    '''MyManager control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents MyManager As Global.System.Web.UI.ScriptManager
+
+    '''<summary>
     '''lblUser control.
     '''</summary>
     '''<remarks>

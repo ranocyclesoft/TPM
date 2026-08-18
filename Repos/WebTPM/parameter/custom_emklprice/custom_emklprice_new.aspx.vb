@@ -189,6 +189,7 @@ Public Class custom_emklprice_new
                 pnlLCL.Enabled = False
                 pnlNonLCL.Enabled = True
             End If
+            UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

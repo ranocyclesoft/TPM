@@ -35,8 +35,7 @@ Public Class sparepartrequest_edit
                 Session("AlertInfo") = ""
             End If
             If Not Page.IsPostBack Then
-                LoadDriver()
-                LoadVehicle()
+                LoadVehicleChecker()
                 LoadEmployee()
                 LoadItem()
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
@@ -45,13 +44,12 @@ Public Class sparepartrequest_edit
                 If cSparepartRequest.RetrieveSparepartRequest(strErrorMessage) Then
                     lblSparepartRequestCode.Text = cSparepartRequest.Code
                     txtSparepartRequestDate.Text = cSparepartRequest.DateSparepartRequest.ToString("dd MMMM yyyy")
-                    ddlVehicle.SelectedValue = cSparepartRequest.FkVehicle
-                    ddlDriver.SelectedValue = cSparepartRequest.FkDriver
+                    ddlVehicleChecker.SelectedValue = cSparepartRequest.FkVehicleChecker
                     ddlEmployee.SelectedValue = cSparepartRequest.FkEmployee
                     txtDescription.Text = cSparepartRequest.Description
 
                     Dim cMsVehicle As New MsVehicle
-                    cMsVehicle.Pk = CInt(ddlVehicle.SelectedValue)
+                    cMsVehicle.Pk = CInt(ddlVehicleChecker.SelectedValue)
                     If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
                         lblGarage.Text = cMsVehicle.Garage
                         lblSize.Text = cMsVehicle.Size
@@ -88,22 +86,22 @@ Public Class sparepartrequest_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadVehicle()
+    Private Sub LoadVehicleChecker()
         Try
             Dim dsData As New DataSet
-            Dim cMsVehicle As New MsVehicle
-            If cMsVehicle.RetrieveVehicle(dsData, strErrorMessage) Then
+            Dim cTrVehicleChecker As New TrVehicleChecker
+            If cTrVehicleChecker.RetrieveVehicleCheckerApproved(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
 
-                ddlVehicle.DataSource = dvData
-                ddlVehicle.DataValueField = "Pk_Vehicle"
-                ddlVehicle.DataTextField = "Code_Vehicle"
-                ddlVehicle.DataBind()
+                ddlVehicleChecker.DataSource = dvData
+                ddlVehicleChecker.DataValueField = "Pk_VehicleChecker"
+                ddlVehicleChecker.DataTextField = "Code_Vehicle"
+                ddlVehicleChecker.DataBind()
 
                 Dim li As ListItem = New ListItem()
                 li.Text = "Please Select"
                 li.Value = "0"
-                ddlVehicle.Items.Insert(0, li)
+                ddlVehicleChecker.Items.Insert(0, li)
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
@@ -139,31 +137,6 @@ Public Class sparepartrequest_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadDriver()
-        Try
-            Dim dsData As New DataSet
-            Dim cMsDriver As New MsDriver
-            If cMsDriver.RetrieveDriver(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-
-                ddlDriver.DataSource = dvData
-                ddlDriver.DataValueField = "Pk_Driver"
-                ddlDriver.DataTextField = "Name_Employee"
-                ddlDriver.DataBind()
-
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = "0"
-                ddlDriver.Items.Insert(0, li)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
     Private Sub LoadEmployee()
         Try
             Dim dsData As New DataSet
@@ -189,17 +162,23 @@ Public Class sparepartrequest_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Protected Sub ddlVehicle_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlVehicle.SelectedIndexChanged
+    Protected Sub ddlVehicleChecker_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlVehicleChecker.SelectedIndexChanged
         Try
+            Dim dsData As New DataSet
             Dim cMsVehicle As New MsVehicle
-            cMsVehicle.Pk = CInt(ddlVehicle.SelectedValue)
-            If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
-                lblGarage.Text = cMsVehicle.Garage
-                lblSize.Text = cMsVehicle.Size
+            Dim cTrVehicleChecker As New TrVehicleChecker
+            cTrVehicleChecker.Pk = CInt(ddlVehicleChecker.SelectedValue)
+            If cTrVehicleChecker.RetrieveVehicleChecker(strErrorMessage) Then
+                cMsVehicle.Pk = cTrVehicleChecker.FkVehicle
+                If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
+                    lblGarage.Text = cMsVehicle.Garage
+                    lblSize.Text = cMsVehicle.Size
+                End If
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+            UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -211,14 +190,11 @@ Public Class sparepartrequest_edit
             If String.IsNullOrEmpty(txtSparepartRequestDate.Text) Then
                 strErrorMessage += "Sparepart Request Date Must Be Filled In.<br />"
             End If
-            If ddlVehicle.SelectedValue = "0" Then
+            If ddlVehicleChecker.SelectedValue = "0" Then
                 strErrorMessage += "No Vehicle Selected.<br />"
             End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "No Employee Selected.<br />"
-            End If
-            If ddlDriver.SelectedValue = "0" Then
-                strErrorMessage += "No Driver Selected.<br />"
             End If
             If String.IsNullOrWhiteSpace(txtDescription.Text) Then
                 strErrorMessage += "Description Must be Filled In.<br />"
@@ -240,9 +216,8 @@ Public Class sparepartrequest_edit
                 cSparepartRequest.Pk = CInt(idDecrypted)
                 cSparepartRequest.Code = lblSparepartRequestCode.Text
                 cSparepartRequest.DateSparepartRequest = txtSparepartRequestDate.Text
-                cSparepartRequest.FkVehicle = ddlVehicle.SelectedValue
+                cSparepartRequest.FkVehicleChecker = ddlVehicleChecker.SelectedValue
                 cSparepartRequest.FkEmployee = ddlEmployee.SelectedValue
-                cSparepartRequest.FkDriver = ddlDriver.SelectedValue
                 cSparepartRequest.Description = Trim(txtDescription.Text)
                 cSparepartRequest.dtDetail = dtDetail
 
@@ -273,7 +248,6 @@ Public Class sparepartrequest_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
-
     Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
         Try
             Dim dtDetail As New DataTable

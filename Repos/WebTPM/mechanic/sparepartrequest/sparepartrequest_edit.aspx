@@ -20,14 +20,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Sparepart Request</h1>
+                        <h1 class="m-0">Sparepart Request</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Mechanic</a></li>
                             <li class="breadcrumb-item"><a href="#">Sparepart Request</a></li>
-                            <li class="breadcrumb-item active">Sparepart Request New</li>
+                            <li class="breadcrumb-item active">Sparepart Request Edit</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -77,11 +77,15 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlVehicle">Vehicle</label>
-                                    <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicle_OnSelectedIndexChanged">
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlVehicleChecker">Vehicle Checker</label>
+                                            <asp:DropDownList runat="server" ID="ddlVehicleChecker" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicleChecker_OnSelectedIndexChanged">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
@@ -106,14 +110,6 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlDriver">Driver</label>
-                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
                                     <label for="txtDescription">Description</label>
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" runat="server" CssClass="form-control" MaxLength="250"></asp:TextBox>
                                 </div>
@@ -136,7 +132,7 @@
                                     <label for="txtQty">Qty</label>
                                     <asp:TextBox ID="txtQty" runat="server" CssClass="form-control" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
-                                <asp:HiddenField runat="server" id="hdnNo"/>
+                                <asp:HiddenField runat="server" ID="hdnNo" />
                             </div>
                         </div>
                         <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
@@ -161,7 +157,8 @@
                             <ItemTemplate>
                                 <tr>
                                     <asp:HiddenField ID="hdnItem" runat="server" Value='<%# Eval("Fk_Item") %>' />
-                                    <td class="text-center"><asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server" ></asp:Label></td>
+                                    <td class="text-center">
+                                        <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
                                     <td>
                                         <asp:Label ID="lblItemName" Width="400px" Text='<%# Eval("Name_Item") %>' runat="server" Height="18px"></asp:Label></td>
                                     <td class="text-center">

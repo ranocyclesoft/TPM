@@ -17,8 +17,9 @@
             });
 
             $("#datatable").DataTable({
+                "responsive": true,
                 "lengthChange": false,
-                "autoWidth": true,
+                "autoWidth": false,
                 "buttons": [
                     {
                         extend: 'copy',
@@ -47,7 +48,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
                         }
                     }
                 ]
@@ -177,7 +178,7 @@
                                             <td><%# Eval("Size") %></td>
                                             <td><%# Eval("AJU_No") %></td> 
                                             <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="EditOrder" />
+                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Update" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="EditOrder" />
                                             </td>
                                         </tr>
                                     </ItemTemplate>

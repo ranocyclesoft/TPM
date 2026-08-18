@@ -52,6 +52,7 @@
                 showInternal.classList.remove('active');
                 external.classList.add('active');
                 showExternal.classList.add('active');
+                showExternal.classList.add('show');
             }
         }
 
@@ -63,8 +64,10 @@
             if (internal) {
                 internal.classList.add('active')
                 showInternal.classList.add('active');
+                showInternal.classList.add('show');
                 external.classList.remove('active');
                 showExternal.classList.remove('active');
+                showExternal.classList.remove('show');
             }
 
         }
@@ -155,19 +158,27 @@
                         </div>
                         <div class="row">
                             <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="ddlEMKLType">EMKL Type</label>
-                                    <asp:DropDownList runat="server" ID="ddlEMKLType" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlEMKLType_OnSelectedIndexChanged">
-                                        <asp:ListItem Value="External" Selected="True">External</asp:ListItem>
-                                        <asp:ListItem Value="Internal">Internal</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlEMKLType">EMKL Type</label>
+                                            <asp:DropDownList runat="server" ID="ddlEMKLType" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlEMKLType_OnSelectedIndexChanged">
+                                                <asp:ListItem Value="External" Selected="True">External</asp:ListItem>
+                                                <asp:ListItem Value="Internal">Internal</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="ddlImportOrderNo">Import Order No</label>
-                                    <asp:DropDownList runat="server" ID="ddlImportOrderNo" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlImportOrderNo_OnSelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanel2" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlImportOrderNo">Import Order No</label>
+                                            <asp:DropDownList runat="server" ID="ddlImportOrderNo" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlImportOrderNo_OnSelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
@@ -195,7 +206,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="ddlDriver">is Conductor</label><br />
+                                    <label for="ddlDriver">Kenek</label><br />
                                     <input type="checkbox" runat="server" id="chbIsConductor" name="my-checkbox" data-bootstrap-switch>
                                 </div>
                             </div>
@@ -273,7 +284,7 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtLoadingPrice">Loading Price</label>
+                                    <label for="txtLoadingPrice">Uang Muat</label>
                                     <asp:TextBox ID="txtLoadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
@@ -285,7 +296,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="chkOverTime">is OverTime</label><br />
+                                    <label for="chkOverTime">Lembur</label><br />
                                     <div class="icheck-primary d-inline" onclick="OverTime()">
                                         <input type="checkbox" id="chkOverTime" name="chkOverTime">
                                         <label for="chkOverTime">
@@ -295,7 +306,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtOverTime">Over Time Price</label>
+                                    <label for="txtOverTime">Uang Lembur</label>
                                     <asp:TextBox ID="txtOverTime" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
@@ -303,37 +314,37 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtChargeStay">Charge Stay</label>
+                                    <label for="txtChargeStay">Charge Inap</label>
                                     <asp:TextBox ID="txtChargeStay" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtEscorterd">Escorterd (Kawalan)</label>
+                                    <label for="txtEscorterd">Uang Kawalan</label>
                                     <asp:TextBox ID="txtEscorterd" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtMel">Mel</label>
+                                    <label for="txtMel">Uang Mel</label>
                                     <asp:TextBox ID="txtMel" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtPocketMoney">Pocket Money</label>
+                                    <label for="txtPocketMoney">Uang Jalan</label>
                                     <asp:TextBox ID="txtPocketMoney" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtUJPrice">UJ Price</label>
+                                    <label for="txtUJPrice">UJ yg diberi</label>
                                     <asp:TextBox ID="txtUJPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtUJRefundPrice">UJ Refund Price</label>
+                                    <label for="txtUJRefundPrice">UJ yg dikembalikan</label>
                                     <asp:TextBox ID="txtUJRefundPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
@@ -424,6 +435,27 @@
                                                         </div>
                                                         <asp:HiddenField runat="server" ID="hdnNo" />
                                                     </div>
+                                                    <div class="row">
+                                                        <div class="col-md-2">
+                                                            <label for="Size">
+                                                                <br />
+                                                                Size</label>
+                                                        </div>
+                                                        <div class="col-md-2">
+                                                            <div class="form-group">
+                                                                <label for="ddlSize">&nbsp</label>
+                                                                <asp:DropDownList ID="ddlSize" runat="server" CssClass="form-control select2">
+                                                                    <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
+                                                                    <asp:ListItem Value="40">40</asp:ListItem>
+                                                                    <asp:ListItem Value="45">45</asp:ListItem>
+                                                                    <asp:ListItem Value="Tonase">Tonase</asp:ListItem>
+                                                                    <asp:ListItem Value="Ritase">Ritase</asp:ListItem>
+                                                                </asp:DropDownList>
+                                                            </div>
+
+                                                            <asp:HiddenField runat="server" ID="HiddenField1" />
+                                                        </div>
+                                                    </div>
                                                     <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
                                                     <br />
                                                     <br />
@@ -434,6 +466,7 @@
                                                                     <tr>
                                                                         <th>No</th>
                                                                         <th>Container No.</th>
+                                                                        <th>Size</th>
                                                                         <th class="text-center">Action</th>
                                                                     </tr>
                                                                 </thead>
@@ -443,10 +476,13 @@
 
                                                         <ItemTemplate>
                                                             <tr>
-                                                                <td><%# Eval("No") %></td>
                                                                 <td>
-                                                                    <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
+                                                                    <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
+                                                                <td>
+                                                                    <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label>
                                                                 </td>
+                                                                <td>
+                                                                    <asp:Label ID="lblSize" Width="400px" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label></td>
                                                                 <td class="text-center">
                                                                     <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
                                                                     <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />

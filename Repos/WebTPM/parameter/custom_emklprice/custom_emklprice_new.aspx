@@ -66,14 +66,18 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="txtSize">Size</label>
-                                    <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" OnSelectedIndexChanged="ddlSize_OnSelectedIndexChanged" AutoPostBack="true">
-                                        <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
-                                        <asp:ListItem Value="40">40</asp:ListItem>
-                                        <asp:ListItem Value="LCL">LCL</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="txtSize">Size</label>
+                                            <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" OnSelectedIndexChanged="ddlSize_OnSelectedIndexChanged" AutoPostBack="true">
+                                                <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
+                                                <asp:ListItem Value="40">40</asp:ListItem>
+                                                <asp:ListItem Value="LCL">LCL</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                         </div>
                         <asp:Panel runat="server" ID="pnlNonLCL" Enable="false">

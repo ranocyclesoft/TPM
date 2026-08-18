@@ -158,6 +158,7 @@ Public Class loadingunloading_edit
                 lblSize.Text = cTruckingPrice.Size
                 lblPrice.Text = String.Format("{0, 0:n2}", cTruckingPrice.Price)
             End If
+            UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

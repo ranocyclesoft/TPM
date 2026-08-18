@@ -504,9 +504,9 @@ Public Class TrOrderEMKL
         Dim SqlCmd As New SqlCommand
         Try
             SqlConn.Open()
-            SqlCmd.Parameters.Add("@fkOrder", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@OrderEMKL", SqlDbType.VarChar, 50).Value = _Code
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "OrderContainerDetail_RetrieveByOrderEMKL @fkOrder"
+            SqlCmd.CommandText = "OrderContainerDetail_RetrieveByOrderEMKL @OrderEMKL"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)

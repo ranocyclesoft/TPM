@@ -12,8 +12,11 @@ Public Class TrVehicleChecker
 
     Dim _dtDetail As DataTable
     Dim _FkVehicleChecker As Int64
-    Dim _FkItem As Int64
+    Dim _Nomor As String
+    Dim _ItemCertified As String
+    Dim _QualificationRequirement As String
     Dim _isOK As Boolean
+    Dim _isChecked As Boolean
     Dim _Remarks As String
 
     Dim _StartDate As DateTime
@@ -76,6 +79,14 @@ Public Class TrVehicleChecker
             _Description = value
         End Set
     End Property
+    Public Property Nomor() As String
+        Get
+            Nomor = _Nomor
+        End Get
+        Set(ByVal value As String)
+            _Nomor = value
+        End Set
+    End Property
     Public Property FkVehicleChecker() As Int64
         Get
             FkVehicleChecker = _FkVehicleChecker
@@ -84,12 +95,20 @@ Public Class TrVehicleChecker
             _FkVehicleChecker = value
         End Set
     End Property
-    Public Property FkItem() As Int64
+    Public Property ItemCertified() As String
         Get
-            FkItem = _FkItem
+            ItemCertified = _ItemCertified
         End Get
-        Set(ByVal value As Int64)
-            _FkItem = value
+        Set(ByVal value As String)
+            _ItemCertified = value
+        End Set
+    End Property
+    Public Property QualificationRequirement() As String
+        Get
+            QualificationRequirement = _QualificationRequirement
+        End Get
+        Set(ByVal value As String)
+            _QualificationRequirement = value
         End Set
     End Property
     Public Property isOK() As Boolean
@@ -98,6 +117,14 @@ Public Class TrVehicleChecker
         End Get
         Set(ByVal value As Boolean)
             _isOK = value
+        End Set
+    End Property
+    Public Property isChecked() As Boolean
+        Get
+            isChecked = _isChecked
+        End Get
+        Set(ByVal value As Boolean)
+            _isChecked = value
         End Set
     End Property
     Public Property Remarks() As String
@@ -242,6 +269,26 @@ Public Class TrVehicleChecker
         End Try
     End Function
 
+    Public Function RetrieveVehicleCheckerApproved(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "VehicleChecker_ApprovedRetrieveAll"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
 #End Region
 
 #Region "Insert"
@@ -276,18 +323,20 @@ Public Class TrVehicleChecker
             SqlDr.Close()
             If _Pk > 0 Then
                 For i As Integer = 0 To _dtDetail.Rows.Count - 1
-                    If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Fk_Item").ToString) Then
+                    If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("No").ToString) Then
                         SqlCmd = New SqlCommand
                         SqlCmd.Transaction = SqlTransc
                         SqlCmd.Parameters.Add("@FkVehicleChecker", SqlDbType.BigInt).Value = _Pk
-                        SqlCmd.Parameters.Add("@FkItem", SqlDbType.Int).Value = _dtDetail.Rows(i).Item("Fk_Item").ToString
-                        SqlCmd.Parameters.Add("@Condition", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("Condition").ToString
+                        SqlCmd.Parameters.Add("@Nomor", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("No").ToString
+                        SqlCmd.Parameters.Add("@ItemCertified", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("ItemCertified").ToString
+                        SqlCmd.Parameters.Add("@QualificationRequirement", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("QualificationRequirement").ToString
                         SqlCmd.Parameters.Add("@isOK", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOK").ToString)
                         SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("Remarks").ToString
+                        SqlCmd.Parameters.Add("@isChecked", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isChecked").ToString)
                         SqlCmd.Parameters.Add("@Checker", SqlDbType.VarChar, 50).Value = _PICBy
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @FkItem, @Condition, @isOK, @Remarks, @Checker"
+                        SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @isOK, @Remarks, @isChecked, @Checker"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -330,18 +379,20 @@ Public Class TrVehicleChecker
             SqlCmd.ExecuteNonQuery()
 
             For i As Integer = 0 To _dtDetail.Rows.Count - 1
-                If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Fk_Item").ToString) Then
+                If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("No").ToString) Then
                     SqlCmd = New SqlCommand
                     SqlCmd.Transaction = SqlTransc
                     SqlCmd.Parameters.Add("@FkVehicleChecker", SqlDbType.BigInt).Value = _Pk
-                    SqlCmd.Parameters.Add("@FkItem", SqlDbType.Int).Value = CInt(_dtDetail.Rows(i).Item("Fk_Item").ToString)
-                    SqlCmd.Parameters.Add("@Condition", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("Condition").ToString
+                    SqlCmd.Parameters.Add("@Nomor", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("No").ToString
+                    SqlCmd.Parameters.Add("@ItemCertified", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("ItemCertified").ToString
+                    SqlCmd.Parameters.Add("@QualificationRequirement", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("QualificationRequirement").ToString
                     SqlCmd.Parameters.Add("@isOK", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOK").ToString)
                     SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("Remarks").ToString
+                    SqlCmd.Parameters.Add("@isChecked", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isChecked").ToString)
                     SqlCmd.Parameters.Add("@Checker", SqlDbType.VarChar, 50).Value = _PICBy
 
                     SqlCmd.CommandType = CommandType.Text
-                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @FkItem, @Condition, @isOK, @Remarks, @Checker"
+                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @isOK, @Remarks, @isChecked, @Checker"
                     SqlCmd.Connection = SqlConn
                     SqlCmd.ExecuteNonQuery()
                 End If

@@ -7,7 +7,8 @@
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy'
+                format: 'DD MMM yyyy',
+                defaultDate: new Date()
             });
         })
     </script>
@@ -20,7 +21,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Sparepart Request</h1>
+                        <h1 class="m-0">Sparepart Request</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
@@ -78,8 +79,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlVehicle">Vehicle</label>
-                                    <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicle_OnSelectedIndexChanged">
+                                    <label for="ddlVehicleChecker">Vehicle Checker</label>
+                                    <asp:DropDownList runat="server" ID="ddlVehicleChecker" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicleChecker_OnSelectedIndexChanged">
                                     </asp:DropDownList>
                                 </div>
                             </div>
@@ -103,15 +104,7 @@
                                     <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
                                     </asp:DropDownList>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlDriver">Driver</label>
-                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
+                            </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

@@ -17,8 +17,9 @@
             });
 
             $("#datatable").DataTable({
+                "responsive": true,
                 "lengthChange": false,
-                "autoWidth": true,
+                "autoWidth": false,
                 "bStateSave": true,
                 "fnStateSave": function (oSettings, oData) {
                     localStorage.setItem('datatable', JSON.stringify(oData));

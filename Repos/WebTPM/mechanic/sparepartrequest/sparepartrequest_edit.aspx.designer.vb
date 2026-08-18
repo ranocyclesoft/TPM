@@ -68,13 +68,22 @@ Partial Public Class sparepartrequest_edit
     Protected WithEvents txtSparepartRequestDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlVehicle control.
+    '''UpdatePanel1 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlVehicle As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlVehicleChecker control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlVehicleChecker As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''lblSize control.
@@ -102,15 +111,6 @@ Partial Public Class sparepartrequest_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlEmployee As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlDriver control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlDriver As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtDescription control.

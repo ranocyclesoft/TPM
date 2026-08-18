@@ -263,7 +263,6 @@ Public Class TrDispatcherLetter
         End Set
     End Property
 
-    '_FkDispatcherLetter
     Public Property FkDispatcherLetter() As Int64
         Get
             FkDispatcherLetter = _FkDispatcherLetter
