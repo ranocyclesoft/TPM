@@ -132,8 +132,10 @@
     <Content Include="access_denied.aspx" />
     <Content Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_edit.aspx" />
     <Content Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_view.aspx" />
+    <Content Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_edit.aspx" />
     <Content Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_new.aspx" />
     <Content Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_view.aspx" />
+    <Content Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_detail.aspx" />
     <Content Include="admintrucking\order_truckingcoil\order_admtruckingcoil_edit.aspx" />
     <Content Include="admintrucking\order_truckingcoil\order_admtruckingcoil_view.aspx" />
     <Content Include="changeexpiredpassword.aspx" />
@@ -2248,6 +2250,13 @@
       <DependentUpon>finishing_admtruckingcoil_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_edit.aspx.designer.vb">
+      <DependentUpon>invoice_truckingcoil_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_edit.aspx.vb">
+      <DependentUpon>invoice_truckingcoil_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_new.aspx.designer.vb">
       <DependentUpon>invoice_truckingcoil_new.aspx</DependentUpon>
     </Compile>
@@ -2260,6 +2269,13 @@
     </Compile>
     <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_view.aspx.vb">
       <DependentUpon>invoice_truckingcoil_view.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_detail.aspx.designer.vb">
+      <DependentUpon>invoice_truckingcoil_detail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_detail.aspx.vb">
+      <DependentUpon>invoice_truckingcoil_detail.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="admintrucking\order_truckingcoil\order_admtruckingcoil_edit.aspx.designer.vb">

@@ -712,6 +712,204 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._lblInvoiceCode">
+<summary>
+lblInvoiceCode control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._txtInvoiceDate">
+<summary>
+txtInvoiceDate control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._UpdatePanel3">
+<summary>
+UpdatePanel3 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._ddlCustomerOrder">
+<summary>
+ddlCustomerOrder control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._UpdatePanel2">
+<summary>
+UpdatePanel2 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._rptData">
+<summary>
+rptData control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._btnSave">
+<summary>
+btnSave control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._UpdatePanel1">
+<summary>
+UpdatePanel1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._txtDateFrom">
+<summary>
+txtDateFrom control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._txtDateTo">
+<summary>
+txtDateTo control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._txtContainer">
+<summary>
+txtContainer control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._ddlDriver">
+<summary>
+ddlDriver control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._ddlVehicle">
+<summary>
+ddlVehicle control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._ddlOrder">
+<summary>
+ddlOrder control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._ddlTo">
+<summary>
+ddlTo control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._btnSearch">
+<summary>
+btnSearch control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._rptDetail">
+<summary>
+rptDetail control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_edit._btnConfirmSelect">
+<summary>
+btnConfirmSelect control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
 <member name="F:WebTPM.invoice_truckingcoil_new._pnlAlert">
 <summary>
 pnlAlert control.
@@ -910,6 +1108,14 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="P:WebTPM.invoice_truckingcoil_new.Master">
+<summary>
+Master property.
+</summary>
+<remarks>
+Auto-generated property.
+</remarks>
+</member>
 <member name="F:WebTPM.invoice_truckingcoil_view._txtDateFrom">
 <summary>
 txtDateFrom control.
@@ -1039,6 +1245,60 @@ To modify move field declaration from designer file to code-behind file.
 <member name="F:WebTPM.invoice_truckingcoil_view._btnConfirmDelete">
 <summary>
 btnConfirmDelete control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_detail._pnlAlert">
+<summary>
+pnlAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_detail._lblAlert">
+<summary>
+lblAlert control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_detail._pnlWarning">
+<summary>
+pnlWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_detail._lblWarning">
+<summary>
+lblWarning control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_detail._rptBill">
+<summary>
+rptBill control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
+<member name="F:WebTPM.invoice_truckingcoil_detail._btnBack">
+<summary>
+btnBack control.
 </summary>
 <remarks>
 Auto-generated field.

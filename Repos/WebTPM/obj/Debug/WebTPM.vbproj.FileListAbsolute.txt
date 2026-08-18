@@ -328,5 +328,5 @@ D:\SOURCE\Repos\WebTPM\bin\Telerik.OpenAccess.35.Extensions.dll
 D:\SOURCE\Repos\WebTPM\bin\Telerik.OpenAccess.dll
 D:\SOURCE\Repos\WebTPM\bin\Dapper.dll
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.pdb
-D:\SOURCE\Repos\WebTPM\bin\clsTPM.xml
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.dll.config
+D:\SOURCE\Repos\WebTPM\bin\clsTPM.xml

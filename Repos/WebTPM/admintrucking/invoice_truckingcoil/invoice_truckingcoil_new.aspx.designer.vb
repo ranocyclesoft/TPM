@@ -210,4 +210,16 @@ Partial Public Class invoice_truckingcoil_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents btnConfirmSelect As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''Master property.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated property.
+    '''</remarks>
+    Public Shadows ReadOnly Property Master() As WebTPM.SiteMasterPage
+        Get
+            Return CType(MyBase.Master, WebTPM.SiteMasterPage)
+        End Get
+    End Property
 End Class

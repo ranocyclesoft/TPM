@@ -1,12 +1,11 @@
 ﻿Imports clsTPM
 Imports System.IO
-Imports System.Data
-Imports Newtonsoft.Json
 Public Class invoice_truckingcoil_new
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
     Dim cInvoiceTruckingCoil As New TrInvoiceTruckingCoil
     Dim cMsCustomer As New MsCustomer
+    Private ttlPrice As Decimal = 0D
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
@@ -62,6 +61,7 @@ Public Class invoice_truckingcoil_new
         ViewState("Detail_New.dtDetail") = ""
         Dim dtDetail As New DataTable
         dtDetail.Columns.Add("No")
+        dtDetail.Columns.Add("Fk_FinishingTruckingCoil")
         dtDetail.Columns.Add("Container_No")
         dtDetail.Columns.Add("Price")
         dtDetail.Rows.Add()
@@ -75,6 +75,7 @@ Public Class invoice_truckingcoil_new
 
         Dim dtDetail As New DataTable
         dtDetail.Columns.Add("No")
+        dtDetail.Columns.Add("Pk_FinishingTruckingCoil")
         dtDetail.Columns.Add("Date_Order")
         dtDetail.Columns.Add("Container_No")
         dtDetail.Columns.Add("Code_Vehicle")
@@ -168,11 +169,6 @@ Public Class invoice_truckingcoil_new
                 ddlCustomerOrder.DataValueField = "Pk_Customer"
                 ddlCustomerOrder.DataTextField = "Name_Customer"
                 ddlCustomerOrder.DataBind()
-
-                Dim liii As ListItem = New ListItem()
-                liii.Text = "Please Select"
-                liii.Value = ""
-                ddlCustomerOrder.Items.Insert(0, li)
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
@@ -193,8 +189,7 @@ Public Class invoice_truckingcoil_new
             Session("Vehicle") = IIf(ddlVehicle.SelectedValue = "", 0, ddlVehicle)
             Session("Order") = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder)
             Session("To") = IIf(ddlTo.SelectedValue = "", 0, ddlTo)
-            UpdatePanel1.Update()
-            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", "showModal();", True)
+            Session("TypeBill") = "Invoice"
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -222,6 +217,7 @@ Public Class invoice_truckingcoil_new
             cInvoiceTruckingCoil.VehicleSearch = IIf(ddlVehicle.SelectedValue = "", 0, ddlVehicle.SelectedValue)
             cInvoiceTruckingCoil.OrderSearch = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder.SelectedValue)
             cInvoiceTruckingCoil.ToSearch = IIf(ddlTo.SelectedValue = "", 0, ddlTo.SelectedValue)
+            cInvoiceTruckingCoil.TypeBillSearch = "Invoice"
             If cInvoiceTruckingCoil.RetrieveInvoiceTruckingCoilCreate(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 rptDetail.DataSource = dvData
@@ -230,6 +226,7 @@ Public Class invoice_truckingcoil_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+            UpdatePanel1.Update()
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", "showModal();", True)
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -249,7 +246,7 @@ Public Class invoice_truckingcoil_new
                 strErrorMessage += "No Customer Order Selected.<br />"
             End If
             dtDetail = ViewState("Detail_New.dtDetail")
-            If dtDetail.Rows.Count <= 1 Then
+            If dtDetail.Rows.Count <= 0 Then
                 strErrorMessage += "Item Detail Must be Filled In.<br />"
             End If
 
@@ -275,6 +272,7 @@ Public Class invoice_truckingcoil_new
             Else
                 cInvoiceTruckingCoil.Code = strCode
                 cInvoiceTruckingCoil.DateInv = txtInvoiceDate.Text
+                cInvoiceTruckingCoil.FkCustOrder = ddlCustomerOrder.SelectedValue
                 cInvoiceTruckingCoil.TotalPrice = CDec(TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text)
                 cInvoiceTruckingCoil.dtDetail = dtDetail
 
@@ -292,7 +290,7 @@ Public Class invoice_truckingcoil_new
                         Throw New Exception(strErrorMessage)
                     End If
                     Session("SuccessInfo") = "Succesfully saved " + strCode + " to database."
-                    Response.Redirect("invoice_trucking_view")
+                    Response.Redirect("invoice_truckingcoil_view")
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
@@ -316,11 +314,15 @@ Public Class invoice_truckingcoil_new
             For Each item As RepeaterItem In rptDetail.Items
                 Dim chbCeklist As CheckBox = item.FindControl("chbCeklist")
                 Dim lblNo As Label = item.FindControl("lblNo")
+                Dim hdnFkFinishingTruckingCoil As HiddenField = item.FindControl("hdnFkFinishingTruckingCoil")
                 Dim lblContainerNo As Label = item.FindControl("lblContainerNo")
                 Dim lblPrice As Label = item.FindControl("lblPrice")
 
+                'get total bill invoice only
+
                 If chbCeklist.Checked Then
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_FinishingTruckingCoil") = hdnFkFinishingTruckingCoil.Value
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = lblContainerNo.Text
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = lblPrice.Text
 
@@ -345,18 +347,64 @@ Public Class invoice_truckingcoil_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
+
+        Dim btnDelete As LinkButton
+        Dim dtDetail As New DataTable
+        btnDelete = e.Item.FindControl("lbDelete")
+        Dim itemIndex As Integer = e.Item.ItemIndex
+        dtDetail = ViewState("Detail_New.dtDetail")
+
+        If e.CommandName = "Delete" Then
+            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
+            If dtDetail.Rows.Count = 0 Then
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+                rptData.DataSource = dtDetail
+                rptData.DataBind()
+            Else
+                If dtDetail.Rows.Count > 1 Then
+                    For i As Integer = 0 To dtDetail.Rows.Count - 1
+                        dtDetail.Rows(i).Item("No") = i + 1
+                    Next
+                Else
+                    dtDetail.Rows.Clear()
+                    dtDetail.Rows.Add()
+                End If
+                ViewState("Detail_New.dtDetail") = dtDetail
+                rptData.DataSource = dtDetail
+                rptData.DataBind()
+            End If
+            UpdatePanel2.Update()
+        Else
+            Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
+            Dim ID As String = Secure.Encrypt(commandArgs(0))
+            Response.Redirect("invoice_truckingcoil_detail.aspx?id=" + ID)
+        End If
+    End Sub
     Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound
         'object source, RepeaterCommandEventArgs e
         If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
             Dim lblContainerNo As Label
+            Dim lblPrice As Label
             Dim btnDelete As LinkButton
+            'Dim btnDetail As LinkButton
             lblContainerNo = e.Item.FindControl("lblContainerNo")
+            lblPrice = e.Item.FindControl("lblPrice")
             btnDelete = e.Item.FindControl("lbDelete")
+            'btnDetail = e.Item.FindControl("lbDetail")
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_New.dtDetail")
 
             If String.IsNullOrWhiteSpace(lblContainerNo.Text) Then
                 btnDelete.Visible = False
+                'btnDetail.Visible = False
+            End If
+            If e.Item.ItemType = ListItemType.Footer Then
+                Dim lblTotal As Label = TryCast(e.Item.FindControl("lblTotalPrice"), Label)
+                If lblTotal IsNot Nothing Then
+                    lblTotal.Text = String.Format("{0, 0:n0}", ttlPrice)
+                End If
             End If
         End If
     End Sub

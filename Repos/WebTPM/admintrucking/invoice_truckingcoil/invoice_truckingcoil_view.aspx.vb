@@ -160,7 +160,7 @@ Public Class invoice_truckingcoil_view
         If e.CommandName = "EditInvoice" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
-            Response.Redirect("invoice_truckingcoil_new.aspx?id=" + ID)
+            Response.Redirect("invoice_truckingcoil_edit.aspx?id=" + ID)
         End If
     End Sub
     Protected Sub btnConfirmDelete_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnConfirmDelete.Click

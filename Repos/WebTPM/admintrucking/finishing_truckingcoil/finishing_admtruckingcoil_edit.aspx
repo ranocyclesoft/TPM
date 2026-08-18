@@ -2,11 +2,11 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">
-        $(function () { 
+        $(function () {
             $("#datatable").DataTable({
                 "responsive": true,
                 "lengthChange": false,
-                "autoWidth": false,
+                "autoWidth": true,
                 "searching": false,
                 "paging": false
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
@@ -207,266 +207,268 @@
                             </div>
                         </div>
                         <br />
-                        <table class="table table-striped table-bordered" id="datatable">
-                            <thead>
-                                <tr>
-                                    <td><b>No</b></td>
-                                    <td><b>Name</b></td>
-                                    <td><b>Kuitansi</b></td>
-                                    <td><b>Price</b></td>
-                                    <td><b>Tagihan</b></td>
-                                    <td><b>No</b></td>
-                                    <td><b>Name</b></td>
-                                    <td><b>Kuitansi</b></td>
-                                    <td><b>Price</b></td>
-                                    <td><b>Tagihan</b></td>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1.</td>
-                                    <td>Lift On/Off</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptLiftOnOff" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtLiftOnOff" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillLiftOnOff" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                    <td>7.</td>
-                                    <td>Titipan Isi</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptTitipan" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtTitipanIsi" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillTitipan" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>2.</td>
-                                    <td>Bongkar Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptUnloading" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtUnloadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillUnloading" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
+                        <div class="container-fluid h-100">
+                            <table class="table table-striped table-bordered" id="datatable">
+                                <thead>
+                                    <tr>
+                                        <td><b>No</b></td>
+                                        <td><b>Name</b></td>
+                                        <td><b>Kuitansi</b></td>
+                                        <td><b>Price</b></td>
+                                        <td><b>Tagihan</b></td>
+                                        <td><b>No</b></td>
+                                        <td><b>Name</b></td>
+                                        <td><b>Kuitansi</b></td>
+                                        <td><b>Price</b></td>
+                                        <td><b>Tagihan</b></td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1.</td>
+                                        <td>Lift On/Off</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptLiftOnOff" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtLiftOnOff" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillLiftOnOff" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                        <td>7.</td>
+                                        <td>Titipan Isi</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptTitipan" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtTitipanIsi" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillTitipan" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2.</td>
+                                        <td>Bongkar Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptUnloading" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtUnloadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillUnloading" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
 
-                                    <td>8.</td>
-                                    <td>SSL Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptSSL" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtSSLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillSSL" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>3.</td>
-                                    <td>Muat Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptLoading" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtLoadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillLoading" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                    <td>9.</td>
-                                    <td>Kawalan Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptEscorterd" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtEscorterdPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillEscorterd" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>4.</td>
-                                    <td>Parking Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptParking" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtParkingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillParking" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                    <td>10.</td>
-                                    <td>Empity/Kosongan Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptEmpity" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtEmpityPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillEmpty" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>5.</td>
-                                    <td>Repair Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptRepair" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtRepairPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillRepair" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
+                                        <td>8.</td>
+                                        <td>SSL Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptSSL" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtSSLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillSSL" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3.</td>
+                                        <td>Muat Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptLoading" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtLoadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillLoading" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                        <td>9.</td>
+                                        <td>Kawalan Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptEscorterd" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtEscorterdPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillEscorterd" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4.</td>
+                                        <td>Parkir Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptParking" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtParkingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillParking" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                        <td>10.</td>
+                                        <td>Empity/Kosongan Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptEmpity" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtEmpityPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillEmpty" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5.</td>
+                                        <td>Repair Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptRepair" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtRepairPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillRepair" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
 
-                                    <td>11.</td>
-                                    <td>Demurrage Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptDemurage" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtDemurragePrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillDemurage" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>6.</td>
-                                    <td>ADM Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptAdm" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtADMPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillAdm" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                    <td>12.</td>
-                                    <td>Terpal Price</td>
-                                    <td>
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptTerpaulin" runat="server" class="form-check-input" />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <asp:TextBox ID="txtTerpalPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList runat="server" ID="ddlBillTerpaulin" CssClass="form-control select2" Style="width: 100%;">
-                                            <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                            <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                            <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                        </asp:DropDownList>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                        <td>11.</td>
+                                        <td>Demurrage Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptDemurage" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtDemurragePrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillDemurage" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>6.</td>
+                                        <td>ADM Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptAdm" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtADMPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillAdm" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                        <td>12.</td>
+                                        <td>Terpal Price</td>
+                                        <td class="text-center">
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptTerpaulin" runat="server" class="form-check-input" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group">
+                                                <asp:TextBox ID="txtTerpalPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="100px" oninput="calculateSum();"></asp:TextBox>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <asp:DropDownList runat="server" ID="ddlBillTerpaulin" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                         <br />
                         <div class="row">
                             <asp:HiddenField runat="server" ID="hdnTotal" />

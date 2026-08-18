@@ -1,0 +1,169 @@
+﻿Imports clsTPM
+Imports System.IO
+Public Class companyinfo_new
+    Inherits System.Web.UI.Page
+    Dim strErrorMessage As String
+
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Try
+            If Not Page.IsPostBack Then
+                If Not CType(Session("isSysAdmin"), Boolean) Then
+                    If Not Session("Menu") Is Nothing Then
+                        Dim dsData As DataSet = Session("Menu")
+                        For Each Row In dsData.Tables(0).Select("Link_Menu = '" & Path.GetFileName(Request.PhysicalPath).Split("_")(0) & "_view.aspx'")
+                            If Not Row.Item("isAdd_GroupAccess") Then
+                                Response.Redirect("~/access_denied")
+                            End If
+                        Next
+                    Else
+                        Response.Redirect("~/default")
+                    End If
+                End If
+                txtNPWPDate.Attributes.Add("readonly", "readonly")
+                If Not Page.IsPostBack Then
+                    Dim cAuditTrail As New SysAuditTrail
+                    cAuditTrail.PICBy = Session("Username")
+                    cAuditTrail.PICDate = Date.Now
+                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                    cAuditTrail.Description = "Accessing Page " & Path.GetFileName(Request.PhysicalPath)
+                    If Not cAuditTrail.CreateAccessTrail(strErrorMessage) Then
+                        pnlWarning.Visible = True
+                        lblWarning.Text = strErrorMessage
+                    End If
+                    Loadbank()
+                    LoadBranch()
+                End If
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+
+    Private Sub Loadbank()
+        Try
+            Dim dsData As New DataSet
+            Dim cMsBank As New MsBank
+
+            If cMsBank.RetrieveBank(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                ddlBank.DataSource = dvData
+                ddlBank.DataValueField = "Pk_Bank"
+                ddlBank.DataTextField = "Name_Bank"
+                ddlBank.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlBank.Items.Insert(0, li)
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+
+    Private Sub LoadBranch()
+        Try
+            Dim dsData As New DataSet
+            Dim cBranch As New MsBranch
+
+            If cBranch.RetrieveBranch(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                ddlBranch.DataSource = dvData
+                ddlBranch.DataValueField = "Pk_Branch"
+                ddlBranch.DataTextField = "Name_Branch"
+                ddlBranch.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlBranch.Items.Insert(0, li)
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
+        Try
+
+            pnlAlert.Visible = False
+            lblAlert.Text = ""
+            pnlWarning.Visible = False
+            lblWarning.Text = ""
+
+            strErrorMessage = ""
+            If String.IsNullOrEmpty(txtCompanyCode.Text) Then
+                strErrorMessage += "Company Info Code Must Be Filled In.<br />"
+            End If
+            If String.IsNullOrEmpty(txtCompanyInfoName.Text) Then
+                strErrorMessage += "Company Info Name Must Be Filled In.<br />"
+            End If
+
+            If Not String.IsNullOrEmpty(strErrorMessage) Then
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+                Exit Sub
+            Else
+                Dim cCompanyInfo As New MsCompanyInfo
+                cCompanyInfo.Code = Trim(txtCompanyCode.Text)
+                cCompanyInfo.Name = Trim(txtCompanyInfoName.Text)
+                cCompanyInfo.Address = Trim(txtAddress.Text)
+                cCompanyInfo.CodeZip = Trim(txtZipCode.Text)
+                cCompanyInfo.Phone = Trim(txtPhone.Text)
+                cCompanyInfo.Email = Trim(txtEmail.Text)
+                cCompanyInfo.FkBank = CInt(ddlBank.SelectedValue)
+                cCompanyInfo.Accno = Trim(txtAccNo.Text)
+                cCompanyInfo.NPWPNo = Trim(txtNPWPNo.Text)
+                cCompanyInfo.NPWPDate = Trim(txtNPWPDate.Text)
+                cCompanyInfo.NPWPSigning = Trim(txtNPWPSigning.Text)
+                cCompanyInfo.COACode = Trim(txtCOACode.Text)
+
+                cCompanyInfo.PICBy = Session("Username")
+                cCompanyInfo.PICBranch = Session("BranchId")
+                cCompanyInfo.PICPosition = Session("PositionId")
+                If cCompanyInfo.CheckCompanyInfo(strErrorMessage) Then
+                    If cCompanyInfo.Result = 0 Then
+                        If cCompanyInfo.CreateCompanyInfo(strErrorMessage) Then
+                            Dim cAuditTrail As New SysAuditTrail
+                            cAuditTrail.Type = "Create New"
+                            cAuditTrail.PICBy = Session("Username")
+                            cAuditTrail.PICDate = Date.Now
+                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                            cAuditTrail.Description = "Create New " & txtCompanyInfoName.Text
+                            If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
+                                pnlWarning.Visible = True
+                                lblWarning.Text = strErrorMessage
+                                Exit Sub
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + txtCompanyInfoName.Text + " to database."
+                            Response.Redirect("CompanyInfo_view")
+                        Else
+                            pnlWarning.Visible = True
+                            lblWarning.Text = strErrorMessage
+                            Exit Sub
+                        End If
+                    Else
+                        pnlWarning.Visible = True
+                        lblWarning.Text = "" + txtCompanyInfoName.Text + " already exist. Please insert different Company Info name " + txtCompanyInfoName.Text + "."
+                        Exit Sub
+                    End If
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = strErrorMessage
+                    Exit Sub
+                End If
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+End Class

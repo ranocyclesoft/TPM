@@ -765,7 +765,7 @@ Public Class TrFinishingTruckingCoil
             SqlConn.Open()
             SqlCmd.Parameters.Add("@FkFinishingTruckingCoil", SqlDbType.BigInt).Value = _Pk
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "FinishingTruckingCoil_Other_RetrieveByPk @FkFinishingTruckingCoil"
+            SqlCmd.CommandText = "FinishingTruckingCoil_Detail_RetrieveByPk @FkFinishingTruckingCoil"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
@@ -873,9 +873,10 @@ Public Class TrFinishingTruckingCoil
                         SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("Price").ToString
                         SqlCmd.Parameters.Add("@Bill", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Bill").ToString
                         SqlCmd.Parameters.Add("@Receipt", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("Receipt").ToString)
+                        SqlCmd.Parameters.Add("@isOther", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOther").ToString)
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "FinishingTruckingCoil_Other_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt"
+                        SqlCmd.CommandText = "FinishingTruckingCoil_Detail_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt, @isOther"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -981,9 +982,10 @@ Public Class TrFinishingTruckingCoil
                         SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("Price").ToString
                         SqlCmd.Parameters.Add("@Bill", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Bill").ToString
                         SqlCmd.Parameters.Add("@Receipt", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("Receipt").ToString)
+                        SqlCmd.Parameters.Add("@isOther", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOther").ToString)
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "FinishingTruckingCoil_Other_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt"
+                        SqlCmd.CommandText = "FinishingTruckingCoil_Detail_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt. @isOther"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If

@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="invoice_truckingcoil_new.aspx.vb" Inherits="WebTPM.invoice_truckingcoil_new" %>
 
+<%@ MasterType VirtualPath="~/SiteMasterPage.Master" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
     <script src="https://jquery.com"></script>
@@ -18,15 +19,6 @@
         });
 
         function intializeDetail() {
-            // Listen for changes on the master checkbox
-            $('.master-checkbox input').change(function () {
-                // Get the checked status of the master checkbox
-                var isChecked = $(this).prop('checked');
-
-                // Apply that status to all target checkboxes
-                $('.target-checkbox input').prop('checked', isChecked);
-            });
-
             $('#datePickerDateFrom').datetimepicker({
                 format: 'DD MMM yyyy',
                 icons: { time: 'far fa-clock' },
@@ -165,19 +157,24 @@
                                     </div>
                                 </div>
                                 <div class="card-header">
-                                    <h3 class="card-title">Invoice Details</h3>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <h3 class="card-title">Invoice Details</h3>
+                                        </div>
+                                        <div class="col-md-8">
+                                        </div>
+                                        <div class="col-md-1">
+                                            <a href="#modal-list" data-animation="blur" class="btn-sm btn-primary" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal" onclick="intializeDetail()" style="margin-top: 10px; width: 120px">Add</a>
+                                        </div>
+                                    </div>
                                 </div>
-                                <br />
-                                <a href="#modal-list" data-animation="blur" class="btn btn-primary" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal" onclick="intializeDetail()">Add</a>
-                                <br />
-                                <br />
                                 <asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
-                                        <asp:Repeater runat="server" ID="rptData" OnItemDataBound="rptData_ItemDataBound">
+                                        <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
                                             <HeaderTemplate>
-                                                <table id="datatable" class="table table-striped table-bordered">
+                                                <table id="datatable" class="table table-striped table-bordered" style="margin-top: 10px">
                                                     <thead>
-                                                        <tr>
+                                                        <tr class="text-center">
                                                             <th>No</th>
                                                             <th>Container No.</th>
                                                             <th>Price</th>
@@ -193,10 +190,11 @@
                                                     <td class="text-center">
                                                         <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
                                                     <td>
-                                                        <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
+                                                        <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
                                                     <td class="text-right">
-                                                        <asp:Label ID="lblPrice" Width="400px" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server" Height="18px"></asp:Label></td>
+                                                        <asp:Label ID="lblPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server" Height="18px"></asp:Label></td>
                                                     <td class="text-center">
+                                                        <%--<asp:LinkButton runat="server" ID="lbDetail" Text="Details |" CommandArgument='<%# Eval("Fk_FinishingTruckingCoil") %>' CommandName="Detail" />--%>
                                                         <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="Delete" CommandName="Delete" />
                                                     </td>
                                                 </tr>
@@ -213,11 +211,11 @@
                                                 </table>
                                             </FooterTemplate>
                                         </asp:Repeater>
+                                        <br />
+                                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                                        <a href="invoice_truckingcoil_view" class="btn btn-secondary">Back</a>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                                <br />
-                                <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                                <a href="Invoice_truckingcoil_view" class="btn btn-secondary">Back</a>
                             </div>
                         </div>
                     </div>
@@ -226,7 +224,7 @@
             <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
                 <ContentTemplate>
                     <div class="modal fade" id="modal-list">
-                        <div class="modal-dialog modal-lg">
+                        <div class="modal-dialog modal-xl">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h4 class="modal-title">Invoice Trucking Coil Detail</h4>
@@ -301,11 +299,6 @@
                                             <table id="datatableDetail" class="table table-striped table-bordered">
                                                 <thead>
                                                     <tr>
-                                                        <th class="text-center">
-                                                            <%-- <div class="icheck-primary d-inline">
-                                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chkSelectAll" runat="server" class="form-check-input" CssClass="master-checkbox" />
-                                                            </div>--%>
-                                                        </th>
                                                         <th>No</th>
                                                         <th>Date Order</th>
                                                         <th>Container</th>
@@ -314,6 +307,11 @@
                                                         <th>Order</th>
                                                         <th>To</th>
                                                         <th>Price</th>
+                                                        <th class="text-center">Select
+                                                            <%-- <div class="icheck-primary d-inline">
+                                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chkSelectAll" runat="server" class="form-check-input" CssClass="master-checkbox" />
+                                                            </div>--%>
+                                                        </th>
                                                     </tr>
                                                 </thead>
 
@@ -322,13 +320,10 @@
 
                                         <ItemTemplate>
                                             <tr>
+                                                <asp:HiddenField ID="hdnFkFinishingTruckingCoil" runat="server" Value='<%# Eval("Pk_FinishingTruckingCoil") %>' />
                                                 <td class="text-center">
-                                                    <div class="icheck-primary d-inline">
-                                                        &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbCeklist" runat="server" class="form-check-input" CssClass="target-checkbox" />
-                                                    </div>
+                                                    <asp:Label ID="lblNo" Text='<%# Container.ItemIndex + 1 %>' runat="server"></asp:Label> 
                                                 </td>
-                                                <td class="text-center">
-                                                    <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
                                                 <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
                                                 <td>
                                                     <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server"></asp:Label></td>
@@ -339,6 +334,11 @@
                                                 <td class="text-right">
                                                     <asp:Label ID="lblPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server"></asp:Label>
                                                 </td>
+                                                <td class="text-center">
+                                                    <div class="icheck-primary d-inline">
+                                                        &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbCeklist" runat="server" class="form-check-input" CssClass="target-checkbox" />
+                                                    </div>
+                                                </td>
                                             </tr>
                                         </ItemTemplate>
                                         <FooterTemplate>
@@ -347,10 +347,9 @@
                                         </FooterTemplate>
                                     </asp:Repeater>
                                 </div>
-                                <input type="hidden" name="detailsJSON" />
                                 <div class="modal-footer justify-content-between">
                                     <button type="button" class="btn btn-default" data-dismiss="modal" onclick="hideModal()">Close</button>
-                                    <asp:Button runat="server" ID="btnConfirmSelect" Text="Select" CssClass="btn btn-danger" OnClick="btnConfirmSelect_Click" />
+                                    <asp:Button runat="server" ID="btnConfirmSelect" Text="Select" CssClass="btn btn-primary" OnClick="btnConfirmSelect_Click" />
                                 </div>
                             </div>
                             <!-- /.modal-content -->

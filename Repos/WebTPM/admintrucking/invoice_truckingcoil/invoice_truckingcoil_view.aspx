@@ -178,6 +178,7 @@
                                                     <th>Inv. Date</th>
                                                     <th>Bank</th>
                                                     <th>Total Price</th>
+                                                    <th>Status</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -186,12 +187,12 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td class="text-center">
+                                            <td>
                                                 <asp:Label ID="lblCodeInvoice" Text='<%# Eval("Code_Invoice") %>' runat="server"></asp:Label>
                                             </td>
                                             <td class="text-center"><%# Eval("Date_Invoice", "{0:dd MMM yyyy}") %></td>
                                             <td><%# Eval("Name_Bank") %></td>
-                                            <td><%# Eval("Total_Price") %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Total_Price")) %></td>
                                             <td class="text-center"><%# Eval("Status") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit |" CommandArgument='<%# Eval("Pk_InvoiceTruckingCoil") %>' CommandName="EditInvoice" />
@@ -219,7 +220,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete Container <strong><span id="lblName"></span></strong>&nbsp from database?</p>
+                            <p>Are you sure delete Invoice Nomor <strong><span id="lblName"></span></strong>&nbsp from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">
