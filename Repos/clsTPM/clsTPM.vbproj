@@ -131,6 +131,8 @@
     <Compile Include="MsBehandleEMKLPrice.vb" />
     <Compile Include="MsContainer.vb" />
     <Compile Include="MsSetting.vb" />
+    <Compile Include="TrDebitNoteTruckingCoil.vb" />
+    <Compile Include="TrDriverSalary.vb" />
     <Compile Include="TrInvoiceTruckingCoil.vb" />
     <Compile Include="TrFinishingTruckingCoil.vb" />
     <Compile Include="TrGoodsReceived.vb" />

@@ -185,9 +185,6 @@ Public Class invoice_truckingcoil_view
                 Else
                     Throw New Exception(strErrorMessage)
                 End If
-            Else
-                Session("WarningInfo") = "Failed to delete Container " + EventLabel + ", because do not have Invoice."
-                Response.Redirect(Page.Request.RawUrl, False)
             End If
         Catch ex As Exception
             pnlAlert.Visible = True

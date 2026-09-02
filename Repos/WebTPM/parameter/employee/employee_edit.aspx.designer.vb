@@ -113,6 +113,15 @@ Partial Public Class employee_edit
     Protected WithEvents ddlCompanyCode As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''ddlGarasi control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlGarasi As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''txtBPJSTKNo control.
     '''</summary>
     '''<remarks>

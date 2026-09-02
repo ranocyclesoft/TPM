@@ -13,7 +13,7 @@ Public Class invoice_truckingcoil_detail
             Dim idArray As Array = idDecrypted.Split(";")
             cInvoiceTruckingCoil.Pk = CInt(idArray(0).ToString)
             Dim dsDataDetail As New DataSet
-            If cInvoiceTruckingCoil.InvoiveTruckingCoilBillRetrieve(dsDataDetail, strErrorMessage) Then
+            If cInvoiceTruckingCoil.InvoiceTruckingCoilBillRetrieve(dsDataDetail, strErrorMessage) Then
                 ViewState("Detail_Edit.dtDetail") = ""
                 Dim dtDetail As DataTable = dsDataDetail.Tables(0)
                 ViewState("Detail_Edit.dtDetail") = dtDetail

@@ -183,6 +183,7 @@ Public Class employee_new
                 cEmployee.DateofBirth = Trim(txtDateOfbirth.Text)
                 cEmployee.Address = Trim(txtAddress.Text)
                 cEmployee.CompanyCode = Trim(ddlCompanyCode.SelectedValue)
+                cEmployee.Garasi = Trim(ddlGarasi.SelectedValue)
                 cEmployee.BPJSTKNo = Trim(txtBPJSTKNo.Text)
                 cEmployee.FkPosition = Trim(ddlPosition.SelectedValue)
                 cEmployee.FkBranch = Trim(ddlBranch.SelectedValue)

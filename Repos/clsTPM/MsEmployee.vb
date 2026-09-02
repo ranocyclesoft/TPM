@@ -13,6 +13,7 @@ Public Class MsEmployee
     Dim _DateofBirth As DateTime
     Dim _Address As String
     Dim _CompanyCode As String
+    Dim _Garasi As String
     Dim _BPJSTKNo As String
 
     Dim _FkPosition As Int64
@@ -102,6 +103,14 @@ Public Class MsEmployee
         End Get
         Set(ByVal value As String)
             _CompanyCode = value
+        End Set
+    End Property
+    Public Property Garasi() As String
+        Get
+            Garasi = _Garasi
+        End Get
+        Set(ByVal value As String)
+            _Garasi = value
         End Set
     End Property
     Public Property BPJSTKNo() As String
@@ -333,6 +342,7 @@ Public Class MsEmployee
                 If Not IsDBNull(SqlDr("DateofBirth")) Then _DateofBirth = SqlDr("DateofBirth")
                 If Not IsDBNull(SqlDr("Address")) Then _Address = SqlDr("Address")
                 If Not IsDBNull(SqlDr("CompanyCode")) Then _CompanyCode = SqlDr("CompanyCode")
+                If Not IsDBNull(SqlDr("Garasi")) Then _Garasi = SqlDr("Garasi")
                 If Not IsDBNull(SqlDr("BPJSTKNo")) Then _BPJSTKNo = SqlDr("BPJSTKNo")
                 If Not IsDBNull(SqlDr("Fk_Position")) Then _FkPosition = SqlDr("Fk_Position")
                 If Not IsDBNull(SqlDr("Fk_Branch")) Then _FkBranch = SqlDr("Fk_Branch")
@@ -396,6 +406,7 @@ Public Class MsEmployee
 
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
             SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 5).Value = _CompanyCode
+            SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 5).Value = _Garasi
             SqlCmd.Parameters.Add("@BPJSTKNo", SqlDbType.VarChar, 11).Value = _BPJSTKNo
             SqlCmd.Parameters.Add("@Fk_Position", SqlDbType.BigInt).Value = _FkPosition
             SqlCmd.Parameters.Add("@Fk_Branch", SqlDbType.BigInt).Value = _FkBranch
@@ -416,7 +427,7 @@ Public Class MsEmployee
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "Employee_Insert @Code_Employee, @NIK, @Name_Employee, @NickName, @DateofBirth, 
-                                    @Address, @CompanyCode, @BPJSTKNo, @Fk_Position, @Fk_Branch, 
+                                    @Address, @CompanyCode, @Garasi, @BPJSTKNo, @Fk_Position, @Fk_Branch, 
                                     @Fk_Bank, @AccNo, @MobilePhone, @LimitCashReceipt, @VehiclePlate, 
                                     @VehicleType, @CashAdvance_Type, @Status, @isDummy, @PIC, 
                                     @PICBranch, @PICPosition"
@@ -473,6 +484,7 @@ Public Class MsEmployee
             SqlCmd.Parameters.Add("@DateofBirth", SqlDbType.DateTime, 100).Value = _DateofBirth
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
             SqlCmd.Parameters.Add("@CompanyCode", SqlDbType.VarChar, 5).Value = _CompanyCode
+            SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 5).Value = _Garasi
             SqlCmd.Parameters.Add("@BPJSTKNo", SqlDbType.VarChar, 11).Value = _BPJSTKNo
             SqlCmd.Parameters.Add("@Fk_Position", SqlDbType.BigInt).Value = _FkPosition
             SqlCmd.Parameters.Add("@Fk_Branch", SqlDbType.BigInt).Value = _FkBranch
@@ -490,7 +502,7 @@ Public Class MsEmployee
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "Employee_Edit @Pk, @Code_Employee, @NIK, @Name_Employee, @NickName, @DateofBirth, @Address, " &
-                                  " @CompanyCode, @BPJSTKNo, @Fk_Position, @Fk_Branch, @Fk_Bank, @AccNo, @MobilePhone, @LimitCashReceipt, " &
+                                  " @CompanyCode, @Garasi, @BPJSTKNo, @Fk_Position, @Fk_Branch, @Fk_Bank, @AccNo, @MobilePhone, @LimitCashReceipt, " &
                                   " @VehiclePlate, @VehicleType, @CashAdvance_Type, @Status, @isDummy, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
@@ -529,7 +541,6 @@ Public Class MsEmployee
         End Try
     End Function
 #End Region
-
 
 #Region "Delete"
     Public Function RemoveEmployee(ByRef strErrorMessage As String) As Boolean

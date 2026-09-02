@@ -81,14 +81,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Invoice Trucking Coil List</h1>
+                        <h1 class="m-0">Invoice List</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
-                            <li class="breadcrumb-item"><a href="Invoice_truckingcoil_view">Invoice Trucking Coil</a></li>
-                            <li class="breadcrumb-item active">Invoice Trucking Coil View</li>
+                            <li class="breadcrumb-item"><a href="#">Admin Trucking Coil</a></li>
+                            <li class="breadcrumb-item"><a href="Invoice_truckingcoil_view">Invoice</a></li>
+                            <li class="breadcrumb-item active">Invoice View</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -130,7 +130,7 @@
                                     </div>
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label for="txtContainer">Invoice No.</label>
+                                            <label for="txtInvoiceNo">Invoice No.</label>
                                             <asp:TextBox runat="server" ID="txtInvoiceNo" CssClass="form-control" MaxLength="11"></asp:TextBox>
                                         </div>
                                     </div>
@@ -220,7 +220,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete Invoice Nomor <strong><span id="lblName"></span></strong>&nbsp from database?</p>
+                            <p>Are you sure delete Invoice Code <strong><span id="lblName"></span></strong>&nbsp from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

@@ -226,8 +226,9 @@ Public Class TrInvoiceTruckingCoil
             SqlCmd.Parameters.Add("@Vehicle", SqlDbType.VarChar, 10).Value = _VehicleSearch
             SqlCmd.Parameters.Add("@Order", SqlDbType.VarChar, 10).Value = _OrderSearch
             SqlCmd.Parameters.Add("@To", SqlDbType.VarChar, 10).Value = _ToSearch
+            SqlCmd.Parameters.Add("@Bill", SqlDbType.VarChar, 15).Value = _TypeBillSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "InvoiceTruckingCoilCreate_RetrieveAll @StartDate, @FinishDate, @ContainerNo, @Driver, @Vehicle, @Order, @To"
+            SqlCmd.CommandText = "InvoiceTruckingCoilCreate_RetrieveAll @StartDate, @FinishDate, @ContainerNo, @Driver, @Vehicle, @Order, @To, @Bill"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
@@ -312,7 +313,7 @@ Public Class TrInvoiceTruckingCoil
             SqlConn.Close()
         End Try
     End Function
-    Public Function InvoiveTruckingCoilBillRetrieve(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+    Public Function InvoiceTruckingCoilBillRetrieve(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
         Try
@@ -368,9 +369,10 @@ Public Class TrInvoiceTruckingCoil
                         SqlCmd.Transaction = SqlTransc
                         SqlCmd.Parameters.Add("@FkInvoiceTruckingCoil", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@FkFinishingTruckingCoil", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("Fk_FinishingTruckingCoil").ToString
+                        SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("Price").ToString
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "InvoiceTruckingCoil_Detail_Insert @FkInvoiceTruckingCoil, @FkFinishingTruckingCoil"
+                        SqlCmd.CommandText = "InvoiceTruckingCoil_Detail_Insert @FkInvoiceTruckingCoil, @FkFinishingTruckingCoil, @Price"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -416,9 +418,10 @@ Public Class TrInvoiceTruckingCoil
                         SqlCmd.Transaction = SqlTransc
                         SqlCmd.Parameters.Add("@FkInvoiceTruckingCoil", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@FkFinishingTruckingCoil", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("Fk_FinishingTruckingCoil").ToString
+                        SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("Price").ToString
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "InvoiceTruckingCoil_Detail_Insert @FkInvoiceTruckingCoil, @FkFinishingTruckingCoil"
+                        SqlCmd.CommandText = "InvoiceTruckingCoil_Detail_Insert @FkInvoiceTruckingCoil, @FkFinishingTruckingCoil, @Price"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If

@@ -144,7 +144,7 @@ Public Class finishing_admtruckingcoil_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub loadOrderTruckingCoil(ByRef id As String)
+    Private Sub LoadOrderTruckingCoil(ByRef id As String)
         Try
             cOrderTruckingCoil.Pk = CInt(id)
             If cOrderTruckingCoil.RetrieveOrderTruckingCoil(strErrorMessage) Then

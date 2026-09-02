@@ -87,14 +87,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Invoice Trucking Coil</h1>
+                        <h1 class="m-0">Invoice</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
-                            <li class="breadcrumb-item"><a href="Invoice_truckingcoil_view">Invoice Trucking Coil</a></li>
-                            <li class="breadcrumb-item active">Invoice Trucking Coil Edit</li>
+                            <li class="breadcrumb-item"><a href="#">Admin Trucking Coil</a></li>
+                            <li class="breadcrumb-item"><a href="Invoice_truckingcoil_view">Invoice</a></li>
+                            <li class="breadcrumb-item active">Invoice Edit</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -111,7 +111,7 @@
                     <div class="col-12">
                         <div class="card table-responsive">
                             <div class="card-header">
-                                <h3 class="card-title">Invoice Trucking Coil Information</h3>
+                                <h3 class="card-title">Invoice Information</h3>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
@@ -210,7 +210,7 @@
                                             </FooterTemplate>
                                         </asp:Repeater> 
                                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click"  style="margin-top:10px" />
-                                        <a href="invoice_truckingcoil_view" class="btn btn-secondary" style="margin-top:10px">Back</a>
+                                        <a href="debitnote_truckingcoil_view" class="btn btn-secondary" style="margin-top:10px">Back</a>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
@@ -304,10 +304,8 @@
                                                         <th>Order</th>
                                                         <th>To</th>
                                                         <th>Price</th>
-                                                        <th class="text-center">Select
-                                                            <%-- <div class="icheck-primary d-inline">
-                                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chkSelectAll" runat="server" class="form-check-input" CssClass="master-checkbox" />
-                                                            </div>--%>
+                                                        <th class="text-center">
+                                                            Select 
                                                         </th>
                                                     </tr>
                                                 </thead>

@@ -985,7 +985,7 @@ Public Class TrFinishingTruckingCoil
                         SqlCmd.Parameters.Add("@isOther", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOther").ToString)
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "FinishingTruckingCoil_Detail_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt. @isOther"
+                        SqlCmd.CommandText = "FinishingTruckingCoil_Detail_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt, @isOther"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If

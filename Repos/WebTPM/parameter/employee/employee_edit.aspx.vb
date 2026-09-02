@@ -37,6 +37,7 @@ Public Class employee_edit
                     txtDateOfbirth.Text = cEmployee.DateofBirth.ToString("dd MMMM yyyy")
                     txtAddress.Text = cEmployee.Address
                     ddlCompanyCode.SelectedValue = cEmployee.CompanyCode
+                    ddlGarasi.SelectedValue = cEmployee.Garasi
                     txtBPJSTKNo.Text = cEmployee.BPJSTKNo
                     ddlPosition.SelectedValue = cEmployee.FkPosition
                     ddlBranch.SelectedValue = cEmployee.FkBranch
@@ -220,6 +221,7 @@ Public Class employee_edit
                 cEmployee.DateofBirth = Trim(txtDateOfbirth.Text)
                 cEmployee.Address = Trim(txtAddress.Text)
                 cEmployee.CompanyCode = Trim(ddlCompanyCode.SelectedValue)
+                cEmployee.Garasi = Trim(ddlGarasi.SelectedValue)
                 cEmployee.BPJSTKNo = Trim(txtBPJSTKNo.Text)
                 cEmployee.FkPosition = Trim(ddlPosition.SelectedValue)
                 cEmployee.FkBranch = Trim(ddlBranch.SelectedValue)

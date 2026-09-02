@@ -226,14 +226,14 @@ Public Class order_truckingcoil_new
         rptData.DataSource = dtDetail
         rptData.DataBind()
 
-        Dim dtDetail2 As New DataTable
-        dtDetail2.Columns.Add("No")
-        dtDetail2.Columns.Add("Container_No")
-        dtDetail2.Columns.Add("Size")
-        dtDetail2.Rows.Add()
+        'Dim dtDetail2 As New DataTable
+        'dtDetail2.Columns.Add("No")
+        'dtDetail2.Columns.Add("Container_No")
+        'dtDetail2.Columns.Add("Size")
+        'dtDetail2.Rows.Add()
 
-        rptData2.DataSource = dtDetail2
-        rptData2.DataBind()
+        'rptData2.DataSource = dtDetail2
+        'rptData2.DataBind()
     End Sub
 
     Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
@@ -340,12 +340,6 @@ Public Class order_truckingcoil_new
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "No Destination Selected.<br />"
             End If
-            If String.IsNullOrWhiteSpace(txtSize.Text) Then
-                strErrorMessage += "Size Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtHeavy.Text) Then
-                strErrorMessage += "Heavy Must Be Filled In.<br />"
-            End If
             If ddlDepo.SelectedValue = "0" Then
                 strErrorMessage += "No Depo to Selected.<br />"
             End If
@@ -401,8 +395,8 @@ Public Class order_truckingcoil_new
                 cOrderTruckingCoil.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
                 cOrderTruckingCoil.NgepokType = Trim(ddlNgepokType.SelectedValue)
                 cOrderTruckingCoil.FkDestination = Trim(ddlDestination.SelectedValue)
-                cOrderTruckingCoil.Size = txtSize.Text
-                cOrderTruckingCoil.Heavy = txtHeavy.Text
+                cOrderTruckingCoil.Size = 0
+                cOrderTruckingCoil.Heavy = IIf(txtHeavy.Text = "", 0, txtHeavy.Text)
                 cOrderTruckingCoil.TypeCoil = Trim(ddlTypeCoil.SelectedValue)
                 cOrderTruckingCoil.AJUNo = Trim(txtAJUNo.Text)
                 cOrderTruckingCoil.OrderNo = Trim(txtOrderNo.Text)
@@ -448,13 +442,19 @@ Public Class order_truckingcoil_new
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
+
+            If ddlEMKLType.SelectedValue = "Internal" Then
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
+            Else
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
+            End If
         End Try
     End Sub
 
     Protected Sub ddlEMKLType_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlEMKLType.SelectedIndexChanged
         Try
             If ddlEMKLType.SelectedValue = "Internal" Then
-                Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
                 LoadOrderEMKL()
 
                 ViewState("Detail_New.dtDetail") = ""
@@ -470,7 +470,7 @@ Public Class order_truckingcoil_new
                 rptData2.DataBind()
                 pnlExternal.Visible = False
             Else
-                Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
                 txtAJUNo.Text = ""
                 ddlImportOrderNo.Items.Clear()
 
@@ -489,6 +489,7 @@ Public Class order_truckingcoil_new
                 rptData.DataBind()
                 pnlExternal.Visible = True
             End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "getCssCombo();", True)
             UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True

@@ -168,8 +168,7 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="lblSize">Size</label><br />
-                                    <asp:Label ID="lblSize" runat="server" Height="18px"></asp:Label>
-                                    <
+                                    <asp:Label ID="lblSize" runat="server" Height="18px"></asp:Label> 
                                 </div>
                             </div>
                             <div class="col-md-3">

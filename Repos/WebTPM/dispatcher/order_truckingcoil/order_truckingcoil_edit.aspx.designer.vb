@@ -194,15 +194,6 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtSize control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSize As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''txtHeavy control.
     '''</summary>
     '''<remarks>

@@ -102,14 +102,26 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                           <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="ddlCompanyCode">Company Code</label>
                                     <asp:DropDownList ID="ddlCompanyCode" CssClass="form-control select2" runat="server">
-                                        <asp:ListItem Value="TPM" Selected="True">TPM</asp:ListItem>
+                                        <asp:ListItem Value="" Selected="True">No Select</asp:ListItem>
+                                        <asp:ListItem Value="TPM">TPM</asp:ListItem>
                                         <asp:ListItem Value="TPE">TPE</asp:ListItem>
                                         <asp:ListItem Value="PMS">PMS</asp:ListItem>
                                         <asp:ListItem Value="Mitra">Mitra</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ddlGarasi">Garasi</label>
+                                    <asp:DropDownList ID="ddlGarasi" CssClass="form-control select2" runat="server">
+                                        <asp:ListItem Value="" Selected="True">No Select</asp:ListItem>
+                                        <asp:ListItem Value="COIL">COIL</asp:ListItem>
+                                        <asp:ListItem Value="TPE">TPE</asp:ListItem>
+                                        <asp:ListItem Value="TPM">TPM</asp:ListItem> 
                                     </asp:DropDownList>
                                 </div>
                             </div>

@@ -52,6 +52,13 @@ Public Class order_truckingcoil_edit
                     txtExecuteDate.Text = cOrderTruckingCoil.ExecuteDateOrder.ToString("dd MMMM yyyy")
                     ddlImportOrderNo.SelectedValue = cOrderTruckingCoil.ImportOrderNo
                     ddlServiceOrderType.SelectedValue = cOrderTruckingCoil.TypeServiceOrder
+
+                    If ddlServiceOrderType.SelectedValue = "Trucking" Then
+                        txtHeavy.Enabled = False
+                    Else
+                        txtHeavy.Enabled = True
+                    End If
+
                     ddlEMKLType.SelectedValue = cOrderTruckingCoil.TypeEMKL
                     ddlGarasi.SelectedValue = cOrderTruckingCoil.Garasi
                     ddlDriver.SelectedValue = cOrderTruckingCoil.FkDriver
@@ -65,7 +72,6 @@ Public Class order_truckingcoil_edit
                     ddlCustomerTo.SelectedValue = cOrderTruckingCoil.FkCustomerTo
                     ddlNgepokType.SelectedValue = cOrderTruckingCoil.NgepokType
                     ddlDestination.SelectedValue = cOrderTruckingCoil.FkDestination
-                    txtSize.Text = cOrderTruckingCoil.Size
                     txtHeavy.Text = cOrderTruckingCoil.Heavy
                     ddlTypeCoil.SelectedValue = cOrderTruckingCoil.TypeCoil
                     txtAJUNo.Text = cOrderTruckingCoil.AJUNo
@@ -94,7 +100,7 @@ Public Class order_truckingcoil_edit
                         ViewState("Detail_Edit.dtDetail") = dtDetail
 
                         If cOrderTruckingCoil.TypeEMKL = "External" Then
-                            Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
+                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
                             If dtDetail.Rows.Count > 0 Then
                                 dtDetail.Rows.Add()
                                 rptData2.DataSource = dtDetail
@@ -104,10 +110,8 @@ Public Class order_truckingcoil_edit
                                 rptData2.DataSource = dtDetail
                                 rptData2.DataBind()
                             End If
-                            pnlExternal.Visible = True
-                            pnlInternal.Visible = False
                         Else
-                            Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
+                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
                             If dtDetail.Rows.Count > 0 Then
                                 dtDetail.Rows.Add()
                                 rptData.DataSource = dtDetail
@@ -117,8 +121,6 @@ Public Class order_truckingcoil_edit
                                 rptData.DataSource = dtDetail
                                 rptData.DataBind()
                             End If
-                            pnlExternal.Visible = False
-                            pnlInternal.Visible = True
                         End If
                     Else
                         pnlWarning.Visible = True
@@ -369,7 +371,7 @@ Public Class order_truckingcoil_edit
                 rptData2.DataBind()
                 txtFirst3.Text = ""
                 txtLast7.Text = ""
-                Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
 
             End If
         Catch ex As Exception
@@ -403,13 +405,7 @@ Public Class order_truckingcoil_edit
             End If
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "No Destination Selected.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtSize.Text) Then
-                strErrorMessage += "Size Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtHeavy.Text) Then
-                strErrorMessage += "Heavy Must Be Filled In.<br />"
-            End If
+            End If 
             If String.IsNullOrWhiteSpace(txtAJUNo.Text) Then
                 strErrorMessage += "AJU Number Must Be Filled In.<br />"
             End If
@@ -461,8 +457,8 @@ Public Class order_truckingcoil_edit
                 cOrderTruckingCoil.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
                 cOrderTruckingCoil.NgepokType = Trim(ddlNgepokType.SelectedValue)
                 cOrderTruckingCoil.FkDestination = Trim(ddlDestination.SelectedValue)
-                cOrderTruckingCoil.Size = txtSize.Text
-                cOrderTruckingCoil.Heavy = txtHeavy.Text
+                cOrderTruckingCoil.Size = 0
+                cOrderTruckingCoil.Heavy = IIf(txtHeavy.Text = "", 0, txtHeavy.Text)
                 cOrderTruckingCoil.TypeCoil = Trim(ddlTypeCoil.SelectedValue)
                 cOrderTruckingCoil.AJUNo = Trim(txtAJUNo.Text)
                 cOrderTruckingCoil.OrderNo = Trim(txtOrderNo.Text)
@@ -508,12 +504,19 @@ Public Class order_truckingcoil_edit
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
+
+            If ddlEMKLType.SelectedValue = "Internal" Then
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
+            Else
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
+            End If
+
         End Try
     End Sub
     Protected Sub ddlEMKLType_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlEMKLType.SelectedIndexChanged
         Try
             If ddlEMKLType.SelectedValue = "Internal" Then
-                Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
                 LoadOrderEMKL()
 
                 ViewState("Detail_Edit.dtDetail") = ""
@@ -527,10 +530,8 @@ Public Class order_truckingcoil_edit
                 rptData.DataBind()
                 rptData2.DataSource = Nothing
                 rptData2.DataBind()
-                pnlExternal.Visible = False
-                pnlInternal.Visible = True
             Else
-                Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
                 txtAJUNo.Text = ""
                 ddlImportOrderNo.Items.Clear()
 
@@ -544,9 +545,9 @@ Public Class order_truckingcoil_edit
 
                 rptData2.DataSource = dtDetail
                 rptData2.DataBind()
-                pnlExternal.Visible = True
-                pnlInternal.Visible = False
             End If
+
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "getCssCombo();", True)
             UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -711,14 +712,13 @@ Public Class order_truckingcoil_edit
         btnDelete = e.Item.FindControl("lbDelete")
         Dim itemIndex As Integer = e.Item.ItemIndex
         Dim dtDetail As New DataTable
-
+        dtDetail = ViewState("Detail_Edit.dtDetail")
 
         If e.CommandName = "Edit" Then
             txtFirst3.Text = lblContainerNo.Text.Substring(0, 3)
             txtLast7.Text = Right(lblContainerNo.Text, 7)
             ddlSize.SelectedValue = lblSize.Text
             hdnNo.Value = lblNo.Text
-
             dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
             ViewState("Detail_Edit.dtDetail") = dtDetail
             rptData2.DataSource = dtDetail

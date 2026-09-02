@@ -509,7 +509,7 @@
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-book"></i>
                                     <p>
-                                        Admin Trucking               
+                                        Admin Trucking              
                                     <i class="fas fa-angle-left right"></i>
                                     </p>
                                 </a>
@@ -517,19 +517,31 @@
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>admintrucking/order_truckingcoil/order_admtruckingcoil_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Order Trucking & Coil</p>
+                                            <p>Order</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>admintrucking/finishing_truckingcoil/finishing_admtruckingcoil_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Finishing Trucking & Coil</p>
+                                            <p>Finishing</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>admintrucking/invoice_truckingcoil/invoice_truckingcoil_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Invoice Trucking & Coil</p>
+                                            <p>Invoice</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>admintrucking/debitnote_truckingcoil/debitnote_truckingcoil_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Debit Note</p>
+                                        </a>
+                                    </li>
+                                     <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>admintrucking/driversalary/driversalary_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Driver Salary</p>
                                         </a>
                                     </li>
                                 </ul>

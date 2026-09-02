@@ -89,14 +89,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Invoice Trucking Coil</h1>
+                        <h1 class="m-0">Invoice</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
-                            <li class="breadcrumb-item"><a href="Invoice_truckingcoil_view">Invoice Trucking Coil</a></li>
-                            <li class="breadcrumb-item active">Invoice Trucking Coil New</li>
+                            <li class="breadcrumb-item"><a href="Invoice_truckingcoil_view">Invoice</a></li>
+                            <li class="breadcrumb-item active">Invoice New</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -113,7 +113,7 @@
                     <div class="col-12">
                         <div class="card table-responsive">
                             <div class="card-header">
-                                <h3 class="card-title">Invoice Trucking Coil Information</h3>
+                                <h3 class="card-title">Invoice Information</h3>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
@@ -194,7 +194,6 @@
                                                     <td class="text-right">
                                                         <asp:Label ID="lblPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server" Height="18px"></asp:Label></td>
                                                     <td class="text-center">
-                                                        <%--<asp:LinkButton runat="server" ID="lbDetail" Text="Details |" CommandArgument='<%# Eval("Fk_FinishingTruckingCoil") %>' CommandName="Detail" />--%>
                                                         <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="Delete" CommandName="Delete" />
                                                     </td>
                                                 </tr>
@@ -307,10 +306,8 @@
                                                         <th>Order</th>
                                                         <th>To</th>
                                                         <th>Price</th>
-                                                        <th class="text-center">Select
-                                                            <%-- <div class="icheck-primary d-inline">
-                                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chkSelectAll" runat="server" class="form-check-input" CssClass="master-checkbox" />
-                                                            </div>--%>
+                                                        <th class="text-center">
+                                                            Select 
                                                         </th>
                                                     </tr>
                                                 </thead>

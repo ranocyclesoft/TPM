@@ -41,6 +41,8 @@ Public Class TrOrderTruckingCoil
     Dim _Description As String
     Dim _dtDetail As DataTable
 
+    Dim _TotalLUJ As Decimal
+
     Dim _Driver As String
     Dim _Vehicle As String
     Dim _CustomerOrder As String
@@ -406,6 +408,15 @@ Public Class TrOrderTruckingCoil
             _dtDetail = value
         End Set
     End Property
+
+    Public Property TotalLUJ() As Decimal
+        Get
+            TotalLUJ = _TotalLUJ
+        End Get
+        Set(ByVal value As Decimal)
+            _TotalLUJ = value
+        End Set
+    End Property
     Public Property StartDate() As DateTime
         Get
             StartDate = _StartDate
@@ -566,6 +577,30 @@ Public Class TrOrderTruckingCoil
         End Try
     End Function
 
+    Public Function RetrieveOrderTruckingCoilLUJ(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.BigInt).Value = _FkDriver
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderTruckingCoil_RetrieveLUJ @FkDriver"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Total_LUJ")) Then _TotalLUJ = SqlDr("Total_LUJ")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function RetrieveOrderTruckingCoilDetail(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand

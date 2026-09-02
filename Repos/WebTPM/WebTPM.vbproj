@@ -130,6 +130,13 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="access_denied.aspx" />
+    <Content Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_detail.aspx" />
+    <Content Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_edit.aspx" />
+    <Content Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_new.aspx" />
+    <Content Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_view.aspx" />
+    <Content Include="admintrucking\driversalary\driversalary_edit.aspx" />
+    <Content Include="admintrucking\driversalary\driversalary_new.aspx" />
+    <Content Include="admintrucking\driversalary\driversalary_view.aspx" />
     <Content Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_edit.aspx" />
     <Content Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_view.aspx" />
     <Content Include="admintrucking\invoice_truckingcoil\invoice_truckingcoil_edit.aspx" />
@@ -2235,6 +2242,55 @@
     <Compile Include="access_denied.aspx.vb">
       <DependentUpon>access_denied.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_detail.aspx.designer.vb">
+      <DependentUpon>debitnote_truckingcoil_detail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_detail.aspx.vb">
+      <DependentUpon>debitnote_truckingcoil_detail.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_edit.aspx.designer.vb">
+      <DependentUpon>debitnote_truckingcoil_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_edit.aspx.vb">
+      <DependentUpon>debitnote_truckingcoil_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_new.aspx.designer.vb">
+      <DependentUpon>debitnote_truckingcoil_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_new.aspx.vb">
+      <DependentUpon>debitnote_truckingcoil_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_view.aspx.designer.vb">
+      <DependentUpon>debitnote_truckingcoil_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_view.aspx.vb">
+      <DependentUpon>debitnote_truckingcoil_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\driversalary\driversalary_edit.aspx.designer.vb">
+      <DependentUpon>driversalary_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\driversalary\driversalary_edit.aspx.vb">
+      <DependentUpon>driversalary_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\driversalary\driversalary_new.aspx.designer.vb">
+      <DependentUpon>driversalary_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\driversalary\driversalary_new.aspx.vb">
+      <DependentUpon>driversalary_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\driversalary\driversalary_view.aspx.designer.vb">
+      <DependentUpon>driversalary_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\driversalary\driversalary_view.aspx.vb">
+      <DependentUpon>driversalary_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="admintrucking\finishing_truckingcoil\finishing_admtruckingcoil_edit.aspx.designer.vb">
       <DependentUpon>finishing_admtruckingcoil_edit.aspx</DependentUpon>

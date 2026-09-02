@@ -17,6 +17,8 @@
                 format: 'DD MMM yyyy',
                 defaultDate: new Date()
             });
+            var txtHeavy = document.getElementById('<%= txtHeavy.ClientID %>');
+            txtHeavy.disabled = true;
         })
 
         function isLetterKey(evt) {
@@ -70,6 +72,8 @@
             const external = document.getElementById("external-tab");
             const showExternal = document.getElementById("custom-tabs-one-external");
             const showInternal = document.getElementById("custom-tabs-one-internal");
+            document.getElementById("<%=pnlInternal.ClientID%>").style.display = "none";
+            document.getElementById("<%=pnlExternal.ClientID%>").style.display = "inline";
             if (external) {
                 internal.classList.remove('active');
                 showInternal.classList.remove('active');
@@ -84,6 +88,8 @@
             const external = document.getElementById("external-tab");
             const showInternal = document.getElementById("custom-tabs-one-internal");
             const showExternal = document.getElementById("custom-tabs-one-external");
+            document.getElementById("<%=pnlExternal.ClientID%>").style.display = "none";
+            document.getElementById("<%=pnlInternal.ClientID%>").style.display = "inline";
             if (internal) {
                 internal.classList.add('active')
                 showInternal.classList.add('active');
@@ -100,6 +106,7 @@
             var ddlServiceOrderType = document.getElementById('<%= ddlServiceOrderType.ClientID %>');
             var txtAJU = document.getElementById('<%= txtAJUNo.ClientID %>');
             var txtOrderNo = document.getElementById('<%= txtOrderNo.ClientID %>');
+            var txtHeavy = document.getElementById('<%= txtHeavy.ClientID %>');
 
             // Read the currently selected value
             var selectedValue = ddlServiceOrderType.options[ddlServiceOrderType.selectedIndex].value;
@@ -108,10 +115,20 @@
                 // Remove the readOnly restriction 
                 txtOrderNo.disabled = true;
                 txtAJU.disabled = false;
+                txtHeavy.disabled = true;
+
+                txtHeavy.value = "";
+                txtOrderNo.value = "";
             } else {
                 txtOrderNo.disabled = false;
                 txtAJU.disabled = true;
+                txtHeavy.disabled = false;
+                txtAJU.value = ""
             }
+        }
+
+        function getCssCombo(value) {
+            $('.select2').select2();
         }
     </script>
 </asp:Content>
@@ -282,15 +299,9 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <label for="txtSize">Size</label>
-                                <asp:TextBox ID="txtSize" runat="server" CssClass="form-control text-right" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
-                            </div>
-                            <div class="col-md-3">
                                 <label for="txtHeavy">Heavy</label>
                                 <asp:TextBox ID="txtHeavy" runat="server" CssClass="form-control text-right" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="ddlTypeCoil">Type Coil</label>
@@ -300,6 +311,8 @@
                                     </asp:DropDownList>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtAJUNo">AJU No.</label>
@@ -318,14 +331,14 @@
                                     <asp:DropDownList runat="server" ID="ddlDepo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtLoadingPrice">Uang Muat</label>
                                     <asp:TextBox ID="txtLoadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtRounduse">Uang Rounduse</label>
@@ -348,14 +361,14 @@
                                     <asp:TextBox ID="txtOverTime" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtChargeStay">Charge Inap</label>
                                     <asp:TextBox ID="txtChargeStay" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtEscorterd">Uang Kawalan</label>
@@ -380,6 +393,8 @@
                                     <asp:TextBox ID="txtUJPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtUJRefundPrice">UJ yg dikembalikan</label>
@@ -410,41 +425,43 @@
                                     <div class="card-body">
                                         <div class="tab-content" id="custom-tabs-one-tabContent">
                                             <div class="tab-pane fade show active" id="custom-tabs-one-internal" role="tabpanel" aria-labelledby="custom-tabs-one-home-tab">
-                                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
-                                                    <HeaderTemplate>
-                                                        <table id="datatable" class="table table-striped table-bordered">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th>No</th>
-                                                                    <th>Container No.</th>
-                                                                    <th class="text-center">Action</th>
-                                                                </tr>
-                                                            </thead>
+                                                <asp:Panel ID="pnlInternal" runat="server">
+                                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
+                                                        <HeaderTemplate>
+                                                            <table id="datatable" class="table table-striped table-bordered">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>No</th>
+                                                                        <th>Container No.</th>
+                                                                        <th class="text-center">Action</th>
+                                                                    </tr>
+                                                                </thead>
 
-                                                            <tbody>
-                                                    </HeaderTemplate>
+                                                                <tbody>
+                                                        </HeaderTemplate>
 
-                                                    <ItemTemplate>
-                                                        <tr>
-                                                            <asp:HiddenField ID="hdnContainer" runat="server" Value='<%# Eval("Container_No") %>' />
-                                                            <td><%# Eval("No") %></td>
-                                                            <td>
-                                                                <asp:DropDownList ID="ddlContainer" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
-                                                            <td class="text-center">
-                                                                <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="Add" />
-                                                                <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
-                                                                <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
-                                                            </td>
-                                                        </tr>
-                                                    </ItemTemplate>
-                                                    <FooterTemplate>
-                                                        </tbody> 
+                                                        <ItemTemplate>
+                                                            <tr>
+                                                                <asp:HiddenField ID="hdnContainer" runat="server" Value='<%# Eval("Container_No") %>' />
+                                                                <td><%# Eval("No") %></td>
+                                                                <td>
+                                                                    <asp:DropDownList ID="ddlContainer" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
+                                                                <td class="text-center">
+                                                                    <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="Add" />
+                                                                    <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
+                                                                    <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
+                                                                </td>
+                                                            </tr>
+                                                        </ItemTemplate>
+                                                        <FooterTemplate>
+                                                            </tbody> 
                                                     </table>
-                                                    </FooterTemplate>
-                                                </asp:Repeater>
+                                                        </FooterTemplate>
+                                                    </asp:Repeater>
+                                                </asp:Panel>
                                             </div>
                                             <div class="tab-pane fade" id="custom-tabs-one-external" role="tabpanel" aria-labelledby="custom-tabs-one-profile-tab">
-                                                <asp:Panel ID="pnlExternal" runat="server" Visible="false">
+                                                <asp:Panel ID="pnlExternal" runat="server" Style="display: none;">
                                                     <div class="row">
                                                         <div class="col-md-2">
                                                             <label for="txtFirst3">
@@ -515,10 +532,10 @@
                                                                 <td>
                                                                     <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
                                                                 <td>
-                                                                    <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label>
+                                                                    <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label>
                                                                 </td>
                                                                 <td>
-                                                                    <asp:Label ID="lblSize" Width="400px" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label></td>
+                                                                    <asp:Label ID="lblSize" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label></td>
                                                                 <td class="text-center">
                                                                     <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
                                                                     <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
