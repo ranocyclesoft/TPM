@@ -130,6 +130,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="access_denied.aspx" />
+    <Content Include="admintrucking\cashadvance\cashadvance_edit.aspx" />
+    <Content Include="admintrucking\cashadvance\cashadvance_new.aspx" />
+    <Content Include="admintrucking\cashadvance\cashadvance_view.aspx" />
     <Content Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_detail.aspx" />
     <Content Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_edit.aspx" />
     <Content Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_new.aspx" />
@@ -2242,6 +2245,27 @@
     <Compile Include="access_denied.aspx.vb">
       <DependentUpon>access_denied.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\cashadvance\cashadvance_edit.aspx.designer.vb">
+      <DependentUpon>cashadvance_edit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\cashadvance\cashadvance_edit.aspx.vb">
+      <DependentUpon>cashadvance_edit.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\cashadvance\cashadvance_new.aspx.designer.vb">
+      <DependentUpon>cashadvance_new.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\cashadvance\cashadvance_new.aspx.vb">
+      <DependentUpon>cashadvance_new.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="admintrucking\cashadvance\cashadvance_view.aspx.designer.vb">
+      <DependentUpon>cashadvance_view.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admintrucking\cashadvance\cashadvance_view.aspx.vb">
+      <DependentUpon>cashadvance_view.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="admintrucking\debitnote_truckingcoil\debitnote_truckingcoil_detail.aspx.designer.vb">
       <DependentUpon>debitnote_truckingcoil_detail.aspx</DependentUpon>

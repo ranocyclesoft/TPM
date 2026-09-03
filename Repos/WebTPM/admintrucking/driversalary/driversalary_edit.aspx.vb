@@ -40,7 +40,7 @@ Public Class driversalary_edit
                 cDriverSalary.Pk = CInt(idDecrypted)
                 If cDriverSalary.RetrieveDriverSalary(strErrorMessage) Then
                     lblDriverSalaryCode.Text = cDriverSalary.Code
-                    txtDriverSalaryDate.Text = cDriverSalary.DateSalary
+                    txtDriverSalaryDate.Text = cDriverSalary.DateSalary.ToString("dd MMMM yyyy")
                     ddlDriver.SelectedValue = cDriverSalary.FkDriver
                     txtBasicSalary.Text = String.Format("{0, 0:n0}", cDriverSalary.BasicSalary)
                     txtLUJ.Text = String.Format("{0, 0:n0}", cDriverSalary.LUJ)

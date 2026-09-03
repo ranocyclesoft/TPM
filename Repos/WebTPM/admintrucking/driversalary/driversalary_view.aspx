@@ -29,7 +29,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -39,7 +39,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -49,7 +49,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     }
                 ]
@@ -179,7 +179,8 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr class="text-center">
-                                                    <th>Salary Code</th>
+                                                    <th>Code</th>
+                                                    <th>Driver Name</th>
                                                     <th>Garasi</th>
                                                     <th>Start Date</th>
                                                     <th>End Date</th>
@@ -193,13 +194,14 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_DriverSalary") %></td>
+                                            <td><%# Eval("Name_Employee") %></td>
                                             <td class="text-center"><%# Eval("Garasi") %></td>
                                             <td class="text-center"><%# Eval("StartDate", "{0:dd MMM yyyy}") %></td>
                                             <td class="text-center"><%# Eval("FinishDate", "{0:dd MMM yyyy}") %></td>
                                             <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Total_Salary")) %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit |" CommandArgument='<%# Eval("Pk_DriverSalary") %>' CommandName="EditDriverSalary" />
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_DriverSalary") %>','<%# Eval("Code_DriverSalary") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_DriverSalary") %>','<%# Eval("Name_Employee") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>

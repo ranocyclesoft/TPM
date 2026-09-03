@@ -107,10 +107,11 @@
                     <nav class="mt-2">
                         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                             <!-- Add icons to the links using the .nav-icon class
-                    with font-awesome or any other icon font library -->
+                            with font-awesome or any other icon font library -->
+                            <li class="nav-header">SETTINGS</li>
                             <li class="nav-item">
                                 <a href="javascript: void(0);" class="nav-link">
-                                    <i class="nav-icon fas fa-user-alt"></i>
+                                    <i class="nav-icon fas fa-users"></i>
                                     <p>
                                         Security
                                    
@@ -158,7 +159,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="javascript:void(0);" class="nav-link">
-                                    <i class="nav-icon fas fa-copy"></i>
+                                    <i class="nav-icon fas fa-hammer"></i>
                                     <p>
                                         Parameter               
                                     <i class="fas fa-angle-left right"></i>
@@ -410,7 +411,7 @@
                             <li class="nav-header">TRANSACTION</li>
                             <li class="nav-item">
                                 <a href="<%=ResolveUrl("~") %>import/orderemkl_view" class="nav-link">
-                                    <i class="nav-icon fas fa-book"></i>
+                                    <i class="nav-icon fas fa-ship"></i>
                                     <p>
                                         Impor                
                                     </p>
@@ -418,7 +419,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-book"></i>
+                                    <i class="nav-icon fas fa-edit"></i>
                                     <p>
                                         Dispatcher               
                                     <i class="fas fa-angle-left right"></i>
@@ -453,7 +454,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="<%=ResolveUrl("~") %>vehiclechecker/vehiclechecker_view" class="nav-link">
-                                    <i class="nav-icon fas fa-book"></i>
+                                    <i class="nav-icon fas fa-truck"></i>
                                     <p>
                                         Vehicle Checker                
                                     </p>
@@ -461,7 +462,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-book"></i>
+                                    <i class="nav-icon fas fa-hands-helping"></i>
                                     <p>
                                         Mechanic               
                                     <i class="fas fa-angle-left right"></i>
@@ -484,7 +485,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-book"></i>
+                                    <i class="nav-icon fas fa-warehouse"></i>
                                     <p>
                                         Warehouse               
                                     <i class="fas fa-angle-left right"></i>
@@ -507,7 +508,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-book"></i>
+                                    <i class="nav-icon fas fa-truck"></i>
                                     <p>
                                         Admin Trucking              
                                     <i class="fas fa-angle-left right"></i>
@@ -538,14 +539,22 @@
                                             <p>Debit Note</p>
                                         </a>
                                     </li>
-                                     <li class="nav-item">
+                                    <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>admintrucking/driversalary/driversalary_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Driver Salary</p>
                                         </a>
                                     </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>admintrucking/cashadvance/cashadvance_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Cash Advance</p>
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
+                            <li class="nav-header">APPROVAL</li>
+                            <li class="nav-header">REPORT</li>
                         </ul>
                     </nav>
                     <!-- /.sidebar-menu -->
