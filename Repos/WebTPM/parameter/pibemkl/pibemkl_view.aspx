@@ -131,7 +131,7 @@
                                             <td><%# Eval("Code_PIBEMKL") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
                                             <td class="text-center"><%# Eval("Item") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("PIB_Price")) %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("PIB_Price")) %></td> 
                                              <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_PIBEMKL") %>' CommandName="EditPIBEMKL" />

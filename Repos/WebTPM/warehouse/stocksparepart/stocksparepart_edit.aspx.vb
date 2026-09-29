@@ -42,7 +42,7 @@ Public Class stocksparepart_edit
                 If cStockSparepart.RetrieveStockSparepart(strErrorMessage) Then
                     ddlItem.SelectedValue = cStockSparepart.FkItem
                     txtQty.Text = cStockSparepart.Qty
-                    txtPrice.Text = String.Format("{0, 0:n2}", cStockSparepart.Price)
+                    txtPrice.Text = String.Format("{0, 0:n0}", cStockSparepart.Price)
                 End If
 
                 Dim cAuditTrail As New SysAuditTrail

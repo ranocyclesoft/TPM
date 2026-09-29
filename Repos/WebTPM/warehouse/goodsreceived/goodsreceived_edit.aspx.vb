@@ -49,7 +49,7 @@ Public Class goodsreceived_edit
                     txtQty.Text = cGoodsReceived.Qty
                     txtNotesCode.Text = cGoodsReceived.CodeNote
                     hdnTotalQty.Value = cGoodsReceived.TotalQty
-                    hdnTotalPrice.Value = String.Format("{0, 0:n2}", cGoodsReceived.TotalPrice)
+                    hdnTotalPrice.Value = String.Format("{0, 0:n0}", cGoodsReceived.TotalPrice)
                     Dim dsDataDetail As New DataSet
                     If cGoodsReceived.RetrieveGoodsReceivedDetail(dsDataDetail, strErrorMessage) Then
                         ViewState("Detail_Edit.dtDetail") = ""
@@ -226,20 +226,20 @@ Public Class goodsreceived_edit
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n2}", CDec(txtUnitPrice.Text))
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n0}", CDec(txtUnitPrice.Text))
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("ItemPrice") = CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
                     Else
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n2}", CDec(txtUnitPrice.Text))
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n0}", CDec(txtUnitPrice.Text))
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("ItemPrice") = CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
                     End If
                 Else
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n2}", CDec(txtUnitPrice.Text))
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n0}", CDec(txtUnitPrice.Text))
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("ItemPrice") = CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
                 End If
 
@@ -261,7 +261,7 @@ Public Class goodsreceived_edit
                 totalQty = totalQty + CInt(txtQty.Text)
                 totalPrice = totalPrice + CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
                 TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalQty"), Label).Text = totalQty
-                TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n2}", totalPrice)
+                TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n0}", totalPrice)
 
                 hdnTotalQty.Value = totalQty
                 hdnTotalPrice.Value = totalPrice
@@ -330,7 +330,7 @@ Public Class goodsreceived_edit
                 totalQty = CInt(hdnTotalQty.Value) - CInt(lblQty.Text)
             End If
             TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalQty"), Label).Text = totalQty
-            TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n2}", totalPrice)
+            TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n0}", totalPrice)
 
             hdnTotalQty.Value = totalQty
             hdnTotalPrice.Value = totalPrice
@@ -371,7 +371,7 @@ Public Class goodsreceived_edit
             End If
 
             If Not String.IsNullOrWhiteSpace(lblQty.Text) And Not String.IsNullOrWhiteSpace(lblUnitPrice.Text) Then
-                lblItemPrice.Text = String.Format("{0, 0:n2}", CDec(lblQty.Text) * CDec(lblUnitPrice.Text))
+                lblItemPrice.Text = String.Format("{0, 0:n0}", CDec(lblQty.Text) * CDec(lblUnitPrice.Text))
             End If
         End If
     End Sub

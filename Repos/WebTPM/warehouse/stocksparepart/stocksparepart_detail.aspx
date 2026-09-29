@@ -115,7 +115,7 @@
                                     <asp:HiddenField ID="hdnType" runat="server" Value='<%# Eval("Type") %>' />
                                     <td class="text-center"><%# Eval("TransactionDate", "{0:dd MMM yyyy HH:mm}") %></td>
                                     <td class="text-center"><%# Eval("Type") %></td>
-                                    <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>
+                                    <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Price")) %></td>
                                     <td class="text-center"><%# Eval("Qty") %></td>
                                     <td><%# Eval("RefrenceNo") %></td>
                                 </tr>

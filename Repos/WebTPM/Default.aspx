@@ -62,7 +62,7 @@
                     </div>
                     <div class="row">
                         <div class="col-8">
-                            <asp:LinkButton ID="lnkForgotPassword" runat="server">Forgot Password</asp:LinkButton>
+                           <%-- <asp:LinkButton ID="lnkForgotPassword" runat="server">Forgot Password</asp:LinkButton>--%>
                             <%--<div class="icheck-primary">
                                 <input type="checkbox" id="remember">
                                 <label for="remember">

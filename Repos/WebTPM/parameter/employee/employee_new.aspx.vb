@@ -195,6 +195,8 @@ Public Class employee_new
                 cEmployee.VehicleType = Trim(ddlVehicleType.SelectedValue)
                 cEmployee.CashAdvanceType = Trim(ddlCashAdvanceType.SelectedValue)
                 cEmployee.Status = Trim(ddlStatus.SelectedValue)
+                cEmployee.InstallmentType = Trim(ddlInstalmentType.SelectedValue)
+                cEmployee.CashAdvanceLimit = Trim(txtCashAdvanceLimit.Text)
                 If chbIsDummy.Checked Then
                     cEmployee.isDummy = True
                 Else

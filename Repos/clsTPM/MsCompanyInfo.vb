@@ -69,11 +69,11 @@ Public Class MsCompanyInfo
         End Set
     End Property
 
-    Public Property Phone() As Int64
+    Public Property Phone() As String
         Get
             Phone = _Phone
         End Get
-        Set(ByVal value As Int64)
+        Set(ByVal value As String)
             _Phone = value
         End Set
     End Property

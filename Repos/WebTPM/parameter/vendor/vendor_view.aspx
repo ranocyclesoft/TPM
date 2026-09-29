@@ -117,7 +117,7 @@
                                                     <th>Vendor Code</th>
                                                     <th>Name</th>
                                                     <th>Type</th>
-                                                    <th>Address</th>
+                                                    <th>Acc. Name</th>
                                                     <th>Phone</th>
                                                     <th>Description</th>
                                                     <th class="text-center">Action</th>
@@ -132,7 +132,7 @@
                                             <td><%# Eval("Code_Vendor") %></td>
                                             <td><%# Eval("Name_Vendor") %></td>
                                             <td><%# Eval("Type_Vendor") %></td>
-                                            <td><%# Eval("Address") %></td>
+                                            <td><%# Eval("AccName") %></td>
                                             <td><%# Eval("Phone") %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">

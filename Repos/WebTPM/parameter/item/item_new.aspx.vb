@@ -137,6 +137,7 @@ Public Class item_new
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
 
+            Dim cItem As New MsItem
             If String.IsNullOrEmpty(txtItemName.Text) Then
                 strErrorMessage += "Item Name Must Be Filled In.<br />"
             End If
@@ -158,18 +159,15 @@ Public Class item_new
                 lblWarning.Text = strErrorMessage
             Else
                 Dim strCode As String
-
-                Dim cCounter As New MsCounter
-                cCounter.Module_ = "Item"
-
-                If cCounter.RunningNumber(strErrorMessage) Then
-                    strCode = cCounter.AutoNumber
-                Else
-                    pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
-                    Exit Sub
+                Dim nextNumber As Integer
+                cItem.CodeHuruf = ddlItemCode.SelectedValue
+                If cItem.ItemCounter(strErrorMessage) Then
+                    nextNumber = cItem.Counter
                 End If
-                Dim cItem As New MsItem
+                ' Format the number: "EMP-" followed by 4 digits padded with zeros (e.g., EMP-0005)
+                strCode = ddlItemCode.SelectedValue & "-" & nextNumber.ToString().PadLeft(4, "0"c)
+
+
                 cItem.Code = Trim(strCode)
                 cItem.Name = Trim(txtItemName.Text)
                 cItem.FkBrand = ddlBrand.SelectedValue
@@ -191,12 +189,6 @@ Public Class item_new
                             cAuditTrail.Description = "Create New " & txtItemName.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 Throw New Exception(strErrorMessage)
-                            End If
-                            'set counter 
-                            If cCounter.SetCounter(strErrorMessage) Then
-                            Else
-                                pnlWarning.Visible = True
-                                lblWarning.Text = strErrorMessage
                             End If
                             Session("SuccessInfo") = "Succesfully saved " + txtItemName.Text + " to database."
                             Response.Redirect("item_View")

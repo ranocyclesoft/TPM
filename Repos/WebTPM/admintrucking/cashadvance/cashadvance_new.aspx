@@ -21,14 +21,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Cash Advance</h1>
+                        <h1 class="m-0">Kasbon</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
-                            <li class="breadcrumb-item"><a href="cashadvance_view">Cash Advance</a></li>
-                            <li class="breadcrumb-item active">Cash Advance New</li>
+                            <li class="breadcrumb-item"><a href="cashadvance_view">Kasbon</a></li>
+                            <li class="breadcrumb-item active">Kasbon New</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -44,7 +44,7 @@
                     <div class="col-12">
                         <div class="card card-default">
                             <div class="card-header">
-                                <h3 class="card-title">Cash Advance Information</h3>
+                                <h3 class="card-title">Kasbon Information</h3>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
@@ -61,7 +61,7 @@
                                 <div class="row"> 
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label for="txtCashAdvanceDate">Cash Advance Date</label>
+                                            <label for="txtCashAdvanceDate">Kasbon Date</label>
                                             <div class="input-group date" id="CashAdvanceDate" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtCashAdvanceDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#CashAdvanceDate" data-toggle="datetimepicker">
@@ -90,7 +90,7 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label for="txtTotalCashAdvance">Total Cash Advance</label>
+                                            <label for="txtTotalCashAdvance">Total Kasbon</label>
                                             <asp:TextBox ID="txtTotalCashAdvance" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                         </div>
                                     </div>

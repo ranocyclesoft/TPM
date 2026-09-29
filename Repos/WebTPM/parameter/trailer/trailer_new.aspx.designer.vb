@@ -95,6 +95,15 @@ Partial Public Class trailer_new
     Protected WithEvents txtKIRExpDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''ddlSize control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''txtDescription control.
     '''</summary>
     '''<remarks>

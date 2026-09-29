@@ -17,7 +17,7 @@ Public Class TrOrderEMKL
     Dim _FkEmployee As Int64
     Dim _TypeContainer As String
     Dim _AJUNo As String
-    Dim _FkItem As Int64
+    Dim _FkItemGoods As Int64
     Dim _BLNo As String
     Dim _InvoiceNo As String
     Dim _SPPB As String
@@ -28,7 +28,29 @@ Public Class TrOrderEMKL
     Dim _TotalCustomEMKLPrice As Decimal
     Dim _TotalBehandleEMKLPrice As Decimal
     Dim _Status As String
+
     Dim _Description As String
+
+    Dim _TaxInvoiceNo As String
+    Dim _DateReceivedDoc As DateTime
+    Dim _DateComplated As DateTime
+    Dim _DateReportDO As DateTime
+    Dim _Location As String
+    Dim _BeacukaiStaff As Int64
+    Dim _isDASI As Boolean
+    Dim _isTaxInvoice As Boolean
+    Dim _isInvoicePaidDO As Boolean
+
+    Dim _isCOO As Boolean
+    Dim _isPIB As Boolean
+    Dim _VADO As String
+    Dim _FileDO As String
+    Dim _VABilling As String
+    Dim _isSPPB As Boolean
+    Dim _isSPJM As Boolean
+    Dim _isSPBL As Boolean
+    Dim _FileCOO As String
+    Dim _isCompleted As Boolean
 
     Dim _dtDetail As DataTable
     Dim _PkOrderContainer As Int64
@@ -39,6 +61,9 @@ Public Class TrOrderEMKL
     Dim _TruckingEMKLPrice As Decimal
     Dim _CustomEMKLPrice As Decimal
     Dim _BehandleEMKLPrice As Decimal
+
+    Dim _CodeStatus As String
+    Dim _NameStatus As String
 
     Dim _StartDate As DateTime
     Dim _FinishDate As DateTime
@@ -164,12 +189,12 @@ Public Class TrOrderEMKL
             _AJUNo = value
         End Set
     End Property
-    Public Property FkItem() As Int64
+    Public Property FkItemGoods() As Int64
         Get
-            FkItem = _FkItem
+            FkItemGoods = _FkItemGoods
         End Get
         Set(ByVal value As Int64)
-            _FkItem = value
+            _FkItemGoods = value
         End Set
     End Property
     Public Property BLNo() As String
@@ -252,12 +277,166 @@ Public Class TrOrderEMKL
             _Status = value
         End Set
     End Property
+
+    Public Property isCOO() As Boolean
+        Get
+            isCOO = _isCOO
+        End Get
+        Set(ByVal value As Boolean)
+            _isCOO = value
+        End Set
+    End Property
+    Public Property isPIB() As Boolean
+        Get
+            isPIB = _isPIB
+        End Get
+        Set(ByVal value As Boolean)
+            _isPIB = value
+        End Set
+    End Property
+    Public Property VADO() As String
+        Get
+            VADO = _VADO
+        End Get
+        Set(ByVal value As String)
+            _VADO = value
+        End Set
+    End Property
+    Public Property FileDO() As String
+        Get
+            FileDO = _FileDO
+        End Get
+        Set(ByVal value As String)
+            _FileDO = value
+        End Set
+    End Property
+    Public Property VABilling() As String
+        Get
+            VABilling = _VABilling
+        End Get
+        Set(ByVal value As String)
+            _VABilling = value
+        End Set
+    End Property
+    Public Property isSPPB() As Boolean
+        Get
+            isSPPB = _isSPPB
+        End Get
+        Set(ByVal value As Boolean)
+            _isSPPB = value
+        End Set
+    End Property
+    Public Property isSPJM() As Boolean
+        Get
+            isSPJM = _isSPJM
+        End Get
+        Set(ByVal value As Boolean)
+            _isSPJM = value
+        End Set
+    End Property
+    Public Property isSPBL() As Boolean
+        Get
+            isSPBL = _isSPBL
+        End Get
+        Set(ByVal value As Boolean)
+            _isSPBL = value
+        End Set
+    End Property
+    Public Property FileCOO() As String
+        Get
+            FileCOO = _FileCOO
+        End Get
+        Set(ByVal value As String)
+            _FileCOO = value
+        End Set
+    End Property
+    Public Property isCompleted() As String
+        Get
+            isCompleted = _isCompleted
+        End Get
+        Set(ByVal value As String)
+            _isCompleted = value
+        End Set
+    End Property
     Public Property Description() As String
         Get
             Description = _Description
         End Get
         Set(ByVal value As String)
             _Description = value
+        End Set
+    End Property
+
+    Public Property TaxInvoiceNo() As String
+        Get
+            TaxInvoiceNo = _TaxInvoiceNo
+        End Get
+        Set(ByVal value As String)
+            _TaxInvoiceNo = value
+        End Set
+    End Property
+    Public Property DateReceivedDoc() As DateTime
+        Get
+            DateReceivedDoc = _DateReceivedDoc
+        End Get
+        Set(ByVal value As DateTime)
+            _DateReceivedDoc = value
+        End Set
+    End Property
+    Public Property DateComplated() As DateTime
+        Get
+            DateComplated = _DateComplated
+        End Get
+        Set(ByVal value As DateTime)
+            _DateComplated = value
+        End Set
+    End Property
+    Public Property DateReportDO() As DateTime
+        Get
+            DateReportDO = _DateReportDO
+        End Get
+        Set(ByVal value As DateTime)
+            _DateReportDO = value
+        End Set
+    End Property
+    Public Property Location() As String
+        Get
+            Location = _Location
+        End Get
+        Set(ByVal value As String)
+            _Location = value
+        End Set
+    End Property
+    Public Property BeacukaiStaff() As Int64
+        Get
+            BeacukaiStaff = _BeacukaiStaff
+        End Get
+        Set(ByVal value As Int64)
+            _BeacukaiStaff = value
+        End Set
+    End Property
+    Public Property isDASI() As Boolean
+        Get
+            isDASI = _isDASI
+        End Get
+        Set(ByVal value As Boolean)
+            _isDASI = value
+        End Set
+    End Property
+    Public Property isTaxInvoice() As Boolean
+        Get
+            isTaxInvoice = _isTaxInvoice
+        End Get
+        Set(ByVal value As Boolean)
+            _isTaxInvoice = value
+        End Set
+    End Property
+    Public Property isInvoicePaidDO() As Boolean
+        Get
+            isInvoicePaidDO = _isInvoicePaidDO
+        End Get
+        Set(ByVal value As Boolean)
+            _isInvoicePaidDO = value
         End Set
     End Property
     Public Property PkOrderContainer() As Int64
@@ -384,6 +563,24 @@ Public Class TrOrderEMKL
         End Set
     End Property
 
+    Public Property CodeStatus() As String
+        Get
+            CodeStatus = _CodeStatus
+        End Get
+        Set(ByVal value As String)
+            _CodeStatus = value
+        End Set
+    End Property
+
+    Public Property NameStatus() As String
+        Get
+            NameStatus = _NameStatus
+        End Get
+        Set(ByVal value As String)
+            _NameStatus = value
+        End Set
+    End Property
+
 #End Region
 
 #Region "Retrieve"
@@ -447,7 +644,6 @@ Public Class TrOrderEMKL
                 If Not IsDBNull(SqlDr("Fk_CustomerFrom")) Then _FkCustomerFrom = SqlDr("Fk_CustomerFrom")
                 If Not IsDBNull(SqlDr("Name_CustomerPartners")) Then _NameCustomerPartners = SqlDr("Name_CustomerPartners")
                 If Not IsDBNull(SqlDr("Fk_Ship")) Then _FkShip = SqlDr("Fk_Ship")
-                If Not IsDBNull(SqlDr("Fk_CustomerTo")) Then _FkCustomerTo = SqlDr("Fk_CustomerTo")
 
                 If Not IsDBNull(SqlDr("Track")) Then _Track = SqlDr("Track")
                 If Not IsDBNull(SqlDr("Date_ReceivedDocument")) Then _DateReceivedDocument = SqlDr("Date_ReceivedDocument")
@@ -456,7 +652,7 @@ Public Class TrOrderEMKL
                 If Not IsDBNull(SqlDr("Fk_Employee")) Then _FkEmployee = SqlDr("Fk_Employee")
                 If Not IsDBNull(SqlDr("Type_Container")) Then _TypeContainer = SqlDr("Type_Container")
                 If Not IsDBNull(SqlDr("AJU_No")) Then _AJUNo = SqlDr("AJU_No")
-                If Not IsDBNull(SqlDr("Fk_Item")) Then _FkItem = SqlDr("Fk_Item")
+                If Not IsDBNull(SqlDr("Fk_Goods")) Then _FkItemGoods = SqlDr("Fk_Goods")
                 If Not IsDBNull(SqlDr("BLNo")) Then _BLNo = SqlDr("BLNo")
                 If Not IsDBNull(SqlDr("Invoice_No")) Then _InvoiceNo = SqlDr("Invoice_No")
                 If Not IsDBNull(SqlDr("SPPB")) Then _SPPB = SqlDr("SPPB")
@@ -467,7 +663,31 @@ Public Class TrOrderEMKL
                 If Not IsDBNull(SqlDr("TotalCustomEMKL_Price")) Then _TotalCustomEMKLPrice = SqlDr("TotalCustomEMKL_Price")
                 If Not IsDBNull(SqlDr("TotalBehandleEMKL_Price")) Then _TotalBehandleEMKLPrice = SqlDr("TotalBehandleEMKL_Price")
                 If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
+
+                If Not IsDBNull(SqlDr("is_SPPB")) Then _isSPPB = SqlDr("is_SPPB")
+                If Not IsDBNull(SqlDr("is_SPBL")) Then _isSPBL = SqlDr("is_SPBL")
+                If Not IsDBNull(SqlDr("is_SPJM")) Then _isSPJM = SqlDr("is_SPJM")
+                If Not IsDBNull(SqlDr("isCOO")) Then _isCOO = SqlDr("isCOO")
+                If Not IsDBNull(SqlDr("isPIB")) Then _isPIB = SqlDr("isPIB")
+                If Not IsDBNull(SqlDr("VA_PIB")) Then _VABilling = SqlDr("VA_PIB")
+                If Not IsDBNull(SqlDr("VA_DO")) Then _VADO = SqlDr("VA_DO")
+                If Not IsDBNull(SqlDr("Receipt_DO")) Then _FileDO = SqlDr("Receipt_DO")
+                If Not IsDBNull(SqlDr("COO_FileUpload")) Then _FileCOO = SqlDr("COO_FileUpload")
+                If Not IsDBNull(SqlDr("is_Complete")) Then _isCompleted = SqlDr("is_Complete")
+
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+
+                If Not IsDBNull(SqlDr("TaxInvoice_No")) Then _TaxInvoiceNo = SqlDr("TaxInvoice_No")
+                If Not IsDBNull(SqlDr("DateReceived_Doc")) Then _DateReceivedDoc = SqlDr("DateReceived_Doc")
+                If Not IsDBNull(SqlDr("DateComplated")) Then _DateComplated = SqlDr("DateComplated")
+                If Not IsDBNull(SqlDr("DateReport_DO")) Then _DateReportDO = SqlDr("DateReport_DO")
+                If Not IsDBNull(SqlDr("Location")) Then _Location = SqlDr("Location")
+                If Not IsDBNull(SqlDr("Beacukai_Staff")) Then _BeacukaiStaff = SqlDr("Beacukai_Staff")
+
+                If Not IsDBNull(SqlDr("isDASI")) Then _isDASI = SqlDr("isDASI")
+                If Not IsDBNull(SqlDr("isTaxInvoice")) Then _isTaxInvoice = SqlDr("isTaxInvoice")
+                If Not IsDBNull(SqlDr("isInvoicePaid_DO")) Then _isInvoicePaidDO = SqlDr("isInvoicePaid_DO")
+
             End While
 
             Return True
@@ -502,21 +722,43 @@ Public Class TrOrderEMKL
     Public Function RetrieveOrderDetailByOrderEMKL(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@OrderEMKL", SqlDbType.VarChar, 50).Value = _Code
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "OrderContainerDetail_RetrieveByOrderEMKL @OrderEMKL"
             SqlCmd.Connection = SqlConn
-            Dim SqlDa As New SqlDataAdapter(SqlCmd)
-            SqlDa.Fill(dsData)
-
+            SqlDr = SqlCmd.ExecuteReader
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Container_No")) Then _ContainerNo = SqlDr("Container_No")
+            End While
             Return True
         Catch ex As Exception
             strErrorMessage = ex.Message
             Return False
         Finally
             SqlConn.Close()
+        End Try
+    End Function
+    Public Function RetrieveOrderEMKLProgress(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkOrderEMKL", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderEMKL_Progress_Retrieve @FkOrderEMKL"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_Status")) Then _CodeStatus = SqlDr("Code_Status")
+            End While
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
         End Try
     End Function
 #End Region
@@ -538,22 +780,20 @@ Public Class TrOrderEMKL
             SqlCmd.Parameters.Add("@NameCustomerPartners", SqlDbType.VarChar, 50).Value = _NameCustomerPartners
             SqlCmd.Parameters.Add("@FkShip", SqlDbType.BigInt).Value = _FkShip
 
-            SqlCmd.Parameters.Add("@FkCustomerTo", SqlDbType.BigInt).Value = _FkCustomerTo
             SqlCmd.Parameters.Add("@Track", SqlDbType.VarChar, 20).Value = _Track
             SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
-            SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime).Value = _ETAShip
             SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
 
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@TypeContainer", SqlDbType.VarChar, 50).Value = _TypeContainer
             SqlCmd.Parameters.Add("@AJUNo", SqlDbType.VarChar, 20).Value = _AJUNo
-            SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _FkItem
+            SqlCmd.Parameters.Add("@FkGoods", SqlDbType.BigInt).Value = _FkItemGoods
             SqlCmd.Parameters.Add("@BLNo", SqlDbType.VarChar, 50).Value = _BLNo
 
             SqlCmd.Parameters.Add("@InvoiceNo", SqlDbType.VarChar, 50).Value = _InvoiceNo
-            SqlCmd.Parameters.Add("@SPPB", SqlDbType.VarChar, 50).Value = _SPPB
-            SqlCmd.Parameters.Add("@SPBL", SqlDbType.VarChar, 50).Value = _SPBL
-            SqlCmd.Parameters.Add("@SPJM", SqlDbType.VarChar, 50).Value = _SPJM
+            SqlCmd.Parameters.Add("@SPPB", SqlDbType.VarChar, 250).Value = _SPPB
+            SqlCmd.Parameters.Add("@SPBL", SqlDbType.VarChar, 250).Value = _SPBL
+            SqlCmd.Parameters.Add("@SPJM", SqlDbType.VarChar, 250).Value = _SPJM
             SqlCmd.Parameters.Add("@TotalTruckingPrice", SqlDbType.Decimal).Value = _TotalTruckingPrice
 
             SqlCmd.Parameters.Add("@TotalTruckingEMKLPrice", SqlDbType.Decimal).Value = _TotalTruckingEMKLPrice
@@ -566,8 +806,8 @@ Public Class TrOrderEMKL
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "OrderEMKL_Insert @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, @FkShip, @FkCustomerTo, @Track, 
-                                @DateReceivedDocument, @ETAShip, @DateMessangerReport, @FkEmployee, @TypeContainer, @AJUNo, @FkItem, @BLNo, 
+            SqlCmd.CommandText = "OrderEMKL_Insert @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, @FkShip, @Track, 
+                                @DateReceivedDocument, @DateMessangerReport, @FkEmployee, @TypeContainer, @AJUNo, @FkGoods, @BLNo, 
                                 @InvoiceNo, @SPPB, @SPBL,@SPJM, @TotalTruckingPrice, @TotalTruckingEMKLPrice, @TotalCustomEMKLPrice, @TotalBehandleEMKLPrice, 
                                 @Status, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
@@ -626,28 +866,44 @@ Public Class TrOrderEMKL
             SqlCmd.Parameters.Add("@NameCustomerPartners", SqlDbType.VarChar, 50).Value = _NameCustomerPartners
 
             SqlCmd.Parameters.Add("@FkShip", SqlDbType.BigInt).Value = _FkShip
-            SqlCmd.Parameters.Add("@FkCustomerTo", SqlDbType.BigInt).Value = _FkCustomerTo
             SqlCmd.Parameters.Add("@Track", SqlDbType.VarChar, 20).Value = _Track
             SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
-            SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime).Value = _ETAShip
+            If _ETAShip.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime2).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime).Value = _ETAShip
+            End If
 
             SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@TypeContainer", SqlDbType.VarChar, 50).Value = _TypeContainer
             SqlCmd.Parameters.Add("@AJUNo", SqlDbType.VarChar, 20).Value = _AJUNo
-            SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _FkItem
+            SqlCmd.Parameters.Add("@FkGoods", SqlDbType.BigInt).Value = _FkItemGoods
 
             SqlCmd.Parameters.Add("@BLNo", SqlDbType.VarChar, 50).Value = _BLNo
             SqlCmd.Parameters.Add("@InvoiceNo", SqlDbType.VarChar, 50).Value = _InvoiceNo
-            SqlCmd.Parameters.Add("@SPPB", SqlDbType.VarChar, 50).Value = _SPPB
-            SqlCmd.Parameters.Add("@SPBL", SqlDbType.VarChar, 50).Value = _SPBL
-            SqlCmd.Parameters.Add("@SPJM", SqlDbType.VarChar, 50).Value = _SPJM
+            SqlCmd.Parameters.Add("@SPPB", SqlDbType.VarChar, 250).Value = _SPPB
+            SqlCmd.Parameters.Add("@SPBL", SqlDbType.VarChar, 250).Value = _SPBL
+            SqlCmd.Parameters.Add("@SPJM", SqlDbType.VarChar, 250).Value = _SPJM
 
             SqlCmd.Parameters.Add("@TotalTruckingPrice", SqlDbType.Decimal).Value = _TotalTruckingPrice
             SqlCmd.Parameters.Add("@TotalTruckingEMKLPrice", SqlDbType.Decimal).Value = _TotalTruckingEMKLPrice
             SqlCmd.Parameters.Add("@TotalCustomEMKLPrice", SqlDbType.Decimal).Value = _TotalCustomEMKLPrice
             SqlCmd.Parameters.Add("@TotalBehandleEMKLPrice", SqlDbType.Decimal).Value = _TotalBehandleEMKLPrice
             SqlCmd.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = _Status
+
+            SqlCmd.Parameters.Add("@isCOO", SqlDbType.Bit).Value = _isCOO
+            SqlCmd.Parameters.Add("@COOFileUpload", SqlDbType.VarChar, 250).Value = _FileCOO
+            SqlCmd.Parameters.Add("@isPIB", SqlDbType.Bit).Value = _isPIB
+            SqlCmd.Parameters.Add("@VADO", SqlDbType.VarChar, 50).Value = _VADO
+            SqlCmd.Parameters.Add("@ReceiptDO", SqlDbType.VarChar, 250).Value = _FileDO
+
+            SqlCmd.Parameters.Add("@VAPIB", SqlDbType.VarChar, 50).Value = _VABilling
+            SqlCmd.Parameters.Add("@isSPPB", SqlDbType.Bit).Value = _isSPPB
+            SqlCmd.Parameters.Add("@isSPBL", SqlDbType.Bit).Value = _isSPBL
+            SqlCmd.Parameters.Add("@isSPJM", SqlDbType.Bit).Value = _isSPJM
+            SqlCmd.Parameters.Add("@isCompleted", SqlDbType.Bit).Value = _isCompleted
+
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
@@ -655,10 +911,12 @@ Public Class TrOrderEMKL
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "OrderEMKL_Edit @Pk, @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, @FkShip, @FkCustomerTo, @Track, 
-                                @DateReceivedDocument, @ETAShip, @DateMessangerReport, @FkEmployee, @TypeContainer, @AJUNo, @FkItem, @BLNo, 
+            SqlCmd.CommandText = "OrderEMKL_Edit @Pk, @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, @FkShip, @Track, 
+                                @DateReceivedDocument, @ETAShip, @DateMessangerReport, @FkEmployee, @TypeContainer, @AJUNo, @FkGoods, @BLNo, 
                                 @InvoiceNo, @SPPB, @SPBL,@SPJM, @TotalTruckingPrice, @TotalTruckingEMKLPrice, @TotalCustomEMKLPrice, @TotalBehandleEMKLPrice, 
-                                @Status, @Description, @PIC, @PICBranch, @PICPosition"
+                                @Status, @isCOO, @COOFileUpload, @isPIB, @VADO, @ReceiptDO, @VAPIB, @isSPPB, @isSPBL, @isSPJM, @isCompleted, @Description, 
+                                @PIC, @PICBranch, @PICPosition"
+
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -683,6 +941,46 @@ Public Class TrOrderEMKL
                 End If
             Next
 
+            SqlTransc.Commit()
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+#End Region
+
+#Region "Edit Admin EMKL"
+    Public Function EditOrderAdminEMKL(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlTransc As SqlTransaction
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlTransc = SqlConn.BeginTransaction
+            SqlCmd.Transaction = SqlTransc
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@TaxInvoiceNo", SqlDbType.VarChar, 50).Value = _TaxInvoiceNo
+            SqlCmd.Parameters.Add("@DateReceivedDoc", SqlDbType.DateTime).Value = _DateReceivedDoc
+            SqlCmd.Parameters.Add("@DateComplated", SqlDbType.DateTime).Value = _DateComplated
+            SqlCmd.Parameters.Add("@DateReportDO", SqlDbType.DateTime).Value = _DateReportDO
+
+            SqlCmd.Parameters.Add("@Location", SqlDbType.VarChar, 50).Value = _Location
+            SqlCmd.Parameters.Add("@BeacukaiStaff", SqlDbType.BigInt).Value = _BeacukaiStaff
+            SqlCmd.Parameters.Add("@isDASI", SqlDbType.Bit).Value = _isDASI
+            SqlCmd.Parameters.Add("@isTaxInvoice", SqlDbType.Bit).Value = _isTaxInvoice
+            SqlCmd.Parameters.Add("@isInvoicePaidDO", SqlDbType.Bit).Value = _isInvoicePaidDO
+
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
+            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
+
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderAdminEMKL_Edit @Pk, @TaxInvoiceNo, @DateReceivedDoc, @DateComplated, @DateReportDO, @Location, @BeacukaiStaff, @isDASI, @isTaxInvoice, @isInvoicePaidDO, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.Connection = SqlConn
+            SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()
             Return True
         Catch ex As Exception

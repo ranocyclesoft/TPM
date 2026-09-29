@@ -30,7 +30,7 @@ Public Class commission_edit
                     ddlCustomer.SelectedValue = Commission.FkCustomer
                     ddlDestination.SelectedValue = Commission.FkDestination
                     ddlSize.SelectedValue = Commission.Size
-                    txtPrice.Text = String.Format("{0, 0:n2}", Commission.Price)
+                    txtPrice.Text = String.Format("{0, 0:n0}", Commission.Price)
                     txtDescription.Text = Commission.Description
                 Else
                     pnlWarning.Visible = True

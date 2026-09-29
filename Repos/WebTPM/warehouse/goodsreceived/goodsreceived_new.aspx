@@ -144,11 +144,11 @@
                                     <td>
                                         <asp:Label ID="lblItemName" Width="200px" Text='<%# Eval("Name_Item") %>' runat="server" Height="18px"></asp:Label></td>
                                     <td class="text-right">
-                                        <asp:Label ID="lblUnitPrice" Width="100px" Text='<%# String.Format("{0, 0:n2}", Eval("UnitPrice")) %>' runat="server" Height="18px"></asp:Label></td>
+                                        <asp:Label ID="lblUnitPrice" Width="100px" Text='<%# String.Format("{0, 0:n0}", Eval("UnitPrice")) %>' runat="server" Height="18px"></asp:Label></td>
                                     <td class="text-center">
                                         <asp:Label ID="lblQty" Width="50px" Text='<%# Eval("Qty") %>' runat="server" Height="18px"></asp:Label></td>
                                     <td class="text-right">
-                                        <asp:Label ID="lblItemPrice" Width="100px" Text='<%# String.Format("{0, 0:n2}", Eval("ItemPrice")) %>' runat="server" Height="18px"></asp:Label></td>
+                                        <asp:Label ID="lblItemPrice" Width="100px" Text='<%# String.Format("{0, 0:n0}", Eval("ItemPrice")) %>' runat="server" Height="18px"></asp:Label></td>
                                     <td class="text-center">
                                         <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
                                         <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />

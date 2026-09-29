@@ -67,12 +67,12 @@ Public Class _Default
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Protected Sub lnkForgotPassword_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles lnkForgotPassword.Click
-        Try
-            Response.Redirect("changeforgotpassword.aspx?ID=" & txtUsername.Text.Trim())
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
+    'Protected Sub lnkForgotPassword_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles lnkForgotPassword.Click
+    '    Try
+    '        Response.Redirect("changeforgotpassword.aspx?ID=" & txtUsername.Text.Trim())
+    '    Catch ex As Exception
+    '        pnlAlert.Visible = True
+    '        lblAlert.Text = ex.Message
+    '    End Try
+    'End Sub
 End Class

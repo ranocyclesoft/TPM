@@ -379,7 +379,7 @@
                                             </asp:DropDownList>
                                         </td>
                                         <td>10.</td>
-                                        <td>Empity/Kosongan Price</td>
+                                        <td>Kosongan Price</td>
                                         <td class="text-center">
                                             <div class="icheck-primary d-inline">
                                                 &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptEmpity" runat="server" class="form-check-input" />

@@ -14,15 +14,6 @@ Option Explicit On
 Partial Public Class stocksparepart_view
 
     '''<summary>
-    '''btnNew control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnNew As Global.System.Web.UI.HtmlControls.HtmlAnchor
-
-    '''<summary>
     '''txtSearch control.
     '''</summary>
     '''<remarks>

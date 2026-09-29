@@ -134,7 +134,7 @@
                                             <td><%# Eval("Name_Destination") %></td> 
                                              
                                             <td class="text-center"><%# Eval("Size") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Price")) %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Price")) %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Commission") %>' CommandName="EditCommission" />
                                                 |

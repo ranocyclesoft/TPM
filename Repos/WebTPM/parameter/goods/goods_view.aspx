@@ -115,7 +115,7 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr class="text-center">
-                                                    <th>Cust. Goods Code</th>
+                                                    <th>Goods Code</th>
                                                     <th>Name</th>
                                                     <th>Description</th>
                                                     <th class="text-center">Action</th>

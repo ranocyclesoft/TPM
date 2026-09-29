@@ -131,8 +131,8 @@
                                         <tr>
                                             <td class="text-center"><%# Eval("Code_UJTrucking") %></td>
                                             <td><%# Eval("Name_Destination") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("UJ20")) %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("UJ40")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("UJ20")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("UJ40")) %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_UJTrucking") %>' CommandName="EditUJTrucking" />

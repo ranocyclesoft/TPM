@@ -158,7 +158,11 @@ Public Class loadingunloading_new
                 lblCustomerTo.Text = cTruckingPrice.CustomerToName
                 lblExim.Text = cTruckingPrice.Exim
                 lblSize.Text = cTruckingPrice.Size
-                lblPrice.Text = String.Format("{0, 0:n2}", cTruckingPrice.Price)
+                lblPrice.Text = String.Format("{0, 0:n0}", cTruckingPrice.Price)
+
+                ' Construct the jQuery/JavaScript snippet with the injected value
+                Dim jsScript As String = String.Format("$(document).ready(function() {{ truckingPrice('{0}','{1}','{2}','{3}'); }});", cTruckingPrice.CustomerToName, cTruckingPrice.Exim, cTruckingPrice.Size, cTruckingPrice.Price)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", jsScript, True)
             End If
             UpdatePanel1.Update()
         Catch ex As Exception

@@ -32,7 +32,7 @@ Public Class trucking_vendorprice_edit
                     ddlDestination.SelectedValue = CTruckingVendorPrice.FkDestination
                     ddlExim.SelectedValue = CTruckingVendorPrice.Exim
                     ddlSize.SelectedValue = CTruckingVendorPrice.Size
-                    txtPrice.Text = String.Format("{0, 0:n2}", CTruckingVendorPrice.Price)
+                    txtPrice.Text = String.Format("{0, 0:n0}", CTruckingVendorPrice.Price)
                     txtDescription.Text = CTruckingVendorPrice.Description
                 Else
                     pnlWarning.Visible = True

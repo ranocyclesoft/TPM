@@ -130,9 +130,9 @@
                                             <td class="text-center"><%# Eval("Code_Salary") %></td>
                                             <td><%# Eval("Name_Employee") %></td>              
                                             <td class="text-center"><%# Eval("Date_Salary", "{0:dd MMM yyyy}") %></td>                        
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Basic_Salary")) %></td>  
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Meal_Allowance")) %></td>  
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Insentive_Allowance")) %></td>  
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Basic_Salary")) %></td>  
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Meal_Allowance")) %></td>  
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Insentive_Allowance")) %></td>  
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Salary") %>' CommandName="EditSalary" />
                                                 |

@@ -29,8 +29,8 @@ Public Class ujtrucking_edit
                     lblUJTruckingCode.Text = cUJTrucking.Code
                     ddlDestination.SelectedValue = cUJTrucking.FkDestination
                     txtRegion.Text = cUJTrucking.Region
-                    txtUJ20.Text = String.Format("{0, 0:n2}", cUJTrucking.UJ20)
-                    txtUJ40.Text = String.Format("{0, 0:n2}", cUJTrucking.UJ40)
+                    txtUJ20.Text = String.Format("{0, 0:n0}", cUJTrucking.UJ20)
+                    txtUJ40.Text = String.Format("{0, 0:n0}", cUJTrucking.UJ40)
                     txtDescription.Text = cUJTrucking.Description
                 Else
                     pnlWarning.Visible = True

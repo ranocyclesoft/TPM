@@ -135,7 +135,7 @@ Public Class trucking_emklprice_new
                 cTruckingEMKLPrice.Size = Trim(ddlSize.SelectedValue)
                 cTruckingEMKLPrice.Type = Trim(ddlType.SelectedValue)
                 cTruckingEMKLPrice.Price = Trim(txtPrice.Text)
-                cTruckingEMKLPrice.MinTonase = Trim(txtMinTonase.Text)
+                cTruckingEMKLPrice.MinTonase = Trim(IIf(txtMinTonase.Text = "", 0, txtMinTonase.Text))
                 cTruckingEMKLPrice.Description = Trim(txtDescription.Text)
 
                 cTruckingEMKLPrice.PICBy = Session("Username")
@@ -186,11 +186,16 @@ Public Class trucking_emklprice_new
     Protected Sub ddlSize_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlSize.SelectedIndexChanged
         Try
             If ddlSize.SelectedValue = "LCL" Then
-                txtMinTonase.Enabled = True
+                'txtMinTonase.Enabled = True
+
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
             Else
-                txtMinTonase.Text = 0
-                txtMinTonase.Enabled = False
+                'txtMinTonase.Text = 0
+                'txtMinTonase.Enabled = False
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
             End If
+
+            UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

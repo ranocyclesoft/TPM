@@ -130,7 +130,7 @@
                                             <td  class="text-center"><%# Eval("Code_UJCoil") %></td> 
                                             <td  class="text-center"><%# Eval("Type_UJCoil") %></td> 
                                             <td><%# Eval("Name_Destination") %></td> 
-                                            <td  class="text-right"><%# String.Format("{0, 0:n2}", Eval("Price")) %></td>  
+                                            <td  class="text-right"><%# String.Format("{0, 0:n0}", Eval("Price")) %></td>  
                                              <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_UJCoil") %>' CommandName="EditUJCoil" />

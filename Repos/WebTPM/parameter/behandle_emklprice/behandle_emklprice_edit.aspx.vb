@@ -29,7 +29,7 @@ Public Class behandle_emklprice_edit
                     lblTruckingPriceCode.Text = cBehandleEMKLPrice.Code
                     ddlCustomer.SelectedValue = cBehandleEMKLPrice.FkCustomer
                     ddlSize.SelectedValue = cBehandleEMKLPrice.Size
-                    txtPrice.Text = String.Format("{0, 0:n2}", cBehandleEMKLPrice.Price)
+                    txtPrice.Text = String.Format("{0, 0:n0}", cBehandleEMKLPrice.Price)
                     txtDescription.Text = cBehandleEMKLPrice.Description
                 Else
                     pnlWarning.Visible = True

@@ -33,7 +33,7 @@ Public Class truckingprice_edit
                     ddlCustomerTo.SelectedValue = cTruckingPrice.FkCustomerTo
                     ddlExim.SelectedValue = cTruckingPrice.Exim
                     ddlSize.SelectedValue = cTruckingPrice.Size
-                    txtPrice.Text = String.Format("{0, 0:n2}", cTruckingPrice.Price)
+                    txtPrice.Text = String.Format("{0, 0:n0}", cTruckingPrice.Price)
                     txtDescription.Text = cTruckingPrice.Description
                     If cTruckingPrice.IsNgepok Then
                         chbIsNgepok.Checked = True

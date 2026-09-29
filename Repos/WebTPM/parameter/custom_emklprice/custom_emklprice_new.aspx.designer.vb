@@ -104,15 +104,6 @@ Partial Public Class custom_emklprice_new
     Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''pnlNonLCL control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents pnlNonLCL As Global.System.Web.UI.WebControls.Panel
-
-    '''<summary>
     '''txtCustomFirst control.
     '''</summary>
     '''<remarks>
@@ -129,33 +120,6 @@ Partial Public Class custom_emklprice_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtCustomNext As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''pnlLCL control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents pnlLCL As Global.System.Web.UI.WebControls.Panel
-
-    '''<summary>
-    '''txtLCLFirst control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtLCLFirst As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtLCLNext control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtLCLNext As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtMinTonase control.

@@ -30,6 +30,7 @@ Public Class item_edit
                 Dim cItem As New MsItem
                 cItem.Pk = CInt(idDecrypted)
                 If cItem.RetrieveItem(strErrorMessage) Then
+                    ddlItemCode.SelectedValue = cItem.CodeHuruf
                     lblItemCode.Text = cItem.Code
                     txtItemName.Text = cItem.Name
                     ddlBrand.SelectedValue = cItem.FkBrand
@@ -154,6 +155,8 @@ Public Class item_edit
     End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
+
+            Dim cItem As New MsItem
             If String.IsNullOrEmpty(txtItemName.Text) Then
                 strErrorMessage += "Item Name Must Be Filled In.<br />"
             End If
@@ -176,10 +179,23 @@ Public Class item_edit
             Else
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+                Dim strCode As String
+                Dim nextNumber As Integer
+                cItem.CodeHuruf = ddlItemCode.SelectedValue
+                If cItem.ItemCounter(strErrorMessage) Then
+                    nextNumber = cItem.Counter
+                End If
+                ' Format the number: "EMP-" followed by 4 digits padded with zeros (e.g., EMP-0005)
+                strCode = ddlItemCode.SelectedValue & "-" & nextNumber.ToString().PadLeft(4, "0"c)
 
-                Dim cItem As New MsItem
                 cItem.Pk = CInt(idDecrypted)
-                cItem.Code = Trim(lblItemCode.Text)
+
+                If Trim(strCode) <> Trim(lblItemCode.Text) Then
+                    cItem.Code = Trim(strCode)
+                Else
+                    cItem.Code = Trim(lblItemCode.Text)
+                End If
+
                 cItem.Name = Trim(txtItemName.Text)
                 cItem.FkBrand = ddlBrand.SelectedValue
                 cItem.FkItemCategory = ddlItemCategory.SelectedValue

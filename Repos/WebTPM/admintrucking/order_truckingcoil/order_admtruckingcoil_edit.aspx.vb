@@ -76,7 +76,7 @@ Public Class order_admtruckingcoil_edit
                     End If
                     lblChargeStay.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.ChargeStay)
                     lblEscorterd.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Escorterd)
-                    lblMel.Text = String.Format("{0, 0:n2}", cOrderTruckingCoil.Mel)
+                    lblMel.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Mel)
                     lblPocketMoney.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.PocketMoney)
                     lblUJPrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.UJPrice)
                     lblUJRefundPrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.UJRefundPrice)

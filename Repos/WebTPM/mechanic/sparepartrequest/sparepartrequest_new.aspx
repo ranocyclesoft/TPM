@@ -107,7 +107,7 @@
                             </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtDescription">Description</label>
+                                    <label for="txtDescription">Description Pengerjaan</label>
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" runat="server" CssClass="form-control" MaxLength="250"></asp:TextBox>
                                 </div>
                             </div>

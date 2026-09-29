@@ -140,6 +140,15 @@ Partial Public Class employee_new
     Protected WithEvents ddlPosition As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''ddlStatus control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlStatus As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''ddlBranch control.
     '''</summary>
     '''<remarks>
@@ -212,13 +221,22 @@ Partial Public Class employee_new
     Protected WithEvents ddlCashAdvanceType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlStatus control.
+    '''txtCashAdvanceLimit control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlStatus As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents txtCashAdvanceLimit As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlInstalmentType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlInstalmentType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''chbIsDummy control.

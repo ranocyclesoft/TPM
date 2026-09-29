@@ -29,7 +29,7 @@ Public Class activity_edit
                     lblActivityCode.Text = cActivity.Code
                     txtActivityName.Text = cActivity.Name
                     txtAddress.Text = cActivity.Address
-                    txtBudgetPrice.Text = String.Format("{0, 0:n2}", cActivity.BudgetPrice)
+                    txtBudgetPrice.Text = String.Format("{0, 0:n0}", cActivity.BudgetPrice)
                     txtDescription.Text = cActivity.Description
                 Else
                     pnlWarning.Visible = True

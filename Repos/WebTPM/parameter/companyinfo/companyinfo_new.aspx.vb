@@ -106,6 +106,27 @@ Public Class companyinfo_new
             If String.IsNullOrEmpty(txtCompanyInfoName.Text) Then
                 strErrorMessage += "Company Info Name Must Be Filled In.<br />"
             End If
+            If String.IsNullOrEmpty(txtAddress.Text) Then
+                strErrorMessage += "Address Must Be Filled In.<br />"
+            End If
+            If String.IsNullOrEmpty(txtZipCode.Text) Then
+                strErrorMessage += "Zip Code Must Be Filled In.<br />"
+            End If
+            If String.IsNullOrEmpty(txtPhone.Text) Then
+                strErrorMessage += "Phone Must Be Filled In.<br />"
+            End If
+            If ddlBank.SelectedValue = "0" Then
+                strErrorMessage += "No Bank to Selected.<br />"
+            End If
+            If String.IsNullOrEmpty(txtAccNo.Text) Then
+                strErrorMessage += "Account No. Must Be Filled In.<br />"
+            End If
+            If String.IsNullOrEmpty(txtNPWPNo.Text) Then
+                strErrorMessage += "NPWP No. Must Be Filled In.<br />"
+            End If
+            If String.IsNullOrEmpty(txtNPWPDate.Text) Then
+                strErrorMessage += "NPWP Date Must Be Filled In.<br />"
+            End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -119,7 +140,8 @@ Public Class companyinfo_new
                 cCompanyInfo.CodeZip = Trim(txtZipCode.Text)
                 cCompanyInfo.Phone = Trim(txtPhone.Text)
                 cCompanyInfo.Email = Trim(txtEmail.Text)
-                cCompanyInfo.FkBank = CInt(ddlBank.SelectedValue)
+                cCompanyInfo.FkBranch = CInt(IIf(ddlBranch.SelectedValue = "", 0, ddlBranch.SelectedValue))
+                cCompanyInfo.FkBank = CInt(IIf(ddlBank.SelectedValue = "", 0, ddlBank.SelectedValue))
                 cCompanyInfo.Accno = Trim(txtAccNo.Text)
                 cCompanyInfo.NPWPNo = Trim(txtNPWPNo.Text)
                 cCompanyInfo.NPWPDate = Trim(txtNPWPDate.Text)

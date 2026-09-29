@@ -27,8 +27,8 @@ Public Class ujngepok_edit
                     lblUJNgepokCode.Text = cUJNgepok.Code
                     ddlGarasi.Text = cUJNgepok.Garasi
                     ddlNgepok.SelectedValue = cUJNgepok.Ngepok
-                    txtUJ20.Text = String.Format("{0, 0:n2}", cUJNgepok.UJ20)
-                    txtUJ40.Text = String.Format("{0, 0:n2}", cUJNgepok.UJ40)
+                    txtUJ20.Text = String.Format("{0, 0:n0}", cUJNgepok.UJ20)
+                    txtUJ40.Text = String.Format("{0, 0:n0}", cUJNgepok.UJ40)
                     txtDescription.Text = cUJNgepok.Description
                 Else
                     pnlWarning.Visible = True

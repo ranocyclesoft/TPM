@@ -399,11 +399,11 @@ Public Class debitnote_truckingcoil_new
                 btnDelete.Visible = False
                 'btnDetail.Visible = False
             End If
-            If e.Item.ItemType = ListItemType.Footer Then
-                Dim lblTotal As Label = TryCast(e.Item.FindControl("lblTotalPrice"), Label)
-                If lblTotal IsNot Nothing Then
-                    lblTotal.Text = String.Format("{0, 0:n0}", ttlPrice)
-                End If
+        End If
+        If e.Item.ItemType = ListItemType.Footer Then
+            Dim lblTotal As Label = TryCast(e.Item.FindControl("lblTotalPrice"), Label)
+            If lblTotal IsNot Nothing Then
+                lblTotal.Text = String.Format("{0, 0:n0}", ttlPrice)
             End If
         End If
     End Sub

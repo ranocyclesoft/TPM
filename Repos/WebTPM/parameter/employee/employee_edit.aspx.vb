@@ -44,16 +44,18 @@ Public Class employee_edit
                     ddlBank.SelectedValue = cEmployee.FkBank
                     txtAccNo.Text = cEmployee.AccNo
                     txtPhone.Text = cEmployee.MobilePhone
-                    txtLimitCash.Text = String.Format("{0, 0:n2}", cEmployee.LimitCashReceipt)
+                    txtLimitCash.Text = String.Format("{0, 0:n0}", cEmployee.LimitCashReceipt)
                     txtVehiclePlate.Text = cEmployee.VehiclePlate
                     ddlVehicleType.SelectedValue = cEmployee.VehicleType
                     ddlCashAdvanceType.SelectedValue = cEmployee.CashAdvanceType
                     ddlStatus.SelectedValue = cEmployee.Status
+                    ddlInstalmentType.SelectedValue = cEmployee.InstallmentType
                     If cEmployee.isDummy Then
                         chbIsDummy.Checked = True
                     Else
                         chbIsDummy.Checked = False
                     End If
+                    txtCashAdvanceLimit.Text = String.Format("{0, 0:n0}", cEmployee.CashAdvanceLimit)
 
                     Dim dsDataDetail As New DataSet
                     If cEmployee.RetrievePettyCashDetail(dsDataDetail, strErrorMessage) Then
@@ -233,11 +235,13 @@ Public Class employee_edit
                 cEmployee.VehicleType = Trim(ddlVehicleType.SelectedValue)
                 cEmployee.CashAdvanceType = Trim(ddlCashAdvanceType.SelectedValue)
                 cEmployee.Status = Trim(ddlStatus.SelectedValue)
+                cEmployee.InstallmentType = Trim(ddlInstalmentType.SelectedValue)
                 If chbIsDummy.Checked Then
                     cEmployee.isDummy = True
                 Else
                     cEmployee.isDummy = False
                 End If
+                cEmployee.CashAdvanceLimit = Trim(txtCashAdvanceLimit.Text)
 
                 cEmployee.dtDetail = ViewState("PettyCash_Edit.dtPettyCash")
                 cEmployee.PICBy = Session("Username")

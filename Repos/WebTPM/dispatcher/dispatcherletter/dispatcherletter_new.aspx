@@ -67,14 +67,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Dispatcher Letter</h1>
+                        <h1 class="m-0">New Surat Pengajuan Dispatcher</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Dispatcher</a></li>
-                            <li class="breadcrumb-item"><a href="#">Dispatcher Letter</a></li>
-                            <li class="breadcrumb-item active">Dispatcher Letter New</li>
+                            <li class="breadcrumb-item"><a href="#">Surat Pengajuan Dispatcher</a></li>
+                            <li class="breadcrumb-item active">Surat Pengajuan Dispatcher New</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -89,7 +89,7 @@
             <div class="container-fluid">
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Dispatcher Letter Information</h3>
+                        <h3 class="card-title">Surat Pengajuan Dispatcher Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -106,13 +106,13 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblDispatcherLetterCode">Dispatcher Letter Code</label><br />
+                                    <label for="lblDispatcherLetterCode">Surat Pengajuan Dispatcher Code</label><br />
                                     <asp:Label ID="lblDispatcherLetterCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtOCheckerDate">Dispatcher Letter Date</label>
+                                    <label for="txtOCheckerDate">Surat Pengajuan Dispatcher Date</label>
                                     <div class="input-group date" id="DispatcherLetterDate" data-target-input="nearest">
                                         <asp:TextBox runat="server" ID="txtDispatcherLetterDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                         <div class="input-group-append" data-target="#DispatcherLetterDate" data-toggle="datetimepicker">

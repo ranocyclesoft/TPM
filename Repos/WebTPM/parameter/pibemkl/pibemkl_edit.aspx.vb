@@ -28,7 +28,7 @@ Public Class pibemkl_edit
                 If cPIBEMKL.RetrievePIBEMKL(strErrorMessage) Then
                     lblPIBEMKLCode.Text = cPIBEMKL.Code
                     ddlCustomer.SelectedValue = cPIBEMKL.FkCustomer
-                    txtPIBPrice.Text = String.Format("{0, 0:n2}", cPIBEMKL.PIBPrice)
+                    txtPIBPrice.Text = String.Format("{0, 0:n0}", cPIBEMKL.PIBPrice)
                     ddlItem.SelectedValue = cPIBEMKL.Item
                     txtDescription.Text = cPIBEMKL.Description
                 Else

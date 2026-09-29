@@ -140,8 +140,8 @@
                                             <td><%# Eval("Type") %></td>
                                             <td><%# Eval("Report") %></td>
                                             <td class="text-center"><%# Eval("Position_COA") %></td> 
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Debet_COA")) %></td> 
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Credit_COA")) %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Debet_COA")) %></td> 
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Credit_COA")) %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_COA") %>' CommandName="EditCOA" />
                                                 | 

@@ -120,7 +120,7 @@ Public Class vendor_edit
                 cVendor.BankAccountName = Trim(txtAccName.Text)
                 cVendor.BankAccountNo = Trim(txtAccNo.Text)
                 cVendor.Description = Trim(txtDescription.Text)
-                cVendor.Address = Trim(txtPhone.Text)
+                cVendor.Address = Trim(txtAddress.Text)
                 cVendor.Phone = Trim(txtPhone.Text)
 
                 cVendor.PICBy = Session("Username")

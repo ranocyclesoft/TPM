@@ -56,7 +56,7 @@ Public Class cashadvance_new
             Dim cMsEmployee As New MsEmployee
             If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-
+                dvData.RowFilter = "Installment_Type = 'Mingguan'"
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
                 ddlEmployee.DataTextField = "Name_Employee"
@@ -103,22 +103,33 @@ Public Class cashadvance_new
             cCashAdvance.PICBy = Session("Username")
             cCashAdvance.PICBranch = Session("BranchId")
             cCashAdvance.PICPosition = Session("PositionId")
-            If cCashAdvance.CreateCashAdvance(strErrorMessage) Then
-                Dim cAuditTrail As New SysAuditTrail
-                cAuditTrail.Type = "Create New"
-                cAuditTrail.PICBy = Session("Username")
-                cAuditTrail.PICDate = Date.Now
-                cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                cAuditTrail.Description = "Create New " & ddlEmployee.SelectedItem.Text
-                If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                    Throw New Exception(strErrorMessage)
+            If cCashAdvance.CheckCashAdvance(strErrorMessage) Then
+                If cCashAdvance.Result = 0 Then
+                    If cCashAdvance.CreateCashAdvance(strErrorMessage) Then
+                        Dim cAuditTrail As New SysAuditTrail
+                        cAuditTrail.Type = "Create New"
+                        cAuditTrail.PICBy = Session("Username")
+                        cAuditTrail.PICDate = Date.Now
+                        cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                        cAuditTrail.Description = "Create New " & ddlEmployee.SelectedItem.Text
+                        If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
+                            Throw New Exception(strErrorMessage)
+                        End If
+                        Session("SuccessInfo") = "Succesfully saved " + ddlEmployee.SelectedItem.Text + " to database."
+                        Response.Redirect("cashadvance_view")
+                    Else
+                        pnlWarning.Visible = True
+                        lblWarning.Text = strErrorMessage
+                        Exit Sub
+                    End If
+                Else
+                    pnlWarning.Visible = True
+                    lblWarning.Text = "Failed add cash advance!. The Driver " + ddlEmployee.SelectedItem.Text + " has already cash advance."
+                    Exit Sub
                 End If
-                Session("SuccessInfo") = "Succesfully saved " + ddlEmployee.SelectedItem.Text + " to database."
-                Response.Redirect("cashadvance_view")
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
-                Exit Sub
             End If
         Catch ex As Exception
             pnlWarning.Visible = True

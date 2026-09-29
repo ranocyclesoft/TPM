@@ -214,6 +214,40 @@ Public Class MsTruckingEMKLPrice
         End Try
     End Function
 
+    Public Function RetrieveTruckingEMKLPriceByFkCustomer(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 10).Value = _Size
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "TruckingEMKLPrice_RetrieveByFkCustomer @FkCustomer, @Size"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_TruckingEMKLPrice")) Then _Code = SqlDr("Code_TruckingEMKLPrice")
+                If Not IsDBNull(SqlDr("Fk_Customer")) Then _FkCustomer = SqlDr("Fk_Customer")
+                If Not IsDBNull(SqlDr("Fk_Destination")) Then _FkDestination = SqlDr("Fk_Destination")
+                If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
+                If Not IsDBNull(SqlDr("Type")) Then _Type = SqlDr("Type")
+                If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")
+
+                If Not IsDBNull(SqlDr("MinTonase")) Then _MinTonase = SqlDr("MinTonase")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
 #End Region
 
 #Region "Insert"

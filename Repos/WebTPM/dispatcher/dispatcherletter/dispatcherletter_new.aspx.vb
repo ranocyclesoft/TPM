@@ -198,7 +198,7 @@ Public Class dispatcherletter_new
             dtDetail = ViewState("Detail_New.dtDetail")
 
             If String.IsNullOrWhiteSpace(txtFirst3.Text) Then
-                strErrorMessage += "First Container No. Be Filled In.<br />"
+                strErrorMessage += "First Container No. Must Be Filled In.<br />"
             End If
             If Not String.IsNullOrWhiteSpace(txtFirst3.Text) Then
                 If txtFirst3.Text.Length < 3 Then
@@ -206,7 +206,7 @@ Public Class dispatcherletter_new
                 End If
             End If
             If String.IsNullOrWhiteSpace(txtLast7.Text) Then
-                strErrorMessage += "Last Container No. Be Filled In.<br />"
+                strErrorMessage += "Last Container No. Be Must Filled In.<br />"
             End If
             If Not String.IsNullOrWhiteSpace(txtLast7.Text) Then
                 If txtLast7.Text.Length < 7 Then

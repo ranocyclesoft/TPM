@@ -143,7 +143,7 @@
                                     <td>
                                         <asp:DropDownList ID="ddlAlternatePositionGv" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
                                     <td>
-                                        <asp:TextBox ID="txtMaxPlafond" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("MaxPlafond_ApprovalSchemaDetail")) %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtMaxPlafond" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n0}", Eval("MaxPlafond_ApprovalSchemaDetail")) %>'></asp:TextBox></td>
                                     <td class="text-center">
                                         <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="AddLevel" />                                        
                                          <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="EditLevel" />

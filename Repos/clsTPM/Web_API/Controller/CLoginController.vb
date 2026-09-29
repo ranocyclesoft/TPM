@@ -84,24 +84,6 @@ Public Class CLoginController
                         MessageDiffer = "User Is In Use. Login Attempt Not Allowed. ETL : " & differ & " More Minute(s)"
                     End If
                 Else
-
-                    cUser.LastLogin = Date.Now()
-                    cUser.IpAddress = TryIpaddress
-                    If cUser.UserLogin(strErrorMessage) Then
-                        Returnresult.PkLogin = cUser.Pk
-                        Returnresult.FullName = cUser.FullName
-                        Returnresult.FkUserGroup = cUser.FkUserGroup
-                        Returnresult.Username = cUser.Username
-                        Returnresult.FkBranch = cUser.FkBranch
-                        Returnresult.BranchCode = cUser.CodeBranch
-                        Returnresult.BrancName = cUser.NameBranch
-                        Returnresult.FkPosition = cUser.FkPosition
-                        Returnresult.isSysAdmin = cUser.isSysAdmin
-                        Returnresult.LastLogin = cUser.LastLogin
-                        Routes = 1
-                    Else
-                        Throw New Exception(strErrorMessage)
-                    End If
                 End If
 
             End If
@@ -165,9 +147,27 @@ Public Class CLoginController
                                     Returnresult.PasswordSalt = cUser.PasswordSalt
                                     Routes = 4
                                 End If
+
+                                cUser.LastLogin = Date.Now()
+                                cUser.IpAddress = TryIpaddress
+                                If cUser.UserLogin(strErrorMessage) Then
+                                    Returnresult.PkLogin = cUser.Pk
+                                    Returnresult.FullName = cUser.Fullname
+                                    Returnresult.FkUserGroup = cUser.FkUserGroup
+                                    Returnresult.Username = cUser.Username
+                                    Returnresult.FkBranch = cUser.FkBranch
+                                    Returnresult.BranchCode = cUser.CodeBranch
+                                    Returnresult.BrancName = cUser.NameBranch
+                                    Returnresult.FkPosition = cUser.FkPosition
+                                    Returnresult.isSysAdmin = cUser.isSysAdmin
+                                    Returnresult.LastLogin = cUser.LastLogin
+                                    Routes = 1
+                                Else
+                                    Throw New Exception(strErrorMessage)
+                                End If
                             Else
                                 If cUser.EditFailedLogin(strErrorMessage) Then
-                                    Throw New Exception("Access Denied")
+                                    Throw New Exception("Username or Password is incorrect.")
                                 Else
                                     Throw New Exception(strErrorMessage)
                                 End If

@@ -26,8 +26,10 @@ Public Class MsEmployee
     Dim _VehicleType As String
     Dim _CashAdvanceType As String
     Dim _Status As String
+    Dim _InstallmentType As String
     Dim _isDummy As Boolean
     Dim _dtDetail As DataTable
+    Dim _CashAdvanceLimit As Decimal
 
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -205,12 +207,28 @@ Public Class MsEmployee
             _Status = value
         End Set
     End Property
+    Public Property InstallmentType() As String
+        Get
+            InstallmentType = _InstallmentType
+        End Get
+        Set(ByVal value As String)
+            _InstallmentType = value
+        End Set
+    End Property
     Public Property isDummy() As String
         Get
             isDummy = _isDummy
         End Get
         Set(ByVal value As String)
             _isDummy = value
+        End Set
+    End Property
+    Public Property CashAdvanceLimit() As Decimal
+        Get
+            CashAdvanceLimit = _CashAdvanceLimit
+        End Get
+        Set(ByVal value As Decimal)
+            _CashAdvanceLimit = value
         End Set
     End Property
 
@@ -354,7 +372,9 @@ Public Class MsEmployee
                 If Not IsDBNull(SqlDr("VehicleType")) Then _VehicleType = SqlDr("VehicleType")
                 If Not IsDBNull(SqlDr("CashAdvance_Type")) Then _CashAdvanceType = SqlDr("CashAdvance_Type")
                 If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
+                If Not IsDBNull(SqlDr("Installment_Type")) Then _InstallmentType = SqlDr("Installment_Type")
                 If Not IsDBNull(SqlDr("isDummy")) Then _isDummy = SqlDr("isDummy")
+                If Not IsDBNull(SqlDr("LimitCashReceipt")) Then _CashAdvanceLimit = SqlDr("LimitCashReceipt")
             End While
 
             Return True
@@ -420,16 +440,18 @@ Public Class MsEmployee
             SqlCmd.Parameters.Add("@VehicleType", SqlDbType.VarChar, 5).Value = _VehicleType
             SqlCmd.Parameters.Add("@CashAdvance_Type", SqlDbType.VarChar, 50).Value = _CashAdvanceType
             SqlCmd.Parameters.Add("@Status", SqlDbType.VarChar, 20).Value = _Status
+            SqlCmd.Parameters.Add("@InstallmentType", SqlDbType.VarChar, 10).Value = _InstallmentType
             SqlCmd.Parameters.Add("@isDummy", SqlDbType.Bit).Value = _isDummy
-            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
+            SqlCmd.Parameters.Add("@CashAdvanceLimit", SqlDbType.Decimal).Value = _CashAdvanceLimit
 
+            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "Employee_Insert @Code_Employee, @NIK, @Name_Employee, @NickName, @DateofBirth, 
                                     @Address, @CompanyCode, @Garasi, @BPJSTKNo, @Fk_Position, @Fk_Branch, 
                                     @Fk_Bank, @AccNo, @MobilePhone, @LimitCashReceipt, @VehiclePlate, 
-                                    @VehicleType, @CashAdvance_Type, @Status, @isDummy, @PIC, 
+                                    @VehicleType, @CashAdvance_Type, @Status, @InstallmentType, @isDummy, @CashAdvanceLimit, @PIC, 
                                     @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
@@ -496,14 +518,17 @@ Public Class MsEmployee
             SqlCmd.Parameters.Add("@VehicleType", SqlDbType.VarChar, 5).Value = _VehicleType
             SqlCmd.Parameters.Add("@CashAdvance_Type", SqlDbType.VarChar).Value = _CashAdvanceType
             SqlCmd.Parameters.Add("@Status", SqlDbType.VarChar, 20).Value = _Status
+            SqlCmd.Parameters.Add("@InstallmentType", SqlDbType.VarChar, 10).Value = _InstallmentType
             SqlCmd.Parameters.Add("@isDummy", SqlDbType.Bit).Value = _isDummy
+            SqlCmd.Parameters.Add("@CashAdvanceLimit", SqlDbType.Decimal).Value = _CashAdvanceLimit
+
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "Employee_Edit @Pk, @Code_Employee, @NIK, @Name_Employee, @NickName, @DateofBirth, @Address, " &
                                   " @CompanyCode, @Garasi, @BPJSTKNo, @Fk_Position, @Fk_Branch, @Fk_Bank, @AccNo, @MobilePhone, @LimitCashReceipt, " &
-                                  " @VehiclePlate, @VehicleType, @CashAdvance_Type, @Status, @isDummy, @PIC, @PICBranch, @PICPosition"
+                                  " @VehiclePlate, @VehicleType, @CashAdvance_Type, @Status, @InstallmentType, @isDummy, @CashAdvanceLimit, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

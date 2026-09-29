@@ -53,14 +53,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Driver Salary</h1>
+                        <h1 class="m-0">Gajian Supir</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
-                            <li class="breadcrumb-item"><a href="driversalary_view">Driver Salary</a></li>
-                            <li class="breadcrumb-item active">Driver Salary New</li>
+                            <li class="breadcrumb-item"><a href="driversalary_view">Gajian Supir</a></li>
+                            <li class="breadcrumb-item active">Gajian Supir New</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -76,7 +76,7 @@
                     <div class="col-12">
                         <div class="card card-default">
                             <div class="card-header">
-                                <h3 class="card-title">Driver Salary Information</h3>
+                                <h3 class="card-title">Gajian Supir Information</h3>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
@@ -93,13 +93,13 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label for="lblDriverSalaryCode">Driver Salary Code</label><br />
+                                            <label for="lblDriverSalaryCode">Gajian Supir Code</label><br />
                                             <asp:Label ID="lblDriverSalaryCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label for="txtDriverSalaryDate">Driver Salary Date</label>
+                                            <label for="txtDriverSalaryDate">Gajian Supir Date</label>
                                             <div class="input-group date" id="DriverSalaryDate" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtDriverSalaryDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#DriverSalaryDate" data-toggle="datetimepicker">

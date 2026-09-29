@@ -71,6 +71,7 @@ Public Class trailer_new
                 cTrailer.Code = Trim(strCode)
                 cTrailer.KIRNo = Trim(txtKIRNo.Text)
                 cTrailer.KIRExpiredDate = Trim(txtKIRExpDate.Text)
+                cTrailer.Size = Trim(ddlSize.SelectedValue)
                 cTrailer.Description = Trim(txtDescription.Text)
                 cTrailer.PICBy = Session("Username")
                 cTrailer.PICBranch = Session("BranchId")

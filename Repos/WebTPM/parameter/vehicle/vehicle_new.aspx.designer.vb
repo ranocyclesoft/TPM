@@ -86,6 +86,15 @@ Partial Public Class vehicle_new
     Protected WithEvents ddlRegisteredName As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''txtSTNKNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSTNKNo As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''txtSTNKExpDate control.
     '''</summary>
     '''<remarks>
@@ -93,6 +102,15 @@ Partial Public Class vehicle_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtSTNKExpDate As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKIRNo control.
@@ -111,6 +129,33 @@ Partial Public Class vehicle_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtKIRExpDate As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlTrailer control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlTrailer As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtSTID control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSTID As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtSTIDExpDate control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSTIDExpDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''ddlBrand control.
@@ -140,24 +185,6 @@ Partial Public Class vehicle_new
     Protected WithEvents ddlGarage As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlTrailer control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlTrailer As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlContainer control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlContainer As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''txtMachineNo control.
     '''</summary>
     '''<remarks>
@@ -174,33 +201,6 @@ Partial Public Class vehicle_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtFrameNo As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlType control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''txtSTID control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSTID As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtSTIDExpDate control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSTIDExpDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtDescription control.

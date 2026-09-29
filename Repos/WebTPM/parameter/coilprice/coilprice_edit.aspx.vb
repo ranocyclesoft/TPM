@@ -31,8 +31,8 @@ Public Class coilprice_edit
                     ddlCustomerFrom.SelectedValue = cCoilPrice.FkCustomerFrom
                     ddlDestination.SelectedValue = cCoilPrice.FkDestination
                     ddlCustomerTo.SelectedValue = cCoilPrice.FkCustomerTo
-                    txtRitasePrice.Text = String.Format("{0, 0:n2}", cCoilPrice.RitasePrice)
-                    txtTonasePrice.Text = String.Format("{0, 0:n2}", cCoilPrice.TonasePrice)
+                    txtRitasePrice.Text = String.Format("{0, 0:n0}", cCoilPrice.RitasePrice)
+                    txtTonasePrice.Text = String.Format("{0, 0:n0}", cCoilPrice.TonasePrice)
                     txtDescription.Text = cCoilPrice.Description
                 Else
                     pnlWarning.Visible = True

@@ -31,7 +31,7 @@ Public Class trucking_emklprice_edit
                     ddlDestination.SelectedValue = cTruckingEMKLPrice.FkDestination
                     ddlSize.SelectedValue = cTruckingEMKLPrice.Size
                     ddlType.SelectedValue = cTruckingEMKLPrice.Type
-                    txtPrice.Text = String.Format("{0, 0:n2}", cTruckingEMKLPrice.Price)
+                    txtPrice.Text = String.Format("{0, 0:n0}", cTruckingEMKLPrice.Price)
                     txtMinTonase.Text = cTruckingEMKLPrice.MinTonase
                     txtDescription.Text = cTruckingEMKLPrice.Description
 
@@ -188,10 +188,13 @@ Public Class trucking_emklprice_edit
     Protected Sub ddlSize_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlSize.SelectedIndexChanged
         Try
             If ddlSize.SelectedValue = "LCL" Then
-                txtMinTonase.Enabled = True
+                'txtMinTonase.Enabled = True
+
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
             Else
-                txtMinTonase.Text = 0
-                txtMinTonase.Enabled = False
+                'txtMinTonase.Text = 0
+                'txtMinTonase.Enabled = False
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
             End If
         Catch ex As Exception
             pnlAlert.Visible = True

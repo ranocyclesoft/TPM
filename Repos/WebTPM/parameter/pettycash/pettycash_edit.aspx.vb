@@ -27,7 +27,7 @@ Public Class pettycash_edit
                 If cPettyCash.RetrievePettyCash(strErrorMessage) Then
                     lblPettyCashCode.Text = cPettyCash.Code
                     txtPettyCashName.Text = cPettyCash.Name
-                    txtLimit.Text = String.Format("{0, 0:n2}", cPettyCash.Limit)
+                    txtLimit.Text = String.Format("{0, 0:n0}", cPettyCash.Limit)
                     txtDescription.Text = cPettyCash.Description
                 Else
                     pnlWarning.Visible = True

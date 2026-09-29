@@ -16,7 +16,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -26,7 +26,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -36,7 +36,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     }
                 ]
@@ -119,7 +119,6 @@
                                                     <th>Item Category</th>                                                    
                                                     <th>Location</th>
                                                     <th>UOM</th>
-                                                    <th>Description</th> 
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -129,13 +128,12 @@
 
                                     <ItemTemplate>
                                         <tr>
-                                            <td><%# Eval("Code_Item") %></td>
+                                            <td class="text-center"><%# Eval("Code_Item") %></td>
                                             <td><%# Eval("Name_Item") %></td>
                                             <td><%# Eval("Name_Brand") %></td>
                                             <td><%# Eval("Name_ItemCategory") %></td>
                                             <td><%# Eval("Name_Location") %></td>
                                             <td><%# Eval("Name_UOM") %></td>
-                                            <td><%# Eval("Description") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Item") %>' CommandName="EditItem" />
                                                 |

@@ -127,7 +127,7 @@
                                         <tr>
                                             <td class="text-center"><%# Eval("Code_PettyCash") %></td>
                                             <td><%# Eval("Name_PettyCash") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Limit")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Limit")) %></td>
                                             <td><%# Eval("Description") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_PettyCash") %>' CommandName="EditPettyCash" />

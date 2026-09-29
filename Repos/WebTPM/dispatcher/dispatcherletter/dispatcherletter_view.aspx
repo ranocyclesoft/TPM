@@ -83,14 +83,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Dispatcher Letter List</h1>
+                        <h1 class="m-0">Surat Pengajuan Dispatcher List</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Dispatcher</a></li>
-                            <li class="breadcrumb-item"><a href="dispatcherletter_view">Dispatcher Letter</a></li>
-                            <li class="breadcrumb-item active">Dispatcher Letter View</li>
+                            <li class="breadcrumb-item"><a href="dispatcherletter_view">Surat Pengajuan Dispatcher</a></li>
+                            <li class="breadcrumb-item active">Surat Pengajuan Dispatcher View</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -203,7 +203,7 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title">Confirm Delete Dispatcher Letter</h4>
+                            <h4 class="modal-title">Confirm Delete Surat Pengajuan Dispatcher</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>

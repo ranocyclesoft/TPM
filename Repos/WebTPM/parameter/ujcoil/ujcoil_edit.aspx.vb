@@ -28,7 +28,7 @@ Public Class ujcoil_edit
                 If cUJCoil.RetrieveUJCoil(strErrorMessage) Then
                     lblUJCoilCode.Text = cUJCoil.Code
                     ddlDestination.SelectedValue = cUJCoil.FkDestination
-                    txtPrice.Text = String.Format("{0, 0:n2}", cUJCoil.Price)
+                    txtPrice.Text = String.Format("{0, 0:n0}", cUJCoil.Price)
                     txtDescription.Text = cUJCoil.Description
                 Else
                     pnlWarning.Visible = True

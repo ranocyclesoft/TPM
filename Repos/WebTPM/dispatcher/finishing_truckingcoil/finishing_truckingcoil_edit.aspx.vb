@@ -466,6 +466,7 @@ Public Class finishing_truckingcoil_edit
                         End If
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = txtOtherPrice.Text
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlOtherBill.SelectedValue
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 1
                     Else
                         If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
                             dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
@@ -480,6 +481,7 @@ Public Class finishing_truckingcoil_edit
                         End If
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = txtOtherPrice.Text
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlOtherBill.SelectedValue
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 1
                     End If
                 Else
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
@@ -491,6 +493,7 @@ Public Class finishing_truckingcoil_edit
                     End If
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = txtOtherPrice.Text
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlOtherBill.SelectedValue
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 1
                 End If
                 TotalPrice = TotalPrice + CDec(txtOtherPrice.Text)
                 dtDetail.DefaultView.Sort = "No ASC"

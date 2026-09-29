@@ -6,6 +6,7 @@ Public Class MsVehicle
     Dim _Pk As Int64
     Dim _Code As String
     Dim _RegisteredName As String
+    Dim _STNKNo As String
     Dim _STNKExpiredDate As DateTime
     Dim _KIRNo As String
     Dim _KIRExpiredDate As DateTime
@@ -58,7 +59,14 @@ Public Class MsVehicle
             _RegisteredName = value
         End Set
     End Property
-
+    Public Property STNKNo() As String
+        Get
+            STNKNo = _STNKNo
+        End Get
+        Set(ByVal value As String)
+            _STNKNo = value
+        End Set
+    End Property
     Public Property STNKExpiredDate() As DateTime
         Get
             STNKExpiredDate = _STNKExpiredDate
@@ -291,6 +299,7 @@ Public Class MsVehicle
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Vehicle")) Then _Code = SqlDr("Code_Vehicle")
                 If Not IsDBNull(SqlDr("Registered_Name")) Then _RegisteredName = SqlDr("Registered_Name")
+                If Not IsDBNull(SqlDr("STNK_No")) Then _STNKNo = SqlDr("STNK_No")
                 If Not IsDBNull(SqlDr("STNK_ExpiredDate")) Then _STNKExpiredDate = SqlDr("STNK_ExpiredDate")
                 If Not IsDBNull(SqlDr("KIRNo")) Then _KIRNo = SqlDr("KIRNo")
                 If Not IsDBNull(SqlDr("KIR_ExpiredDate")) Then _KIRExpiredDate = SqlDr("KIR_ExpiredDate")
@@ -330,9 +339,14 @@ Public Class MsVehicle
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@RegisteredName", SqlDbType.VarChar, 20).Value = _RegisteredName
+            SqlCmd.Parameters.Add("@STNKNo", SqlDbType.VarChar, 50).Value = _STNKNo
             SqlCmd.Parameters.Add("@STNKExpiredDate", SqlDbType.DateTime).Value = _STNKExpiredDate
             SqlCmd.Parameters.Add("@KIRNo", SqlDbType.VarChar, 50).Value = _KIRNo
-            SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime).Value = _KIRExpiredDate
+            If _KIRExpiredDate.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime2).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime).Value = _KIRExpiredDate
+            End If
             SqlCmd.Parameters.Add("@FkBrand", SqlDbType.BigInt).Value = _FkBrand
             SqlCmd.Parameters.Add("@Year", SqlDbType.VarChar, 4).Value = _Year
             SqlCmd.Parameters.Add("@Garage", SqlDbType.VarChar, 10).Value = _Garage
@@ -350,7 +364,7 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Vehicle_Insert @Code, @RegisteredName, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage , @FkTrailer, @FkContainer, @MachineNo, @FrameNo, @Type, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Vehicle_Insert @Code, @RegisteredName, @STNKNo, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage , @FkTrailer, @FkContainer, @MachineNo, @FrameNo, @Type, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()
@@ -380,9 +394,14 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 25).Value = _Code
             SqlCmd.Parameters.Add("@RegisteredName", SqlDbType.VarChar, 20).Value = _RegisteredName
+            SqlCmd.Parameters.Add("@STNKNo", SqlDbType.VarChar, 50).Value = _STNKNo
             SqlCmd.Parameters.Add("@STNKExpiredDate", SqlDbType.DateTime).Value = _STNKExpiredDate
             SqlCmd.Parameters.Add("@KIRNo", SqlDbType.VarChar, 50).Value = _KIRNo
-            SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime).Value = _KIRExpiredDate
+            If _KIRExpiredDate.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime).Value = _KIRExpiredDate
+            End If
             SqlCmd.Parameters.Add("@FkBrand", SqlDbType.BigInt).Value = _FkBrand
             SqlCmd.Parameters.Add("@Year", SqlDbType.VarChar, 4).Value = _Year
             SqlCmd.Parameters.Add("@Garage", SqlDbType.VarChar, 10).Value = _Garage
@@ -392,7 +411,11 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@FrameNo", SqlDbType.VarChar, 50).Value = _FrameNo
             SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 50).Value = _Type
             SqlCmd.Parameters.Add("@STID", SqlDbType.VarChar, 20).Value = _STID
-            SqlCmd.Parameters.Add("@STIDExpiredDate", SqlDbType.DateTime).Value = _STIDExpiredDate
+            If _STIDExpiredDate.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@STIDExpiredDate", SqlDbType.DateTime).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@STIDExpiredDate", SqlDbType.DateTime).Value = _STIDExpiredDate
+            End If
             SqlCmd.Parameters.Add("@Status", SqlDbType.Bit).Value = _Status
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
@@ -401,7 +424,7 @@ Public Class MsVehicle
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Vehicle_Edit @Pk, @Code, @RegisteredName, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage, @FkTrailer, @FkContainer, @MachineNo, @FrameNo, @Type, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Vehicle_Edit @Pk, @Code, @RegisteredName, @STNKNo, @STNKExpiredDate, @KIRNo, @KIRExpiredDate, @FkBrand, @Year, @Garage, @FkTrailer, @FkContainer, @MachineNo, @FrameNo, @Type, @STID, @STIDExpiredDate, @Status, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()

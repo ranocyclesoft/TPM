@@ -131,8 +131,8 @@
                                             <td><%# Eval("Code_CoilPrice") %></td>
                                             <td><%# Eval("Name_Destination") %></td>    
                                             <td><%# Eval("CustomerTo") %></td>                                            
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("TonasePrice")) %></td>                                                        
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("RitasePrice")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("TonasePrice")) %></td>                                                        
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("RitasePrice")) %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CoilPrice") %>' CommandName="EditCoilPrice" />
                                                 |

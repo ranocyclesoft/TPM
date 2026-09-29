@@ -53,7 +53,7 @@ Public Class dispatcherletter_edit
                         txtReason.Text = cDispatcherLetter.Reason
                         txtBLNo.Text = cDispatcherLetter.NomorBL
                         ddlCustomer.SelectedValue = cDispatcherLetter.FkCustomer
-                        txtPrice.Text = String.Format("{0, 0:n2}", cDispatcherLetter.Price)
+                        txtPrice.Text = String.Format("{0, 0:n0}", cDispatcherLetter.Price)
                         txtAccountNo.Text = cDispatcherLetter.AccountNo
                         txtAccountName.Text = cDispatcherLetter.AccountName
                         ddlBank.SelectedValue = cDispatcherLetter.FkBank

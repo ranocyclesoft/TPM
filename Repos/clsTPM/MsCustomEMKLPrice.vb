@@ -190,7 +190,6 @@ Public Class MsCustomEMKLPrice
             SqlConn.Close()
         End Try
     End Function
-
     Public Function RetrieveCustomEMKL(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
@@ -200,6 +199,40 @@ Public Class MsCustomEMKLPrice
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "CustomEMKL_RetrieveByPk @Pk"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_CustomEMKL")) Then _Code = SqlDr("Code_CustomEMKL")
+                If Not IsDBNull(SqlDr("Fk_Customer")) Then _FkCustomer = SqlDr("Fk_Customer")
+                If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
+                If Not IsDBNull(SqlDr("Custom_First")) Then _CustomFirst = SqlDr("Custom_First")
+                If Not IsDBNull(SqlDr("Custom_Next")) Then _CustomNext = SqlDr("Custom_Next")
+
+                If Not IsDBNull(SqlDr("LCL_First")) Then _LCLFirst = SqlDr("LCL_First")
+                If Not IsDBNull(SqlDr("LCL_To")) Then _LCLTo = SqlDr("LCL_to")
+                If Not IsDBNull(SqlDr("MinTonase")) Then _MinTonase = SqlDr("MinTonase")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+    Public Function RetrieveCustomEMKLByFkCustomer(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 10).Value = _Size
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "CustomEMKL_RetrieveByFkCustomer @FkCustomer, @Size"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

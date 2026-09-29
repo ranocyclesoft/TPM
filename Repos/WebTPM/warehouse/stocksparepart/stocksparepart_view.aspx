@@ -88,9 +88,9 @@
                     <div class="col-12">
                         <div class="card table-responsive">
                             <div class="card-header">
-                                <a href="StockSparepart_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
+                               <%-- <a href="StockSparepart_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
                                 <br />
-                                <br />
+                                <br />--%>
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">

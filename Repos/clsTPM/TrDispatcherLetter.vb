@@ -522,9 +522,12 @@ Public Class TrDispatcherLetter
             SqlCmd.Parameters.Add("@FkBank", SqlDbType.Int).Value = _FkBank
             SqlCmd.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = _Email
             SqlCmd.Parameters.Add("@Applicant", SqlDbType.Int).Value = _Applicant
-            SqlCmd.Parameters.Add("@RefundDate", SqlDbType.DateTime).Value = _RefundDate
+            If _RefundDate.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime2).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime).Value = _RefundDate
+            End If
             SqlCmd.Parameters.Add("@NameofPrincipal", SqlDbType.VarChar, 50).Value = _NameofPrincipal
-
 
             SqlCmd.Parameters.Add("@CompanyNameofPrincipal", SqlDbType.VarChar, 50).Value = _CompanyNameofPrincipal
             SqlCmd.Parameters.Add("@AddressofPrincipal", SqlDbType.VarChar, 250).Value = _AddressofPrincipal

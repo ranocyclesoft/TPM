@@ -86,6 +86,18 @@
                             </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="txtSize">Container Size</label>
+                                    <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" >
+                                        <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
+                                        <asp:ListItem Value="40">40</asp:ListItem>
+                                        <asp:ListItem Value="LCL">LCL</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div> 
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtDescription">Description</label>
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>

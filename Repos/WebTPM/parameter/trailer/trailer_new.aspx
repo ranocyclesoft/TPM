@@ -1,13 +1,14 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="trailer_new.aspx.vb" Inherits="WebTPM.trailer_new" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <script>
+    <script>
         $(function () {
             //Date picker 
             $('#KIRDatePicker').datetimepicker({
                 format: 'DD MMM yyyy'
-            }); 
+            });
         })
-     </script>
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -40,7 +41,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Trailer Information</h3> 
+                        <h3 class="card-title">Trailer Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -66,14 +67,14 @@
                                     <label for="lblTrailerCode">Trailer Code</label><br />
                                     <asp:Label ID="lblTrailerCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
-                            </div> 
-                             <div class="col-md-6">
+                            </div>
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtKIRNo">KIR No</label>
                                     <asp:TextBox ID="txtKIRNo" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                        </div> 
+                        </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="txtKIRExpDate">KIR Expired Date</label>
@@ -83,7 +84,19 @@
                                         <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                     </div>
                                 </div>
-                            </div> 
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtSize">Container Size</label>
+                                    <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" >
+                                        <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
+                                        <asp:ListItem Value="40">40</asp:ListItem>
+                                        <asp:ListItem Value="LCL">LCL</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

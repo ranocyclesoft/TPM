@@ -75,15 +75,15 @@
             document.getElementById("<%=pnlInternal.ClientID%>").style.display = "none";
             document.getElementById("<%=pnlExternal.ClientID%>").style.display = "inline";
             if (external) {
-                internal.classList.remove('active');
-                showInternal.classList.remove('active');
-                external.classList.add('active');
-                showExternal.classList.add('active');
-                showExternal.classList.add('show');
+                //internal.classList.remove('active');
+                //showInternal.classList.remove('active');
+                //external.classList.add('active');
+                //showExternal.classList.add('active');
+                //showExternal.classList.add('show');
             }
         }
 
-        function ActiveTabInternal() {
+        function ActiveTabInternal() { 
             const internal = document.getElementById("internal-tab");
             const external = document.getElementById("external-tab");
             const showInternal = document.getElementById("custom-tabs-one-internal");
@@ -93,10 +93,10 @@
             if (internal) {
                 internal.classList.add('active')
                 showInternal.classList.add('active');
-                showInternal.classList.add('show');
+                ////showInternal.classList.add('show');
                 external.classList.remove('active');
-                showExternal.classList.remove('active');
-                showExternal.classList.remove('show');
+                //showExternal.classList.remove('active');
+                //showExternal.classList.remove('show');
             }
 
         }

@@ -16,7 +16,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
                         }
                     },
                     {
@@ -26,7 +26,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
                         }
                     },
                     {
@@ -36,7 +36,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
                         }
                     }
                 ]
@@ -115,8 +115,7 @@
                                             <thead>
                                                 <tr class="text-center">
                                                     <th>Employee Code</th>
-                                                    <th>Name</th>
-                                                    <th>Nick Name</th>
+                                                    <th>Name</th> 
                                                     <th>Address</th>
                                                     <th>Company Code</th>
                                                     <th>Position</th>
@@ -133,8 +132,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code_Employee") %></td>
-                                            <td><%# Eval("Name_Employee") %></td>
-                                            <td><%# Eval("NickName") %></td>
+                                            <td><%# Eval("Name_Employee") %></td> 
                                             <td><%# Eval("Address") %></td>
                                             <td><%# Eval("CompanyCode") %></td>
                                             <td><%# Eval("Name_position") %></td>

@@ -10,6 +10,35 @@
                 format: 'DD MMM yyyy'
             });
         })
+
+        $(document).ready(function () {
+            $("#<%= ddlType.ClientID %>").change(function () {
+                var selectedValue = $(this).val();
+                var selectedText = $(this).find("option:selected").text();
+
+
+                var txtKIRNo = document.getElementById("<%= txtKIRNo.ClientID %>");
+                var txtKIRExpDate = document.getElementById("<%= txtKIRExpDate.ClientID %>");
+
+                var txtSID = document.getElementById("<%= txtSTID.ClientID %>");
+                var txtSTIDExpDate = document.getElementById("<%= txtSTIDExpDate.ClientID %>");
+                var ddlTrailer = document.getElementById("<%= ddlTrailer.ClientID %>");
+
+                if (selectedText == 'Truck') {
+                    // Disable the element 
+                    txtKIRNo.disabled = false;
+                    txtKIRExpDate.disabled = false;
+                    txtSID.disabled = false;
+                    txtSTIDExpDate.disabled = false;
+                    ddlTrailer.disabled = false;
+                } else {
+                    txtKIRNo.disabled = true;
+                    txtKIRExpDate.disabled = true;
+                    txtSTIDExpDate.disabled = true;
+                    ddlTrailer.disabled = true;
+                }
+            });
+        });
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -81,6 +110,12 @@
                             </div>
                         </div>
                         <div class="row">
+                             <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtSTNKNo">STNK No</label>
+                                    <asp:TextBox ID="txtSTNKNo" MaxLength="8" runat="server" CssClass="form-control"></asp:TextBox>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <label for="txtSTNKExpDate">STNK Expired Date</label>
                                 <div class="input-group date" id="datePicker" data-target-input="nearest">
@@ -90,10 +125,29 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlType">Type</label>
+                                    <asp:DropDownList ID="ddlType" CssClass="form-control select2" runat="server">
+                                        <asp:ListItem>City Car & LCGC</asp:ListItem>
+                                        <asp:ListItem>Crossover</asp:ListItem>
+                                        <asp:ListItem>Hatchback</asp:ListItem>
+                                        <asp:ListItem>Mobil Sport (Sports Car & Coupe)</asp:ListItem>
+                                        <asp:ListItem>Mobil Listrik (EV) & Hybrid</asp:ListItem>
+                                        <asp:ListItem>Mobil Komersial (Pickup & Blind Van)</asp:ListItem>
+                                        <asp:ListItem>MPV (Multi Purpose Vehicle)</asp:ListItem>
+                                        <asp:ListItem>SUV (Sport Utility Vehicle)</asp:ListItem>
+                                        <asp:ListItem>Sedan</asp:ListItem>
+                                        <asp:ListItem>Truck</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtKIRNo">KIR No</label>
-                                    <asp:TextBox ID="txtKIRNo" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtKIRNo" MaxLength="50" runat="server" CssClass="form-control" disabled="true"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
@@ -101,12 +155,38 @@
                             <div class="col-md-6">
                                 <label for="txtKIRExpDate">KIR Expired Date</label>
                                 <div class="input-group date" id="KIRDatePicker" data-target-input="nearest">
-                                    <asp:TextBox runat="server" ID="txtKIRExpDate" CssClass="form-control" data-target="#KIRDatePicker"></asp:TextBox>
+                                    <asp:TextBox runat="server" ID="txtKIRExpDate" CssClass="form-control" data-target="#KIRDatePicker" disabled="true"></asp:TextBox>
                                     <div class="input-group-append" data-target="#KIRDatePicker" data-toggle="datetimepicker">
                                         <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlTrailer">Trailer</label>
+                                    <asp:DropDownList ID="ddlTrailer" CssClass="form-control select2" runat="server" disabled="true">
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtSTID">STID</label>
+                                    <asp:TextBox ID="txtSTID" MaxLength="20" runat="server" CssClass="form-control" disabled="true"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="txtSTIDExpDate">STID Expired Date</label>
+                                <div class="input-group date" id="STIDDatePicker" data-target-input="nearest">
+                                    <asp:TextBox runat="server" ID="txtSTIDExpDate" CssClass="form-control" data-target="#STIDDatePicker" disabled="true"></asp:TextBox>
+                                    <div class="input-group-append" data-target="#STIDDatePicker" data-toggle="datetimepicker">
+                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="ddlBrand">Brand</label>
@@ -120,8 +200,6 @@
                                     <asp:TextBox ID="txtYear" MaxLength="4" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlGarage">Garage</label>
@@ -132,68 +210,18 @@
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlTrailer">Trailer</label>
-                                    <asp:DropDownList ID="ddlTrailer" CssClass="form-control select2" runat="server">
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlContainer">Container</label>
-                                    <asp:DropDownList ID="ddlContainer" CssClass="form-control select2" runat="server">
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMachineNo">Machine No</label>
                                     <asp:TextBox ID="txtMachineNo" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtFrameNo">Frame No</label>
                                     <asp:TextBox ID="txtFrameNo" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlType">Type</label>
-                                    <asp:DropDownList ID="ddlType" CssClass="form-control select2" runat="server">
-                                        <asp:ListItem>City Car & LCGC</asp:ListItem>
-                                        <asp:ListItem>Crossover</asp:ListItem>
-                                        <asp:ListItem>Hatchback</asp:ListItem>
-                                        <asp:ListItem>Mobil Sport (Sports Car & Coupe)</asp:ListItem>
-                                        <asp:ListItem>Mobil Listrik (EV) & Hybrid</asp:ListItem>
-                                        <asp:ListItem>Mobil Komersial (Pickup & Blind Van)</asp:ListItem>
-                                        <asp:ListItem>MPV (Multi Purpose Vehicle)</asp:ListItem>
-                                        <asp:ListItem>SUV (Sport Utility Vehicle)</asp:ListItem>
-                                        <asp:ListItem>Sedan</asp:ListItem> 
-                                        <asp:ListItem>Truck</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="txtSTID">STID</label>
-                                    <asp:TextBox ID="txtSTID" MaxLength="20" runat="server" CssClass="form-control"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="txtSTIDExpDate">STID Expired Date</label>
-                                <div class="input-group date" id="STIDDatePicker" data-target-input="nearest">
-                                    <asp:TextBox runat="server" ID="txtSTIDExpDate" CssClass="form-control" data-target="#STIDDatePicker"></asp:TextBox>
-                                    <div class="input-group-append" data-target="#STIDDatePicker" data-toggle="datetimepicker">
-                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                    </div>
                                 </div>
                             </div>
                         </div>

@@ -8,6 +8,7 @@ Public Class MsTrailer
     Dim _Code As String
     Dim _KIRNo As String
     Dim _KIRExpiredDate As DateTime
+    Dim _Size As String
     Dim _Description As String
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -48,6 +49,14 @@ Public Class MsTrailer
         End Get
         Set(ByVal value As DateTime)
             _KIRExpiredDate = value
+        End Set
+    End Property
+    Public Property Size() As String
+        Get
+            Size = _Size
+        End Get
+        Set(ByVal value As String)
+            _Size = value
         End Set
     End Property
     Public Property Description() As String
@@ -163,6 +172,7 @@ Public Class MsTrailer
                 If Not IsDBNull(SqlDr("Code_Trailer")) Then _Code = SqlDr("Code_Trailer")
                 If Not IsDBNull(SqlDr("KIRNo")) Then _KIRNo = SqlDr("KIRNo")
                 If Not IsDBNull(SqlDr("KIR_ExpiredDate")) Then _KIRExpiredDate = SqlDr("KIR_ExpiredDate")
+                If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -188,12 +198,14 @@ Public Class MsTrailer
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
             SqlCmd.Parameters.Add("@KIRNo", SqlDbType.VarChar, 50).Value = _KIRNo
             SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime).Value = _KIRExpiredDate
-            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
+
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Trailer_Insert @Code, @KIRNo, @KIRExpiredDate, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Trailer_Insert @Code, @KIRNo, @KIRExpiredDate, @Size, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -223,12 +235,13 @@ Public Class MsTrailer
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
             SqlCmd.Parameters.Add("@KIRNo", SqlDbType.VarChar, 50).Value = _KIRNo
             SqlCmd.Parameters.Add("@KIRExpiredDate", SqlDbType.DateTime).Value = _KIRExpiredDate
-            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, -1).Value = _Description
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
+            SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Trailer_Edit @Pk, @Code, @KIRNo, @KIRExpiredDate, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Trailer_Edit @Pk, @Code, @KIRNo, @KIRExpiredDate, @Size, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 

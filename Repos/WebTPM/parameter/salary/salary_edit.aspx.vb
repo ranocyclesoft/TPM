@@ -29,9 +29,9 @@ Public Class salary_edit
                     lblSalaryCode.Text = cSalary.Code
                     ddlEmployee.SelectedValue = cSalary.FkEmployee
                     txtDateSalary.Text = cSalary.DateSalary.ToString("dd MMMM yyyy")
-                    txtBasicSalary.Text = String.Format("{0, 0:n2}", cSalary.BasicSalary)
-                    txtMealAllowance.Text = String.Format("{0, 0:n2}", cSalary.MealAllowance)
-                    txtInsentiveAllowance.Text = String.Format("{0, 0:n2}", cSalary.InsentiveAllowance)
+                    txtBasicSalary.Text = String.Format("{0, 0:n0}", cSalary.BasicSalary)
+                    txtMealAllowance.Text = String.Format("{0, 0:n0}", cSalary.MealAllowance)
+                    txtInsentiveAllowance.Text = String.Format("{0, 0:n0}", cSalary.InsentiveAllowance)
                     If cSalary.IsWeekly Then
                         chbIsWeekly.Checked = True
                     Else

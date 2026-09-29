@@ -9,6 +9,35 @@
                 "searching":false
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         })
+
+        $(document).ready(function () {
+            // Inject the server-side ClientID directly into the selector
+            $('#<%= ddlPosition.ClientID %>').change(function () {
+                debugger;
+                // Get the selected value
+                var selectedValue = $(this).val();
+
+                // Get the selected text
+                var selectedText = $(this).find("option:selected").text();
+                if (selectedText == 'Driver') {
+                    $('#ddlStatus option').filter(function () {
+                        return $(this).text().trim() === "MITRA";
+                    }).prop('selected', true);
+
+                    // Trigger the change event so any attached event listeners update
+                    $("#<%=ddlStatus.ClientID%>").val("MITRA");
+                    $("#<%=ddlStatus.ClientID %>").trigger("change");
+                } else {
+                    $('#ddlStatus option').filter(function () {
+                        return $(this).text().trim() === "FULL-TIME";
+                    }).prop('selected', true);
+
+                    // Trigger the change event so any attached event listeners update
+                    $("#<%=ddlStatus.ClientID%>").val("FULL-TIME");
+                    $("#<%=ddlStatus.ClientID %>").trigger("change");
+                }
+            });
+        });
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -133,10 +162,20 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="ddlPosition">Position</label>
                                     <asp:DropDownList ID="ddlPosition" CssClass="form-control select2" runat="server">
+                                    </asp:DropDownList>
+                                </div>
+                            </div> 
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ddlStatus">Status </label>
+                                    <asp:DropDownList ID="ddlStatus" CssClass="form-control select2" runat="server">
+                                        <asp:ListItem Value="" Selected="True">Please Select</asp:ListItem>
+                                        <asp:ListItem Value="FULL-TIME">FULL-TIME</asp:ListItem>
+                                        <asp:ListItem Value="MITRA">MITRA</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
                             </div>
@@ -172,7 +211,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtLimitCash">Limit Cash Receipt</label>
+                                    <label for="txtLimitCash">Limit Kasbon Pribadi</label>
                                     <asp:TextBox ID="txtLimitCash" runat="server" MaxLength="15" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
@@ -209,19 +248,24 @@
                                         <asp:ListItem Value="Surpervisor Lift Off">Surpervisor Lift Off</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
+                            </div>  
+                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlStatus">Status </label>
-                                    <asp:DropDownList ID="ddlStatus" CssClass="form-control select2" runat="server">
-                                        <asp:ListItem Value="" Selected="True">Please Select</asp:ListItem>
-                                        <asp:ListItem Value="FULL-TIME">FULL-TIME</asp:ListItem>
-                                        <asp:ListItem Value="MITRA">MITRA</asp:ListItem>
-                                    </asp:DropDownList>
+                                    <label for="txtCashAdvanceLimit">Cash Advance Limit</label>
+                                    <asp:TextBox ID="txtCashAdvanceLimit" runat="server" MaxLength="15" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlInstalmentType">Tipe Cicilan </label>
+                                    <asp:DropDownList ID="ddlInstalmentType" CssClass="form-control select2" runat="server"> 
+                                        <asp:ListItem Value="MINGGUAN" Selected="True">MINGGUAN</asp:ListItem>
+                                        <asp:ListItem Value="BULANAN">BULANAN</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="chbIsDummy">Is Dummy </label>
@@ -257,7 +301,7 @@
                                     <td>
                                         <asp:DropDownList ID="ddlPettyCashGv" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
                                     <td>
-                                        <asp:TextBox ID="txtLimitPettyCash" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n2}", Eval("Limit_PettyCash")) %>'></asp:TextBox></td>
+                                        <asp:TextBox ID="txtLimitPettyCash" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text='<%# String.Format("{0, 0:n0}", Eval("Limit_PettyCash")) %>'></asp:TextBox></td>
                                     <td class="text-center">
                                         <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="Add" />
                                         <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />

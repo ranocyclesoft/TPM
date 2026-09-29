@@ -277,7 +277,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtPrice">Vendor Price</label>
+                                    <label for="txtPrice">Price</label>
                                     <asp:TextBox ID="txtPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                 </div>
                             </div>

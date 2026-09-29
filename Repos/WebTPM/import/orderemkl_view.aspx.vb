@@ -1,5 +1,6 @@
 ﻿Imports clsTPM
 Imports System.IO
+
 Public Class orderemkl_view
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
@@ -81,6 +82,8 @@ Public Class orderemkl_view
 
                         If method = "Delete" Then
                             btnConfirmDelete_Click(sender, e)
+                        Else
+                            GetProgressBar_OnLoad(sender, e)
                         End If
 
                     End If
@@ -122,6 +125,118 @@ Public Class orderemkl_view
                     Throw New Exception(strErrorMessage)
                 End If
             End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub btnProcess_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnProcess.Click
+        Try
+            If CInt(hdnOrderId.Value) > 0 Then
+                cTrOrderEMKL.Pk = hdnOrderId.Value
+                If cTrOrderEMKL.RetrieveOrderEMKLProgress(strErrorMessage) Then
+
+                    If cTrOrderEMKL.CodeStatus = 1 Then
+                        chkBL.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 AndAlso cTrOrderEMKL.CodeStatus = 4 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                        chkETAShip.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 AndAlso cTrOrderEMKL.CodeStatus = 4 AndAlso cTrOrderEMKL.CodeStatus = 5 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                        chkETAShip.Visible = True
+                        chkDO.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 AndAlso cTrOrderEMKL.CodeStatus = 4 AndAlso cTrOrderEMKL.CodeStatus = 5 AndAlso cTrOrderEMKL.CodeStatus = 6 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                        chkETAShip.Visible = True
+                        chkDO.Visible = True
+                        chkKwDO.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 AndAlso cTrOrderEMKL.CodeStatus = 4 AndAlso cTrOrderEMKL.CodeStatus = 5 AndAlso cTrOrderEMKL.CodeStatus = 6 AndAlso cTrOrderEMKL.CodeStatus = 7 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                        chkETAShip.Visible = True
+                        chkDO.Visible = True
+                        chkKwDO.Visible = True
+                        chkBillingPIB.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 AndAlso cTrOrderEMKL.CodeStatus = 4 AndAlso cTrOrderEMKL.CodeStatus = 5 AndAlso cTrOrderEMKL.CodeStatus = 6 AndAlso cTrOrderEMKL.CodeStatus = 7 AndAlso cTrOrderEMKL.CodeStatus = 8 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                        chkETAShip.Visible = True
+                        chkDO.Visible = True
+                        chkKwDO.Visible = True
+                        chkBillingPIB.Visible = True
+                        chkSPPB.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 AndAlso cTrOrderEMKL.CodeStatus = 4 AndAlso cTrOrderEMKL.CodeStatus = 5 AndAlso cTrOrderEMKL.CodeStatus = 6 AndAlso cTrOrderEMKL.CodeStatus = 7 AndAlso cTrOrderEMKL.CodeStatus = 8 AndAlso cTrOrderEMKL.CodeStatus = 9 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                        chkETAShip.Visible = True
+                        chkDO.Visible = True
+                        chkKwDO.Visible = True
+                        chkBillingPIB.Visible = True
+                        chkSPPB.Visible = True
+                        chkUploadCO.Visible = True
+                    ElseIf cTrOrderEMKL.CodeStatus = 1 AndAlso cTrOrderEMKL.CodeStatus = 2 AndAlso cTrOrderEMKL.CodeStatus = 3 AndAlso cTrOrderEMKL.CodeStatus = 4 AndAlso cTrOrderEMKL.CodeStatus = 5 AndAlso cTrOrderEMKL.CodeStatus = 6 AndAlso cTrOrderEMKL.CodeStatus = 7 AndAlso cTrOrderEMKL.CodeStatus = 8 AndAlso cTrOrderEMKL.CodeStatus = 9 AndAlso cTrOrderEMKL.CodeStatus = 10 Then
+                        chkBL.Visible = True
+                        chkCO.Visible = True
+                        chkPIB.Visible = True
+                        chkETAShip.Visible = True
+                        chkDO.Visible = True
+                        chkKwDO.Visible = True
+                        chkBillingPIB.Visible = True
+                        chkSPPB.Visible = True
+                        chkUploadCO.Visible = True
+                        chkSJ.Visible = True
+                    Else
+                        chkBL.Visible = False
+                        chkCO.Visible = False
+                        chkPIB.Visible = False
+                        chkETAShip.Visible = False
+                        chkDO.Visible = False
+                        chkKwDO.Visible = False
+                        chkBillingPIB.Visible = False
+                        chkSPPB.Visible = False
+                        chkUploadCO.Visible = False
+                        chkSJ.Visible = False
+                    End If
+                    Dim script As String = $"showModal('{hdnCode.Value}','{hdnName.Value}');"
+                    UpdatePanel1.Update()
+                    ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", Script, True)
+                Else
+                    Throw New Exception(strErrorMessage)
+                End If
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub GetProgressBar_OnLoad(ByVal sender As Object, ByVal e As System.EventArgs)
+        Try
+            If EventValue > 0 Then
+                cTrOrderEMKL.Pk = EventValue
+                If cTrOrderEMKL.RetrieveOrderEMKLProgress(strErrorMessage) Then
+                    Dim test As String = cTrOrderEMKL.CodeStatus
+                    Dim test2 As String = cTrOrderEMKL.NameStatus
+                Else
+                    Throw New Exception(strErrorMessage)
+                End If
+            End If
+
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

@@ -1,6 +1,24 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="trucking_emklprice_edit.aspx.vb" Inherits="WebTPM.trucking_emklprice_edit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <script type="text/javascript">  
+
+        function LCL() {
+            var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
+            // Disable the element 
+            txtMinTonase.disabled = false;
+            $('.select2').select2();
+        }
+
+        function NonLCL() {
+            var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
+            // Disable the element 
+            txtMinTonase.disabled = true;
+            document.getElementById('<%= txtMinTonase.ClientID %>').value = "0";
+            $('.select2').select2();
+        }
+
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -67,16 +85,20 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">                            
+                        <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="txtSize">Size</label>
-                                    <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" OnSelectedIndexChanged="ddlSize_OnSelectedIndexChanged" AutoPostBack="true">
-                                        <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
-                                        <asp:ListItem Value="40">40</asp:ListItem>
-                                        <asp:ListItem Value="LCL">LCL</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="txtSize">Size</label>
+                                            <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" OnSelectedIndexChanged="ddlSize_OnSelectedIndexChanged" AutoPostBack="true">
+                                                <asp:ListItem Selected="True" Value="20">20</asp:ListItem>
+                                                <asp:ListItem Value="40">40</asp:ListItem>
+                                                <asp:ListItem Value="LCL">LCL</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">

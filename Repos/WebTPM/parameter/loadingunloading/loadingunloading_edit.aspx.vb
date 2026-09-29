@@ -27,7 +27,7 @@ Public Class loadingunloading_edit
                 If cLoadingUnLoading.RetrieveLoadingUnLoading(strErrorMessage) Then
                     lblLoadingUnLoadingCode.Text = cLoadingUnLoading.Code
                     ddlTruckingPrice.SelectedValue = cLoadingUnLoading.FkTruckingPrice
-                    txtBudgetPrice.Text = String.Format("{0, 0:n2}", cLoadingUnLoading.BudgetPrice)
+                    txtBudgetPrice.Text = String.Format("{0, 0:n0}", cLoadingUnLoading.BudgetPrice)
                     txtDescription.Text = cLoadingUnLoading.Description
 
                     Dim cTruckingPrice As New MsTruckingPrice
@@ -36,7 +36,7 @@ Public Class loadingunloading_edit
                         lblCustomerTo.Text = cTruckingPrice.CustomerToName
                         lblExim.Text = cTruckingPrice.Exim
                         lblSize.Text = cTruckingPrice.Size
-                        lblPrice.Text = String.Format("{0, 0:n2}", cTruckingPrice.Price)
+                        lblPrice.Text = String.Format("{0, 0:n0}", cTruckingPrice.Price)
                     End If
                 Else
                     pnlWarning.Visible = True
@@ -156,7 +156,7 @@ Public Class loadingunloading_edit
                 lblCustomerTo.Text = cTruckingPrice.CustomerToName
                 lblExim.Text = cTruckingPrice.Exim
                 lblSize.Text = cTruckingPrice.Size
-                lblPrice.Text = String.Format("{0, 0:n2}", cTruckingPrice.Price)
+                lblPrice.Text = String.Format("{0, 0:n0}", cTruckingPrice.Price)
             End If
             UpdatePanel1.Update()
         Catch ex As Exception

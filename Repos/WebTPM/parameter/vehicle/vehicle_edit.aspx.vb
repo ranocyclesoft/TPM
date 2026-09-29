@@ -22,13 +22,13 @@ Public Class vehicle_edit
             If Not Page.IsPostBack Then
                 LoadBrand()
                 LoadTrailer()
-                LoadContainer()
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cVehicle.Pk = CInt(idDecrypted)
                 If cVehicle.RetrieveVehicle(strErrorMessage) Then
                     txtVehicleCode.Text = cVehicle.Code
                     ddlRegisteredName.SelectedValue = cVehicle.RegisteredName
+                    txtSTNKNo.Text = cVehicle.STNKNo
                     txtSTNKExpDate.Text = cVehicle.STNKExpiredDate.ToString("dd MMMM yyyy")
                     txtKIRNo.Text = cVehicle.KIRNo
                     txtKIRExpDate.Text = cVehicle.KIRExpiredDate.ToString("dd MMMM yyyy")
@@ -36,7 +36,6 @@ Public Class vehicle_edit
                     txtYear.Text = cVehicle.Year
                     ddlGarage.SelectedValue = cVehicle.Garage
                     ddlTrailer.SelectedValue = cVehicle.FkTailer
-                    ddlContainer.SelectedValue = cVehicle.FkContainer
                     txtMachineNo.Text = cVehicle.MachineNo
                     txtFrameNo.Text = cVehicle.FrameNo
                     ddlType.SelectedItem.Text = cVehicle.Type
@@ -48,6 +47,13 @@ Public Class vehicle_edit
                         chbStatus.Checked = False
                     End If
                     txtDescription.Text = cVehicle.Description
+
+                    ' Format the JavaScript function call string
+                    Dim script As String = String.Format("enableKIR('{0}');", cVehicle.Type)
+
+                    ' Register and execute the script
+                    ' Parameters: Type, Key, Script Text, AddScriptTags (True automatically wraps it in <script> tags)
+                    Page.ClientScript.RegisterStartupScript(Me.GetType(), "CallMyJS", script, True)
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
@@ -116,30 +122,6 @@ Public Class vehicle_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadContainer()
-        Try
-            Dim dsData As New DataSet
-            Dim cContainer As New MsContainer
-            If cContainer.RetrieveContainer(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-                ddlContainer.DataSource = dvData
-                ddlContainer.DataValueField = "Pk_Container"
-                ddlContainer.DataTextField = "ContainerName"
-                ddlContainer.DataBind()
-
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = "0"
-                ddlContainer.Items.Insert(0, li)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
             pnlAlert.Visible = False
@@ -154,17 +136,8 @@ Public Class vehicle_edit
             If String.IsNullOrEmpty(txtSTNKExpDate.Text) Then
                 strErrorMessage += "STNK Expired Date Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtKIRNo.Text) Then
-                strErrorMessage += "KIR No. Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtKIRExpDate.Text) Then
-                strErrorMessage += "KIR Expired Date Must Be Filled In.<br />"
-            End If
             If ddlBrand.SelectedValue = "0" Then
                 strErrorMessage += "Brand From Must Be Filled In.<br />"
-            End If
-            If ddlTrailer.SelectedValue = "0" Then
-                strErrorMessage += "Trailer From Must Be Filled In.<br />"
             End If
             If String.IsNullOrEmpty(txtYear.Text) Then
                 strErrorMessage += "Year Must Be Filled In.<br />"
@@ -180,19 +153,20 @@ Public Class vehicle_edit
                 cVehicle.Pk = CInt(idDecrypted)
                 cVehicle.Code = Trim(txtVehicleCode.Text)
                 cVehicle.RegisteredName = Trim(ddlRegisteredName.SelectedValue)
+                cVehicle.STNKNo = Trim(txtSTNKNo.Text)
                 cVehicle.STNKExpiredDate = Trim(txtSTNKExpDate.Text)
                 cVehicle.KIRNo = Trim(txtKIRNo.Text)
-                cVehicle.KIRExpiredDate = Trim(txtKIRExpDate.Text)
+                cVehicle.KIRExpiredDate = Trim(IIf(txtKIRExpDate.Text = "", DateTime.MinValue, txtKIRExpDate.Text))
                 cVehicle.FkBrand = Trim(ddlBrand.SelectedValue)
                 cVehicle.Year = Trim(txtYear.Text)
                 cVehicle.Garage = Trim(ddlGarage.SelectedValue)
                 cVehicle.FkTailer = Trim(ddlTrailer.SelectedValue)
-                cVehicle.FkContainer = Trim(ddlContainer.SelectedValue)
+                cVehicle.FkContainer = 0
                 cVehicle.MachineNo = Trim(txtMachineNo.Text)
                 cVehicle.FrameNo = Trim(txtFrameNo.Text)
                 cVehicle.Type = Trim(ddlType.Text)
                 cVehicle.STID = Trim(txtSTID.Text)
-                cVehicle.STIDExpiredDate = Trim(txtSTNKExpDate.Text)
+                cVehicle.STIDExpiredDate = Trim(IIf(txtSTIDExpDate.Text = "", DateTime.MinValue, txtSTIDExpDate.Text))
                 If chbStatus.Checked = True Then
                     cVehicle.Status = True
                 Else

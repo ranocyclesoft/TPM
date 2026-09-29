@@ -81,14 +81,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Cash Advance List</h1>
+                        <h1 class="m-0">Kasbon List</h1>
                     </div>
                     <!-- /.col -->
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
-                            <li class="breadcrumb-item"><a href="cashadvance_view">Cash Advance</a></li>
-                            <li class="breadcrumb-item active">Cash Advance View</li>
+                            <li class="breadcrumb-item"><a href="cashadvance_view">Kasbon</a></li>
+                            <li class="breadcrumb-item active">Kasbon View</li>
                         </ol>
                     </div>
                     <!-- /.col -->
@@ -217,13 +217,13 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title">Confirm Delete Cash Advance</h4>
+                            <h4 class="modal-title">Confirm Delete Kasbon</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure delete Cash Advance Code <strong><span id="lblName"></span></strong>&nbsp from database?</p>
+                            <p>Are you sure delete Kasbon Code <strong><span id="lblName"></span></strong>&nbsp from database?</p>
                             <asp:HiddenField runat="server" ID="hdnValueID" />
                         </div>
                         <div class="modal-footer justify-content-between">

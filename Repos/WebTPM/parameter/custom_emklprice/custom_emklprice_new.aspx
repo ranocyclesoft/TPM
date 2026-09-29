@@ -1,6 +1,24 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="custom_emklprice_new.aspx.vb" Inherits="WebTPM.custom_emklprice_new" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <script type="text/javascript">  
+
+        function LCL() { 
+            var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
+            // Disable the element 
+            txtMinTonase.disabled = false; 
+            $('.select2').select2();
+        }
+
+        function NonLCL() { 
+            var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
+            // Disable the element 
+            txtMinTonase.disabled = true;             
+            document.getElementById('<%= txtMinTonase.ClientID %>').value = "0";
+            $('.select2').select2();
+        }
+
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -66,7 +84,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                                <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="form-group">
                                             <label for="txtSize">Size</label>
@@ -80,7 +98,7 @@
                                 </asp:UpdatePanel>
                             </div>
                         </div>
-                        <asp:Panel runat="server" ID="pnlNonLCL" Enable="false">
+                        <%--<asp:Panel runat="server" ID="pnlNonLCL" Enable="false">--%>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -95,8 +113,8 @@
                                     </div>
                                 </div>
                             </div>
-                        </asp:Panel>
-                        <asp:Panel runat="server" ID="pnlLCL" Enable="false">
+                       <%-- </asp:Panel>--%>
+                       <%-- <asp:Panel runat="server" ID="pnlLCL" Enable="false">
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -111,7 +129,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </asp:Panel>
+                        </asp:Panel>--%>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">

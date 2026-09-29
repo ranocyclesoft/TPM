@@ -16,7 +16,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -26,7 +26,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -36,7 +36,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     }
                 ]
@@ -120,8 +120,8 @@
                                                     <th>Customer First</th>
 
                                                     <th>Customer Next</th>
-                                                    <th>LCL First</th>
-                                                    <th>LCL To</th>
+                                                   <%-- <th>LCL First</th>
+                                                    <th>LCL To</th>--%>
                                                     <th>Min. Tonase</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
@@ -135,11 +135,11 @@
                                             <td class="text-center"><%# Eval("Code_CustomEMKL") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
                                             <td class="text-center"><%# Eval("Size") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Custom_First")) %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("Custom_Next")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Custom_First")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Custom_Next")) %></td>
 
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("LCL_First")) %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n2}", Eval("LCL_To")) %></td>
+                                           <%-- <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("LCL_First")) %></td>
+                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("LCL_To")) %></td>--%>
                                             <td class="text-center"><%# Eval("MinTonase") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_CustomEMKL") %>' CommandName="EditCustomEMKL" />

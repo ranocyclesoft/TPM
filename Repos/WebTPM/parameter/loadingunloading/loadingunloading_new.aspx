@@ -1,6 +1,17 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="loadingunloading_new.aspx.vb" Inherits="WebTPM.loadingunloading_new" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+     <script type="text/javascript">  
+          
+         function truckingPrice(CustomerToName, Exim, Size, Price) { 
+             document.getElementById("<%= lblCustomerTo.ClientID %>").innerHTML = CustomerToName
+             document.getElementById("<%= lblExim.ClientID %>").innerHTML = Exim
+             document.getElementById("<%= lblSize.ClientID %>").innerHTML = Size
+             document.getElementById("<%= lblPrice.ClientID %>").innerHTML = Price
+            $('.select2').select2();
+        } 
+
+     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -89,7 +100,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="lblPrice">Price</label><br />
-                                <asp:Label for="lblPrice" runat="server" ID="lblPrice"></asp:Label>
+                                <asp:Label for="lblPrice" runat="server" ID="lblPrice"  onblur="return $.common.formatCurrency(this);"></asp:Label>
                             </div>
                         </div>
                         <br />

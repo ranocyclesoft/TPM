@@ -27,6 +27,7 @@ Public Class trailer_edit
                     lblTrailerCode.Text = cTrailer.Code
                     txtKIRExpDate.Text = cTrailer.KIRExpiredDate.ToString("dd MMMM yyyy")
                     txtKIRNo.Text = cTrailer.KIRNo
+                    ddlSize.SelectedValue = cTrailer.Size
                     txtDescription.Text = cTrailer.Description
                 Else
                     pnlWarning.Visible = True
@@ -75,7 +76,7 @@ Public Class trailer_edit
                 cTrailer.KIRNo = Trim(txtKIRNo.Text)
                 cTrailer.KIRExpiredDate = Trim(txtKIRExpDate.Text)
                 cTrailer.Description = Trim(txtDescription.Text)
-
+                cTrailer.Size = Trim(ddlSize.SelectedValue)
                 cTrailer.PICBy = Session("Username")
                 cTrailer.PICBranch = Session("BranchId")
                 cTrailer.PICPosition = Session("PositionId")
@@ -87,13 +88,13 @@ Public Class trailer_edit
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Edit " & lblTrailerCode.Text
+                            cAuditTrail.Description = "Edit " & txtKIRNo.Text
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 pnlWarning.Visible = True
                                 lblWarning.Text = strErrorMessage
                                 Exit Sub
                             End If
-                            Session("SuccessInfo") = "Succesfully update saved " + lblTrailerCode.Text + " to database."
+                            Session("SuccessInfo") = "Succesfully update saved " + txtKIRNo.Text + " to database."
                             Response.Redirect("Trailer_view")
                         Else
                             pnlWarning.Visible = True
@@ -102,7 +103,7 @@ Public Class trailer_edit
                         End If
                     Else
                         pnlWarning.Visible = True
-                        lblWarning.Text = "" + lblTrailerCode.Text + " already exist. Please insert different Trailer " + lblTrailerCode.Text + "."
+                        lblWarning.Text = "" + txtKIRNo.Text + " already exist. Please insert different Trailer " + txtKIRNo.Text + "."
                         Exit Sub
                     End If
                 Else
