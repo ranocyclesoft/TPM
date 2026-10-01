@@ -118,8 +118,6 @@ Public Class orderemkl_edit
                         Me.lnkViewFileDO.NavigateUrl = "~/FileViewer.aspx?FileName=" & cOrderEMKL.FileDO
                     End If
 
-
-
                     Dim cMsTruckingPrice As New MsTruckingPrice
                     cMsTruckingPrice.FkCustomerFrom = cOrderEMKL.FkCustomerFrom
                     cMsTruckingPrice.Size = ddlContainerType.SelectedValue
@@ -370,7 +368,7 @@ Public Class orderemkl_edit
             End If
 
             'get file
-            Dim sFileDir As String = Server.MapPath("~/dist/uploadfile/")
+            Dim sFileDir As String = Server.MapPath(Request.ApplicationPath + "/dist/uploadfile/")
 
             'Check if the physical directory exists; if not, create it
             If Not Directory.Exists(sFileDir) Then
@@ -588,8 +586,10 @@ Public Class orderemkl_edit
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
+                Dim stript = $"showMsgWarning('{strErrorMessage}');"
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+                UpdatePanel2.Update()
             Else
                 Dim containerNo As String
                 containerNo = txtFirst3.Text & "" & txtU.Text & "" & txtLast7.Text

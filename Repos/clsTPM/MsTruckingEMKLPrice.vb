@@ -222,8 +222,9 @@ Public Class MsTruckingEMKLPrice
             SqlConn.Open()
             SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
             SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 10).Value = _Size
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_RetrieveByFkCustomer @FkCustomer, @Size"
+            SqlCmd.CommandText = "TruckingEMKLPrice_RetrieveByFkCustomer @FkCustomer, @Size, @FkDestination"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

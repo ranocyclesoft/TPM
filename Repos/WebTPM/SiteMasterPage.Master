@@ -159,7 +159,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="javascript:void(0);" class="nav-link">
-                                    <i class="nav-icon fas fa-hammer"></i>
+                                    <i class="nav-icon fas fa-edit"></i>
                                     <p>
                                         Parameter               
                                     <i class="fas fa-angle-left right"></i>
@@ -413,13 +413,13 @@
                                 <a href="<%=ResolveUrl("~") %>import/orderemkl_view" class="nav-link">
                                     <i class="nav-icon fas fa-ship"></i>
                                     <p>
-                                        Impor                
+                                        Import                
                                     </p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-edit"></i>
+                                    <i class="nav-icon fas fa-hands-helping"></i>
                                     <p>
                                         Dispatcher               
                                     <i class="fas fa-angle-left right"></i>
@@ -462,7 +462,7 @@
                             </li>
                             <li class="nav-item">
                                 <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-hands-helping"></i>
+                                    <i class="nav-icon fas fa-hammer"></i>
                                     <p>
                                         Mechanic               
                                     <i class="fas fa-angle-left right"></i>
@@ -542,13 +542,37 @@
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>admintrucking/driversalary/driversalary_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Driver Salary</p>
+                                            <p>Gajian Supir</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>admintrucking/cashadvance/cashadvance_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Cash Advance</p>
+                                            <p>Kasbon Mingguan</p>
+                                        </a>
+                                    </li>
+                                </ul>
+
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="nav-icon fas fa-truck"></i>
+                                    <p>
+                                        Admin EMKL              
+                                    <i class="fas fa-angle-left right"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>adminemkl/document_import/document_import_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Doc. Import</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="<%=ResolveUrl("~") %>adminemkl/document_import/repair_view" class="nav-link">
+                                            <i class="far fa-circle nav-icon"></i>
+                                            <p>Trucking Doc.</p>
                                         </a>
                                     </li>
                                 </ul>

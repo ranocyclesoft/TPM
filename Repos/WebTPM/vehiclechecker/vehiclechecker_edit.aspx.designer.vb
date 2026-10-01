@@ -122,13 +122,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAPDQualification1 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAPD1 control.
+    '''ddlAPD1 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAPD1 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAPD1 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAPDRemark1 control.
@@ -167,13 +167,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAPDQualification2 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAPD2 control.
+    '''ddlAPD2 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAPD2 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAPD2 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAPDRemark2 control.
@@ -212,13 +212,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAPDQualification3 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAPD3 control.
+    '''ddlAPD3 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAPD3 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAPD3 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAPDRemark3 control.
@@ -257,13 +257,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAPDQualification4 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAPD4 control.
+    '''ddlAPD4 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAPD4 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAPD4 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAPDRemark4 control.
@@ -302,13 +302,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAPDQualification5 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAPD5 control.
+    '''ddlAPD5 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAPD5 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAPD5 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAPDRemark5 control.
@@ -347,13 +347,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAPDQualification6 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAPD6 control.
+    '''ddlAPD6 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAPD6 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAPD6 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAPDRemark6 control.
@@ -392,13 +392,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification1 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan1 control.
+    '''ddlADMKendaraan1 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan1 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan1 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan1 control.
@@ -437,13 +437,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification2 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan2 control.
+    '''ddlAdmKendaraan2 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan2 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAdmKendaraan2 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan2 control.
@@ -482,13 +482,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification3 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan3 control.
+    '''ddlADMKendaraan3 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan3 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan3 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan3 control.
@@ -527,13 +527,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification4 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan4 control.
+    '''ddlADMKendaraan4 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan4 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan4 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan4 control.
@@ -572,13 +572,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification5 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan5 control.
+    '''ddlADMKendaraan5 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan5 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan5 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan5 control.
@@ -617,13 +617,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification6 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan6 control.
+    '''ddlADMKendaraan6 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan6 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan6 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan6 control.
@@ -662,13 +662,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification7 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan7 control.
+    '''ddlADMKendaraan7 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan7 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan7 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan7 control.
@@ -707,13 +707,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification8 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan8 control.
+    '''ddlADMKendaraan8 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan8 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan8 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan8 control.
@@ -752,13 +752,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification9 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan9 control.
+    '''ddlADMKendaraan9 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan9 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan9 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan9 control.
@@ -797,13 +797,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblAdmQualification10 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAdmKendaraan10 control.
+    '''ddlADMKendaraan10 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAdmKendaraan10 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlADMKendaraan10 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAdmKendaraan10 control.
@@ -842,13 +842,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKeamananQualification1 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAlatKeamanan1 control.
+    '''ddlAlatKeamanan1 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAlatKeamanan1 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAlatKeamanan1 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAlatKeamanan1 control.
@@ -887,13 +887,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKeamananQualification2 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAlatKeamanan2 control.
+    '''ddlAlatKeamanan2 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAlatKeamanan2 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAlatKeamanan2 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAlatKeamanan2 control.
@@ -932,13 +932,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKeamananQualification3 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAlatKeamanan3 control.
+    '''ddlAlatKeamanan3 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAlatKeamanan3 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAlatKeamanan3 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAlatKeamanan3 control.
@@ -977,13 +977,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKeamananQualification4 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAlatKeamanan4 control.
+    '''ddlAlatKeamanan4 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAlatKeamanan4 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAlatKeamanan4 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAlatKeamanan4 control.
@@ -1022,13 +1022,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKeamananQualification5 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAlatKeamanan5 control.
+    '''ddlAlatKeamanan5 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAlatKeamanan5 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAlatKeamanan5 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAlatKeamanan5 control.
@@ -1067,13 +1067,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKeamananQualification6 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbAlatKeamanan6 control.
+    '''ddlAlatKeamanan6 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbAlatKeamanan6 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlAlatKeamanan6 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtAlatKeamanan6 control.
@@ -1112,13 +1112,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification1 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk1 control.
+    '''ddlKondisiTruk1 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk1 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk1 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk1 control.
@@ -1157,13 +1157,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification2 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk2 control.
+    '''ddlKondisiTruk2 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk2 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk2 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk2 control.
@@ -1202,13 +1202,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification3 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk3 control.
+    '''ddlKondisiTruk3 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk3 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk3 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk3 control.
@@ -1247,13 +1247,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification4 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk4 control.
+    '''ddlKondisiTruk4 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk4 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk4 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk4 control.
@@ -1292,13 +1292,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification5 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk5 control.
+    '''ddlKondisiTruk5 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk5 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk5 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk5 control.
@@ -1337,13 +1337,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification6 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk6 control.
+    '''ddlKondisiTruk6 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk6 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk6 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk6 control.
@@ -1382,13 +1382,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification7 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk7 control.
+    '''ddlKondisiTruk7 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk7 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk7 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk7 control.
@@ -1427,13 +1427,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification8 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk8 control.
+    '''ddlKondisiTruk8 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk8 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk8 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk8 control.
@@ -1472,13 +1472,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification9 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk9 control.
+    '''ddlKondisiTruk9 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk9 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk9 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk9 control.
@@ -1517,13 +1517,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification10 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk10 control.
+    '''ddlKondisiTruk10 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk10 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk10 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk10 control.
@@ -1562,13 +1562,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification11 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk11 control.
+    '''ddlKondisiTruk11 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk11 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk11 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk11 control.
@@ -1607,13 +1607,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification12 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk12 control.
+    '''ddlKondisiTruk12 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk12 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk12 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk12 control.
@@ -1652,13 +1652,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification13 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk13 control.
+    '''ddlKondisitruk13 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk13 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisitruk13 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk13 control.
@@ -1697,13 +1697,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification14 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk14 control.
+    '''ddlKondisiTruk14 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk14 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk14 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk14 control.
@@ -1742,13 +1742,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification15 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk15 control.
+    '''ddlKondisiTruk15 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk15 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk15 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk15 control.
@@ -1787,13 +1787,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification16 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk16 control.
+    '''ddlKondisiTruk16 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk16 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk16 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk16 control.
@@ -1832,13 +1832,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification17 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk17 control.
+    '''ddlKondisiTruk17 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk17 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk17 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk17 control.
@@ -1877,13 +1877,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification18 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk18 control.
+    '''ddlKondisiTruk18 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk18 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk18 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk18 control.
@@ -1922,13 +1922,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification19 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk19 control.
+    '''ddlKondisiTruk19 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk19 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk19 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk19 control.
@@ -1967,13 +1967,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification20 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk20 control.
+    '''ddlKondisiTruk20 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk20 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk20 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk20 control.
@@ -2012,13 +2012,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification21 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk21 control.
+    '''ddlKondisiTruk21 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk21 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk21 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk21 control.
@@ -2057,13 +2057,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification22 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk22 control.
+    '''ddlKondisiTruk22 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk22 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk22 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk22 control.
@@ -2102,13 +2102,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification23 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk23 control.
+    '''ddlKondisiTruk23 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk23 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk23 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk23 control.
@@ -2147,13 +2147,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification24 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk24 control.
+    '''ddlKondisiTruk24 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk24 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk24 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk24 control.
@@ -2192,13 +2192,13 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents lblKondisiQualification25 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''chbKondisiTruk25 control.
+    '''ddlKondisiTruk25 control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chbKondisiTruk25 As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+    Protected WithEvents ddlKondisiTruk25 As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtKondisiTruk25 control.

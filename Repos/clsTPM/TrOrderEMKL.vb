@@ -56,11 +56,14 @@ Public Class TrOrderEMKL
     Dim _PkOrderContainer As Int64
     Dim _FkDestination As Int64
     Dim _Type As String
+    Dim _Size As String
     Dim _ContainerNo As String
     Dim _TruckingPrice As Decimal
     Dim _TruckingEMKLPrice As Decimal
     Dim _CustomEMKLPrice As Decimal
     Dim _BehandleEMKLPrice As Decimal
+    Dim _Volume As Decimal
+    Dim _FkVendor As Int64
 
     Dim _CodeStatus As String
     Dim _NameStatus As String
@@ -269,6 +272,14 @@ Public Class TrOrderEMKL
             _TotalBehandleEMKLPrice = value
         End Set
     End Property
+    Public Property Volume() As Decimal
+        Get
+            Volume = _Volume
+        End Get
+        Set(ByVal value As Decimal)
+            _Volume = value
+        End Set
+    End Property
     Public Property Status() As String
         Get
             Status = _Status
@@ -469,6 +480,23 @@ Public Class TrOrderEMKL
         End Get
         Set(ByVal value As String)
             _ContainerNo = value
+        End Set
+    End Property
+
+    Public Property Size() As String
+        Get
+            Size = _Size
+        End Get
+        Set(ByVal value As String)
+            _Size = value
+        End Set
+    End Property
+    Public Property FkVendor() As Int64
+        Get
+            FkVendor = _FkVendor
+        End Get
+        Set(ByVal value As Int64)
+            _FkVendor = value
         End Set
     End Property
     Public Property TruckingPrice() As Decimal
@@ -827,13 +855,16 @@ Public Class TrOrderEMKL
                         SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = CInt(_dtDetail.Rows(i).Item("Fk_Destination").ToString)
                         SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Type").ToString
                         SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                        SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("Size").ToString
+                        SqlCmd.Parameters.Add("@Volume", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Volume").ToString)
+                        SqlCmd.Parameters.Add("@FkVendor", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Fk_Vendor").ToString)
                         SqlCmd.Parameters.Add("@TruckingPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Trucking_Price").ToString)
                         SqlCmd.Parameters.Add("@TruckingEMKLPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("TruckingEMKL_Price").ToString)
                         SqlCmd.Parameters.Add("@CustomEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("CustomEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("CustomEMKL_Price").ToString))
                         SqlCmd.Parameters.Add("@BehandleEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("BehandleEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("BehandleEMKL_Price").ToString))
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "OrderContainer_Insert @FkOrderEMKL, @FkDestination, @Type, @ContainerNo, @TruckingPrice, @TruckingEMKLPrice, @CustomEMKLPrice, @BehandleEMKLPrice"
+                        SqlCmd.CommandText = "OrderContainer_Insert @FkOrderEMKL, @FkDestination, @Type, @ContainerNo, @Size, @Volume, @FkVendor, @TruckingPrice, @TruckingEMKLPrice, @CustomEMKLPrice, @BehandleEMKLPrice"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -928,6 +959,9 @@ Public Class TrOrderEMKL
                     SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = CInt(_dtDetail.Rows(i).Item("Fk_Destination").ToString)
                     SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Type").ToString
                     SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                    SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("Size").ToString
+                    SqlCmd.Parameters.Add("@Volume", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Volume").ToString)
+                    SqlCmd.Parameters.Add("@FkVendor", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Fk_Vendor").ToString)
                     SqlCmd.Parameters.Add("@TruckingPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("Trucking_Price").ToString)
                     SqlCmd.Parameters.Add("@TruckingEMKLPrice", SqlDbType.Decimal).Value = CDec(_dtDetail.Rows(i).Item("TruckingEMKL_Price").ToString)
                     SqlCmd.Parameters.Add("@CustomEMKLPrice", SqlDbType.Decimal).Value = CDec(IIf(_dtDetail.Rows(i).Item("CustomEMKL_Price").ToString = "", 0, _dtDetail.Rows(i).Item("CustomEMKL_Price").ToString))
@@ -935,7 +969,7 @@ Public Class TrOrderEMKL
 
 
                     SqlCmd.CommandType = CommandType.Text
-                    SqlCmd.CommandText = "OrderContainer_Insert @FkOrderEMKL, @FkDestination, @Type, @ContainerNo, @TruckingPrice, @TruckingEMKLPrice, @CustomEMKLPrice, @BehandleEMKLPrice"
+                    SqlCmd.CommandText = "OrderContainer_Insert @FkOrderEMKL, @FkDestination, @Type, @ContainerNo, @Size, @Volume, @FkVendor, @TruckingPrice, @TruckingEMKLPrice, @CustomEMKLPrice, @BehandleEMKLPrice"
                     SqlCmd.Connection = SqlConn
                     SqlCmd.ExecuteNonQuery()
                 End If

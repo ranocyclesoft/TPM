@@ -50,7 +50,7 @@
             <div class="container-fluid">
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Customer Information</h3> 
+                        <h3 class="card-title">Customer Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -98,7 +98,7 @@
                                     <asp:TextBox ID="txtPhone" runat="server" MaxLength="15" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
-                              <div class="col-md-3">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="txtEmail">Email Adress</label>
                                     <asp:TextBox ID="txtEmail" runat="server" MaxLength="15" CssClass="form-control"></asp:TextBox>
@@ -180,6 +180,8 @@
                                     <label for="txtNPWPDoc">NPWP Doc</label>
                                     <br />
                                     <asp:FileUpload ID="FileUpload1" runat="server" CssClass="button-label" />
+                                    <span>
+                                        <asp:HyperLink ID="lnkViewFileUpload" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
                                 </div>
                             </div>
                         </div>

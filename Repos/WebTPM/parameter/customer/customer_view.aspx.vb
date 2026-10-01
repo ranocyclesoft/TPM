@@ -145,6 +145,8 @@ Public Class customer_view
         If (e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem) Then
             'find the edit button And detect the type.
             Dim btn As LinkButton = e.Item.FindControl("btnEdit")
+            Dim hdnNPWPDoc As HiddenField = e.Item.FindControl("hdnNPWPDoc")
+            Dim lnkViewFileUpload As HyperLink = e.Item.FindControl("lnkViewFileUpload")
 
             If Not String.IsNullOrEmpty(btn.CommandArgument) Then
                 Dim lngID As Int32 = 0
@@ -153,6 +155,9 @@ Public Class customer_view
                 If lngID = 0 Then
                     btn.Visible = False
                 End If
+
+                lnkViewFileUpload.NavigateUrl = "~/FileViewer.aspx?FileName=" & hdnNPWPDoc.Value
+
             End If
         End If
     End Sub

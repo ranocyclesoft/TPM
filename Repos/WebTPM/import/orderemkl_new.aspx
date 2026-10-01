@@ -57,15 +57,56 @@
             $('.select2').select2();
         }
 
-        function showMsgWarning(msg) {
-            document.getElementById('pnlWarningDetail').style.display = 'block'
-            document.getElementById('lblWarningDetail').innerHTML = msg
-            document.getElementById('<%= ddlDestination.ClientID %>').val("0")
-            document.getElementById('<%= txtFirst3.ClientID %>').value == ''
-            document.getElementById('<%= txtLast7.ClientID %>').value == ''
+        function clearPrice() {
+            document.getElementById('<%= txtTruckingPrice.ClientID %>').value = 0;
+            document.getElementById('<%= txtTruckingEMKLPrice.ClientID %>').value = 0;
+            document.getElementById('<%= txtCustomEMKLPrice.ClientID %>').value = 0;
+            document.getElementById('<%= txtCustomEMKLNextPrice.ClientID %>').value = 0;
+            document.getElementById('<%= txtBehandleEMKLPrice.ClientID %>').value = 0;
             $('.select2').select2();
         }
 
+        function showMsgWarning(msg) {
+            document.getElementById('pnlWarningDetail').style.display = 'block';
+            document.getElementById('lblWarningDetail').innerHTML = msg;
+            document.getElementById('<%= ddlDestination.ClientID %>').value = '0';
+            document.getElementById('<%= txtFirst3.ClientID %>').value == '';
+            document.getElementById('<%= txtLast7.ClientID %>').value == '';
+            $('.select2').select2();
+        }
+
+        function hideCondition() {
+            $('#<%= pnlVolume.ClientID %>').hide();
+            $('#<%= pnlVendor.ClientID %>').hide();
+
+            // Fetch the generated client-side ID
+            var txtFirst3 = document.getElementById("<%= txtFirst3.ClientID %>");
+            var txtLast7 = document.getElementById("<%= txtLast7.ClientID %>");
+            var ddlType = document.getElementById("<%= ddlType.ClientID %>");
+
+            // Disable the textbox
+            txtFirst3.disabled = false;
+            txtLast7.disabled = false;
+            ddlType.disabled = false;
+
+            $('.select2').select2();
+        }
+        function showCondition() {
+            $('#<%= pnlVolume.ClientID %>').show();
+            $('#<%= pnlVendor.ClientID %>').show();
+
+            // Fetch the generated client-side ID
+            var txtFirst3 = document.getElementById("<%= txtFirst3.ClientID %>");
+            var txtLast7 = document.getElementById("<%= txtLast7.ClientID %>");
+            var ddlType = document.getElementById("<%= ddlType.ClientID %>");
+
+            // Disable the textbox
+            txtFirst3.disabled = true;
+            txtLast7.disabled = true;
+            ddlType.disabled = true;
+
+            $('.select2').select2();
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -195,15 +236,14 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
+                                <asp:UpdatePanel ID="UpdatePanel3" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="form-group">
                                             <label for="ddlContainerType">Container Type</label>
                                             <asp:DropDownList runat="server" ID="ddlContainerType" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlContainerType_OnSelectedIndexChanged" AutoPostBack="true">
                                                 <asp:ListItem Selected="True" Value="">Please Select</asp:ListItem>
-                                                <asp:ListItem Value="20">20 ft Full Container Load</asp:ListItem>
-                                                <asp:ListItem Value="40">40 ft Full Container Load</asp:ListItem>
-                                                <asp:ListItem Value="LCL">Less Container Load</asp:ListItem>
+                                                <asp:ListItem Value="Full Container Load">Full Container Load</asp:ListItem>
+                                                <asp:ListItem Value="Less Container Load">Less Container Load</asp:ListItem>
                                             </asp:DropDownList>
                                         </div>
                                     </ContentTemplate>
@@ -237,8 +277,8 @@
                                     <asp:TextBox ID="txtInvoiceNo" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
                                 </div>
                             </div>
-                        </div> 
-                        <div class="row"> 
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>
@@ -258,20 +298,36 @@
                                     <label id="lblWarningDetail"></label>
                                 </div>
                                 <div class="row" style="margin-top: 30px">
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="ddlDestination">Destination</label>
-                                            <asp:DropDownList ID="ddlDestination" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="ddlType">Type</label>
-                                            <asp:DropDownList ID="ddlType" CssClass="form-control select2" runat="server" Style="width: 100%;">
-                                                <asp:ListItem Value="Container" Selected="True">Container</asp:ListItem>
-                                                <asp:ListItem Value="Lowbed">Lowbed</asp:ListItem>
+                                            <asp:DropDownList ID="ddlDestination" CssClass="form-control select2" runat="server" Style="width: 100%;" onchange="clearPrice()">
                                             </asp:DropDownList>
                                         </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <asp:UpdatePanel ID="UpdatePanel4" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="form-group">
+                                                    <label for="ddlType">Type</label>
+                                                    <asp:DropDownList ID="ddlType" CssClass="form-control select2" runat="server" Style="width: 100%;">
+                                                    </asp:DropDownList>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="form-group">
+                                                    <label for="ddlSize">Size</label>
+                                                    <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlSize_OnSelectedIndexChanged" AutoPostBack="true">
+                                                    </asp:DropDownList>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
                                     </div>
                                     <div class="col-md-1">
                                         <div class="form-group">
@@ -285,7 +341,7 @@
                                             <asp:TextBox ID="txtU" runat="server" CssClass="form-control" disabled="True">U</asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="txtLast7">&nbsp</label>
                                             <asp:TextBox ID="txtLast7" runat="server" CssClass="form-control" MaxLength="7" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
@@ -293,25 +349,27 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtTruckingPrice">Trucking Price</label>
                                             <asp:TextBox ID="txtTruckingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtTruckingEMKLPrice">Trucking EMKL Price</label>
                                             <asp:TextBox ID="txtTruckingEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtCustomEMKLPrice">Custom EMKL Price</label>
                                             <asp:TextBox ID="txtCustomEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtCustomEMKLNextPrice">Custom EMKL Next Price</label>
                                             <asp:TextBox ID="txtCustomEMKLNextPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
@@ -319,17 +377,32 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-3">
-                                        <asp:Panel ID="pnlBehandle" runat="server" Style="display: none">
+                                    <asp:Panel ID="pnlVolume" runat="server" Style="display: none">
+                                        <div class="col-md-6">
+                                            <label for="txtVolume">Volume</label>
+                                            <asp:TextBox ID="txtVolume" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Style="width: 200%;"></asp:TextBox>
+                                        </div>
+                                    </asp:Panel>
+                                    <asp:Panel ID="pnlVendor" runat="server" Style="display: none">
+                                        <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="txtBehandleEMKLPrice">Behandle EMKL Price</label>
-                                                <asp:TextBox ID="txtBehandleEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
+                                                <label for="ddlVendor">Vendor</label>
+                                                <asp:DropDownList ID="ddlVendor" CssClass="form-control select2" runat="server" Style="width: 580%;">
+                                                </asp:DropDownList>
                                             </div>
-                                        </asp:Panel>
-                                    </div>
-                                    <asp:HiddenField runat="server" ID="hdnNo" />
+                                        </div>
+                                    </asp:Panel>
                                 </div>
-                                <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" Style="margin-bottom: 20px" />
+                                <div class="col-md-6">
+                                    <asp:Panel ID="pnlBehandle" runat="server" Style="display: none">
+                                        <div class="form-group">
+                                            <label for="txtBehandleEMKLPrice">Behandle EMKL Price</label>
+                                            <asp:TextBox ID="txtBehandleEMKLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
+                                        </div>
+                                    </asp:Panel>
+                                </div>
+                                <asp:HiddenField runat="server" ID="hdnNo" />
+                                <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" Style="margin-bottom: 20px; margin-top: 20px" />
                                 <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
@@ -339,6 +412,9 @@
                                                     <th>Destination</th>
                                                     <th>Type</th>
                                                     <th>Container No.</th>
+                                                    <th>Size</th>
+                                                    <th>Volume</th>
+                                                    <th>Vendor</th>
                                                     <th>Trucking Price</th>
                                                     <th>Trucking EMKL Price</th>
                                                     <th>Custom EMKL Price</th>
@@ -353,6 +429,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <asp:HiddenField ID="hdnDestination" runat="server" Value='<%# Eval("Fk_Destination") %>' />
+                                            <asp:HiddenField ID="hdnVendor" runat="server" Value='<%# Eval("Fk_Vendor") %>' />
                                             <td>
                                                 <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
                                             <td>
@@ -361,6 +438,12 @@
                                                 <asp:Label ID="lblType" Text='<%# Eval("Type") %>' runat="server" Height="18px"></asp:Label></td>
                                             <td>
                                                 <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
+                                            <td>
+                                                <asp:Label ID="lblSize" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label></td>
+                                            <td>
+                                                <asp:Label ID="lblVolume" Text='<%# Eval("Volume") %>' runat="server" Height="18px"></asp:Label></td>
+                                            <td>
+                                                <asp:Label ID="lblVendor" runat="server" Height="18px"></asp:Label></td>
                                             <td class="text-right">
                                                 <asp:Label ID="lblTruckingPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Trucking_Price")) %>' runat="server" Height="18px"></asp:Label></td>
                                             <td class="text-right">
@@ -378,7 +461,7 @@
                                     <FooterTemplate>
                                         </tbody>
                                  <tr class="text-right">
-                                     <td colspan="4"><strong>Total:</strong></td>
+                                     <td colspan="7"><strong>Total:</strong></td>
                                      <td>
                                          <asp:Label ID="lblTotalTruckingPrice" runat="server" />
                                      </td>

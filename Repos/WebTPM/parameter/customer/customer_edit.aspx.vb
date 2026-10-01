@@ -94,6 +94,13 @@ Public Class customer_edit
                     txtAccCompanyDebitNote2.Text = cCustomer.AccCompanyDebitNote2
                     txtNPWP.Text = cCustomer.NPWPNo
                     Session("FileName") = cCustomer.NPWPDoc
+
+                    ' Setting NavigateUrl 
+                    If Not String.IsNullOrWhiteSpace(cCustomer.NPWPDoc) Then
+                        lnkViewFileUpload.Visible = True
+                        Me.lnkViewFileUpload.NavigateUrl = "~/FileViewer.aspx?FileName=" & cCustomer.NPWPDoc
+                    End If
+
                     If cCustomer.PPh Then
                         chbPPh.Checked = True
                     Else

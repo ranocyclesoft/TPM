@@ -132,6 +132,7 @@
 
                                     <ItemTemplate>
                                         <tr>
+                                            <asp:HiddenField runat="server" ID="hdnNPWPDoc" Value='<%# Eval("NPWPDocument") %>' />
                                             <td class="text-center"><%# Eval("Code_Customer") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
                                             <td><%# Eval("Address_Customer") %></td>
@@ -140,7 +141,8 @@
                                             <td class="text-center"><%# Eval("Letter_Head") %></td> 
                                             <td><%# Eval("NPWPNo") %></td>
                                             <td class="text-center">
-                                                <asp:LinkButton ID="NPWPDoc" runat="server" Text="Download" CommandName="NPWPDoc" CommandArgument='<%# Eval("NPWPDocument") %>' />
+                                                <%--<asp:LinkButton ID="NPWPDoc" runat="server" Text="Download" CommandName="NPWPDoc" CommandArgument='<%# Eval("NPWPDocument") %>' />--%>
+                                                <asp:HyperLink ID="lnkViewFileUpload" runat="server" Target="_blank" Text="View File" />
                                             </td>   
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_Customer") %>' CommandName="EditCustomer" />

@@ -15,7 +15,7 @@ Public Class TrVehicleChecker
     Dim _Nomor As String
     Dim _ItemCertified As String
     Dim _QualificationRequirement As String
-    Dim _isOK As Boolean
+    Dim _Judgment As Boolean
     Dim _isChecked As Boolean
     Dim _Remarks As String
 
@@ -111,12 +111,12 @@ Public Class TrVehicleChecker
             _QualificationRequirement = value
         End Set
     End Property
-    Public Property isOK() As Boolean
+    Public Property Judgment() As Boolean
         Get
-            isOK = _isOK
+            Judgment = _Judgment
         End Get
         Set(ByVal value As Boolean)
-            _isOK = value
+            _Judgment = value
         End Set
     End Property
     Public Property isChecked() As Boolean
@@ -330,13 +330,13 @@ Public Class TrVehicleChecker
                         SqlCmd.Parameters.Add("@Nomor", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("No").ToString
                         SqlCmd.Parameters.Add("@ItemCertified", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("ItemCertified").ToString
                         SqlCmd.Parameters.Add("@QualificationRequirement", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("QualificationRequirement").ToString
-                        SqlCmd.Parameters.Add("@isOK", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOK").ToString)
+                        SqlCmd.Parameters.Add("@Judgment", SqlDbType.VarChar, 15).Value = _dtDetail.Rows(i).Item("Judgment").ToString
                         SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("Remarks").ToString
                         SqlCmd.Parameters.Add("@isChecked", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isChecked").ToString)
                         SqlCmd.Parameters.Add("@Checker", SqlDbType.VarChar, 50).Value = _PICBy
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @isOK, @Remarks, @isChecked, @Checker"
+                        SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -386,13 +386,13 @@ Public Class TrVehicleChecker
                     SqlCmd.Parameters.Add("@Nomor", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("No").ToString
                     SqlCmd.Parameters.Add("@ItemCertified", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("ItemCertified").ToString
                     SqlCmd.Parameters.Add("@QualificationRequirement", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("QualificationRequirement").ToString
-                    SqlCmd.Parameters.Add("@isOK", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOK").ToString)
+                    SqlCmd.Parameters.Add("@Judgment", SqlDbType.VarChar, 15).Value = _dtDetail.Rows(i).Item("Judgment").ToString
                     SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("Remarks").ToString
                     SqlCmd.Parameters.Add("@isChecked", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isChecked").ToString)
                     SqlCmd.Parameters.Add("@Checker", SqlDbType.VarChar, 50).Value = _PICBy
 
                     SqlCmd.CommandType = CommandType.Text
-                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @isOK, @Remarks, @isChecked, @Checker"
+                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker"
                     SqlCmd.Connection = SqlConn
                     SqlCmd.ExecuteNonQuery()
                 End If

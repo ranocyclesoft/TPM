@@ -203,6 +203,15 @@ Partial Public Class customer_edit
     Protected WithEvents FileUpload1 As Global.System.Web.UI.WebControls.FileUpload
 
     '''<summary>
+    '''lnkViewFileUpload control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkViewFileUpload As Global.System.Web.UI.WebControls.HyperLink
+
+    '''<summary>
     '''chbPPh control.
     '''</summary>
     '''<remarks>
