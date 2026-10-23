@@ -194,6 +194,15 @@ Partial Public Class orderemkl_new
     Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''UpdatePanelMessage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelMessage As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''UpdatePanel2 control.
     '''</summary>
     '''<remarks>
@@ -201,6 +210,15 @@ Partial Public Class orderemkl_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents UpdatePanel2 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''UpdatePanel5 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel5 As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlDestination control.
@@ -230,22 +248,13 @@ Partial Public Class orderemkl_new
     Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''UpdatePanel1 control.
+    '''ddlVendor control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
-
-    '''<summary>
-    '''ddlSize control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents ddlVendor As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtFirst3 control.
@@ -275,6 +284,24 @@ Partial Public Class orderemkl_new
     Protected WithEvents txtLast7 As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''UpdatePanel1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlSize control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''txtTruckingPrice control.
     '''</summary>
     '''<remarks>
@@ -282,6 +309,33 @@ Partial Public Class orderemkl_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtTruckingPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''UpdatePanel6 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel6 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlUOM control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlUOM As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtVolume control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtVolume As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtTruckingEMKLPrice control.
@@ -300,51 +354,6 @@ Partial Public Class orderemkl_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtCustomEMKLPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtCustomEMKLNextPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtCustomEMKLNextPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''pnlVolume control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents pnlVolume As Global.System.Web.UI.WebControls.Panel
-
-    '''<summary>
-    '''txtVolume control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtVolume As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''pnlVendor control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents pnlVendor As Global.System.Web.UI.WebControls.Panel
-
-    '''<summary>
-    '''ddlVendor control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlVendor As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''pnlBehandle control.

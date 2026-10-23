@@ -36,7 +36,7 @@
             var txtADMPrice = '<%= txtADMPrice.ClientID %>';
             var txtTerpalPrice = '<%= txtTerpalPrice.ClientID %>';
 
-            var TotalPrice = '<%= lblTotalPrice.ClientID %>';
+            var TotalPrice = '<%= lblTotalInvoicePrice.ClientID %>';
 
             // Retrieve raw values from the inputs
             var val1 = document.getElementById(txtLiftOnOff).value;
@@ -74,6 +74,18 @@
 
             document.getElementById(TotalPrice).textContent = result;
             document.getElementById('<%= hdnTotal.ClientID %>').value = result;
+        }
+
+        function showMsgWarning(msg) {
+            document.getElementById('pnlWarningDetail').style.display = 'block';
+            document.getElementById('lblWarningDetail').innerHTML = msg;
+            $('.select2').select2();
+        }
+
+        function HideMsgWarning() { 
+            document.getElementById('pnlWarningDetail').style.display = 'none';
+            document.getElementById('lblWarningDetail').innerHTML = '';
+            $('.select2').select2();
         }
     </script>
 </asp:Content>
@@ -472,104 +484,123 @@
                         <br />
                         <div class="row">
                             <asp:HiddenField runat="server" ID="hdnTotal" />
-                            <div class="col-md-9">
+                            <div class="col-md-4">
                                 <div class="form-group text-right">
-                                    <label for="lblTotalPrice_">Total Price :</label>
+                                    <label for="lblTotalInvoicePrice">Total Invoice Price :</label>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <div class="form-group">
-                                    <asp:Label ID="lblTotalPrice" Width="400px" runat="server" Height="18px"></asp:Label>
+                                    <asp:Label ID="lblTotalInvoicePrice" Width="400px" runat="server" Height="18px"></asp:Label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group text-right">
+                                    <label for="lblTotalLO">Total LO Price :</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <asp:Label ID="lblTotalLO" Width="400px" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                         </div>
-
                         <br />
                         <div class="card-header">
                             <h3 class="card-title">Biaya Lain-Lain</h3>
                         </div>
-                        <br />
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="txtOtherName">Name</label>
-                                    <asp:TextBox ID="txtOtherName" runat="server" CssClass="form-control" MaxLength="100"></asp:TextBox>
+                         <asp:UpdatePanel ID="UpdatePanelMessage" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate> 
+                                <div class="alert alert-warning alert-dismissible" id="pnlWarningDetail" style="display: none">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
+                                    <label id="lblWarningDetail"></label>
                                 </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="txtOtherPrice">Harga</label>
-                                    <asp:TextBox ID="txtOtherPrice" runat="server" CssClass="form-control text-right" MaxLength="100" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="ddlOtherBill">Tagihan</label>
-                                    <asp:DropDownList ID="ddlOtherBill" runat="server" CssClass="form-control select2" Style="width: 100%;">
-                                        <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                        <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                        <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="chbOtherReceipt">Kuitansi</label><br />
-                                    <div class="icheck-primary d-inline">
-                                        &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbOtherReceipt" runat="server" class="form-check-input" />
-                                    </div>
-                                </div>
-                            </div>
-                            <asp:HiddenField runat="server" ID="hdnNo" />
-                        </div>
-                        <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
-                        <br />
-                        <br />
-                        <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
-                            <HeaderTemplate>
-                                <table id="datatableOther" class="table table-striped table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <td><b>No</b></td>
-                                            <td><b>Name</b></td>
-                                            <td><b>Kuitansi</b></td>
-                                            <td><b>Price</b></td>
-                                            <td><b>Tagihan</b></td>
-                                            <th class="text-center">Action</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                            </HeaderTemplate>
-
-                            <ItemTemplate>
-                                <tr>
-                                    <asp:HiddenField runat="server" ID="hdnReceiptOther" Value='<%# Eval("Receipt") %>' />
-                                    <td class="text-center">
-                                        <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label>
-                                    </td>
-                                    <td>
-                                        <asp:Label ID="lblName" Width="200px" Text='<%# Eval("Name") %>' runat="server" Height="18px"></asp:Label>
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="icheck-primary d-inline">
-                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptOther" runat="server" class="form-check-input" />
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                        <asp:UpdatePanel ID="UpdatePanelDgv" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="row" style="margin-top: 30px">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="txtOtherName">Name</label>
+                                            <asp:TextBox ID="txtOtherName" runat="server" CssClass="form-control" MaxLength="100"></asp:TextBox>
                                         </div>
-                                    </td>
-                                    <td class="text-right">
-                                        <asp:Label ID="lblPrice" Width="100px" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server" Height="18px"></asp:Label>
-                                    </td>
-                                    <td>
-                                        <asp:Label ID="lblBill" Width="100px" Text='<%# Eval("Bill") %>' runat="server" Height="18px"></asp:Label>
-                                    </td>
-                                    <td class="text-center">
-                                        <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
-                                        <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
-                                    </td>
-                                </tr>
-                            </ItemTemplate>
-                            <FooterTemplate>
-                                </tbody> 
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="txtOtherPrice">Harga</label>
+                                            <asp:TextBox ID="txtOtherPrice" runat="server" CssClass="form-control text-right" MaxLength="100" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="ddlOtherBill">Tagihan</label>
+                                            <asp:DropDownList ID="ddlOtherBill" runat="server" CssClass="form-control select2" Style="width: 100%;">
+                                                <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="chbOtherReceipt">Kuitansi</label><br />
+                                            <div class="icheck-primary d-inline">
+                                                &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbOtherReceipt" runat="server" class="form-check-input" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <asp:HiddenField runat="server" ID="hdnNo" />
+                                </div>
+                                <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
+                                <br />
+                                <br />
+                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
+                                    <HeaderTemplate>
+                                        <table id="datatableOther" class="table table-striped table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <td><b>No</b></td>
+                                                    <td><b>Name</b></td>
+                                                    <td><b>Kuitansi</b></td>
+                                                    <td><b>Price</b></td>
+                                                    <td><b>Tagihan</b></td>
+                                                    <th class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                    </HeaderTemplate>
+
+                                    <ItemTemplate>
+                                        <tr>
+                                            <asp:HiddenField runat="server" ID="hdnReceiptOther" Value='<%# Eval("Receipt") %>' />
+                                            <td class="text-center">
+                                                <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label>
+                                            </td>
+                                            <td>
+                                                <asp:Label ID="lblName" Width="200px" Text='<%# Eval("Name") %>' runat="server" Height="18px"></asp:Label>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="icheck-primary d-inline">
+                                                    &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbReceiptOther" runat="server" class="form-check-input" />
+                                                </div>
+                                            </td>
+                                            <td class="text-right">
+                                                <asp:Label ID="lblPrice" Width="100px" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server" Height="18px"></asp:Label>
+                                            </td>
+                                            <td>
+                                                <asp:Label ID="lblBill" Width="100px" Text='<%# Eval("Bill") %>' runat="server" Height="18px"></asp:Label>
+                                            </td>
+                                            <td class="text-center">
+                                                <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
+                                                <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
+                                            </td>
+                                        </tr>
+                                    </ItemTemplate>
+                                    <FooterTemplate>
+                                        </tbody> 
                                  <tr class="text-right">
                                      <td colspan="3"><strong>Total:</strong></td>
                                      <td>
@@ -577,9 +608,11 @@
                                      </td>
                                      <td colspan="2"></td>
                                  </tr>
-                                </table>
-                            </FooterTemplate>
-                        </asp:Repeater>
+                                        </table>
+                                    </FooterTemplate>
+                                </asp:Repeater>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
                         <br />
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
                         <a href="finishing_admtruckingcoil_view" class="btn btn-secondary">Back</a>

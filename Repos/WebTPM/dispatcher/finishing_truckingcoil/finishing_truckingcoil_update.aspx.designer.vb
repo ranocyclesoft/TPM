@@ -113,15 +113,6 @@ Partial Public Class finishing_truckingcoil_update
     Protected WithEvents lblVehicle As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''lblCustumerOrder control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblCustumerOrder As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
     '''lblDestination control.
     '''</summary>
     '''<remarks>
@@ -129,6 +120,15 @@ Partial Public Class finishing_truckingcoil_update
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblDestination As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''lblCustumerOrder control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblCustumerOrder As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''lblCustumerTo control.

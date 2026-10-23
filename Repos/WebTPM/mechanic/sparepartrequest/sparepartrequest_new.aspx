@@ -83,14 +83,8 @@
                                     <asp:DropDownList runat="server" ID="ddlVehicleChecker" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicleChecker_OnSelectedIndexChanged">
                                     </asp:DropDownList>
                                 </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="lblSize">Size</label><br />
-                                    <asp:Label ID="lblSize" Width="400px" runat="server" Height="18px"></asp:Label>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
+                            </div> 
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="lblGarage">Garage</label><br />
                                     <asp:Label ID="lblGarage" Width="400px" runat="server" Height="18px"></asp:Label>

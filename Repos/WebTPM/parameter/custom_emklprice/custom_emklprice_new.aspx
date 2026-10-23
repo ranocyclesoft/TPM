@@ -3,17 +3,17 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript">  
 
-        function LCL() { 
+        function LCL() {
             var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
             // Disable the element 
-            txtMinTonase.disabled = false; 
+            txtMinTonase.disabled = false;
             $('.select2').select2();
         }
 
-        function NonLCL() { 
+        function NonLCL() {
             var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
             // Disable the element 
-            txtMinTonase.disabled = true;             
+            txtMinTonase.disabled = true;
             document.getElementById('<%= txtMinTonase.ClientID %>').value = "0";
             $('.select2').select2();
         }
@@ -77,13 +77,15 @@
                                     <asp:Label ID="lblCustomEMKLPriceCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlCustomerFrom">Customer</label>
                                     <asp:DropDownList runat="server" ID="ddlCustomer" CssClass="form-control select2"></asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                        </div>
+                        <div class="row">                            
+                            <div class="col-md-6">
                                 <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="form-group">
@@ -97,46 +99,28 @@
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtCustomFirst">Custom First</label>
+                                    <asp:TextBox ID="txtCustomFirst" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                </div>
+                            </div>
                         </div>
-                        <%--<asp:Panel runat="server" ID="pnlNonLCL" Enable="false">--%>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="txtCustomFirst">Custom First</label>
-                                        <asp:TextBox ID="txtCustomFirst" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="txtCustomNext">Custom Next</label>
-                                        <asp:TextBox ID="txtCustomNext" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
-                                    </div>
-                                </div>
-                            </div>
-                       <%-- </asp:Panel>--%>
-                       <%-- <asp:Panel runat="server" ID="pnlLCL" Enable="false">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="txtLCLFirst">LCL First</label>
-                                        <asp:TextBox ID="txtLCLFirst" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="txtLCLNext">LCL Next</label>
-                                        <asp:TextBox ID="txtLCLNext" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
-                                    </div>
-                                </div>
-                            </div>
-                        </asp:Panel>--%>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtMinTonase">Minimal Tonase</label>
-                                    <asp:TextBox ID="txtMinTonase" MaxLength="1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' Enabled="false"></asp:TextBox>
+                                    <label for="txtCustomNext">Custom Next</label>
+                                    <asp:TextBox ID="txtCustomNext" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtMinTonase">Minimal Tonase</label>
+                                    <asp:TextBox ID="txtMinTonase" MaxLength="2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>                            
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

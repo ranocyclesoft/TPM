@@ -22,6 +22,7 @@ Public Class trucking_emklprice_edit
             If Not Page.IsPostBack Then
                 LoadCustomer()
                 LoadDestination()
+                LoadUom()
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cTruckingEMKLPrice.Pk = CInt(idDecrypted)
@@ -32,14 +33,17 @@ Public Class trucking_emklprice_edit
                     ddlSize.SelectedValue = cTruckingEMKLPrice.Size
                     ddlType.SelectedValue = cTruckingEMKLPrice.Type
                     txtPrice.Text = String.Format("{0, 0:n0}", cTruckingEMKLPrice.Price)
+                    txtNextPrice.Text = String.Format("{0, 0:n0}", cTruckingEMKLPrice.NextPrice)
                     txtMinTonase.Text = cTruckingEMKLPrice.MinTonase
+                    txtMinVolume.Text = cTruckingEMKLPrice.MinVolume
+                    ddlUom.SelectedValue = cTruckingEMKLPrice.Uom
+                    txtRange.Text = cTruckingEMKLPrice.Range
                     txtDescription.Text = cTruckingEMKLPrice.Description
 
                     If ddlSize.SelectedValue = "LCL" Then
-                        txtMinTonase.Enabled = True
+                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
                     Else
-                        txtMinTonase.Text = 0
-                        txtMinTonase.Enabled = False
+                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
                     End If
                 Else
                     pnlWarning.Visible = True
@@ -110,6 +114,30 @@ Public Class trucking_emklprice_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Private Sub LoadUom()
+        Try
+            Dim dsData As New DataSet
+            Dim cUom As New MsUOM
+            If cUom.RetrieveUOM(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                ddlUom.DataSource = dvData
+                ddlUom.DataValueField = "Name_UOM"
+                ddlUom.DataTextField = "Name_UOM"
+                ddlUom.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = ""
+                ddlUom.Items.Insert(0, li)
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
             pnlAlert.Visible = False
@@ -127,8 +155,29 @@ Public Class trucking_emklprice_edit
             If String.IsNullOrEmpty(txtPrice.Text) Then
                 strErrorMessage += "Price Must Be Filled In.<br />"
             End If
-            If String.IsNullOrEmpty(txtMinTonase.Text) Then
-                strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
+            If ddlSize.SelectedValue = "LCL" Then
+                If String.IsNullOrEmpty(txtMinTonase.Text) Then
+                    strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
+                End If
+                If String.IsNullOrEmpty(txtMinVolume.Text) Then
+                    strErrorMessage += "Minimal Volume Must Be Filled In.<br />"
+                End If
+                If String.IsNullOrEmpty(txtRange.Text) Then
+                    strErrorMessage += "Range Must Be Filled In.<br />"
+                End If
+                If ddlUom.SelectedValue = "" Then
+                    strErrorMessage += "Uom Must Be Filled In.<br />"
+                End If
+                ddlType.SelectedValue = ""
+            Else
+                If ddlType.SelectedValue = "" Then
+                    strErrorMessage += "Type Container Must Be Filled In.<br />"
+                End If
+
+                txtMinTonase.Text = 0
+                txtMinVolume.Text = 0
+                txtRange.Text = 0
+                ddlUom.SelectedValue = ""
             End If
 
 
@@ -147,7 +196,11 @@ Public Class trucking_emklprice_edit
                 cTruckingEMKLPrice.Size = Trim(ddlSize.SelectedValue)
                 cTruckingEMKLPrice.Type = Trim(ddlType.SelectedValue)
                 cTruckingEMKLPrice.Price = Trim(txtPrice.Text)
-                cTruckingEMKLPrice.MinTonase = Trim(txtMinTonase.Text)
+                cTruckingEMKLPrice.NextPrice = Trim(txtNextPrice.Text)
+                cTruckingEMKLPrice.MinTonase = Trim(IIf(txtMinTonase.Text = "", 0, txtMinTonase.Text))
+                cTruckingEMKLPrice.MinVolume = Trim(IIf(txtMinVolume.Text = "", 0, txtMinVolume.Text))
+                cTruckingEMKLPrice.Uom = ddlUom.SelectedValue
+                cTruckingEMKLPrice.Range = Trim(IIf(txtRange.Text = "", 0, txtRange.Text))
                 cTruckingEMKLPrice.Description = Trim(txtDescription.Text)
                 cTruckingEMKLPrice.PICBy = Session("Username")
                 cTruckingEMKLPrice.PICBranch = Session("BranchId")
@@ -188,12 +241,8 @@ Public Class trucking_emklprice_edit
     Protected Sub ddlSize_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlSize.SelectedIndexChanged
         Try
             If ddlSize.SelectedValue = "LCL" Then
-                'txtMinTonase.Enabled = True
-
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
             Else
-                'txtMinTonase.Text = 0
-                'txtMinTonase.Enabled = False
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
             End If
         Catch ex As Exception

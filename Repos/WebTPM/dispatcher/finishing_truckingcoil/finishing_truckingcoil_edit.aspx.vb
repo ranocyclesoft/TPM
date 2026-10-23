@@ -115,11 +115,11 @@ Public Class finishing_truckingcoil_edit
                     If cFinishingTruckingCoil.RetrieveFinishingTruckingCoilDetail(dsDataDetail, strErrorMessage) Then
                         ViewState("Detail_Edit.dtDetail") = ""
                         Dim dtDetail As DataTable = dsDataDetail.Tables(0)
-                        ViewState("Detail_Edit.dtDetail") = dtDetail
                         If dtDetail.Rows.Count > 0 Then
-                            dtDetail.Rows.Add()
                             rptData.DataSource = dtDetail
                             rptData.DataBind()
+                            dtDetail.Rows.Add()
+                            ViewState("Detail_Edit.dtDetail") = dtDetail
                         End If
                     End If
 
@@ -186,42 +186,42 @@ Public Class finishing_truckingcoil_edit
             If ddlContainerNo.SelectedItem.Text = "" Then
                 strErrorMessage += "No ContainerNo Selected.<br />"
             End If
-            If String.IsNullOrWhiteSpace(txtLiftOnOff.Text) Then
-                strErrorMessage += "Lift On/Off Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtUnloadingPrice.Text) Then
-                strErrorMessage += "Unloading Price Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtLoadingPrice.Text) Then
-                strErrorMessage += "Loading Price Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtParkingPrice.Text) Then
-                strErrorMessage += "Parking Price Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtRepairPrice.Text) Then
-                strErrorMessage += "Repair Price Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtADMPrice.Text) Then
-                strErrorMessage += "ADM Price Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtTitipanIsi.Text) Then
-                strErrorMessage += "Titipan Isi Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtSSLPrice.Text) Then
-                strErrorMessage += "SSL Price Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtEscorterdPrice.Text) Then
-                strErrorMessage += "Escorter Price Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtEmpityPrice.Text) Then
-                strErrorMessage += "Kosongan Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtDemurragePrice.Text) Then
-                strErrorMessage += "Demurrage Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtTerpalPrice.Text) Then
-                strErrorMessage += "Terpal Price Must Be Filled In.<br />"
-            End If
+            'If String.IsNullOrWhiteSpace(txtLiftOnOff.Text) Then
+            '    strErrorMessage += "Lift On/Off Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtUnloadingPrice.Text) Then
+            '    strErrorMessage += "Unloading Price Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtLoadingPrice.Text) Then
+            '    strErrorMessage += "Loading Price Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtParkingPrice.Text) Then
+            '    strErrorMessage += "Parking Price Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtRepairPrice.Text) Then
+            '    strErrorMessage += "Repair Price Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtADMPrice.Text) Then
+            '    strErrorMessage += "ADM Price Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtTitipanIsi.Text) Then
+            '    strErrorMessage += "Titipan Isi Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtSSLPrice.Text) Then
+            '    strErrorMessage += "SSL Price Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtEscorterdPrice.Text) Then
+            '    strErrorMessage += "Escorter Price Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtEmpityPrice.Text) Then
+            '    strErrorMessage += "Kosongan Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtDemurragePrice.Text) Then
+            '    strErrorMessage += "Demurrage Must Be Filled In.<br />"
+            'End If
+            'If String.IsNullOrWhiteSpace(txtTerpalPrice.Text) Then
+            '    strErrorMessage += "Terpal Price Must Be Filled In.<br />"
+            'End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
@@ -498,10 +498,10 @@ Public Class finishing_truckingcoil_edit
                 TotalPrice = TotalPrice + CDec(txtOtherPrice.Text)
                 dtDetail.DefaultView.Sort = "No ASC"
                 dtDetail = dtDetail.DefaultView.ToTable()
-                dtDetail.Rows.Add()
-                ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_Edit.dtDetail") = dtDetail
                 txtOtherName.Text = ""
                 txtOtherPrice.Text = ""
                 chbOtherReceipt.Checked = False

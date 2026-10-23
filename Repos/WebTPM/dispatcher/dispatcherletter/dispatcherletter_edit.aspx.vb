@@ -287,10 +287,10 @@ Public Class dispatcherletter_edit
 
                 dtDetail.DefaultView.Sort = "No ASC"
                 dtDetail = dtDetail.DefaultView.ToTable()
-                dtDetail.Rows.Add()
-                ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_Edit.dtDetail") = dtDetail
                 txtFirst3.Text = ""
                 txtLast7.Text = ""
             End If

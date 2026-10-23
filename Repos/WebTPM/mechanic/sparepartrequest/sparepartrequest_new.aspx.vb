@@ -122,7 +122,7 @@ Public Class sparepartrequest_new
             Dim cMsEmployee As New MsEmployee
             If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-
+                dvData.RowFilter = "Name_Position = 'Mekanik'"
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
                 ddlEmployee.DataTextField = "Name_Employee"
@@ -151,7 +151,6 @@ Public Class sparepartrequest_new
                 cMsVehicle.Pk = cTrVehicleChecker.FkVehicle
                 If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
                     lblGarage.Text = cMsVehicle.Garage
-                    lblSize.Text = cMsVehicle.Size
                 End If
             Else
                 pnlWarning.Visible = True
@@ -168,9 +167,9 @@ Public Class sparepartrequest_new
             If String.IsNullOrEmpty(txtSparepartRequestDate.Text) Then
                 strErrorMessage += "Sparepart Request Date Must Be Filled In.<br />"
             End If
-            If ddlVehicleChecker.SelectedValue = "0" Then
-                strErrorMessage += "No Vehicle Checker Selected.<br />"
-            End If
+            'If ddlVehicleChecker.SelectedValue = "0" Then
+            '    strErrorMessage += "No Vehicle Checker Selected.<br />"
+            'End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "No Employee Selected.<br />"
             End If
@@ -189,18 +188,8 @@ Public Class sparepartrequest_new
                 lblWarning.Text = strErrorMessage
             Else
                 'save process here
-                Dim strCode As String
-                Dim cCounter As New MsCounter
-                cCounter.Module_ = "Sparepart Request"
 
-                If cCounter.RunningNumberRoman(strErrorMessage) Then
-                    strCode = cCounter.AutoNumber
-                Else
-                    pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
-                    Exit Sub
-                End If
-                cSparepartRequest.Code = strCode
+                cSparepartRequest.Code = ""
                 cSparepartRequest.DateSparepartRequest = txtSparepartRequestDate.Text
                 cSparepartRequest.FkVehicleChecker = ddlVehicleChecker.SelectedValue
                 cSparepartRequest.FkEmployee = ddlEmployee.SelectedValue
@@ -216,11 +205,11 @@ Public Class sparepartrequest_new
                     cAuditTrail.PICBy = Session("Username")
                     cAuditTrail.PICDate = Date.Now
                     cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & strCode
+                    cAuditTrail.Description = "Create New " & ddlVehicleChecker.SelectedItem.Text
                     If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                         Throw New Exception(strErrorMessage)
                     End If
-                    Session("SuccessInfo") = "Succesfully saved " + strCode + " to database."
+                    Session("SuccessInfo") = "Succesfully saved " + ddlVehicleChecker.SelectedItem.Text + " to database."
                     Response.Redirect("sparepartrequest_view")
                 Else
                     pnlWarning.Visible = True

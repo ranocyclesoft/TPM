@@ -28,7 +28,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5, 6]
                         }
                     },
                     {
@@ -38,7 +38,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5, 6]
                         }
                     },
                     {
@@ -48,7 +48,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5, 6]
                         }
                     }
                 ]
@@ -159,7 +159,6 @@
                                                     <th>Date</th>
                                                     <th>Location</th>
                                                     <th>Vehicle</th> 
-                                                    <th>Size</th>
                                                     <th>Garage</th>
                                                     <th>Driver</th>   
                                                     <th>Status</th>
@@ -175,7 +174,6 @@
                                             <td class="text-center"><%# Eval("Date_Repair", "{0:dd MMM yyyy}") %></td>
                                             <td><%# Eval("Name_Location") %></td>
                                             <td class="text-center"><%# Eval("Code_Vehicle") %></td> 
-                                            <td class="text-center"><%# Eval("Size") %></td>
                                             <td class="text-center"><%# Eval("Garage") %></td> 
                                             <td><%# Eval("Driver") %></td> 
                                             <td class="text-center"><%# Eval("Status") %></td> 

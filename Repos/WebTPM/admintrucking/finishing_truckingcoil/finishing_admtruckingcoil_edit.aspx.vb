@@ -7,6 +7,8 @@ Public Class finishing_admtruckingcoil_edit
     Dim cFinishingTruckingCoil As New TrFinishingTruckingCoil
     Dim idDecrypted As String
     Private ttlPrice As Decimal = 0D
+    Private ttlLOPrice As Decimal = 0D
+    Private ttlInvoicePrice As Decimal = 0D
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
             If Not CType(Session("isSysAdmin"), Boolean) Then
@@ -42,59 +44,122 @@ Public Class finishing_admtruckingcoil_edit
                 cFinishingTruckingCoil.Pk = CInt(idDecrypted)
                 If cFinishingTruckingCoil.RetrieveFinishingTruckingCoil(strErrorMessage) Then
                     hdnPkOrderTruckingCoil.Value = cFinishingTruckingCoil.FkOrderTruckingCoil
-                    loadOrderTruckingCoil(hdnPkOrderTruckingCoil.Value)
+                    LoadOrderTruckingCoil(hdnPkOrderTruckingCoil.Value)
                     lblContainerNo.Text = cFinishingTruckingCoil.ContainerNo
                     lblDateReturn.Text = cFinishingTruckingCoil.DateReturn.ToString("dd MMMM yyyy")
 
                     txtLiftOnOff.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.LiftOnOff)
                     ddlBillLiftOnOff.SelectedValue = cFinishingTruckingCoil.BillLiftOnOff
                     chbReceiptLiftOnOff.Checked = cFinishingTruckingCoil.ReceiptLiftOnOff
+                    If cFinishingTruckingCoil.BillLiftOnOff = "Invoice" Then
+                        ttlInvoicePrice = cFinishingTruckingCoil.LiftOnOff
+                    Else
+                        ttlLOPrice = cFinishingTruckingCoil.LiftOnOff
+                    End If
 
                     txtUnloadingPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.UnloadingPrice)
                     ddlBillUnloading.SelectedValue = cFinishingTruckingCoil.BillUnloading
                     chbReceiptUnloading.Checked = cFinishingTruckingCoil.ReceiptUnloading
+                    If cFinishingTruckingCoil.BillUnloading = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.UnloadingPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.UnloadingPrice
+                    End If
+
 
                     txtLoadingPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.LoadingPrice)
                     ddlBillLoading.SelectedValue = cFinishingTruckingCoil.Billloading
                     chbReceiptLoading.Checked = cFinishingTruckingCoil.ReceiptLoading
+                    If cFinishingTruckingCoil.Billloading = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.LoadingPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.LoadingPrice
+                    End If
 
                     txtParkingPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.ParkingPrice)
                     ddlBillParking.SelectedValue = cFinishingTruckingCoil.BillParking
                     chbReceiptParking.Checked = cFinishingTruckingCoil.ReceiptParking
+                    If cFinishingTruckingCoil.BillParking = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.ParkingPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.ParkingPrice
+                    End If
 
                     txtRepairPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.RepairPrice)
                     ddlBillRepair.SelectedValue = cFinishingTruckingCoil.BillRepair
                     chbReceiptRepair.Checked = cFinishingTruckingCoil.ReceiptRepair
+                    If cFinishingTruckingCoil.BillParking = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.RepairPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.ParkingPrice
+                    End If
 
                     txtADMPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.AdmPrice)
                     ddlBillAdm.SelectedValue = cFinishingTruckingCoil.BillAdm
                     chbReceiptAdm.Checked = cFinishingTruckingCoil.ReceiptAdm
+                    If cFinishingTruckingCoil.BillAdm = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.AdmPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.AdmPrice
+                    End If
 
                     txtTitipanIsi.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TitipanPrice)
                     ddlBillTitipan.SelectedValue = cFinishingTruckingCoil.BillTitipan
                     chbReceiptTitipan.Checked = cFinishingTruckingCoil.ReceiptTitipan
+                    If cFinishingTruckingCoil.BillTitipan = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.TitipanPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.TitipanPrice
+                    End If
 
                     txtSSLPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.SSLPrice)
                     ddlBillSSL.SelectedValue = cFinishingTruckingCoil.BillSSL
                     chbReceiptSSL.Checked = cFinishingTruckingCoil.ReceiptSSL
+                    If cFinishingTruckingCoil.BillSSL = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.SSLPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.SSLPrice
+                    End If
 
                     txtEscorterdPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.EscorterdPrice)
                     ddlBillEscorterd.SelectedValue = cFinishingTruckingCoil.BillEscorterd
                     chbReceiptEscorterd.Checked = cFinishingTruckingCoil.ReceiptEscorterd
+                    If cFinishingTruckingCoil.BillEscorterd = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.EscorterdPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.EscorterdPrice
+                    End If
 
                     txtEmpityPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.EmptyPrice)
                     ddlBillEmpty.SelectedValue = cFinishingTruckingCoil.BillEmpty
                     chbReceiptEmpity.Checked = cFinishingTruckingCoil.ReceiptEmpty
+                    If cFinishingTruckingCoil.BillEmpty = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.EmptyPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.EmptyPrice
+                    End If
 
                     txtDemurragePrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.DemurragePrice)
                     ddlBillDemurage.SelectedValue = cFinishingTruckingCoil.BillDemurrage
                     chbReceiptDemurage.Checked = cFinishingTruckingCoil.ReceiptDemurrage
+                    If cFinishingTruckingCoil.BillDemurrage = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.DemurragePrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.DemurragePrice
+                    End If
 
                     txtTerpalPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TarpaulinPrice)
                     ddlBillTerpaulin.SelectedValue = cFinishingTruckingCoil.BillTarpaulin
                     chbReceiptTerpaulin.Checked = cFinishingTruckingCoil.ReceiptTarpaulin
-                    hdnTotal.Value = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TotalPrice)
+                    If cFinishingTruckingCoil.BillTarpaulin = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.TarpaulinPrice
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.TarpaulinPrice
+                    End If
 
+                    hdnTotal.Value = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TotalPrice)
+                    lblTotalInvoicePrice.Text = String.Format("{0, 0:n0}", ttlInvoicePrice)
+                    lblTotalLO.Text = String.Format("{0, 0:n0}", ttlLOPrice)
 
                     If cFinishingTruckingCoil.GoodsDeliveryNote Then
                         chkGoodsDeliveryNote.Checked = True
@@ -116,16 +181,11 @@ Public Class finishing_admtruckingcoil_edit
                         ViewState("Detail_Edit.dtDetail") = ""
                         Dim dtDetail As DataTable = dsDataDetail.Tables(0)
                         ViewState("Detail_Edit.dtDetail") = dtDetail
-                        If dtDetail.Rows.Count > 0 Then
-                            rptData.DataSource = dtDetail
-                            rptData.DataBind()
-                        Else
-                            dtDetail.Rows.Add()
-                            rptData.DataSource = dtDetail
-                            rptData.DataBind()
-                        End If
-                        lblTotalPrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TotalPrice - CDec(TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text))
-
+                        rptData.DataSource = dtDetail
+                        rptData.DataBind()
+                        dtDetail.Rows.Add()
+                        ViewState("Detail_Edit.dtDetail") = dtDetail
+                        'lblTotalInvoicePrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TotalPrice - CDec(TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text))
                     End If
 
                 End If
@@ -421,11 +481,11 @@ Public Class finishing_admtruckingcoil_edit
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
+                Dim stript = $"showMsgWarning('{strErrorMessage}');"
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                UpdatePanelMessage.Update()
             Else
-                ' cek item id ready, if not ready add new else update
-                dtDetail.Select("Name = '" & txtOtherName.Text & "' ")
+                ' cek item id ready, if not ready add new else update 
                 If dtDetail.Rows.Count > 1 Then
                     ' Find the row using the Primary Key
                     Dim targetRow() As DataRow = dtDetail.Select("Name = '" & txtOtherName.Text & "'")
@@ -478,17 +538,18 @@ Public Class finishing_admtruckingcoil_edit
                 TotalPrice = TotalPrice + CDec(txtOtherPrice.Text)
                 dtDetail.DefaultView.Sort = "No ASC"
                 dtDetail = dtDetail.DefaultView.ToTable()
-                dtDetail.Rows.Add()
-                ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_Edit.dtDetail") = dtDetail
                 txtOtherName.Text = ""
                 txtOtherPrice.Text = ""
                 chbOtherReceipt.Checked = False
                 ddlOtherBill.SelectedValue = 0
                 TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n0}", TotalPrice)
                 ClientScript.RegisterStartupScript(Me.GetType(), "PopupScript", "calculateSum();", True)
-
+                UpdatePanelMessage.Update()
+                UpdatePanelDgv.Update()
             End If
         Catch ex As Exception
             pnlAlert.Visible = True

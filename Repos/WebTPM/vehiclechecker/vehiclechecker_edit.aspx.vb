@@ -6,6 +6,15 @@ Public Class vehiclechecker_edit
     Dim cVehicleChecker As New TrVehicleChecker
     Dim idDecrypted As String
 
+    Function colorTr(ByRef value As String, ByRef result As String) As String
+        If value = "Layak" Then
+            result = "Green"
+        ElseIf value = "Siaga" Then
+            result = "Yellow"
+        Else
+            result = "Red"
+        End If
+    End Function
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
             If Not CType(Session("isSysAdmin"), Boolean) Then
@@ -51,7 +60,7 @@ Public Class vehiclechecker_edit
                     Dim dsDataDetail As New DataSet
                     If cVehicleChecker.RetrieveVehicleCheckerDetail(dsDataDetail, strErrorMessage) Then
                         Dim dtDetail As DataTable = dsDataDetail.Tables(0)
-
+                        Dim result As String = ""
                         If dtDetail.Rows.Count > 0 Then
                             For Each rows As DataRow In dtDetail.Rows
                                 If rows(3).ToString = "1.1" Then
@@ -59,6 +68,10 @@ Public Class vehiclechecker_edit
                                     lblAPDQualification1.Text = rows(5).ToString
                                     ddlAPD1.SelectedValue = rows(6).ToString
                                     txtAPDRemark1.Text = rows(7).ToString
+                                    colorTr(rows(6).ToString, result)
+                                    trColorAPD.BgColor = result
+                                    tdAPDRemark.BgColor = result
+                                    tdCheckedAPD.BgColor = result
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedAPD1.Checked = True
                                     End If
@@ -67,6 +80,11 @@ Public Class vehiclechecker_edit
                                     lblAPD2.Text = rows(4).ToString
                                     lblAPDQualification2.Text = rows(5).ToString
                                     ddlAPD2.SelectedValue = rows(6).ToString
+                                    colorTr(rows(6).ToString, result)
+                                    trColorAPD2.BgColor = result
+                                    tdAPDRemark2.BgColor = result
+                                    tdCheckedAPD2.BgColor = result
+                                    tdAPDRemark2.BgColor = result
                                     txtAPDRemark2.Text = rows(7).ToString
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedAPD2.Checked = True
@@ -76,6 +94,10 @@ Public Class vehiclechecker_edit
                                     lblAPD3.Text = rows(4).ToString
                                     lblAPDQualification3.Text = rows(5).ToString
                                     ddlAPD3.SelectedValue = rows(6).ToString
+                                    colorTr(rows(6).ToString, result)
+                                    trColorAPD3.BgColor = result
+                                    tdCheckedAPD3.BgColor = result
+                                    tdAPDRemark3.BgColor = result
                                     txtAPDRemark3.Text = rows(7).ToString
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedAPD3.Checked = True
@@ -85,6 +107,12 @@ Public Class vehiclechecker_edit
                                     lblAPD4.Text = rows(4).ToString
                                     lblAPDQualification4.Text = rows(5).ToString
                                     ddlAPD4.SelectedValue = rows(6).ToString
+                                    colorTr(rows(6).ToString, result)
+                                    trColorAPD4.BgColor = result
+                                    tdCheckedAPD4.BgColor = result
+                                    tdAPDRemark4.BgColor = result
+                                    tdCheckedAPD4.BgColor = result
+                                    tdAPDRemark4.BgColor = result
                                     txtAPDRemark4.Text = rows(7).ToString
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedAPD4.Checked = True
@@ -95,6 +123,12 @@ Public Class vehiclechecker_edit
                                     lblAPDQualification5.Text = rows(5).ToString
                                     ddlAPD5.SelectedValue = rows(6).ToString
                                     txtAPDRemark5.Text = rows(7).ToString
+                                    colorTr(rows(6).ToString, result)
+                                    trColorAPD5.BgColor = result
+                                    tdCheckedAPD5.BgColor = result
+                                    tdAPDRemark5.BgColor = result
+                                    tdCheckedAPD5.BgColor = result
+                                    tdAPDRemark5.BgColor = result
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedAPD5.Checked = True
                                     End If
@@ -107,6 +141,12 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedAPD6.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trColorAPD6.BgColor = result
+                                    tdCheckedAPD6.BgColor = result
+                                    tdAPDRemark6.BgColor = result
+                                    tdCheckedAPD6.BgColor = result
+                                    tdAPDRemark6.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.1" Then
                                     lblAdmKendaraan1.Text = rows(4).ToString
@@ -116,6 +156,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM1.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan.BgColor = result
+                                    tdAdmKendaraan1.BgColor = result
+                                    tdCheckedADM1.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.2" Then
                                     lblAdmKendaraan2.Text = rows(4).ToString
@@ -125,6 +169,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM2.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan2.BgColor = result
+                                    tdAdmKendaraan2.BgColor = result
+                                    tdCheckedADM2.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.3" Then
                                     lblAdmKendaraan3.Text = rows(4).ToString
@@ -134,6 +182,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM3.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan3.BgColor = result
+                                    tdAdmKendaraan3.BgColor = result
+                                    tdCheckedADM3.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.4" Then
                                     lblAdmKendaraan4.Text = rows(4).ToString
@@ -143,6 +195,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM4.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan4.BgColor = result
+                                    tdAdmKendaraan4.BgColor = result
+                                    tdCheckedADM4.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.5" Then
                                     lblAdmKendaraan5.Text = rows(4).ToString
@@ -152,6 +208,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM5.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan5.BgColor = result
+                                    tdAdmKendaraan5.BgColor = result
+                                    tdCheckedADM5.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.6" Then
                                     lblAdmKendaraan6.Text = rows(4).ToString
@@ -161,6 +221,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM6.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan6.BgColor = result
+                                    tdAdmKendaraan6.BgColor = result
+                                    tdCheckedADM6.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.7" Then
                                     lblAdmKendaraan7.Text = rows(4).ToString
@@ -170,6 +234,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM7.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan7.BgColor = result
+                                    tdAdmKendaraan7.BgColor = result
+                                    tdCheckedADM7.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.8" Then
                                     lblAdmKendaraan8.Text = rows(4).ToString
@@ -179,6 +247,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM8.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan8.BgColor = result
+                                    tdAdmKendaraan8.BgColor = result
+                                    tdCheckedADM8.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.9" Then
                                     lblAdmKendaraan9.Text = rows(4).ToString
@@ -188,6 +260,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM9.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan9.BgColor = result
+                                    tdAdmKendaraan9.BgColor = result
+                                    tdCheckedADM9.BgColor = result
                                 End If
                                 If rows(3).ToString = "2.10" Then
                                     lblAdmKendaraan10.Text = rows(4).ToString
@@ -197,6 +273,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedADM10.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAdmKendaraan10.BgColor = result
+                                    tdAdmKendaraan10.BgColor = result
+                                    tdCheckedADM10.BgColor = result
                                 End If
                                 If rows(3).ToString = "3.1" Then
                                     lblAlatKeamanan1.Text = rows(4).ToString
@@ -206,6 +286,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKeamanan1.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAlatKeamanan.BgColor = result
+                                    tdAlatKeamanan1.BgColor = result
+                                    tdCheckedKeamanan1.BgColor = result
                                 End If
                                 If rows(3).ToString = "3.2" Then
                                     lblAlatKeamanan2.Text = rows(4).ToString
@@ -215,6 +299,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKeamanan2.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAlatKeamanan2.BgColor = result
+                                    tdAlatKeamanan2.BgColor = result
+                                    tdCheckedKeamanan2.BgColor = result
                                 End If
                                 If rows(3).ToString = "3.3" Then
                                     lblAlatKeamanan3.Text = rows(4).ToString
@@ -224,6 +312,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKeamanan3.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAlatKeamanan3.BgColor = result
+                                    tdAlatKeamanan3.BgColor = result
+                                    tdCheckedKeamanan3.BgColor = result
                                 End If
                                 If rows(3).ToString = "3.4" Then
                                     lblAlatKeamanan4.Text = rows(4).ToString
@@ -233,6 +325,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKeamanan4.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAlatKeamanan4.BgColor = result
+                                    tdAlatKeamanan4.BgColor = result
+                                    tdCheckedKeamanan4.BgColor = result
                                 End If
                                 If rows(3).ToString = "3.5" Then
                                     lblAlatKeamanan5.Text = rows(4).ToString
@@ -242,6 +338,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKeamanan5.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAlatKeamanan5.BgColor = result
+                                    tdAlatKeamanan5.BgColor = result
+                                    tdCheckedKeamanan5.BgColor = result
                                 End If
                                 If rows(3).ToString = "3.6" Then
                                     lblAlatKeamanan6.Text = rows(4).ToString
@@ -251,6 +351,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKeamanan6.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trAlatKeamanan6.BgColor = result
+                                    tdAlatKeamanan6.BgColor = result
+                                    tdCheckedKeamanan6.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.1" Then
                                     lblKondisiTruk1.Text = rows(4).ToString
@@ -260,6 +364,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk1.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk.BgColor = result
+                                    tdKondisiTruk1.BgColor = result
+                                    tdCheckedKondisiTruk1.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.2" Then
                                     lblKondisiTruk2.Text = rows(4).ToString
@@ -269,6 +377,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk2.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk2.BgColor = result
+                                    tdKondisiTruk2.BgColor = result
+                                    tdCheckedKondisiTruk2.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.3" Then
                                     lblKondisiTruk3.Text = rows(4).ToString
@@ -278,6 +390,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk3.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk3.BgColor = result
+                                    tdKondisiTruk3.BgColor = result
+                                    tdCheckedKondisiTruk3.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.4" Then
                                     lblKondisiTruk4.Text = rows(4).ToString
@@ -287,6 +403,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk4.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk4.BgColor = result
+                                    tdKondisiTruk4.BgColor = result
+                                    tdCheckedKondisiTruk4.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.5" Then
                                     lblKondisiTruk5.Text = rows(4).ToString
@@ -296,6 +416,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk5.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk5.BgColor = result
+                                    tdKondisiTruk5.BgColor = result
+                                    tdCheckedKondisiTruk5.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.6" Then
                                     lblKondisiTruk6.Text = rows(4).ToString
@@ -305,6 +429,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk6.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk6.BgColor = result
+                                    tdKondisiTruk6.BgColor = result
+                                    tdCheckedKondisiTruk6.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.7" Then
                                     lblKondisiTruk7.Text = rows(4).ToString
@@ -314,6 +442,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk7.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk7.BgColor = result
+                                    tdKondisiTruk7.BgColor = result
+                                    tdCheckedKondisiTruk7.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.8" Then
                                     lblKondisiTruk8.Text = rows(4).ToString
@@ -323,6 +455,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk8.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk8.BgColor = result
+                                    tdKondisiTruk8.BgColor = result
+                                    tdCheckedKondisiTruk8.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.9" Then
                                     lblKondisiTruk9.Text = rows(4).ToString
@@ -332,6 +468,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk9.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk9.BgColor = result
+                                    tdKondisiTruk9.BgColor = result
+                                    tdCheckedKondisiTruk9.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.10" Then
                                     lblKondisiTruk10.Text = rows(4).ToString
@@ -341,6 +481,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk10.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk10.BgColor = result
+                                    tdKondisiTruk10.BgColor = result
+                                    tdCheckedKondisiTruk10.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.11" Then
                                     lblKondisiTruk11.Text = rows(4).ToString
@@ -350,6 +494,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk11.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk11.BgColor = result
+                                    tdKondisiTruk11.BgColor = result
+                                    tdCheckedKondisiTruk11.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.12" Then
                                     lblKondisiTruk12.Text = rows(4).ToString
@@ -359,6 +507,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk12.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk12.BgColor = result
+                                    tdKondisiTruk12.BgColor = result
+                                    tdCheckedKondisiTruk12.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.13" Then
                                     lblKondisiTruk13.Text = rows(4).ToString
@@ -368,6 +520,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk13.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk13.BgColor = result
+                                    tdKondisiTruk13.BgColor = result
+                                    tdCheckedKondisiTruk13.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.14" Then
                                     lblKondisiTruk14.Text = rows(4).ToString
@@ -377,6 +533,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk14.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk14.BgColor = result
+                                    tdKondisiTruk14.BgColor = result
+                                    tdCheckedKondisiTruk14.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.15" Then
                                     lblKondisiTruk15.Text = rows(4).ToString
@@ -386,6 +546,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk15.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk15.BgColor = result
+                                    tdKondisiTruk15.BgColor = result
+                                    tdCheckedKondisiTruk15.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.16" Then
                                     lblKondisiTruk16.Text = rows(4).ToString
@@ -395,6 +559,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk16.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk16.BgColor = result
+                                    tdKondisiTruk16.BgColor = result
+                                    tdCheckedKondisiTruk16.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.17" Then
                                     lblKondisiTruk17.Text = rows(4).ToString
@@ -404,6 +572,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk17.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk17.BgColor = result
+                                    tdKondisiTruk17.BgColor = result
+                                    tdCheckedKondisiTruk17.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.18" Then
                                     lblKondisiTruk18.Text = rows(4).ToString
@@ -413,6 +585,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk18.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk18.BgColor = result
+                                    tdKondisiTruk18.BgColor = result
+                                    tdCheckedKondisiTruk18.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.19" Then
                                     lblKondisiTruk19.Text = rows(4).ToString
@@ -422,6 +598,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk19.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk19.BgColor = result
+                                    tdKondisiTruk19.BgColor = result
+                                    tdCheckedKondisiTruk19.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.20" Then
                                     lblKondisiTruk20.Text = rows(4).ToString
@@ -431,6 +611,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk20.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk20.BgColor = result
+                                    tdKondisiTruk20.BgColor = result
+                                    tdCheckedKondisiTruk20.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.21" Then
                                     lblKondisiTruk21.Text = rows(4).ToString
@@ -440,6 +624,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk21.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk21.BgColor = result
+                                    tdKondisiTruk21.BgColor = result
+                                    tdCheckedKondisiTruk21.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.22" Then
                                     lblKondisiTruk22.Text = rows(4).ToString
@@ -449,6 +637,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk22.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk22.BgColor = result
+                                    tdKondisiTruk22.BgColor = result
+                                    tdCheckedKondisiTruk22.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.23" Then
                                     lblKondisiTruk23.Text = rows(4).ToString
@@ -458,6 +650,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk23.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk23.BgColor = result
+                                    tdKondisiTruk23.BgColor = result
+                                    tdCheckedKondisiTruk23.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.24" Then
                                     lblKondisiTruk24.Text = rows(4).ToString
@@ -467,6 +663,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk24.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk24.BgColor = result
+                                    tdKondisiTruk24.BgColor = result
+                                    tdCheckedKondisiTruk24.BgColor = result
                                 End If
                                 If rows(3).ToString = "4.25" Then
                                     lblKondisiTruk25.Text = rows(4).ToString
@@ -476,6 +676,10 @@ Public Class vehiclechecker_edit
                                     If CBool(rows(8).ToString) Then
                                         chbCheckedKondisiTruk25.Checked = True
                                     End If
+                                    colorTr(rows(6).ToString, result)
+                                    trKondisiTruk25.BgColor = result
+                                    tdKondisiTruk25.BgColor = result
+                                    tdCheckedKondisiTruk25.BgColor = result
                                 End If
                             Next
                         End If

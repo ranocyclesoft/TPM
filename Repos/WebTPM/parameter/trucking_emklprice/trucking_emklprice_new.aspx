@@ -5,15 +5,35 @@
 
         function LCL() {
             var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
+            var txtMinVolume = document.getElementById("<%= txtMinVolume.ClientID %>");
+            var txtRange = document.getElementById("<%= txtRange.ClientID %>");
+            var ddlUom = document.getElementById("<%= ddlUom.ClientID %>");
+            var ddlType = document.getElementById("<%= ddlType.ClientID %>");
             // Disable the element 
             txtMinTonase.disabled = false;
+            txtMinVolume.disabled = false;
+            txtRange.disabled = false;
+            ddlUom.disabled = false;
+            ddlType.disabled = true;
+            $('#<%= ddlType.ClientID %>').val('').change();
             $('.select2').select2();
         }
 
         function NonLCL() {
             var txtMinTonase = document.getElementById("<%= txtMinTonase.ClientID %>");
+            var txtMinVolume = document.getElementById("<%= txtMinVolume.ClientID %>");
+            var txtRange = document.getElementById("<%= txtRange.ClientID %>");
+            var ddlUom = document.getElementById("<%= ddlUom.ClientID %>");
+            var ddlType = document.getElementById("<%= ddlType.ClientID %>");
             // Disable the element 
             txtMinTonase.disabled = true;
+            txtMinVolume.disabled = true;
+            txtRange.disabled = true;
+            ddlUom.disabled = true;
+            ddlType.disabled = false;
+            txtMinVolume.value = "0";
+            txtRange.value = "0";
+            $('#<%= ddlUom.ClientID %>').val('').change();
             document.getElementById('<%= txtMinTonase.ClientID %>').value = "0";
             $('.select2').select2();
         }
@@ -111,8 +131,9 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlType">Type</label>
-                                    <asp:DropDownList runat="server" ID="ddlType" CssClass="form-control select2">
-                                        <asp:ListItem Value="Container" Selected="True">Container</asp:ListItem>
+                                    <asp:DropDownList runat="server" ID="ddlType" CssClass="form-control select2" Width="100%">
+                                        <asp:ListItem Value="" Selected="True">Please Select</asp:ListItem>
+                                        <asp:ListItem Value="Container">Container</asp:ListItem>
                                         <asp:ListItem Value="Lowbed">Lowbed</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
@@ -125,10 +146,39 @@
                             </div>
                         </div>
                         <div class="row">
+                             <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtNextPrice">Next Price</label>
+                                    <asp:TextBox ID="txtNextPrice" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMinTonase">Minimal Tonase</label>
-                                    <asp:TextBox ID="txtMinTonase" MaxLength="1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" Enabled="false"></asp:TextBox>
+                                    <asp:TextBox ID="txtMinTonase" MaxLength="2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtMinVolume">Minimal Volume</label>
+                                    <asp:TextBox ID="txtMinVolume" MaxLength="3" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" Enabled="false"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlUom">UOM</label>
+                                    <asp:DropDownList runat="server" ID="ddlUom" CssClass="form-control select2" Enabled="false"> 
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row"> 
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtRange">Range</label>
+                                    <asp:TextBox ID="txtRange" runat="server" MaxLength="2" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" Enabled="false"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">

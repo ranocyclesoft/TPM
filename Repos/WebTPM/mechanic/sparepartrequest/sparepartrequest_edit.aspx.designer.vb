@@ -86,15 +86,6 @@ Partial Public Class sparepartrequest_edit
     Protected WithEvents ddlVehicleChecker As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''lblSize control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblSize As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
     '''lblGarage control.
     '''</summary>
     '''<remarks>

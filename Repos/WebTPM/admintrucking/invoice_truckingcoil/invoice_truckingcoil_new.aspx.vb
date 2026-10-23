@@ -226,8 +226,8 @@ Public Class invoice_truckingcoil_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", $"showModal();getCssCombo();", True)
             UpdatePanel1.Update()
-            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", "showModal();", True)
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -250,27 +250,12 @@ Public Class invoice_truckingcoil_new
                 strErrorMessage += "Item Detail Must be Filled In.<br />"
             End If
 
-            cCounter.Module_ = "Invoice Trucking & Coil"
-            'get cust code
-            cMsCustomer.Pk = CInt(IIf(ddlCustomerOrder.SelectedValue = "", 0, ddlCustomerOrder.SelectedValue))
-            If cMsCustomer.RetrieveCustomerByPk(strErrorMessage) Then
-                cCounter.CustCode = cMsCustomer.Code
-            End If
-            If Not String.IsNullOrWhiteSpace(cCounter.CustCode) Then
-                If cCounter.RunningNumberRoman(strErrorMessage) Then
-                    strCode = cCounter.AutoNumber
-                End If
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-                Exit Sub
-            End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
-                cInvoiceTruckingCoil.Code = strCode
+                cInvoiceTruckingCoil.Code = ""
                 cInvoiceTruckingCoil.DateInv = txtInvoiceDate.Text
                 cInvoiceTruckingCoil.FkCustOrder = ddlCustomerOrder.SelectedValue
                 cInvoiceTruckingCoil.TotalPrice = CDec(TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text)
@@ -285,11 +270,11 @@ Public Class invoice_truckingcoil_new
                     cAuditTrail.PICBy = Session("Username")
                     cAuditTrail.PICDate = Date.Now
                     cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & strCode
+                    cAuditTrail.Description = "Create New " & ddlCustomerOrder.SelectedItem.Text
                     If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                         Throw New Exception(strErrorMessage)
                     End If
-                    Session("SuccessInfo") = "Succesfully saved " + strCode + " to database."
+                    Session("SuccessInfo") = "Succesfully saved " + ddlCustomerOrder.SelectedItem.Text + " to database."
                     Response.Redirect("invoice_truckingcoil_view")
                 Else
                     pnlWarning.Visible = True

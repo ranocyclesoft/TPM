@@ -75,7 +75,7 @@ Public Class goodsreceived_new
             Dim cMsVendor As New MsVendor
             If cMsVendor.RetrieveVendor(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-
+                dvData.RowFilter = "Type_Vendor = 'Sparepart'"
                 ddlVendor.DataSource = dvData
                 ddlVendor.DataValueField = "Pk_Vendor"
                 ddlVendor.DataTextField = "Name_Vendor"
@@ -230,10 +230,10 @@ Public Class goodsreceived_new
 
                 dtDetail.DefaultView.Sort = "No ASC"
                 dtDetail = dtDetail.DefaultView.ToTable()
-                dtDetail.Rows.Add()
-                ViewState("Detail_New.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
                 LoadItem()
 
                 If Not String.IsNullOrWhiteSpace(hdnTotalPrice.Value) Then

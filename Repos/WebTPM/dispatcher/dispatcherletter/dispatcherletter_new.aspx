@@ -106,13 +106,13 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblDispatcherLetterCode">Surat Pengajuan Dispatcher Code</label><br />
+                                    <label for="lblDispatcherLetterCode">Dispatcher Code</label><br />
                                     <asp:Label ID="lblDispatcherLetterCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="txtOCheckerDate">Surat Pengajuan Dispatcher Date</label>
+                                    <label for="txtOCheckerDate">Dispatcher Date</label>
                                     <div class="input-group date" id="DispatcherLetterDate" data-target-input="nearest">
                                         <asp:TextBox runat="server" ID="txtDispatcherLetterDate" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                         <div class="input-group-append" data-target="#DispatcherLetterDate" data-toggle="datetimepicker">
@@ -120,7 +120,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlSubject">Subject</label>
@@ -135,7 +135,7 @@
                         </div>
                         <div id="dvRefund">
                             <div class="row">
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlGarage">Garage</label>
                                         <asp:DropDownList runat="server" ID="ddlGarage" CssClass="form-control select2" Style="width: 100%;">
@@ -144,20 +144,22 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlDepo">Depo</label>
                                         <asp:DropDownList runat="server" ID="ddlDepo" CssClass="form-control select2" Style="width: 100%;">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtReason">Reason</label>
                                         <asp:TextBox ID="txtReason" runat="server" CssClass="form-control" MaxLength="250"></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtBLNo">BL No.</label>
                                         <asp:TextBox ID="txtBLNo" runat="server" CssClass="form-control" MaxLength="250"></asp:TextBox>
@@ -165,26 +167,28 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlCustomer">Customer</label>
                                         <asp:DropDownList runat="server" ID="ddlCustomer" CssClass="form-control select2" Style="width: 100%;">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtPrice">Price</label>
                                         <asp:TextBox ID="txtPrice" runat="server" CssClass="form-control text-right" MaxLength="20" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtAccountNo">Account No.</label>
                                         <asp:TextBox ID="txtAccountNo" runat="server" CssClass="form-control" MaxLength="20" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtAccountName">Account Name</label>
                                         <asp:TextBox ID="txtAccountName" runat="server" CssClass="form-control" MaxLength="20"></asp:TextBox>
@@ -192,27 +196,29 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlBank">Bank</label>
                                         <asp:DropDownList runat="server" ID="ddlBank" CssClass="form-control select2" Style="width: 100%;">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtEmail">Email</label>
                                         <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="form-control" MaxLength="50"></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlEmployee">Applicant</label>
                                         <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtRefundDate">Refund Date</label>
                                         <div class="input-group date" id="RefundDate" data-target-input="nearest">
@@ -228,9 +234,9 @@
                                 <h3 class="card-title">Item Details</h3>
                             </div>
                             <div class="row">
-                                <div class="col-md-2"> 
+                                <div class="col-md-2">
                                     <label for="txtFirst3">
-                                        <br /> 
+                                        <br />
                                         Container No.</label>
                                 </div>
                                 <div class="col-md-1">
@@ -253,9 +259,9 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-2"> 
+                                <div class="col-md-2">
                                     <label for="Size">
-                                        <br /> 
+                                        <br />
                                         Size</label>
                                 </div>
                                 <div class="col-md-2">
@@ -314,7 +320,7 @@
                         </div>
                         <div id="dvPerpanjangSTNK" style="display: none">
                             <div class="row">
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlName">Name Of Principal</label>
                                         <asp:DropDownList runat="server" ID="ddlName" CssClass="form-control select2" Style="width: 100%;">
@@ -324,7 +330,7 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlCompanyName">Company Name of Principal</label>
                                         <asp:DropDownList runat="server" ID="ddlCompanyName" CssClass="form-control select2" Style="width: 100%;">
@@ -334,13 +340,15 @@
                                         </asp:DropDownList>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtAddressPrincipal">Company Address of Principal</label>
-                                        <asp:TextBox ID="txtAddressPrincipal" TextMode="MultiLine" runat="server" CssClass="form-control" MaxLength="250"></asp:TextBox>
+                                        <asp:TextBox ID="txtAddressPrincipal" TextMode="MultiLine" runat="server" CssClass="form-control" MaxLength="250" Text="Ruko Gading Bukit Indah Blok SC-7 Jl. Bukit Gading Raya, Kel. Kelapa Gading Barat, Kec. Kelapa Gading - Jakarta Utara 14250"></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtName">Name</label>
                                         <asp:TextBox ID="txtName" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
@@ -348,19 +356,21 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtAddress">Address</label>
-                                        <asp:TextBox ID="txtAddress" runat="server" TextMode="MultiLine" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                        <asp:TextBox ID="txtAddress" runat="server" TextMode="MultiLine" CssClass="form-control" MaxLength="250" Text="Ruko Gading Bukit Indah Blok SC-7 Jl. Bukit Gading Raya, Kel. Kelapa Gading Barat, Kec. Kelapa Gading - Jakarta Utara 14250"></asp:TextBox>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="ddlVehicle">Vehicle</label>
                                         <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;">
                                         </asp:DropDownList>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="txtDescription">Description</label>

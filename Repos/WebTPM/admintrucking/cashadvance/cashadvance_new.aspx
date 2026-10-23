@@ -58,8 +58,8 @@
                                     <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
                                     <asp:Label runat="server" ID="lblWarning"></asp:Label>
                                 </div>
-                                <div class="row"> 
-                                    <div class="col-md-3">
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtCashAdvanceDate">Kasbon Date</label>
                                             <div class="input-group date" id="CashAdvanceDate" data-target-input="nearest">
@@ -70,7 +70,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="ddlGarasi">Garasi</label>
                                             <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;">
@@ -80,21 +80,23 @@
                                             </asp:DropDownList>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="ddlEmployee">Employee</label>
                                             <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtTotalCashAdvance">Total Kasbon</label>
                                             <asp:TextBox ID="txtTotalCashAdvance" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="ddlTypePaymemt">Type Payment</label>
                                             <asp:DropDownList runat="server" ID="ddlTypePaymemt" CssClass="form-control select2" Style="width: 100%;">
@@ -103,7 +105,7 @@
                                             </asp:DropDownList>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="ddlTypeInstallment">Type Installment</label>
                                             <asp:DropDownList runat="server" ID="ddlTypeInstallment" CssClass="form-control select2" Style="width: 100%;">
@@ -112,18 +114,18 @@
                                             </asp:DropDownList>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtInstallmentAmount">Installment Amount</label>
                                             <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
+                                            <label for="chbPaidOff">Paid Off / Lunas</label><br />
                                             <input type="checkbox" runat="server" id="chbPaidOff">
-                                            <label for="chbPaidOff">Paid Off / Lunas</label>
                                         </div>
                                     </div>
                                 </div>

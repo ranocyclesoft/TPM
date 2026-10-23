@@ -29,20 +29,20 @@ Public Class custom_emklprice_edit
                     ddlCustomer.SelectedValue = cCustomEMKLPrice.FkCustomer
                     txtCustomFirst.Text = String.Format("{0, 0:n0}", cCustomEMKLPrice.CustomFirst)
                     txtCustomNext.Text = String.Format("{0, 0:n0}", cCustomEMKLPrice.CustomNext)
-                    'txtLCLFirst.Text = String.Format("{0, 0:n0}", cCustomEMKLPrice.LCLFirst)
-                    'txtLCLNext.Text = String.Format("{0, 0:n0}", cCustomEMKLPrice.LCLTo)
                     ddlSize.SelectedValue = cCustomEMKLPrice.Size
                     txtMinTonase.Text = cCustomEMKLPrice.MinTonase
                     txtDescription.Text = cCustomEMKLPrice.Description
                     If cCustomEMKLPrice.Size = "LCL" Then
                         txtMinTonase.Enabled = True
-                        'pnlLCL.Enabled = True
-                        'pnlNonLCL.Enabled = False
                     Else
                         txtMinTonase.Text = 0
                         txtMinTonase.Enabled = False
-                        'pnlLCL.Enabled = False
-                        'pnlNonLCL.Enabled = True
+                    End If
+
+                    If cCustomEMKLPrice.Size = "LCL" Then
+                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
+                    Else
+                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
                     End If
                 Else
                     pnlWarning.Visible = True
@@ -132,8 +132,6 @@ Public Class custom_emklprice_edit
                 cCustomEMKLPrice.FkCustomer = Trim(ddlCustomer.SelectedValue)
                 cCustomEMKLPrice.CustomFirst = Trim(txtCustomFirst.Text)
                 cCustomEMKLPrice.CustomNext = Trim(txtCustomNext.Text)
-                cCustomEMKLPrice.LCLFirst = 0 'Trim(IIf(txtLCLFirst.Text = "", 0, txtLCLFirst.Text))
-                cCustomEMKLPrice.LCLTo = 0 'Trim(IIf(txtLCLNext.Text = "", 0, txtLCLNext.Text))
                 cCustomEMKLPrice.MinTonase = Trim(IIf(txtMinTonase.Text = "", 0, txtMinTonase.Text))
                 cCustomEMKLPrice.Description = Trim(txtDescription.Text)
 
@@ -176,19 +174,8 @@ Public Class custom_emklprice_edit
     Protected Sub ddlSize_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlSize.SelectedIndexChanged
         Try
             If ddlSize.SelectedValue = "LCL" Then
-                'pnlLCL.Enabled = True
-                'pnlNonLCL.Enabled = False
-                'txtCustomFirst.Text = 0
-                'txtCustomNext.Text = 0
-                'txtMinTonase.Enabled = True
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
             Else
-                'txtLCLFirst.Text = 0
-                'txtLCLNext.Text = 0
-                'txtMinTonase.Text = 0
-                'txtMinTonase.Enabled = False
-                'pnlLCL.Enabled = False
-                'pnlNonLCL.Enabled = True
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
             End If
             UpdatePanel1.Update()

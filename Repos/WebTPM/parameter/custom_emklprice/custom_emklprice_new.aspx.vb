@@ -20,13 +20,6 @@ Public Class custom_emklprice_new
 
             If Not Page.IsPostBack Then
                 LoadCustomer()
-                'If ddlSize.SelectedValue = "LCL" Then
-                '    pnlLCL.Enabled = True
-                '    pnlNonLCL.Enabled = False
-                'Else
-                '    pnlLCL.Enabled = False
-                '    pnlNonLCL.Enabled = True
-                'End If
                 If Not Page.IsPostBack Then
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.PICBy = Session("Username")
@@ -81,12 +74,6 @@ Public Class custom_emklprice_new
                 strErrorMessage += "Customer From Must Be Filled In.<br />"
             End If
             If ddlSize.SelectedValue = "LCL" Then
-                'If String.IsNullOrEmpty(txtLCLFirst.Text) Then
-                '    strErrorMessage += "LCL First Must Be Filled In.<br />"
-                'End If
-                'If String.IsNullOrEmpty(txtLCLNext.Text) Then
-                '    strErrorMessage += "LCL Next Must Be Filled In.<br />"
-                'End If
                 If String.IsNullOrEmpty(txtMinTonase.Text) Then
                     strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
                 End If
@@ -123,8 +110,6 @@ Public Class custom_emklprice_new
                 cCustomEMKLPrice.Size = Trim(ddlSize.SelectedValue)
                 cCustomEMKLPrice.CustomFirst = Trim(txtCustomFirst.Text)
                 cCustomEMKLPrice.CustomNext = Trim(txtCustomNext.Text)
-                cCustomEMKLPrice.LCLFirst = 0 'Trim(IIf(txtLCLFirst.Text = "", 0, txtLCLFirst.Text))
-                cCustomEMKLPrice.LCLTo = 0 'Trim(IIf(txtLCLNext.Text = "", 0, txtLCLNext.Text))
                 cCustomEMKLPrice.MinTonase = Trim(IIf(txtMinTonase.Text = "", 0, txtMinTonase.Text))
 
                 cCustomEMKLPrice.Description = Trim(txtDescription.Text)
@@ -176,19 +161,8 @@ Public Class custom_emklprice_new
     Protected Sub ddlSize_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlSize.SelectedIndexChanged
         Try
             If ddlSize.SelectedValue = "LCL" Then
-                'pnlLCL.Enabled = True
-                'pnlNonLCL.Enabled = False
-                'txtCustomFirst.Text = 0
-                'txtCustomNext.Text = 0
-                'txtMinTonase.Enabled = True
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
             Else
-                'txtLCLFirst.Text = 0
-                'txtLCLNext.Text = 0
-                'txtMinTonase.Text = 0
-                'txtMinTonase.Enabled = False
-                'pnlLCL.Enabled = False
-                'pnlNonLCL.Enabled = True
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
             End If
             UpdatePanel1.Update()

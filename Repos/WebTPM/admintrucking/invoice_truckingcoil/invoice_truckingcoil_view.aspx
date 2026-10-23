@@ -174,9 +174,9 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr class="text-center">
-                                                    <th>Inv. Code</th>
-                                                    <th>Inv. Date</th>
-                                                    <th>Bank</th>
+                                                    <th>Code</th>
+                                                    <th>Date</th>
+                                                    <th>Customer</th>
                                                     <th>Total Price</th>
                                                     <th>Status</th>
                                                     <th>Action</th>
@@ -191,7 +191,7 @@
                                                 <asp:Label ID="lblCodeInvoice" Text='<%# Eval("Code_Invoice") %>' runat="server"></asp:Label>
                                             </td>
                                             <td class="text-center"><%# Eval("Date_Invoice", "{0:dd MMM yyyy}") %></td>
-                                            <td><%# Eval("Name_Bank") %></td>
+                                            <td><%# Eval("Name_Customer") %></td>
                                             <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Total_Price")) %></td>
                                             <td class="text-center"><%# Eval("Status") %></td>
                                             <td class="text-center">

@@ -114,8 +114,9 @@ Public Class MsPIBEMKL
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
+            SqlCmd.Parameters.Add("@Item", SqlDbType.VarChar, 20).Value = _Item
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "PIBEMKL_Check @FkCustomer"
+            SqlCmd.CommandText = "PIBEMKL_Check @FkCustomer, @Item"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

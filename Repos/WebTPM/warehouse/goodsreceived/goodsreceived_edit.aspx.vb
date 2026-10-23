@@ -87,7 +87,7 @@ Public Class goodsreceived_edit
             Dim cMsVendor As New MsVendor
             If cMsVendor.RetrieveVendor(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-
+                dvData.RowFilter = "Type_Vendor = 'Sparepart'"
                 ddlVendor.DataSource = dvData
                 ddlVendor.DataValueField = "Pk_Vendor"
                 ddlVendor.DataTextField = "Name_Vendor"

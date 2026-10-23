@@ -52,7 +52,6 @@ Public Class sparepartrequest_edit
                     cMsVehicle.Pk = CInt(ddlVehicleChecker.SelectedValue)
                     If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
                         lblGarage.Text = cMsVehicle.Garage
-                        lblSize.Text = cMsVehicle.Size
                     Else
                         pnlWarning.Visible = True
                         lblWarning.Text = strErrorMessage
@@ -172,7 +171,6 @@ Public Class sparepartrequest_edit
                 cMsVehicle.Pk = cTrVehicleChecker.FkVehicle
                 If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
                     lblGarage.Text = cMsVehicle.Garage
-                    lblSize.Text = cMsVehicle.Size
                 End If
             Else
                 pnlWarning.Visible = True
@@ -190,9 +188,9 @@ Public Class sparepartrequest_edit
             If String.IsNullOrEmpty(txtSparepartRequestDate.Text) Then
                 strErrorMessage += "Sparepart Request Date Must Be Filled In.<br />"
             End If
-            If ddlVehicleChecker.SelectedValue = "0" Then
-                strErrorMessage += "No Vehicle Selected.<br />"
-            End If
+            'If ddlVehicleChecker.SelectedValue = "0" Then
+            '    strErrorMessage += "No Vehicle Selected.<br />"
+            'End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "No Employee Selected.<br />"
             End If

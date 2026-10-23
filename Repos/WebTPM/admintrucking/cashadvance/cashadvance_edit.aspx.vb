@@ -22,6 +22,8 @@ Public Class cashadvance_edit
             End If
             pnlWarning.Visible = False
             pnlAlert.Visible = False
+            txtOutStanding.Attributes.Add("readonly", "readonly")
+            txtInstallmentAmount.Attributes.Add("readonly", "readonly")
             If Not String.IsNullOrEmpty(Session("WarningInfo")) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = Session("WarningInfo").ToString()
@@ -192,6 +194,7 @@ Public Class cashadvance_edit
             Dim lblTotalInstallmentAmount As Label = TryCast(e.Item.FindControl("lblTotalInstallmentAmount"), Label)
             If lblTotalInstallmentAmount IsNot Nothing Then
                 lblTotalInstallmentAmount.Text = String.Format("{0, 0:n0}", ttlInstallment)
+                txtOutStanding.Text = String.Format("{0, 0:n0}", CDec(txtTotalCashAdvance.Text) - ttlInstallment)
             End If
         End If
     End Sub

@@ -115,12 +115,12 @@
                                             <thead>
                                                 <tr>
                                                     <th>Code</th>
-                                                    <th>Customer Name</th>
-                                                    <th>Destination Name</th>
+                                                    <th>Customer</th>
+                                                    <th>Destination</th>
                                                     <th>Size</th>
                                                     <th>Type</th>
+                                                    <th>Uom</th>
                                                     <th>Price</th> 
-                                                    <th>Min. Tonase</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -135,8 +135,8 @@
                                             <td><%# Eval("Name_Destination") %></td>
                                             <td class="text-center"><%# Eval("Size") %></td>
                                             <td class="text-center"><%# Eval("Type") %></td>
+                                            <td class="text-center"><%# Eval("Uom") %></td>
                                             <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Price")) %></td>  
-                                            <td class="text-center"><%# Eval("MinTonase") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_TruckingEMKLPrice") %>' CommandName="EditTruckingEMKLPrice" />
                                                 |

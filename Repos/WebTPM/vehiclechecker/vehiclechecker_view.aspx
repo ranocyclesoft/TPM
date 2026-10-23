@@ -158,9 +158,9 @@
                                                     <th>Code</th>
                                                     <th>Date</th>
                                                     <th>Driver</th>
-                                                    <th>Vehicle</th>  
-                                                    <th>Size</th>
+                                                    <th>Vehicle</th>   
                                                     <th>Garage</th>  
+                                                    <th>Status</th>  
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead> 
@@ -172,9 +172,9 @@
                                             <td class="text-center"><%# Eval("Code_VehicleChecker") %></td>
                                             <td class="text-center"><%# Eval("Date_VehicleChecker", "{0:dd MMM yyyy}") %></td>
                                             <td><%# Eval("Driver") %></td>
-                                            <td class="text-center"><%# Eval("Vehicle") %></td> 
-                                            <td class="text-center"><%# Eval("Size") %></td>
-                                            <td class="text-center"><%# Eval("Garage") %></td> 
+                                            <td class="text-center"><%# Eval("Vehicle") %></td>  
+                                            <td class="text-center"><%# Eval("Garage") %></td>  
+                                            <td class="text-center"><%# Eval("Status") %></td> 
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_VehicleChecker") %>' CommandName="EditVehicleChecker" />
                                                 | 

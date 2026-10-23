@@ -86,13 +86,31 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents ddlServiceOrderType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''UpdatePanel1 control.
+    '''txtHeavy control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
+    Protected WithEvents txtHeavy As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlTypeCoil control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlTypeCoil As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtOrderNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtOrderNo As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''ddlEMKLType control.
@@ -120,6 +138,15 @@ Partial Public Class order_truckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlImportOrderNo As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtAJUNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtAJUNo As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''ddlGarasi control.
@@ -176,15 +203,6 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents ddlCustomerTo As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlNgepokType control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlNgepokType As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''ddlDestination control.
     '''</summary>
     '''<remarks>
@@ -194,40 +212,13 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtHeavy control.
+    '''ddlNgepokType control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtHeavy As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlTypeCoil control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlTypeCoil As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''txtAJUNo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtAJUNo As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtOrderNo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtOrderNo As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents ddlNgepokType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''ddlDepo control.
@@ -255,6 +246,15 @@ Partial Public Class order_truckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtRounduse As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chkOverTime control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chkOverTime As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
 
     '''<summary>
     '''txtOverTime control.
@@ -338,6 +338,24 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents pnlInternal As Global.System.Web.UI.WebControls.Panel
 
     '''<summary>
+    '''UpdatePanel1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''pnlUpdatedgvInternal control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlUpdatedgvInternal As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''rptData control.
     '''</summary>
     '''<remarks>
@@ -354,6 +372,24 @@ Partial Public Class order_truckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents pnlExternal As Global.System.Web.UI.WebControls.Panel
+
+    '''<summary>
+    '''UpdatePanelMessage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelMessage As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''pnlUpdatedgvExternal control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlUpdatedgvExternal As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''txtFirst3 control.

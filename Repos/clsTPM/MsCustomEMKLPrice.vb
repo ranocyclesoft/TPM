@@ -10,8 +10,6 @@ Public Class MsCustomEMKLPrice
     Dim _CustomFirst As Decimal
     Dim _CustomNext As Decimal
 
-    Dim _LCLFirst As Decimal
-    Dim _LCLTo As Decimal
     Dim _MinTonase As Int16
     Dim _Description As String
 
@@ -78,22 +76,6 @@ Public Class MsCustomEMKLPrice
         End Get
         Set(ByVal value As Int16)
             _MinTonase = value
-        End Set
-    End Property
-    Public Property LCLFirst() As Decimal
-        Get
-            LCLFirst = _LCLFirst
-        End Get
-        Set(ByVal value As Decimal)
-            _LCLFirst = value
-        End Set
-    End Property
-    Public Property LCLTo() As Decimal
-        Get
-            LCLTo = _LCLTo
-        End Get
-        Set(ByVal value As Decimal)
-            _LCLTo = value
         End Set
     End Property
     Public Property Description() As String
@@ -208,9 +190,6 @@ Public Class MsCustomEMKLPrice
                 If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
                 If Not IsDBNull(SqlDr("Custom_First")) Then _CustomFirst = SqlDr("Custom_First")
                 If Not IsDBNull(SqlDr("Custom_Next")) Then _CustomNext = SqlDr("Custom_Next")
-
-                If Not IsDBNull(SqlDr("LCL_First")) Then _LCLFirst = SqlDr("LCL_First")
-                If Not IsDBNull(SqlDr("LCL_To")) Then _LCLTo = SqlDr("LCL_to")
                 If Not IsDBNull(SqlDr("MinTonase")) Then _MinTonase = SqlDr("MinTonase")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
@@ -243,8 +222,6 @@ Public Class MsCustomEMKLPrice
                 If Not IsDBNull(SqlDr("Custom_First")) Then _CustomFirst = SqlDr("Custom_First")
                 If Not IsDBNull(SqlDr("Custom_Next")) Then _CustomNext = SqlDr("Custom_Next")
 
-                If Not IsDBNull(SqlDr("LCL_First")) Then _LCLFirst = SqlDr("LCL_First")
-                If Not IsDBNull(SqlDr("LCL_To")) Then _LCLTo = SqlDr("LCL_to")
                 If Not IsDBNull(SqlDr("MinTonase")) Then _MinTonase = SqlDr("MinTonase")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
@@ -275,8 +252,6 @@ Public Class MsCustomEMKLPrice
 
             SqlCmd.Parameters.Add("@CustomFirst", SqlDbType.Decimal).Value = _CustomFirst
             SqlCmd.Parameters.Add("@CustomNext", SqlDbType.Decimal).Value = _CustomNext
-            SqlCmd.Parameters.Add("@LCLFirst", SqlDbType.Decimal).Value = _LCLFirst
-            SqlCmd.Parameters.Add("@LCLTo", SqlDbType.Decimal).Value = _LCLTo
             SqlCmd.Parameters.Add("@MinTonase", SqlDbType.Decimal).Value = _MinTonase
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
@@ -284,7 +259,7 @@ Public Class MsCustomEMKLPrice
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "CustomEMKL_Insert @Code, @FkCustomer, @Size, @CustomFirst, @CustomNext, @LCLFirst, @LCLTo, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "CustomEMKL_Insert @Code, @FkCustomer, @Size, @CustomFirst, @CustomNext, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -315,8 +290,6 @@ Public Class MsCustomEMKLPrice
 
             SqlCmd.Parameters.Add("@CustomFirst", SqlDbType.Decimal).Value = _CustomFirst
             SqlCmd.Parameters.Add("@CustomNext", SqlDbType.Decimal).Value = _CustomNext
-            SqlCmd.Parameters.Add("@LCLFirst", SqlDbType.Decimal).Value = _LCLFirst
-            SqlCmd.Parameters.Add("@LCLTo", SqlDbType.Decimal).Value = _LCLTo
             SqlCmd.Parameters.Add("@MinTonase", SqlDbType.Decimal).Value = _MinTonase
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
@@ -324,7 +297,7 @@ Public Class MsCustomEMKLPrice
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "CustomEMKL_Edit @Pk, @Code, @FkCustomer, @Size, @CustomFirst, @CustomNext, @LCLFirst, @LCLTo, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "CustomEMKL_Edit @Pk, @Code, @FkCustomer, @Size, @CustomFirst, @CustomNext, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
 
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()

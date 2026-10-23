@@ -113,6 +113,15 @@ Partial Public Class cashadvance_edit
     Protected WithEvents txtInstallmentAmount As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtOutStanding control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtOutStanding As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''chbPaidOff control.
     '''</summary>
     '''<remarks>

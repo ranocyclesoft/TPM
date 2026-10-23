@@ -87,7 +87,6 @@ D:\SOURCE\Repos\clsTPM\bin\Release\Telerik.OpenAccess.Runtime.dll
 D:\SOURCE\Repos\clsTPM\bin\Release\Telerik.OpenAccess.dll
 D:\SOURCE\Repos\clsTPM\bin\Release\Ionic.Zip.dll
 D:\SOURCE\Repos\clsTPM\bin\Release\NPOI.dll
-D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.vbproj.AssemblyReference.cache
 D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.Resources.resources
 D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.vbproj.GenerateResource.cache
 D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.vbproj.CoreCompileInputs.cache
@@ -95,3 +94,4 @@ D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.vbproj.CopyComplete
 D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.dll
 D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.xml
 D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.pdb
+D:\SOURCE\Repos\clsTPM\obj\Release\clsTPM.vbproj.AssemblyReference.cache

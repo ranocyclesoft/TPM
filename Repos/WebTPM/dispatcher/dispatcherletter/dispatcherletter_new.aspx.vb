@@ -219,8 +219,7 @@ Public Class dispatcherletter_new
             Else
                 Dim containerNo As String
                 containerNo = txtFirst3.Text & "" & txtU.Text & "" & txtLast7.Text
-                ' cek item id ready, if not ready add new else update
-                dtDetail.Select("Container_No = '" & containerNo & "' ")
+                ' cek item id ready, if not ready add new else update 
                 If dtDetail.Rows.Count > 1 Then
                     'delete table by fk item lalu insert kembali
                     ' Define the target ID to delete 
@@ -254,11 +253,10 @@ Public Class dispatcherletter_new
                 End If
 
                 dtDetail.DefaultView.Sort = "No ASC"
-                dtDetail = dtDetail.DefaultView.ToTable()
-                dtDetail.Rows.Add()
-                ViewState("Detail_New.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
                 txtFirst3.Text = ""
                 txtLast7.Text = ""
             End If
@@ -317,16 +315,6 @@ Public Class dispatcherletter_new
                 If dtDetail.Rows.Count <= 1 Then
                     strErrorMessage += "Item Detail Must be Filled In.<br />"
                 End If
-
-                cCounter.Module_ = "Dispatcher Letter"
-
-                If cCounter.RunningNumberRoman(strErrorMessage) Then
-                    strCode = cCounter.AutoNumber
-                Else
-                    pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
-                    Exit Sub
-                End If
             Else
 
                 If String.IsNullOrWhiteSpace(txtAddressPrincipal.Text) Then
@@ -341,23 +329,13 @@ Public Class dispatcherletter_new
                 If ddlVehicle.SelectedValue = "0" Then
                     strErrorMessage += "No Vehicle Selected.<br />"
                 End If
-
-                cCounter.Module_ = "Extend Vehicle Letter"
-
-                If cCounter.RunningNumberRoman(strErrorMessage) Then
-                    strCode = cCounter.AutoNumber
-                Else
-                    pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
-                    Exit Sub
-                End If
             End If
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
 
-                cDispatcherLetter.Code = strCode
+                cDispatcherLetter.Code = "" ' auto number handle in sp insert
                 cDispatcherLetter.DateDispatcherLetter = Trim(txtDispatcherLetterDate.Text)
                 cDispatcherLetter.Subject = ddlSubject.Text
                 cDispatcherLetter.Garage = ddlGarage.Text

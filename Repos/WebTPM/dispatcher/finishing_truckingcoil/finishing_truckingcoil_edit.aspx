@@ -175,21 +175,21 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblCustumerOrder">Costumer Order</label><br />
-                                    <asp:Label ID="lblCustumerOrder" Width="400px" runat="server" Height="18px"></asp:Label>
+                                    <label for="lblDestination">Destination</label><br />
+                                    <asp:Label ID="lblDestination" Width="400px" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblDestination">Destination</label><br />
-                                    <asp:Label ID="lblDestination" Width="400px" runat="server" Height="18px"></asp:Label>
+                                    <label for="lblCustumerOrder">Customer Order</label><br />
+                                    <asp:Label ID="lblCustumerOrder" Width="400px" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="lblCustumerTo">Costumer To</label><br />
+                                    <label for="lblCustumerTo">Customer To</label><br />
                                     <asp:Label ID="lblCustumerTo" Width="400px" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>

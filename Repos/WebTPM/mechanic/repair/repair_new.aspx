@@ -36,14 +36,12 @@
             }
         }
 
-        function fillLabel(size, garage) {
-            document.getElementById('lblSize').innerHTML = size;
-            document.getElementById('lblGarage').innerText = garage; 
+        function fillLabel(garage) {
+            document.getElementById('lblGarage').innerText = garage;
             $('.select2').select2();
         }
 
-        function unFillLabel() {
-            document.getElementById('lblSize').innerHTML = '';
+        function unFillLabel() { 
             document.getElementById('lblGarage').innerText = '';
             $('.select2').select2();
         }
@@ -135,7 +133,7 @@
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="form-group">
@@ -146,13 +144,20 @@
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
-                            <div class="col-md-1">
-                                <div class="form-group">
-                                    <label for="lblSize">Size</label><br />
-                                    <asp:Label ID="lblSize" Width="400px" runat="server" Height="18px" ClientIDMode="Static"></asp:Label>
-                                </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <asp:UpdatePanel ID="UpdatePanel3" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlVehicle">Vehicle</label><br />
+                                            <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicle_OnSelectedIndexChanged">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="lblGarage">Garage</label><br />
                                     <asp:Label ID="lblGarage" Width="400px" runat="server" Height="18px" ClientIDMode="Static"></asp:Label>
@@ -163,7 +168,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="lblDriver">Driver</label><br />
-                                    <asp:Label ID="lblDriver" Width="400px" runat="server" Height="18px"></asp:Label>
+                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;">
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                             <div class="col-md-6">

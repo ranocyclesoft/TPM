@@ -275,7 +275,7 @@
                                                 <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                             </div>
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-3" style="display:none">
                                             <div class="form-group">
                                                 <label for="ddlOrder">Order</label>
                                                 <asp:DropDownList runat="server" ID="ddlOrder" CssClass="form-control select2" Style="width: 100%;" Enabled="false"></asp:DropDownList>

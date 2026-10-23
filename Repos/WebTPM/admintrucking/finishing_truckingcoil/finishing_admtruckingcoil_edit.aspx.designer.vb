@@ -500,13 +500,40 @@ Partial Public Class finishing_admtruckingcoil_edit
     Protected WithEvents hdnTotal As Global.System.Web.UI.WebControls.HiddenField
 
     '''<summary>
-    '''lblTotalPrice control.
+    '''lblTotalInvoicePrice control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblTotalPrice As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents lblTotalInvoicePrice As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''lblTotalLO control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblTotalLO As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''UpdatePanelMessage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelMessage As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''UpdatePanelDgv control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelDgv As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''txtOtherName control.

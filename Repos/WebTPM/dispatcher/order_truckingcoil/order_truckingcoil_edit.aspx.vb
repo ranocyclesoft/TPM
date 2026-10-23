@@ -21,6 +21,7 @@ Public Class order_truckingcoil_edit
                 End If
             End If
 
+            txtAJUNo.Attributes.Add("readonly", "readonly")
             pnlWarning.Visible = False
             pnlAlert.Visible = False
             If Not String.IsNullOrEmpty(Session("WarningInfo")) Then
@@ -72,6 +73,12 @@ Public Class order_truckingcoil_edit
                     ddlCustomerTo.SelectedValue = cOrderTruckingCoil.FkCustomerTo
                     ddlNgepokType.SelectedValue = cOrderTruckingCoil.NgepokType
                     ddlDestination.SelectedValue = cOrderTruckingCoil.FkDestination
+
+                    If ddlDestination.SelectedValue <> "0" Then
+                        ddlNgepokType.SelectedValue = "Ngepok"
+                    Else
+                        ddlNgepokType.SelectedValue = "Isi"
+                    End If
                     txtHeavy.Text = cOrderTruckingCoil.Heavy
                     ddlTypeCoil.SelectedValue = cOrderTruckingCoil.TypeCoil
                     txtAJUNo.Text = cOrderTruckingCoil.AJUNo
@@ -82,8 +89,10 @@ Public Class order_truckingcoil_edit
                     txtOverTime.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Overtime)
                     If CDec(txtOverTime.Text) > 0 Then
                         cOrderTruckingCoil.isOvertime = 1
+                        chkOverTime.Checked = True
                     Else
                         cOrderTruckingCoil.isOvertime = 0
+                        chkOverTime.Checked = False
                     End If
                     txtChargeStay.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.ChargeStay)
                     txtEscorterd.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Escorterd)
@@ -100,27 +109,15 @@ Public Class order_truckingcoil_edit
                         ViewState("Detail_Edit.dtDetail") = dtDetail
 
                         If cOrderTruckingCoil.TypeEMKL = "External" Then
-                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
-                            If dtDetail.Rows.Count > 0 Then
-                                dtDetail.Rows.Add()
-                                rptData2.DataSource = dtDetail
-                                rptData2.DataBind()
-                            Else
-                                dtDetail.Rows.Add()
-                                rptData2.DataSource = dtDetail
-                                rptData2.DataBind()
-                            End If
+                            dtDetail.Rows.Add()
+                            rptData2.DataSource = dtDetail
+                            rptData2.DataBind()
+                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal();serviceOrderType();", True)
                         Else
-                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
-                            If dtDetail.Rows.Count > 0 Then
-                                dtDetail.Rows.Add()
-                                rptData.DataSource = dtDetail
-                                rptData.DataBind()
-                            Else
-                                dtDetail.Rows.Add()
-                                rptData.DataSource = dtDetail
-                                rptData.DataBind()
-                            End If
+                            dtDetail.Rows.Add()
+                            rptData.DataSource = dtDetail
+                            rptData.DataBind()
+                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal();serviceOrderType();", True)
                         End If
                     Else
                         pnlWarning.Visible = True
@@ -405,9 +402,6 @@ Public Class order_truckingcoil_edit
             End If
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "No Destination Selected.<br />"
-            End If 
-            If String.IsNullOrWhiteSpace(txtAJUNo.Text) Then
-                strErrorMessage += "AJU Number Must Be Filled In.<br />"
             End If
             If ddlDepo.SelectedValue = "0" Then
                 strErrorMessage += "No Depo to Selected.<br />"
@@ -426,8 +420,26 @@ Public Class order_truckingcoil_edit
             End If
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_Edit.dtDetail")
-            If dtDetail.Rows.Count <= 1 Then
-                strErrorMessage += "Order Detail Must be Filled In.<br />"
+            If ddlServiceOrderType.SelectedValue = "Trucking" Then
+                If ddlEMKLType.SelectedValue = "Internal" Then
+                    If ViewState("Detail_Edit.dtDetail") IsNot Nothing Then
+                        dtDetail = ViewState("Detail_Edit.dtDetail")
+                        If dtDetail.Rows.Count <= 1 Then
+                            strErrorMessage += "Order Detail Must be Filled In.<br />"
+                        End If
+                    Else
+                        strErrorMessage += "Order Detail Must be Filled In.<br />"
+                    End If
+                Else
+                    If ViewState("Detail_Edit.dtDetail") IsNot Nothing Then
+                        dtDetail = ViewState("Detail_Edit.dtDetail")
+                        If dtDetail.Rows.Count <= 1 Then
+                            strErrorMessage += "Order Detail Must be Filled In.<br />"
+                        End If
+                    Else
+                        strErrorMessage += "Order Detail Must be Filled In.<br />"
+                    End If
+                End If
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
@@ -548,7 +560,6 @@ Public Class order_truckingcoil_edit
             End If
 
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "getCssCombo();", True)
-            UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -594,15 +605,19 @@ Public Class order_truckingcoil_edit
         Dim dtDetail As New DataTable
         dtDetail = ViewState("Detail_Edit.dtDetail")
 
-        If ddlContainer.SelectedValue = 0 Then
+        If ddlContainer.SelectedValue = "0" Then
             strErrorMessage += "Container No Must Be Filled In.<br />"
         End If
 
         If e.CommandName = "Add" Then
             If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
+                Dim stript = $"showMsgWarning1('{strErrorMessage}');"
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                UpdatePanelMessage.Update()
             Else
+
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "clearMsgWarning()", True)
+                UpdatePanelMessage.Update()
                 If String.IsNullOrEmpty(dtDetail.Rows(0).Item(0).ToString) Then
                     btnDelete.Visible = True
                     btnEdit.Visible = True
@@ -617,10 +632,12 @@ Public Class order_truckingcoil_edit
             End If
         ElseIf e.CommandName = "Edit" Then
             If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
+                Dim stript = $"showMsgWarning1('{strErrorMessage}');"
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                UpdatePanelMessage.Update()
             Else
-
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "clearMsgWarning()", True)
+                UpdatePanelMessage.Update()
                 If String.IsNullOrEmpty(dtDetail.Rows(0).Item(0).ToString) Then
                     btnDelete.Visible = True
                     btnEdit.Visible = True
@@ -673,22 +690,24 @@ Public Class order_truckingcoil_edit
             dtDetail = ViewState("Detail_Edit.dtDetail")
 
             Dim dsData As New DataSet
-            cTrOrderEMKL.Code = ddlImportOrderNo.SelectedItem.Text
-            If cTrOrderEMKL.RetrieveOrderDetailByOrderEMKL(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-                ddlContainer.DataSource = dvData
-                ddlContainer.DataValueField = "Container_No"
-                ddlContainer.DataTextField = "Container_No"
-                ddlContainer.DataBind()
+            If ddlImportOrderNo.SelectedValue <> "0" Then
+                cTrOrderEMKL.Code = ddlImportOrderNo.SelectedItem.Text
+                If cTrOrderEMKL.RetrieveOrderDetailByOrderEMKL(dsData, strErrorMessage) Then
+                    Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    ddlContainer.DataSource = dvData
+                    ddlContainer.DataValueField = "Container_No"
+                    ddlContainer.DataTextField = "Container_No"
+                    ddlContainer.DataBind()
 
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = "0"
-                ddlContainer.Items.Insert(0, li)
+                    Dim li As ListItem = New ListItem()
+                    li.Text = "Please Select"
+                    li.Value = "0"
+                    ddlContainer.Items.Insert(0, li)
+                End If
+                ddlContainer.SelectedValue = IIf(hdnContainer.Value = "", 0, hdnContainer.Value)
             End If
-            ddlContainer.SelectedValue = IIf(hdnContainer.Value = "", 0, hdnContainer.Value)
 
-            If ddlContainer.SelectedValue = 0 Then
+            If ddlContainer.SelectedValue = "0" Then
                 btnDelete.Visible = False
                 btnEdit.Visible = False
             Else

@@ -819,19 +819,7 @@ Public Class vehiclechecker_new
                 lblWarning.Text = strErrorMessage
             Else
                 'save process here
-                Dim strCode As String
-                Dim cCounter As New MsCounter
-                cCounter.Module_ = "Vehicle Checker"
-
-                If cCounter.RunningNumberRoman(strErrorMessage) Then
-                    strCode = cCounter.AutoNumber
-                Else
-                    pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
-                    Exit Sub
-                End If
-
-                cVehicleChecker.Code = strCode
+                cVehicleChecker.Code = ""
                 cVehicleChecker.DateVehicleChecker = txtCheckerDate.Text
                 cVehicleChecker.FkVehicle = ddlVehicle.SelectedValue
                 cVehicleChecker.FkDriver = ddlDriver.SelectedValue
@@ -847,7 +835,7 @@ Public Class vehiclechecker_new
                     cAuditTrail.PICBy = Session("Username")
                     cAuditTrail.PICDate = Date.Now
                     cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & strCode & " - Vehicle " & ddlVehicle.SelectedItem.Text
+                    cAuditTrail.Description = "Create New Vehicle " & ddlVehicle.SelectedItem.Text
                     If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                         Throw New Exception(strErrorMessage)
                     End If

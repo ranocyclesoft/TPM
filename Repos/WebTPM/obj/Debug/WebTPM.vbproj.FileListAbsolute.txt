@@ -224,6 +224,7 @@ D:\SOURCE\Repos\WebTPM\bin\roslyn\vbc.rsp
 D:\SOURCE\Repos\WebTPM\bin\roslyn\VBCSCompiler.exe
 D:\SOURCE\Repos\WebTPM\bin\roslyn\VBCSCompiler.exe.config
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.dll
+D:\SOURCE\Repos\WebTPM\bin\Microsoft.AspNet.FriendlyUrls.dll
 D:\SOURCE\Repos\WebTPM\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
 D:\SOURCE\Repos\WebTPM\bin\Microsoft.ReportViewer.Common.dll
 D:\SOURCE\Repos\WebTPM\bin\Microsoft.ReportViewer.DataVisualization.dll
@@ -243,9 +244,10 @@ D:\SOURCE\Repos\WebTPM\bin\Microsoft.VisualStudio.OLE.Interop.dll
 D:\SOURCE\Repos\WebTPM\bin\Microsoft.VisualStudio.TextManager.Interop.dll
 D:\SOURCE\Repos\WebTPM\bin\Microsoft.VisualStudio.TextManager.Interop.8.0.dll
 D:\SOURCE\Repos\WebTPM\bin\Microsoft.MSXML.dll
+D:\SOURCE\Repos\WebTPM\bin\Microsoft.AspNet.FriendlyUrls.xml
+D:\SOURCE\Repos\WebTPM\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
 D:\SOURCE\Repos\WebTPM\bin\Newtonsoft.Json.xml
 D:\SOURCE\Repos\WebTPM\bin\NLog.xml
-D:\SOURCE\Repos\WebTPM\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
 D:\SOURCE\Repos\WebTPM\bin\de\Microsoft.ReportViewer.Common.resources.dll
 D:\SOURCE\Repos\WebTPM\bin\es\Microsoft.ReportViewer.Common.resources.dll
 D:\SOURCE\Repos\WebTPM\bin\fr\Microsoft.ReportViewer.Common.resources.dll

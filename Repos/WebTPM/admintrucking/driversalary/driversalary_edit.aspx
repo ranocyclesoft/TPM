@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="driversalary_edit.aspx.vb" Inherits="WebTPM.driversalary_edit" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script type="text/javascript"> 
         $(function () {
@@ -10,7 +11,7 @@
                 defaultDate: Edit Date()
             });
         });
-        function getCssCombo(value1, value2) { 
+        function getCssCombo(value1, value2) {
             $('.select2').select2();
             var txtLUJ = document.getElementById('<%= txtLUJ.ClientID %>');
             var txtBasicSalary = document.getElementById('<%= txtBasicSalary.ClientID %>');
@@ -20,14 +21,14 @@
             calculateSum();
         }
 
-        function calculateSum() { 
-            var BasicSalary = '<%= txtBasicSalary.ClientID %>'; 
+        function calculateSum() {
+            var BasicSalary = '<%= txtBasicSalary.ClientID %>';
             var LUJ = '<%= hdnLUJ.ClientID %>';
             var SJA = '<%= hdnSJA.ClientID %>';
             var PU = '<%= hdnPU.ClientID %>';
             var PGB = '<%= hdnPGB.ClientID %>';
             var BPJSKes = '<%= txtBPJSKesehatan.ClientID %>';
-            var BPJSKet = '<%= txtBPJSKetenagakerjaan.ClientID %>'; 
+            var BPJSKet = '<%= txtBPJSKetenagakerjaan.ClientID %>';
 
             // Retrieve raw values from the inputs
             var valBasicSalary = parseFloat(document.getElementById(BasicSalary.replace(",", "")).value);
@@ -39,9 +40,9 @@
 
             var calcTotalSalary = valBasicSalary - valLUJ - valPU - valPGB - valBPJSKes - valBPJSKet;
             var result = calcTotalSalary.toLocaleString('en-US');
-             
+
             document.getElementById('<%= txtTotalSalary.ClientID %>').value = result;
-        } 
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -90,13 +91,13 @@
                                     <asp:Label runat="server" ID="lblWarning"></asp:Label>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="lblDriverSalaryCode">Gajian Supir Code</label><br />
                                             <asp:Label ID="lblDriverSalaryCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtDriverSalaryDate">Gajian Supir Date</label>
                                             <div class="input-group date" id="DriverSalaryDate" data-target-input="nearest">
@@ -107,7 +108,9 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="ddlGarasi">Garasi</label>
                                             <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;">
@@ -117,7 +120,7 @@
                                             </asp:DropDownList>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
                                                 <div class="form-group">
@@ -129,27 +132,29 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtBasicSalary">Basic Salary</label>
                                             <asp:TextBox ID="txtBasicSalary" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtLUJ">LUJ</label>
                                             <asp:TextBox ID="txtLUJ" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0"></asp:TextBox>
                                             <asp:HiddenField ID="hdnLUJ" runat="server" />
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtSJA">SJA</label>
                                             <asp:TextBox ID="txtSJA" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                             <asp:HiddenField ID="hdnSJA" runat="server" />
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtPU">PU</label>
                                             <asp:TextBox ID="txtPU" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
@@ -158,26 +163,28 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtPGB">PGB</label>
                                             <asp:TextBox ID="txtPGB" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
                                             <asp:HiddenField ID="hdnPGB" runat="server" />
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtBPJSKesehatan">BPJS Kesehatan</label>
                                             <asp:TextBox ID="txtBPJSKesehatan" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0" oninput="calculateSum();"></asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtBPJSKetenagakerjaan">BPJS Ketenagakerjaan</label>
                                             <asp:TextBox ID="txtBPJSKetenagakerjaan" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0" oninput="calculateSum();"></asp:TextBox>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="txtTotalSalary">Total Salary</label>
                                             <asp:TextBox ID="txtTotalSalary" runat="server" CssClass="form-control text-right"></asp:TextBox>

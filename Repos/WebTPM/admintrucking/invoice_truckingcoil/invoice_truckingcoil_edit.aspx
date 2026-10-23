@@ -210,7 +210,7 @@
                                             </FooterTemplate>
                                         </asp:Repeater> 
                                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click"  style="margin-top:10px" />
-                                        <a href="debitnote_truckingcoil_view" class="btn btn-secondary" style="margin-top:10px">Back</a>
+                                        <a href="invoice_truckingcoil_view" class="btn btn-secondary" style="margin-top:10px">Back</a>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
@@ -273,7 +273,7 @@
                                                 <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                             </div>
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-3" style="display:none">
                                             <div class="form-group">
                                                 <label for="ddlOrder">Order</label>
                                                 <asp:DropDownList runat="server" ID="ddlOrder" CssClass="form-control select2" Style="width: 100%;" Enabled="false"></asp:DropDownList>

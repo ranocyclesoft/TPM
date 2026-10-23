@@ -131,6 +131,15 @@ Partial Public Class trucking_emklprice_edit
     Protected WithEvents txtPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtNextPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtNextPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''txtMinTonase control.
     '''</summary>
     '''<remarks>
@@ -138,6 +147,33 @@ Partial Public Class trucking_emklprice_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtMinTonase As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtMinVolume control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtMinVolume As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlUom control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlUom As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtRange control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtRange As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtDescription control.

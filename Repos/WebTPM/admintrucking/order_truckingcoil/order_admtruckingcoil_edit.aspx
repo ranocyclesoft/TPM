@@ -308,14 +308,13 @@
                                         <div class="tab-content" id="custom-tabs-one-tabContent">
                                             <div class="tab-pane fade show active" id="custom-tabs-one-internal" role="tabpanel" aria-labelledby="custom-tabs-one-home-tab">
                                                 <asp:Panel ID="pnlInternal" runat="server" Visible="false">
-                                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
+                                                    <asp:Repeater runat="server" ID="rptData">
                                                         <HeaderTemplate>
                                                             <table id="datatable" class="table table-striped table-bordered">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No</th>
-                                                                        <th>Container No.</th>
-                                                                        <th class="text-center">Action</th>
+                                                                        <th>Container No.</th> 
                                                                     </tr>
                                                                 </thead>
 
@@ -323,16 +322,9 @@
                                                         </HeaderTemplate>
 
                                                         <ItemTemplate>
-                                                            <tr>
-                                                                <asp:HiddenField ID="hdnContainer" runat="server" Value='<%# Eval("Container_No") %>' />
+                                                            <tr> 
                                                                 <td><%# Eval("No") %></td>
-                                                                <td>
-                                                                    <asp:DropDownList ID="ddlContainer" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
-                                                                <td class="text-center">
-                                                                    <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="Add" />
-                                                                    <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
-                                                                    <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
-                                                                </td>
+                                                                <td><%# Eval("Container_No") %></td> 
                                                             </tr>
                                                         </ItemTemplate>
                                                         <FooterTemplate>
@@ -394,15 +386,14 @@
                                                     <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
                                                     <br />
                                                     <br />
-                                                    <asp:Repeater runat="server" ID="rptData2" OnItemCommand="rptData2_ItemCommand" OnItemDataBound="rptData2_ItemDataBound">
+                                                    <asp:Repeater runat="server" ID="rptData2">
                                                         <HeaderTemplate>
                                                             <table id="datatable2" class="table table-striped table-bordered">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No</th>
                                                                         <th>Container No.</th>
-                                                                        <th>Size</th>
-                                                                        <th class="text-center">Action</th>
+                                                                        <th>Size</th> 
                                                                     </tr>
                                                                 </thead>
 
@@ -411,17 +402,9 @@
 
                                                         <ItemTemplate>
                                                             <tr>
-                                                                <td>
-                                                                    <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
-                                                                <td>
-                                                                    <asp:Label ID="lblContainerNo" Width="400px" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label>
-                                                                </td>
-                                                                <td>
-                                                                    <asp:Label ID="lblSize" Width="400px" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label>
-                                                                </td>
-                                                                <td class="text-center">
-                                                                    <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
-                                                                </td>
+                                                                <td> <%# Eval("No") %><td>
+                                                                <td><%# Eval("Container_No") %></td>
+                                                                <td> <%# Eval("Size") %></td> 
                                                             </tr>
                                                         </ItemTemplate>
                                                         <FooterTemplate>

@@ -10,7 +10,11 @@ Public Class MsTruckingEMKLPrice
     Dim _Size As String
     Dim _Type As String
     Dim _Price As Decimal
-    Dim _MinTonase As Int16
+    Dim _NextPrice As Decimal
+    Dim _MinTonase As Int64
+    Dim _MinVolume As Int64
+    Dim _Uom As String
+    Dim _Range As Int64
     Dim _Description As String
 
     Dim _PICBranch As Int64
@@ -62,6 +66,14 @@ Public Class MsTruckingEMKLPrice
             _Price = value
         End Set
     End Property
+    Public Property NextPrice() As Decimal
+        Get
+            NextPrice = _NextPrice
+        End Get
+        Set(ByVal value As Decimal)
+            _NextPrice = value
+        End Set
+    End Property
     Public Property Size() As String
         Get
             Size = _Size
@@ -84,6 +96,30 @@ Public Class MsTruckingEMKLPrice
         End Get
         Set(ByVal value As Decimal)
             _MinTonase = value
+        End Set
+    End Property
+    Public Property MinVolume() As Int64
+        Get
+            MinVolume = _MinVolume
+        End Get
+        Set(ByVal value As Int64)
+            _MinVolume = value
+        End Set
+    End Property
+    Public Property Uom() As String
+        Get
+            Uom = _Uom
+        End Get
+        Set(ByVal value As String)
+            _Uom = value
+        End Set
+    End Property
+    Public Property Range() As Int64
+        Get
+            Range = _Range
+        End Get
+        Set(ByVal value As Int64)
+            _Range = value
         End Set
     End Property
     Public Property Description() As String
@@ -142,11 +178,11 @@ Public Class MsTruckingEMKLPrice
             SqlConn.Open()
             SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
             SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _Size
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_Check @FkCustomer, @Size"
+            SqlCmd.CommandText = "TruckingEMKLPrice_Check @FkCustomer, @Size, @Type"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
-
 
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Result")) Then _Result = SqlDr("Result")
@@ -200,8 +236,12 @@ Public Class MsTruckingEMKLPrice
                 If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
                 If Not IsDBNull(SqlDr("Type")) Then _Type = SqlDr("Type")
                 If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")
+                If Not IsDBNull(SqlDr("Next_Price")) Then _NextPrice = SqlDr("Next_Price")
 
                 If Not IsDBNull(SqlDr("MinTonase")) Then _MinTonase = SqlDr("MinTonase")
+                If Not IsDBNull(SqlDr("MinVolume")) Then _MinVolume = SqlDr("MinVolume")
+                If Not IsDBNull(SqlDr("Uom")) Then _Uom = SqlDr("Uom")
+                If Not IsDBNull(SqlDr("Range")) Then _Range = SqlDr("Range")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -223,8 +263,10 @@ Public Class MsTruckingEMKLPrice
             SqlCmd.Parameters.Add("@FkCustomer", SqlDbType.BigInt).Value = _FkCustomer
             SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 10).Value = _Size
             SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
+            SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _Type
+            SqlCmd.Parameters.Add("@Uom", SqlDbType.VarChar, 5).Value = _Uom
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_RetrieveByFkCustomer @FkCustomer, @Size, @FkDestination"
+            SqlCmd.CommandText = "TruckingEMKLPrice_RetrieveByFkCustomer @FkCustomer, @Size, @FkDestination, @Type, @Uom"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -235,8 +277,11 @@ Public Class MsTruckingEMKLPrice
                 If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
                 If Not IsDBNull(SqlDr("Type")) Then _Type = SqlDr("Type")
                 If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")
-
+                If Not IsDBNull(SqlDr("Next_Price")) Then _NextPrice = SqlDr("Next_Price")
                 If Not IsDBNull(SqlDr("MinTonase")) Then _MinTonase = SqlDr("MinTonase")
+                If Not IsDBNull(SqlDr("MinVolume")) Then _MinVolume = SqlDr("MinVolume")
+                If Not IsDBNull(SqlDr("Uom")) Then _Uom = SqlDr("Uom")
+                If Not IsDBNull(SqlDr("Range")) Then _Range = SqlDr("Range")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -267,14 +312,18 @@ Public Class MsTruckingEMKLPrice
             SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _Type
 
             SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _Price
+            SqlCmd.Parameters.Add("@NexPrice", SqlDbType.Decimal).Value = _NextPrice
             SqlCmd.Parameters.Add("@MinTonase", SqlDbType.Int).Value = _MinTonase
+            SqlCmd.Parameters.Add("@MinVolume", SqlDbType.Int).Value = _MinVolume
+            SqlCmd.Parameters.Add("@Uom", SqlDbType.VarChar, 5).Value = _Uom
+            SqlCmd.Parameters.Add("@Range", SqlDbType.Int).Value = _Range
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_Insert @Code, @FkCustomer, @FkDestination, @Size, @type, @Price, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "TruckingEMKLPrice_Insert @Code, @FkCustomer, @FkDestination, @Size, @type, @Price, @NexPrice, @MinTonase, @MinVolume, @Uom, @Range, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
@@ -305,14 +354,18 @@ Public Class MsTruckingEMKLPrice
             SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
             SqlCmd.Parameters.Add("@Type", SqlDbType.VarChar, 25).Value = _Type
             SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _Price
+            SqlCmd.Parameters.Add("@NextPrice", SqlDbType.Decimal).Value = _NextPrice
             SqlCmd.Parameters.Add("@MinTonase", SqlDbType.Int).Value = _MinTonase
+            SqlCmd.Parameters.Add("@MinVolume", SqlDbType.Int).Value = _MinVolume
+            SqlCmd.Parameters.Add("@Uom", SqlDbType.VarChar, 5).Value = _Uom
+            SqlCmd.Parameters.Add("@Range", SqlDbType.Int).Value = _Range
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "TruckingEMKLPrice_Edit @Pk, @Code, @FkCustomer, @FkDestination, @Size, @type, @Price, @MinTonase, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "TruckingEMKLPrice_Edit @Pk, @Code, @FkCustomer, @FkDestination, @Size, @type, @Price, @NextPrice, @MinTonase, @MinVolume, @Uom, @Range, @Description, @PIC, @PICBranch, @PICPosition"
 
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()

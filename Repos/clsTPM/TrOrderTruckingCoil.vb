@@ -714,10 +714,9 @@ Public Class TrOrderTruckingCoil
                         SqlCmd.Transaction = SqlTransc
                         SqlCmd.Parameters.Add("@FkOrderTruckingCoil", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
-                        SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 6).Value = _dtDetail.Rows(i).Item("Size").ToString
                         SqlCmd.CommandType = CommandType.Text
 
-                        SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo, @Size"
+                        SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -801,10 +800,9 @@ Public Class TrOrderTruckingCoil
                     SqlCmd.Transaction = SqlTransc
                     SqlCmd.Parameters.Add("@FkOrderTruckingCoil", SqlDbType.BigInt).Value = _Pk
                     SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
-                    SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 6).Value = _dtDetail.Rows(i).Item("Size").ToString
                     SqlCmd.CommandType = CommandType.Text
 
-                    SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo, @Size"
+                    SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo"
                     SqlCmd.Connection = SqlConn
                     SqlCmd.ExecuteNonQuery()
                 End If
@@ -841,24 +839,10 @@ Public Class TrOrderTruckingCoil
 
             SqlCmd.ExecuteNonQuery()
 
-            For i As Integer = 0 To _dtDetail.Rows.Count - 1
-                If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Container_No").ToString) Then
-                    SqlCmd = New SqlCommand
-                    SqlCmd.Transaction = SqlTransc
-                    SqlCmd.Parameters.Add("@FkOrderTruckingCoil", SqlDbType.BigInt).Value = _Pk
-                    SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
-                    SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 6).Value = _dtDetail.Rows(i).Item("Size").ToString
-                    SqlCmd.CommandType = CommandType.Text
-
-                    SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo, @Size"
-                    SqlCmd.Connection = SqlConn
-                    SqlCmd.ExecuteNonQuery()
-                End If
-            Next
-
             SqlTransc.Commit()
             Return True
         Catch ex As Exception
+            SqlTransc.Rollback()
             strErrorMessage = ex.Message
             Return False
         Finally

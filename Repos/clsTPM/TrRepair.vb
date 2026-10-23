@@ -12,6 +12,8 @@ Public Class TrRepair
     Dim _FkEmployee As Int64
     Dim _FkLocation As Int64
     Dim _Description As String
+    Dim _FkVehicle As Int64
+    Dim _FkDriver As Int64
 
     Dim _StartDate As DateTime
     Dim _FinishDate As DateTime
@@ -92,6 +94,22 @@ Public Class TrRepair
         End Get
         Set(ByVal value As Int64)
             _FkLocation = value
+        End Set
+    End Property
+    Public Property FkVehicle() As Int64
+        Get
+            FkVehicle = _FkVehicle
+        End Get
+        Set(ByVal value As Int64)
+            _FkVehicle = value
+        End Set
+    End Property
+    Public Property FkDriver() As Int64
+        Get
+            FkDriver = _FkDriver
+        End Get
+        Set(ByVal value As Int64)
+            _FkDriver = value
         End Set
     End Property
     Public Property StartDate() As DateTime
@@ -191,6 +209,8 @@ Public Class TrRepair
                 If Not IsDBNull(SqlDr("Fk_Employee")) Then _FkEmployee = SqlDr("Fk_Employee")
                 If Not IsDBNull(SqlDr("Fk_Location")) Then _FkLocation = SqlDr("Fk_Location")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+                If Not IsDBNull(SqlDr("Fk_Vehicle")) Then _FkVehicle = SqlDr("Fk_Vehicle")
+                If Not IsDBNull(SqlDr("Fk_Driver")) Then _FkDriver = SqlDr("Fk_Driver")
             End While
 
             Return True
@@ -226,12 +246,14 @@ Public Class TrRepair
             SqlCmd.Parameters.Add("@FkEmploye", SqlDbType.Int).Value = _FkEmployee
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@FkLocation", SqlDbType.Int).Value = _FkLocation
+            SqlCmd.Parameters.Add("@FkVehicle", SqlDbType.Int).Value = _FkVehicle
+            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.Int).Value = _FkDriver
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Repair_Insert @Code, @Date, @isSparepart, @FkSparepartRequest, @FkVehicleChecker, @FkEmploye, @Description, @FkLocation, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Repair_Insert @Code, @Date, @isSparepart, @FkSparepartRequest, @FkVehicleChecker, @FkEmploye, @Description, @FkLocation, @FkVehicle, @FkDriver, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()
@@ -267,12 +289,14 @@ Public Class TrRepair
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.Int).Value = _FkEmployee
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@FkLocation", SqlDbType.Int).Value = _FkLocation
+            SqlCmd.Parameters.Add("@FkVehicle", SqlDbType.Int).Value = _FkVehicle
+            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.Int).Value = _FkDriver
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Repair_Edit @Pk, @Code, @Date, @isSparepart, @FkSparepartRequest, @FkVehicleChecker, @FkEmployee, @Description, @FkLocation, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Repair_Edit @Pk, @Code, @Date, @isSparepart, @FkSparepartRequest, @FkVehicleChecker, @FkEmployee, @Description, @FkLocation, @FkVehicle, @FkDriver, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
 
