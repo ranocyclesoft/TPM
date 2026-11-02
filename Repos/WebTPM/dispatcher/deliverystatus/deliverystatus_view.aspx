@@ -29,7 +29,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -39,7 +39,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     },
                     {
@@ -49,7 +49,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6]
+                            columns: [0, 1, 2, 3, 4, 5]
                         }
                     }
                 ]
@@ -154,8 +154,7 @@
                                     <HeaderTemplate>
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
-                                                <tr class="text-center">
-                                                    <th>Order Code</th>
+                                                <tr class="text-center"> 
                                                     <th>Order Date</th>
                                                     <th>Driver</th>
                                                     <th>Vehicle</th>
@@ -169,8 +168,7 @@
                                     </HeaderTemplate>
 
                                     <ItemTemplate>
-                                        <tr>
-                                            <td class="text-center"><%# Eval("Code_Order") %></td>
+                                        <tr> 
                                             <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
                                             <td><%# Eval("Driver") %></td>
                                             <td><%# Eval("Vehicle") %></td>

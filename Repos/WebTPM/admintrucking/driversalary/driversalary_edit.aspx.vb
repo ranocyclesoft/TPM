@@ -38,19 +38,19 @@ Public Class driversalary_edit
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
                 cDriverSalary.Pk = CInt(idDecrypted)
-                If cDriverSalary.RetrieveDriverSalary(strErrorMessage) Then
-                    lblDriverSalaryCode.Text = cDriverSalary.Code
-                    txtDriverSalaryDate.Text = cDriverSalary.DateSalary.ToString("dd MMMM yyyy")
-                    ddlDriver.SelectedValue = cDriverSalary.FkDriver
-                    txtBasicSalary.Text = String.Format("{0, 0:n0}", cDriverSalary.BasicSalary)
-                    txtLUJ.Text = String.Format("{0, 0:n0}", cDriverSalary.LUJ)
-                    txtSJA.Text = String.Format("{0, 0:n0}", cDriverSalary.SJA)
-                    txtPU.Text = String.Format("{0, 0:n0}", cDriverSalary.PU)
-                    txtPGB.Text = String.Format("{0, 0:n0}", cDriverSalary.PGB)
-                    txtBPJSKesehatan.Text = String.Format("{0, 0:n0}", cDriverSalary.BPJSKesehatan)
-                    txtBPJSKetenagakerjaan.Text = String.Format("{0, 0:n0}", cDriverSalary.BPJSKetenagakerjaan)
-                    txtTotalSalary.Text = String.Format("{0, 0:n0}", cDriverSalary.TotalSalary)
-                End If
+                'If cDriverSalary.RetrieveDriverSalary(strErrorMessage) Then
+                '    lblDriverSalaryCode.Text = cDriverSalary.Code
+                '    txtDriverSalaryDate.Text = cDriverSalary.DateSalary.ToString("dd MMMM yyyy")
+                '    ddlDriver.SelectedValue = cDriverSalary.FkDriver
+                '    txtBasicSalary.Text = String.Format("{0, 0:n0}", cDriverSalary.BasicSalary)
+                '    txtLUJ.Text = String.Format("{0, 0:n0}", cDriverSalary.LUJ)
+                '    txtSJA.Text = String.Format("{0, 0:n0}", cDriverSalary.SJA)
+                '    txtPU.Text = String.Format("{0, 0:n0}", cDriverSalary.PU)
+                '    txtPGB.Text = String.Format("{0, 0:n0}", cDriverSalary.PGB)
+                '    txtBPJSKesehatan.Text = String.Format("{0, 0:n0}", cDriverSalary.BPJSKesehatan)
+                '    txtBPJSKetenagakerjaan.Text = String.Format("{0, 0:n0}", cDriverSalary.BPJSKetenagakerjaan)
+                '    txtTotalSalary.Text = String.Format("{0, 0:n0}", cDriverSalary.TotalSalary)
+                'End If
 
                 txtLUJ.Attributes.Add("readonly", "readonly")
                 txtSJA.Attributes.Add("readonly", "readonly")
@@ -113,19 +113,19 @@ Public Class driversalary_edit
             End If
 
             'ambil salary driver
-            cDriverSalary.FkDriver = ddlDriver.SelectedValue
-            If cDriverSalary.RetrieveSalaryOrderDriver(strErrorMessage) Then
-                txtBasicSalary.Text = String.Format("{0, 0:n0}", cDriverSalary.BasicSalary)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-                Exit Sub
-            End If
+            'cDriverSalary.FkDriver = ddlDriver.SelectedValue
+            'If cDriverSalary.RetrieveSalaryOrderDriver(strErrorMessage) Then
+            '    txtBasicSalary.Text = String.Format("{0, 0:n0}", cDriverSalary.BasicSalary)
+            'Else
+            '    pnlWarning.Visible = True
+            '    lblWarning.Text = strErrorMessage
+            '    Exit Sub
+            'End If
 
             ' Format the JavaScript code with the VB.NET variable
-            Dim script As String = String.Format("getCssCombo('{0}','{1}');", String.Format("{0, 0:n0}", cOrderTruckingCoil.TotalLUJ), String.Format("{0, 0:n0}", cDriverSalary.BasicSalary))
-            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", script, True)
-            UpdatePanel1.Update()
+            'Dim script As String = String.Format("getCssCombo('{0}','{1}');", String.Format("{0, 0:n0}", cOrderTruckingCoil.TotalLUJ), String.Format("{0, 0:n0}", cDriverSalary.BasicSalary))
+            'ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", script, True)
+            'UpdatePanel1.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -134,57 +134,57 @@ Public Class driversalary_edit
 
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
-            Dim strCode As String = ""
-            Dim dtDetail As New DataTable
-            strErrorMessage = ""
+            'Dim strCode As String = ""
+            'Dim dtDetail As New DataTable
+            'strErrorMessage = ""
 
-            If String.IsNullOrWhiteSpace(txtDriverSalaryDate.Text) Then
-                strErrorMessage += "Driver Salary Date Must be Filled In.<br />"
-            End If
-            If ddlDriver.SelectedValue = "0" Then
-                strErrorMessage += "No Driver Selected.<br />"
-            End If
+            'If String.IsNullOrWhiteSpace(txtDriverSalaryDate.Text) Then
+            '    strErrorMessage += "Driver Salary Date Must be Filled In.<br />"
+            'End If
+            'If ddlDriver.SelectedValue = "0" Then
+            '    strErrorMessage += "No Driver Selected.<br />"
+            'End If
 
-            If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            Else
-                Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
-                idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
-                cDriverSalary.Pk = CInt(idDecrypted)
-                cDriverSalary.DateSalary = txtDriverSalaryDate.Text
-                cDriverSalary.FkDriver = ddlDriver.SelectedValue
-                cDriverSalary.Garasi = ddlGarasi.SelectedValue
-                cDriverSalary.BasicSalary = txtBasicSalary.Text
-                cDriverSalary.LUJ = txtLUJ.Text
-                cDriverSalary.SJA = txtSJA.Text
-                cDriverSalary.PU = txtPU.Text
-                cDriverSalary.PGB = txtPGB.Text
-                cDriverSalary.BPJSKesehatan = txtBPJSKesehatan.Text
-                cDriverSalary.BPJSKetenagakerjaan = txtBPJSKetenagakerjaan.Text
-                cDriverSalary.TotalSalary = txtTotalSalary.Text
+            'If Not String.IsNullOrEmpty(strErrorMessage) Then
+            '    pnlWarning.Visible = True
+            '    lblWarning.Text = strErrorMessage
+            'Else
+            '    Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
+            '    idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+            '    cDriverSalary.Pk = CInt(idDecrypted)
+            '    cDriverSalary.DateSalary = txtDriverSalaryDate.Text
+            '    cDriverSalary.FkDriver = ddlDriver.SelectedValue
+            '    cDriverSalary.Garasi = ddlGarasi.SelectedValue
+            '    cDriverSalary.BasicSalary = txtBasicSalary.Text
+            '    cDriverSalary.LUJ = txtLUJ.Text
+            '    cDriverSalary.SJA = txtSJA.Text
+            '    cDriverSalary.PU = txtPU.Text
+            '    cDriverSalary.PGB = txtPGB.Text
+            '    cDriverSalary.BPJSKesehatan = txtBPJSKesehatan.Text
+            '    cDriverSalary.BPJSKetenagakerjaan = txtBPJSKetenagakerjaan.Text
+            '    cDriverSalary.TotalSalary = txtTotalSalary.Text
 
-                cDriverSalary.PICBy = Session("Username")
-                cDriverSalary.PICBranch = Session("BranchId")
-                cDriverSalary.PICPosition = Session("PositionId")
-                If cDriverSalary.EditDriverSalary(strErrorMessage) Then
-                    Dim cAuditTrail As New SysAuditTrail
-                    cAuditTrail.Type = "Create New"
-                    cAuditTrail.PICBy = Session("Username")
-                    cAuditTrail.PICDate = Date.Now
-                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & ddlDriver.SelectedItem.Text
-                    If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                        Throw New Exception(strErrorMessage)
-                    End If
-                    Session("SuccessInfo") = "Succesfully update saved " + ddlDriver.SelectedItem.Text + " to database."
-                    Response.Redirect("driversalary_view")
-                Else
-                    pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
-                    Exit Sub
-                End If
-            End If
+            '    cDriverSalary.PICBy = Session("Username")
+            '    cDriverSalary.PICBranch = Session("BranchId")
+            '    cDriverSalary.PICPosition = Session("PositionId")
+            '    If cDriverSalary.EditDriverSalary(strErrorMessage) Then
+            '        Dim cAuditTrail As New SysAuditTrail
+            '        cAuditTrail.Type = "Create New"
+            '        cAuditTrail.PICBy = Session("Username")
+            '        cAuditTrail.PICDate = Date.Now
+            '        cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+            '        cAuditTrail.Description = "Create New " & ddlDriver.SelectedItem.Text
+            '        If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
+            '            Throw New Exception(strErrorMessage)
+            '        End If
+            '        Session("SuccessInfo") = "Succesfully update saved " + ddlDriver.SelectedItem.Text + " to database."
+            '        Response.Redirect("driversalary_view")
+            '    Else
+            '        pnlWarning.Visible = True
+            '        lblWarning.Text = strErrorMessage
+            '        Exit Sub
+            '    End If
+            'End If
 
         Catch ex As Exception
             pnlAlert.Visible = True

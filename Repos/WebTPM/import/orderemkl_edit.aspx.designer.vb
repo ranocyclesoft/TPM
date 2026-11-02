@@ -68,6 +68,15 @@ Partial Public Class orderemkl_edit
     Protected WithEvents txtOrderDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''UpdatePanelOrder control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelOrder As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''ddlCustomerFrom control.
     '''</summary>
     '''<remarks>
@@ -185,6 +194,24 @@ Partial Public Class orderemkl_edit
     Protected WithEvents txtInvoiceNo As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''ddlCOO control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlCOO As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''chkisPIB control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chkisPIB As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
     '''txtETAShip control.
     '''</summary>
     '''<remarks>
@@ -219,6 +246,24 @@ Partial Public Class orderemkl_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''FileUploadDO control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents FileUploadDO As Global.System.Web.UI.WebControls.FileUpload
+
+    '''<summary>
+    '''lnkViewFileDO control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkViewFileDO As Global.System.Web.UI.WebControls.HyperLink
 
     '''<summary>
     '''FileUploadSPPB control.
@@ -275,24 +320,6 @@ Partial Public Class orderemkl_edit
     Protected WithEvents lnkViewFileSPBL As Global.System.Web.UI.WebControls.HyperLink
 
     '''<summary>
-    '''FileUploadDO control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents FileUploadDO As Global.System.Web.UI.WebControls.FileUpload
-
-    '''<summary>
-    '''lnkViewFileDO control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lnkViewFileDO As Global.System.Web.UI.WebControls.HyperLink
-
-    '''<summary>
     '''FileUploadCOO control.
     '''</summary>
     '''<remarks>
@@ -309,6 +336,24 @@ Partial Public Class orderemkl_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lnkViewFileCOO As Global.System.Web.UI.WebControls.HyperLink
+
+    '''<summary>
+    '''FileUploadTILA control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents FileUploadTILA As Global.System.Web.UI.WebControls.FileUpload
+
+    '''<summary>
+    '''lnkViewFileTILA control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lnkViewFileTILA As Global.System.Web.UI.WebControls.HyperLink
 
     '''<summary>
     '''UpdatePanelMessage control.
@@ -329,13 +374,13 @@ Partial Public Class orderemkl_edit
     Protected WithEvents UpdatePanel2 As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
-    '''UpdatePanel5 control.
+    '''UpdatePanelDestination control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents UpdatePanel5 As Global.System.Web.UI.UpdatePanel
+    Protected WithEvents UpdatePanelDestination As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlDestination control.

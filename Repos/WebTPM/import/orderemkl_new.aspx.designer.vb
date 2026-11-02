@@ -68,6 +68,15 @@ Partial Public Class orderemkl_new
     Protected WithEvents txtOrderDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''UpdatePanelOrder control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelOrder As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''ddlCustomerFrom control.
     '''</summary>
     '''<remarks>
@@ -212,13 +221,13 @@ Partial Public Class orderemkl_new
     Protected WithEvents UpdatePanel2 As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
-    '''UpdatePanel5 control.
+    '''UpdatePanelDestination control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents UpdatePanel5 As Global.System.Web.UI.UpdatePanel
+    Protected WithEvents UpdatePanelDestination As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlDestination control.
@@ -302,15 +311,6 @@ Partial Public Class orderemkl_new
     Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtTruckingPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtTruckingPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''UpdatePanel6 control.
     '''</summary>
     '''<remarks>
@@ -327,6 +327,15 @@ Partial Public Class orderemkl_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlUOM As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtTruckingPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtTruckingPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtVolume control.

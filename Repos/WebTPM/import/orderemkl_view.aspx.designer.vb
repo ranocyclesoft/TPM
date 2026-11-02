@@ -14,15 +14,6 @@ Option Explicit On
 Partial Public Class orderemkl_view
 
     '''<summary>
-    '''btnNew control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnNew As Global.System.Web.UI.HtmlControls.HtmlAnchor
-
-    '''<summary>
     '''txtDateFrom control.
     '''</summary>
     '''<remarks>
@@ -48,6 +39,15 @@ Partial Public Class orderemkl_view
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents btnSearch As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''btnNew control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btnNew As Global.System.Web.UI.HtmlControls.HtmlAnchor
 
     '''<summary>
     '''pnlAlert control.
@@ -266,13 +266,31 @@ Partial Public Class orderemkl_view
     Protected WithEvents chkUploadCO As Global.System.Web.UI.HtmlControls.HtmlGenericControl
 
     '''<summary>
-    '''chkSJ control.
+    '''chkUploadTILA control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents chkSJ As Global.System.Web.UI.HtmlControls.HtmlGenericControl
+    Protected WithEvents chkUploadTILA As Global.System.Web.UI.HtmlControls.HtmlGenericControl
+
+    '''<summary>
+    '''pnlSuccessSJ control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlSuccessSJ As Global.System.Web.UI.HtmlControls.HtmlGenericControl
+
+    '''<summary>
+    '''lblSuccessSJ control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblSuccessSJ As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''btnProcess control.

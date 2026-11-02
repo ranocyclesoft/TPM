@@ -7,31 +7,20 @@
 
             $('#OrderDate').datetimepicker({
                 minDate: 0,
-                //minDate: new Date(),
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy',
                 defaultDate: new Date()
             });
             $('#ReceivedDocumentDate').datetimepicker({
                 minDate: 0,
-                //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy',
-                defaultDate: new Date()
-            });
-            $('#ETAShip').datetimepicker({
-                minDate: 0,
-                //minDate: new Date(),
-                ignoreReadonly: true,
-                format: 'DD MMM yyyy',
-                defaultDate: new Date()
+                format: 'DD MMM yyyy'
             });
             $('#DateMessagerReport').datetimepicker({
                 minDate: 0,
                 //minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy',
-                defaultDate: new Date()
+                format: 'DD MMM yyyy'
             });
             $('[data-mask]').inputmask();
         })
@@ -75,7 +64,7 @@
             document.getElementById('<%= txtTruckingPrice.ClientID %>').value = 0;
             document.getElementById('<%= txtTruckingEMKLPrice.ClientID %>').value = 0;
             document.getElementById('<%= txtCustomEMKLPrice.ClientID %>').value = 0;
-            document.getElementById('<%= txtBehandleEMKLPrice.ClientID %>').value = 0; 
+            document.getElementById('<%= txtBehandleEMKLPrice.ClientID %>').value = 0;
             var ddlVendor = document.getElementById("<%= ddlVendor.ClientID %>");
             var ddlUOM = document.getElementById("<%= ddlUOM.ClientID %>");
 
@@ -92,12 +81,16 @@
             $('.select2').select2();
         }
 
+        function hideMsgWarning() {
+            document.getElementById('pnlWarningDetail').style.display = 'none';
+            document.getElementById('lblWarningDetail').innerHTML = '';
+            $('.select2').select2();
+        }
+
         function hideCondition() {
-            var ddlUOM = document.getElementById("<%= ddlUOM.ClientID %>");
             var ddlVendor = document.getElementById("<%= ddlVendor.ClientID %>");
             var ddlType = document.getElementById("<%= ddlType.ClientID %>");
 
-            ddlUOM.disabled = true;
             ddlVendor.disabled = true;
 
 
@@ -115,13 +108,10 @@
         function showCondition() {
 
             var txtVolume = document.getElementById("<%= txtVolume.ClientID %>");
-            var ddlUOM = document.getElementById("<%= ddlUOM.ClientID %>");
             var ddlVendor = document.getElementById("<%= ddlVendor.ClientID %>");
 
             txtVolume.disabled = false;
-            ddlUOM.disabled = false;
             ddlVendor.disabled = false;
-
 
             // Fetch the generated client-side ID
             var txtFirst3 = document.getElementById("<%= txtFirst3.ClientID %>");
@@ -180,6 +170,9 @@
             }
         }
 
+        function UcaseTxt(input) {
+            input.value = input.value.toUpperCase();
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -248,10 +241,14 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlCustomerFrom">Customer Order</label>
-                                    <asp:DropDownList runat="server" ID="ddlCustomerFrom" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelOrder" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlCustomerFrom">Customer Order <span class="text-danger">*</span></label>
+                                            <asp:DropDownList runat="server" ID="ddlCustomerFrom" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlCustomerFrom_OnSelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -263,7 +260,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlShip">Ship</label>
+                                    <label for="ddlShip">Ship <span class="text-danger">*</span></label>
                                     <asp:DropDownList ID="ddlShip" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
@@ -291,7 +288,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtDateMessagerReport">Date Messager Report</label>
+                                    <label for="txtDateMessagerReport">Date Messanger Report</label>
                                     <div class="input-group date" id="DateMessagerReport" data-target-input="nearest">
                                         <asp:TextBox runat="server" ID="txtDateMessagerReport" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                         <div class="input-group-append" data-target="#DateMessagerReport" data-toggle="datetimepicker">
@@ -304,7 +301,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlEmployee">Messenger</label>
+                                    <label for="ddlEmployee">Messenger <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
@@ -312,7 +309,7 @@
                                 <asp:UpdatePanel ID="UpdatePanel3" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="form-group">
-                                            <label for="ddlContainerType">Container Type</label>
+                                            <label for="ddlContainerType">Container Type <span class="text-danger">*</span></label>
                                             <asp:DropDownList runat="server" ID="ddlContainerType" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlContainerType_OnSelectedIndexChanged" AutoPostBack="true">
                                                 <asp:ListItem Selected="True" Value="">Please Select</asp:ListItem>
                                                 <asp:ListItem Value="Full Container Load">Full Container Load</asp:ListItem>
@@ -327,12 +324,12 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtAJUNo">AJU No.</label>
-                                    <asp:TextBox ID="txtAJUNo" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                    <asp:TextBox ID="txtAJUNo" runat="server" CssClass="form-control" MaxLength="50" Enabled="false"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlItemGoods">Item Goods</label>
+                                    <label for="ddlItemGoods">Item Goods <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlItemGoods" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
@@ -340,7 +337,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtBLNo">B/L No.</label>
+                                    <label for="txtBLNo">B/L No. <span class="text-danger">*</span></label>
                                     <asp:TextBox ID="txtBLNo" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
                                 </div>
                             </div>
@@ -361,10 +358,10 @@
                         </div>
                         <!-- /.row -->
                         <div class="card-header">
-                            <h3 class="card-title">Order Container</h3>
+                            <h3 class="card-title">Order Container </h3>
                         </div>
                         <asp:UpdatePanel ID="UpdatePanelMessage" runat="server" UpdateMode="Conditional">
-                            <ContentTemplate> 
+                            <ContentTemplate>
                                 <div class="alert alert-warning alert-dismissible" id="pnlWarningDetail" style="display: none">
                                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                                     <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
@@ -376,11 +373,11 @@
                             <ContentTemplate>
                                 <div class="row" style="margin-top: 30px">
                                     <div class="col-md-6">
-                                        <asp:UpdatePanel ID="UpdatePanel5" runat="server" UpdateMode="Conditional">
+                                        <asp:UpdatePanel ID="UpdatePanelDestination" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
                                                 <div class="form-group">
-                                                    <label for="ddlDestination">Destination</label>
-                                                    <asp:DropDownList ID="ddlDestination" CssClass="form-control select2" runat="server" Style="width: 100%;" onchange="clearPrice()" OnSelectedIndexChanged="ddlDestination_OnSelectedIndexChanged" AutoPostBack="true">
+                                                    <label for="ddlDestination">Destination <span class="text-danger">*</span></label>
+                                                    <asp:DropDownList ID="ddlDestination" CssClass="form-control select2" runat="server" Style="width: 100%;" onchange="clearPrice()">
                                                     </asp:DropDownList>
                                                 </div>
                                             </ContentTemplate>
@@ -409,7 +406,7 @@
                                     <div class="col-md-1">
                                         <div class="form-group">
                                             <label for="txtFirst3">Container</label>
-                                            <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '')" onkeypress="return isLetterKey(event)"></asp:TextBox>
+                                            <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '')" onkeypress="return isLetterKey(event)" onkeyup="UcaseTxt(this)"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-1">
@@ -424,28 +421,19 @@
                                             <asp:TextBox ID="txtLast7" runat="server" CssClass="form-control" MaxLength="7" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
                                                 <div class="form-group">
-                                                    <label for="ddlSize">Size</label>
+                                                    <label for="ddlSize">Size <span class="text-danger">*</span></label>
                                                     <asp:DropDownList runat="server" ID="ddlSize" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlSize_OnSelectedIndexChanged" AutoPostBack="true">
                                                     </asp:DropDownList>
                                                 </div>
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="txtTruckingPrice">Trucking Price</label>
-                                            <asp:TextBox ID="txtTruckingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
                                     <div class="col-md-6">
                                         <asp:UpdatePanel ID="UpdatePanel6" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
@@ -456,6 +444,14 @@
                                                 </div>
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="txtTruckingPrice">Trucking Price</label>
+                                            <asp:TextBox ID="txtTruckingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
+                                        </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -506,6 +502,7 @@
                                                     <th>Trucking Price</th>
                                                     <th>Trucking EMKL Price</th>
                                                     <th>Custom EMKL Price</th>
+                                                    <th>Behandle EMKL Price</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -539,7 +536,8 @@
                                                 <asp:Label ID="lblTruckingEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("TruckingEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
                                             <td class="text-right">
                                                 <asp:Label ID="lblCustomEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("CustomEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
-
+                                            <td class="text-right">
+                                                <asp:Label ID="lblBehandleEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("BehandleEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit |" CommandName="Edit" />
                                                 <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="Delete" CommandName="Delete" />
@@ -558,6 +556,9 @@
                                              </td>
                                              <td>
                                                  <asp:Label ID="lblTotalCustomEMKLPrice" runat="server" />
+                                             </td>
+                                             <td>
+                                                 <asp:Label ID="lblTotalBehandleEMKLPrice" runat="server" />
                                              </td>
                                              <td></td>
                                          </tr>

@@ -42,6 +42,7 @@ Public Class TrOrderTruckingCoil
     Dim _dtDetail As DataTable
 
     Dim _TotalLUJ As Decimal
+    Dim _BPJSketenagakerjaan As Decimal
 
     Dim _Driver As String
     Dim _Vehicle As String
@@ -334,6 +335,14 @@ Public Class TrOrderTruckingCoil
             _Price = value
         End Set
     End Property
+    Public Property BPJSketenagakerjaan() As Decimal
+        Get
+            BPJSketenagakerjaan = _BPJSketenagakerjaan
+        End Get
+        Set(ByVal value As Decimal)
+            _BPJSketenagakerjaan = value
+        End Set
+    End Property
     Public Property Status() As String
         Get
             Status = _Status
@@ -584,8 +593,10 @@ Public Class TrOrderTruckingCoil
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@FkDriver", SqlDbType.BigInt).Value = _FkDriver
+            SqlCmd.Parameters.Add("@DateFrom", SqlDbType.DateTime).Value = _StartDate
+            SqlCmd.Parameters.Add("@DateTo", SqlDbType.DateTime).Value = _FinishDate
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "OrderTruckingCoil_RetrieveLUJ @FkDriver"
+            SqlCmd.CommandText = "OrderTruckingCoil_RetrieveLUJ @FkDriver, @DateFrom, @DateTo"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -633,6 +644,30 @@ Public Class TrOrderTruckingCoil
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
+    Public Function RetrieveBPJSketenagakerjaan(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "retrieve_value_BPJSketenagakerjaan_driver"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("BPJSketenagakerjaan")) Then _BPJSketenagakerjaan = SqlDr("BPJSketenagakerjaan")
+            End While
 
             Return True
         Catch ex As Exception

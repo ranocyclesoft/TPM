@@ -8,7 +8,7 @@
                 //minDate: Edit Date(),
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy',
-                defaultDate: Edit Date()
+                defaultDate: Date()
             });
         });
         function getCssCombo(value1, value2) {

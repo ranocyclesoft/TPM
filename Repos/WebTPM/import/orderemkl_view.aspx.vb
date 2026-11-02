@@ -59,9 +59,16 @@ Public Class orderemkl_view
                     lblWarning.Text = strErrorMessage
                 End If
 
+                If Not String.IsNullOrWhiteSpace(Session("FromDate")) Then
+                    txtDateFrom.Text = CDate(Session("FromDate")).ToString("dd MMM yyyy")
+                End If
+                If Not String.IsNullOrWhiteSpace(Session("ToDate")) Then
+                    txtDateTo.Text = CDate(Session("ToDate")).ToString("dd MMM yyyy")
+                End If
+
                 Dim dsData As New DataSet
-                cTrOrderEMKL.StartDate = Now.AddDays(-7)
-                cTrOrderEMKL.FinishDate = Now
+                cTrOrderEMKL.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrOrderEMKL.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrOrderEMKL.RetrieveOrderEMKL(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     rptData.DataSource = dvData
@@ -95,6 +102,8 @@ Public Class orderemkl_view
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
+            Session("FromDate") = txtDateFrom.Text
+            Session("ToDate") = txtDateTo.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -177,14 +186,22 @@ Public Class orderemkl_view
                             End If
 
                             If row("Code_Status") = 10 Then
-                                chkSJ.Visible = True
+                                chkUploadTILA.Visible = True
                             End If
                         Next row
                     End If
 
+                    If chkBL.Visible = True And chkCO.Visible = True And chkPIB.Visible = True And chkETAShip.Visible = True And chkDO.Visible = True And chkKwDO.Visible = True And chkBillingPIB.Visible = True And chkSPPB.Visible = True And chkUploadCO.Visible = True And chkUploadTILA.Visible = True Then
+                        pnlSuccessSJ.Visible = True
+                        lblSuccessSJ.Text = "Surat Jalan sudah bisa diterbitkan"
+                    Else
+                        pnlSuccessSJ.Visible = False
+                        lblSuccessSJ.Text = ""
+                    End If
+
                     Dim script As String = $"showModal('{hdnCode.Value}','{hdnName.Value}');"
-                    UpdatePanel1.Update()
                     ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", script, True)
+                    UpdatePanel1.Update()
                 Else
                     Throw New Exception(strErrorMessage)
                 End If

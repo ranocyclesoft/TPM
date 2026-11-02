@@ -206,6 +206,9 @@
             document.getElementById('lblWarningDetail1').innerHTML = '';
 
         }
+        function UcaseTxt(input) {
+            input.value = input.value.toUpperCase();
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -587,7 +590,7 @@
                                                                 <div class="col-md-1">
                                                                     <div class="form-group">
                                                                         <label for="txtFirst3">&nbsp</label>
-                                                                        <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" onkeypress="return isLetterKey(event)" onkeyup="convertToUpper(this)"></asp:TextBox>
+                                                                        <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" onkeypress="return isLetterKey(event)" onkeyup="UcaseTxt(this)"></asp:TextBox>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-md-1">

@@ -201,6 +201,9 @@
             document.getElementById('lblWarningDetail').innerHTML = msg;
             $('.select2').select2();
         }
+        function UcaseTxt(input) {
+            input.value = input.value.toUpperCase();
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -291,7 +294,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6" style="display: none" id="pnlCoil">
-                                <label for="txtHeavy">Wight</label>
+                                <label for="txtHeavy">Weight</label>
                                 <asp:TextBox ID="txtHeavy" runat="server" CssClass="form-control text-right" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                             </div>
                             <div class="col-md-6" style="display: none" id="pnlCoil2">
@@ -582,7 +585,7 @@
                                                                 <div class="col-md-1">
                                                                     <div class="form-group">
                                                                         <label for="txtFirst3">&nbsp</label>
-                                                                        <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" onkeypress="return isLetterKey(event)" onkeyup="convertToUpper(this)"></asp:TextBox>
+                                                                        <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" onkeypress="return isLetterKey(event)" onkeyup="UcaseTxt(this)"></asp:TextBox>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-md-1">

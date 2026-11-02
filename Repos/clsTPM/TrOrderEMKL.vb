@@ -28,6 +28,8 @@ Public Class TrOrderEMKL
     Dim _TotalCustomEMKLPrice As Decimal
     Dim _TotalBehandleEMKLPrice As Decimal
     Dim _Status As String
+    Dim _COO As String
+    Dim _isPIB As Boolean
 
     Dim _Description As String
 
@@ -44,6 +46,7 @@ Public Class TrOrderEMKL
     Dim _VADO As String
     Dim _FileCOO As String
     Dim _FileDO As String
+    Dim _FileTILA As String
     Dim _VABilling As String
     Dim _isCompleted As Boolean
 
@@ -301,6 +304,15 @@ Public Class TrOrderEMKL
             _FileDO = value
         End Set
     End Property
+
+    Public Property FileTILA() As String
+        Get
+            FileTILA = _FileTILA
+        End Get
+        Set(ByVal value As String)
+            _FileTILA = value
+        End Set
+    End Property
     Public Property VABilling() As String
         Get
             VABilling = _VABilling
@@ -331,6 +343,24 @@ Public Class TrOrderEMKL
         End Get
         Set(ByVal value As String)
             _Description = value
+        End Set
+    End Property
+
+    Public Property COO() As String
+        Get
+            COO = _COO
+        End Get
+        Set(ByVal value As String)
+            _COO = value
+        End Set
+    End Property
+
+    Public Property isPIB() As Boolean
+        Get
+            isPIB = _isPIB
+        End Get
+        Set(ByVal value As Boolean)
+            _isPIB = value
         End Set
     End Property
 
@@ -660,6 +690,9 @@ Public Class TrOrderEMKL
                 If Not IsDBNull(SqlDr("Receipt_DO")) Then _FileDO = SqlDr("Receipt_DO")
                 If Not IsDBNull(SqlDr("COO_FileUpload")) Then _FileCOO = SqlDr("COO_FileUpload")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+                If Not IsDBNull(SqlDr("COO")) Then _COO = SqlDr("COO")
+                If Not IsDBNull(SqlDr("IsPIB")) Then _isPIB = SqlDr("IsPIB")
+                If Not IsDBNull(SqlDr("TILA")) Then _FileTILA = SqlDr("TILA")
             End While
 
             Return True
@@ -749,11 +782,18 @@ Public Class TrOrderEMKL
             SqlCmd.Parameters.Add("@FkCustomerFrom", SqlDbType.BigInt).Value = _FkCustomerFrom
             SqlCmd.Parameters.Add("@NameCustomerPartners", SqlDbType.VarChar, 50).Value = _NameCustomerPartners
             SqlCmd.Parameters.Add("@FkShip", SqlDbType.BigInt).Value = _FkShip
-
             SqlCmd.Parameters.Add("@Track", SqlDbType.VarChar, 20).Value = _Track
-            SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
-            SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
-
+            ' Check if the nullable date has a value
+            If _DateReceivedDocument.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime2).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
+            End If
+            If _DateMessangerReport.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime2).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
+            End If
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@TypeContainer", SqlDbType.VarChar, 50).Value = _TypeContainer
             SqlCmd.Parameters.Add("@AJUNo", SqlDbType.VarChar, 20).Value = _AJUNo
@@ -850,14 +890,24 @@ Public Class TrOrderEMKL
 
             SqlCmd.Parameters.Add("@FkShip", SqlDbType.BigInt).Value = _FkShip
             SqlCmd.Parameters.Add("@Track", SqlDbType.VarChar, 20).Value = _Track
-            SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
+
+            If _DateReceivedDocument.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime2).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@DateReceivedDocument", SqlDbType.DateTime).Value = _DateReceivedDocument
+            End If
+
+            If _DateMessangerReport.ToString("yyyy-MM-dd") = "0001-01-01" Then
+                SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime2).Value = DBNull.Value
+            Else
+                SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
+            End If
             If _ETAShip.ToString("yyyy-MM-dd") = "0001-01-01" Then
                 SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime2).Value = DBNull.Value
             Else
                 SqlCmd.Parameters.Add("@ETAShip", SqlDbType.DateTime).Value = _ETAShip
             End If
 
-            SqlCmd.Parameters.Add("@DateMessangerReport", SqlDbType.DateTime).Value = _DateMessangerReport
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@TypeContainer", SqlDbType.VarChar, 50).Value = _TypeContainer
             SqlCmd.Parameters.Add("@AJUNo", SqlDbType.VarChar, 20).Value = _AJUNo
@@ -880,7 +930,9 @@ Public Class TrOrderEMKL
             SqlCmd.Parameters.Add("@ReceiptDO", SqlDbType.VarChar, 250).Value = _FileDO
 
             SqlCmd.Parameters.Add("@VAPIB", SqlDbType.VarChar, 50).Value = _VABilling
-            SqlCmd.Parameters.Add("@isCompleted", SqlDbType.Bit).Value = _isCompleted
+            SqlCmd.Parameters.Add("@COO", SqlDbType.VarChar, 10).Value = _COO
+            SqlCmd.Parameters.Add("@isPIB", SqlDbType.Bit).Value = _isPIB
+            SqlCmd.Parameters.Add("@Tila", SqlDbType.VarChar, 250).Value = _FileTILA
 
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
 
@@ -889,11 +941,13 @@ Public Class TrOrderEMKL
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "OrderEMKL_Edit @Pk, @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, @FkShip, @Track, 
-                                @DateReceivedDocument, @ETAShip, @DateMessangerReport, @FkEmployee, @TypeContainer, @AJUNo, @FkGoods, @BLNo, 
-                                @InvoiceNo, @SPPB, @SPBL,@SPJM, @TotalTruckingPrice, @TotalTruckingEMKLPrice, @TotalCustomEMKLPrice, @TotalBehandleEMKLPrice, 
-                                @Status, @COOFileUpload,  @VADO, @ReceiptDO, @VAPIB, @isCompleted, @Description, 
-                                @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "OrderEMKL_Edit @Pk, @Code, @DateOrderDocument, @FkCustomerFrom, @NameCustomerPartners, 
+                                                @FkShip, @Track, @DateReceivedDocument, @ETAShip, @DateMessangerReport, 
+                                                @FkEmployee, @TypeContainer, @AJUNo, @FkGoods, @BLNo,
+                                                @InvoiceNo, @SPPB, @SPBL, @SPJM, @TotalTruckingPrice, 
+                                                @TotalTruckingEMKLPrice, @TotalCustomEMKLPrice, @TotalBehandleEMKLPrice, @Status, @COOFileUpload,  
+                                                @VADO, @ReceiptDO, @VAPIB, @COO, @isPIB, @Tila, @Description, 
+                                                @PIC, @PICBranch, @PICPosition"
 
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()

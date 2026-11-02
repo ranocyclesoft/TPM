@@ -35,8 +35,8 @@
             var ddl = document.getElementById('<%= ddlTrack.ClientID %>');
             if (ddl.value == 'Red') {
                 $('#<%= pnlBehandle.ClientID %>').show();
-             } else {
-                 $('#<%= pnlBehandle.ClientID %>').hide();
+            } else {
+                $('#<%= pnlBehandle.ClientID %>').hide();
             }
         }
 
@@ -86,12 +86,16 @@
             $('.select2').select2();
         }
 
-        function hideCondition() {
-            var ddlUOM = document.getElementById("<%= ddlUOM.ClientID %>");
+        function hideMsgWarning() {
+            document.getElementById('pnlWarningDetail').style.display = 'none';
+            document.getElementById('lblWarningDetail').innerHTML = '';
+            $('.select2').select2();
+        }
+
+        function hideCondition() { 
             var ddlVendor = document.getElementById("<%= ddlVendor.ClientID %>");
             var ddlType = document.getElementById("<%= ddlType.ClientID %>");
-
-            ddlUOM.disabled = true;
+             
             ddlVendor.disabled = true;
 
 
@@ -101,7 +105,7 @@
             document.getElementById("<%= txtLast7.ClientID %>").disabled = false;
             document.getElementById("<%= txtTruckingPrice.ClientID %>").disabled = true;
 
-            $('#<%= ddlVendor.ClientID %>').val('0').change();
+            $('#<%= ddlVendor.ClientID %>').val('0').change(); 
             $('#<%= ddlUOM.ClientID %>').val('').change();
 
             $('.select2').select2();
@@ -109,11 +113,11 @@
         function showCondition() {
 
             var txtVolume = document.getElementById("<%= txtVolume.ClientID %>");
-            var ddlUOM = document.getElementById("<%= ddlUOM.ClientID %>");
+            //var ddlUOM = document.getElementById("<%= ddlUOM.ClientID %>");
             var ddlVendor = document.getElementById("<%= ddlVendor.ClientID %>");
 
             txtVolume.disabled = false;
-            ddlUOM.disabled = false;
+            //ddlUOM.disabled = false;
             ddlVendor.disabled = false;
 
 
@@ -172,6 +176,9 @@
             if (button) {
                 button.disabled = false;
             }
+        }
+        function UcaseTxt(input) {
+            input.value = input.value.toUpperCase();
         }
     </script>
     <style>
@@ -258,10 +265,14 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlCustomerFrom">Customer Order</label>
-                                    <asp:DropDownList runat="server" ID="ddlCustomerFrom" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelOrder" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlCustomerFrom">Customer Order <span class="text-danger">*</span></label>
+                                            <asp:DropDownList runat="server" ID="ddlCustomerFrom" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlCustomerFrom_OnSelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -273,7 +284,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlShip">Ship</label>
+                                    <label for="ddlShip">Ship <span class="text-danger">*</span></label>
                                     <asp:DropDownList ID="ddlShip" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
@@ -301,7 +312,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtDateMessagerReport">Date Messager Report</label>
+                                    <label for="txtDateMessagerReport">Date Messanger Report</label>
                                     <div class="input-group date" id="DateMessagerReport" data-target-input="nearest">
                                         <asp:TextBox runat="server" ID="txtDateMessagerReport" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                         <div class="input-group-append" data-target="#DateMessagerReport" data-toggle="datetimepicker">
@@ -314,7 +325,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlEmployee">Messenger</label>
+                                    <label for="ddlEmployee">Messenger <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
@@ -322,7 +333,7 @@
                                 <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="form-group">
-                                            <label for="ddlContainerType">Container Type</label>
+                                            <label for="ddlContainerType">Container Type <span class="text-danger">*</span></label>
                                             <asp:DropDownList runat="server" ID="ddlContainerType" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlContainerType_OnSelectedIndexChanged" AutoPostBack="true">
                                                 <asp:ListItem Selected="True" Value="">Please Select</asp:ListItem>
                                                 <asp:ListItem Value="Full Container Load">Full Container Load</asp:ListItem>
@@ -337,7 +348,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtAJUNo">AJU No.</label>
-                                    <asp:TextBox ID="txtAJUNo" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                    <asp:TextBox ID="txtAJUNo" runat="server" CssClass="form-control" MaxLength="50" Enabled="false"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -364,6 +375,26 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="ddlCOO">COO</label>
+                                    <asp:DropDownList runat="server" ID="ddlCOO" CssClass="form-control select2" Style="width: 100%;">
+                                        <asp:ListItem Selected="True" Value="">Please Select</asp:ListItem>
+                                        <asp:ListItem Value="YES">YES</asp:ListItem>
+                                        <asp:ListItem Value="NO">NO</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="chkisPIB">Is PIB</label><br />
+                                    <div class="icheck-primary d-inline">
+                                        &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chkisPIB" runat="server" class="form-check-input" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtETAShip">ETA Ship</label>
                                     <div class="input-group date" id="ETAShip" data-target-input="nearest">
                                         <asp:TextBox runat="server" ID="txtETAShip" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
@@ -376,7 +407,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtVADO">VA DO</label>
-                                    <asp:TextBox ID="txtVADO" runat="server" CssClass="form-control" MaxLength="50" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                    <asp:TextBox ID="txtVADO" runat="server" CssClass="form-control" MaxLength="18" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
                         </div>
@@ -384,7 +415,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtVABilling">VA Billing PIB</label>
-                                    <asp:TextBox ID="txtVABilling" runat="server" CssClass="form-control" MaxLength="50" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                    <asp:TextBox ID="txtVABilling" runat="server" CssClass="form-control" MaxLength="18" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -400,6 +431,15 @@
                         <div class="row" style="margin-top: 30px">
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="FileUploadDO">Upload File DO</label>
+                                    <br />
+                                    <asp:FileUpload ID="FileUploadDO" runat="server" CssClass="button-label" />
+                                    <span>
+                                        <asp:HyperLink ID="lnkViewFileDO" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtSPPB">SPPB</label>
                                     <br />
                                     <asp:FileUpload ID="FileUploadSPPB" runat="server" CssClass="button-label" />
@@ -407,6 +447,8 @@
                                         <asp:HyperLink ID="lnkViewFileSPPB" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtSPJM">SPJM</label>
@@ -416,8 +458,6 @@
                                         <asp:HyperLink ID="lnkViewFileSPJM" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtSPBL">SPBL</label>
@@ -425,15 +465,6 @@
                                     <asp:FileUpload ID="FileUploadSPBL" runat="server" CssClass="button-label" />
                                     <span>
                                         <asp:HyperLink ID="lnkViewFileSPBL" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="FileUploadDO">Upload File DO</label>
-                                    <br />
-                                    <asp:FileUpload ID="FileUploadDO" runat="server" CssClass="button-label" />
-                                    <span>
-                                        <asp:HyperLink ID="lnkViewFileDO" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
                                 </div>
                             </div>
                         </div>
@@ -445,6 +476,15 @@
                                     <asp:FileUpload ID="FileUploadCOO" runat="server" CssClass="button-label" />
                                     <span>
                                         <asp:HyperLink ID="lnkViewFileCOO" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="FileUploadTILA">Upload File TILA</label>
+                                    <br />
+                                    <asp:FileUpload ID="FileUploadTILA" runat="server" CssClass="button-label" />
+                                    <span>
+                                        <asp:HyperLink ID="lnkViewFileTILA" runat="server" Target="_blank" Text="View Current File" Visible="false" /></span>
                                 </div>
                             </div>
                         </div>
@@ -465,7 +505,7 @@
                             <ContentTemplate>
                                 <div class="row" style="margin-top: 30px">
                                     <div class="col-md-6">
-                                        <asp:UpdatePanel ID="UpdatePanel5" runat="server" UpdateMode="Conditional">
+                                        <asp:UpdatePanel ID="UpdatePanelDestination" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
                                                 <div class="form-group">
                                                     <label for="ddlDestination">Destination</label>
@@ -498,7 +538,7 @@
                                     <div class="col-md-1">
                                         <div class="form-group">
                                             <label for="txtFirst3">Container</label>
-                                            <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '')" onkeypress="return isLetterKey(event)"></asp:TextBox>
+                                            <asp:TextBox ID="txtFirst3" runat="server" CssClass="form-control" MaxLength="3" oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '')" onkeypress="return isLetterKey(event)" onkeyup="UcaseTxt(this)"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="col-md-1">
@@ -634,6 +674,7 @@
                                                 <asp:Label ID="lblBehandleEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("BehandleEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
+                                                <asp:LinkButton runat="server" ID="lbSJ" CausesValidation="True" Text="| Print SJ" CommandName="PrintSJ" />
                                                 <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="DeleteContainer" />
                                             </td>
                                         </tr>

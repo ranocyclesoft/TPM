@@ -50,157 +50,22 @@ Partial Public Class driversalary_new
     Protected WithEvents lblWarning As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''lblDriverSalaryCode control.
+    '''txtDateFrom control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblDriverSalaryCode As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents txtDateFrom As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtDriverSalaryDate control.
+    '''txtSalaryDateTo control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtDriverSalaryDate As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlGarasi control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlGarasi As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''UpdatePanel1 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents UpdatePanel1 As Global.System.Web.UI.UpdatePanel
-
-    '''<summary>
-    '''ddlDriver control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlDriver As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''txtBasicSalary control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtBasicSalary As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtLUJ control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtLUJ As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''hdnLUJ control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents hdnLUJ As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''txtSJA control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSJA As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''hdnSJA control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents hdnSJA As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''txtPU control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtPU As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''hdnPU control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents hdnPU As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''txtPGB control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtPGB As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''hdnPGB control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents hdnPGB As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''txtBPJSKesehatan control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtBPJSKesehatan As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtBPJSKetenagakerjaan control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtBPJSKetenagakerjaan As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtTotalSalary control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtTotalSalary As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtSalaryDateTo As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''btnSave control.

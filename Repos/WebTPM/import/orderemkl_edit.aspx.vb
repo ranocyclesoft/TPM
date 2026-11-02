@@ -10,6 +10,7 @@ Public Class orderemkl_edit
     Private ttlTruckingEMKL_Price As Decimal = 0D
     Private ttlCustomEMKL_Price As Decimal = 0D
     Private ttlBehandleEMKL_Price As Decimal = 0D
+    Private isTerbitSJ As Boolean = False
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
             If Not CType(Session("isSysAdmin"), Boolean) Then
@@ -73,14 +74,20 @@ Public Class orderemkl_edit
                     txtBLNo.Text = cOrderEMKL.BLNo
                     txtInvoiceNo.Text = cOrderEMKL.InvoiceNo
 
+                    LoadDestinationTruckingEMKLPrice()
+                    ContainerTypeCondition()
+
                     Session("FileName1") = IIf(cOrderEMKL.SPPB Is Nothing, "", cOrderEMKL.SPPB)
                     Session("FileName2") = IIf(cOrderEMKL.SPJM Is Nothing, "", cOrderEMKL.SPJM)
                     Session("FileName3") = IIf(cOrderEMKL.SPBL Is Nothing, "", cOrderEMKL.SPBL)
                     Session("FileName4") = IIf(cOrderEMKL.FileCOO Is Nothing, "", cOrderEMKL.FileCOO)
                     Session("FileName5") = IIf(cOrderEMKL.FileDO Is Nothing, "", cOrderEMKL.FileDO)
+                    Session("FileName6") = IIf(cOrderEMKL.FileTILA Is Nothing, "", cOrderEMKL.FileTILA)
                     txtVABilling.Text = cOrderEMKL.VABilling
                     txtVADO.Text = cOrderEMKL.VADO
                     txtVABilling.Text = cOrderEMKL.VABilling
+                    chkisPIB.Checked = cOrderEMKL.isPIB
+                    ddlCOO.SelectedValue = cOrderEMKL.COO
 
                     txtDescription.Text = cOrderEMKL.Description
 
@@ -108,6 +115,16 @@ Public Class orderemkl_edit
                     If Not String.IsNullOrWhiteSpace(cOrderEMKL.FileDO) Then
                         lnkViewFileDO.Visible = True
                         Me.lnkViewFileDO.NavigateUrl = "~/FileViewer.aspx?FileName=" & cOrderEMKL.FileDO
+                    End If
+                    ' Setting NavigateUrl 
+                    If Not String.IsNullOrWhiteSpace(cOrderEMKL.FileTILA) Then
+                        lnkViewFileTILA.Visible = True
+                        Me.lnkViewFileTILA.NavigateUrl = "~/FileViewer.aspx?FileName=" & cOrderEMKL.FileTILA
+                    End If
+
+                    'buat kondisi terbit surat jalan
+                    If Not String.IsNullOrWhiteSpace(cOrderEMKL.BLNo) And cOrderEMKL.COO = "YES" And cOrderEMKL.isPIB And Not String.IsNullOrWhiteSpace(cOrderEMKL.ETAShip) And Not String.IsNullOrWhiteSpace(cOrderEMKL.VADO) And Not String.IsNullOrWhiteSpace(cOrderEMKL.FileDO) And Not String.IsNullOrWhiteSpace(cOrderEMKL.VABilling) And Not String.IsNullOrWhiteSpace(cOrderEMKL.SPPB) And Not String.IsNullOrWhiteSpace(cOrderEMKL.SPJM) And Not String.IsNullOrWhiteSpace(cOrderEMKL.SPBL) And Not String.IsNullOrWhiteSpace(cOrderEMKL.FileCOO) And Not String.IsNullOrWhiteSpace(cOrderEMKL.FileTILA) Then
+                        isTerbitSJ = True
                     End If
 
                     Dim cMsTruckingPrice As New MsTruckingPrice
@@ -147,14 +164,13 @@ Public Class orderemkl_edit
                     Dim cMsBehandle As New MsBehandleEMKLPrice
                     cMsBehandle.FkCustomer = cOrderEMKL.FkCustomerFrom
                     cMsBehandle.Size = ddlSize.SelectedValue
-                    If ddlContainerType.SelectedValue = "LCL" Then
-                        If ddlTrack.SelectedValue = "Red" Then
-                            If cMsBehandle.RetrieveBehandleEMKLPriceByFkCustomer(strErrorMessage) = False Then
-                                'call error to js
-                                pnlWarning.Visible = True
-                                lblWarning.Text = strErrorMessage
-                                Exit Sub
-                            End If
+
+                    If ddlTrack.SelectedValue = "Red" Then
+                        If cMsBehandle.RetrieveBehandleEMKLPriceByFkCustomer(strErrorMessage) = False Then
+                            'call error to js
+                            pnlWarning.Visible = True
+                            lblWarning.Text = strErrorMessage
+                            Exit Sub
                         End If
                     End If
                     _behandlePrice = cMsBehandle.Price
@@ -226,6 +242,30 @@ Public Class orderemkl_edit
                 li.Text = "Please Select"
                 li.Value = "0"
                 ddlVendor.Items.Insert(0, li)
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Private Sub LoadDestinationTruckingEMKLPrice()
+        Try
+            Dim dsData As New DataSet
+
+            'load trucking emkl price
+            Dim cMsTruckingEMKLPrice As New MsTruckingEMKLPrice
+            cMsTruckingEMKLPrice.FkCustomer = CInt(ddlCustomerFrom.SelectedValue)
+            If cMsTruckingEMKLPrice.RetrieveTruckingEMKLPriceDestination(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                ddlDestination.DataSource = dvData
+                ddlDestination.DataValueField = "Fk_Destination"
+                ddlDestination.DataTextField = "Name_Destination"
+                ddlDestination.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlDestination.Items.Insert(0, li)
             End If
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -347,6 +387,7 @@ Public Class orderemkl_edit
             Dim sFileNameSPBL As String = ""
             Dim sFileNameDO As String = ""
             Dim sFileNameCOO As String = ""
+            Dim sFileNameTILA As String = ""
             If String.IsNullOrEmpty(txtOrderDate.Text) Then
                 strErrorMessage += "Order Date Must Be Filled In.<br />"
             End If
@@ -355,12 +396,6 @@ Public Class orderemkl_edit
             End If
             If ddlShip.SelectedValue = "0" Then
                 strErrorMessage += "No Ship Name Selected.<br />"
-            End If
-            If String.IsNullOrEmpty(txtReceivedDocumentDate.Text) Then
-                strErrorMessage += "Received Document Date Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtDateMessagerReport.Text) Then
-                strErrorMessage += "Date Messager Report Must Be Filled In.<br />"
             End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "No Mesenger to Selected.<br />"
@@ -373,9 +408,6 @@ Public Class orderemkl_edit
             End If
             If String.IsNullOrEmpty(txtBLNo.Text) Then
                 strErrorMessage += "B/L Number Must Be Filled In.<br />"
-            End If
-            If String.IsNullOrEmpty(txtInvoiceNo.Text) Then
-                strErrorMessage += "Invoice Number Must Be Filled In.<br />"
             End If
             Dim dtApproval As New DataTable
             dtApproval = ViewState("Detail_Edit.dtDetail")
@@ -443,7 +475,7 @@ Public Class orderemkl_edit
                     strErrorMessage += "File Must Be PDF.<br />"
                 Else
                     sFileNameDO = Path.GetFileName(FileUploadDO.PostedFile.FileName)
-                    FileUploadDO.PostedFile.SaveAs(sFileDir + sFileNameSPBL)
+                    FileUploadDO.PostedFile.SaveAs(sFileDir + sFileNameDO)
                 End If
             End If
             isValidFile = False
@@ -456,7 +488,19 @@ Public Class orderemkl_edit
                     strErrorMessage += "File Must Be PDF.<br />"
                 Else
                     sFileNameCOO = Path.GetFileName(FileUploadCOO.PostedFile.FileName)
-                    FileUploadCOO.PostedFile.SaveAs(sFileDir + sFileNameSPBL)
+                    FileUploadCOO.PostedFile.SaveAs(sFileDir + sFileNameCOO)
+                End If
+            End If
+
+            If (Not FileUploadTILA.PostedFile Is Nothing) And (FileUploadTILA.PostedFile.ContentLength > 0) Then
+                FileExt = System.IO.Path.GetExtension(FileUploadTILA.PostedFile.FileName).ToUpper
+                'Check whether selected file is valid extension or not
+                isValidFile = allowdFile.Contains(FileExt)
+                If Not isValidFile Then
+                    strErrorMessage += "File Must Be PDF.<br />"
+                Else
+                    sFileNameTILA = Path.GetFileName(FileUploadTILA.PostedFile.FileName)
+                    FileUploadTILA.PostedFile.SaveAs(sFileDir + sFileNameTILA)
                 End If
             End If
 
@@ -475,15 +519,21 @@ Public Class orderemkl_edit
                 cOrderEMKL.NameCustomerPartners = txtNameCustomerPartners.Text
                 cOrderEMKL.FkShip = ddlShip.SelectedValue
                 cOrderEMKL.Track = ddlTrack.SelectedValue
-                cOrderEMKL.DateReceivedDocument = txtReceivedDocumentDate.Text
+                If Not String.IsNullOrEmpty(txtReceivedDocumentDate.Text) Then
+                    cOrderEMKL.DateReceivedDocument = txtReceivedDocumentDate.Text
+                End If
+                If Not String.IsNullOrEmpty(txtDateMessagerReport.Text) Then
+                    cOrderEMKL.DateMessangerReport = txtDateMessagerReport.Text
+                End If
                 cOrderEMKL.ETAShip = IIf(txtETAShip.Text = "", Date.MinValue, txtETAShip.Text)
-                cOrderEMKL.DateMessangerReport = txtDateMessagerReport.Text
                 cOrderEMKL.FkEmployee = ddlEmployee.SelectedValue
                 cOrderEMKL.TypeContainer = ddlContainerType.SelectedValue
                 cOrderEMKL.AJUNo = Trim(txtAJUNo.Text)
                 cOrderEMKL.FkItemGoods = ddlItemGoods.SelectedValue
                 cOrderEMKL.BLNo = Trim(txtBLNo.Text)
                 cOrderEMKL.InvoiceNo = Trim(txtInvoiceNo.Text)
+                cOrderEMKL.isPIB = chkisPIB.Checked
+                cOrderEMKL.COO = ddlCOO.SelectedValue
 
                 If Not String.IsNullOrWhiteSpace(sFileNameSPPB) Then
                     cOrderEMKL.SPPB = sFileNameSPPB
@@ -518,22 +568,25 @@ Public Class orderemkl_edit
                 Else
                     cOrderEMKL.FileDO = Session("FileName5").ToString()
                 End If
+                If Not String.IsNullOrWhiteSpace(sFileNameTILA) Then
+                    cOrderEMKL.FileTILA = sFileNameTILA
+                Else
+                    cOrderEMKL.FileTILA = Session("FileName6").ToString()
+                End If
                 cOrderEMKL.VABilling = Trim(txtVABilling.Text)
+
                 cOrderEMKL.Description = Trim(txtDescription.Text)
-
-                'If chkCompleted.Checked Then
-                '    cOrderEMKL.Status = "FINISHED"
-                '    cOrderEMKL.isCompleted = 1
-                'Else
-                '    cOrderEMKL.Status = "On Process"
-                'End If
-
+                cOrderEMKL.Status = "On Process"
                 cOrderEMKL.dtDetail = ViewState("Detail_Edit.dtDetail")
                 cOrderEMKL.PICBy = Session("Username")
                 cOrderEMKL.PICBranch = Session("BranchId")
                 cOrderEMKL.PICPosition = Session("PositionId")
 
                 If cOrderEMKL.EditOrderEMKL(strErrorMessage) Then
+                    'buat kondisi terbit surat jalan
+                    If Not String.IsNullOrWhiteSpace(cOrderEMKL.BLNo) And cOrderEMKL.COO = "YES" And cOrderEMKL.isPIB And Not String.IsNullOrWhiteSpace(cOrderEMKL.ETAShip) And Not String.IsNullOrWhiteSpace(cOrderEMKL.VADO) And Not String.IsNullOrWhiteSpace(cOrderEMKL.FileDO) And Not String.IsNullOrWhiteSpace(cOrderEMKL.VABilling) And Not String.IsNullOrWhiteSpace(cOrderEMKL.SPPB) And Not String.IsNullOrWhiteSpace(cOrderEMKL.SPJM) And Not String.IsNullOrWhiteSpace(cOrderEMKL.SPBL) And Not String.IsNullOrWhiteSpace(cOrderEMKL.FileCOO) And Not String.IsNullOrWhiteSpace(cOrderEMKL.FileTILA) Then
+                        isTerbitSJ = True
+                    End If
                     Dim cAuditTrail As New SysAuditTrail
                     cAuditTrail.Type = "Edit"
                     cAuditTrail.PICBy = Session("Username")
@@ -626,6 +679,8 @@ Public Class orderemkl_edit
                         truckingEMKLNextPrice = CDec(txtTruckingEMKLPrice.Text)
                         customNextPrice = CDec(txtCustomEMKLPrice.Text)
                     End If
+                    'set filter
+                    strfilter = "Container_No = '" & containerNo & "'"
                 Else
                     strfilter = "Fk_Destination = '" & ddlDestination.SelectedValue & "'"
                 End If
@@ -638,32 +693,86 @@ Public Class orderemkl_edit
                     Dim targetRow() As DataRow = dtDetail.Select(strfilter)
                     ' Verify a matching row was found before deleting
                     If targetRow.Length > 0 Then
-                        strErrorMessage = "There are already container no"
-                        Dim stript = $"vendorChange('{ddlType.SelectedValue}');showMsgWarning('{strErrorMessage}');"
-                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
-                        UpdatePanelMessage.Update()
-                        Exit Sub
-
-                        'For Each row As DataRow In targetRow
-                        '    row.Delete()
-                        'Next
-                        'If dtDetail.Rows.Count = 1 Then
-                        '    dtDetail.Rows.Add()
-                        'End If
-
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Destination") = ddlDestination.SelectedValue
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Type") = ddlType.SelectedValue
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = Trim(containerNo)
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = Trim(ddlSize.SelectedValue)
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Volume") = IIf(Trim(txtVolume.Text) = "", 0, txtVolume.Text)
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Uom") = ddlUOM.SelectedValue
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Vendor") = ddlVendor.SelectedValue
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Trucking_Price") = String.Format("{0, 0:n0}", Trim(txtTruckingPrice.Text))
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("TruckingEMKL_Price") = IIf(ddlSize.SelectedValue = "LCL", String.Format("{0, 0:n0}", txtTruckingEMKLPrice.Text), String.Format("{0, 0:n0}", truckingEMKLNextPrice))
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("CustomEMKL_Price") = String.Format("{0, 0:n0}", customNextPrice)
-                        'dtDetail.Rows(dtDetail.Rows.Count - 1).Item("BehandleEMKL_Price") = Trim(txtBehandleEMKLPrice.Text)
+                        If ddlContainerType.SelectedValue = "Full Container Load" And ddlType.SelectedValue = "Container" Then
+                            strErrorMessage = "There are already container no"
+                            Dim stript = $"vendorChange('{ddlType.SelectedValue}');showMsgWarning('{strErrorMessage}');"
+                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                            UpdatePanelMessage.Update()
+                            Exit Sub
+                        End If
                     Else
+
+                        Dim cMsTruckingEMKLPrice As New MsTruckingEMKLPrice
+                        Dim cMsCustomEMKLPrice As New MsCustomEMKLPrice
+                        If ddlSize.SelectedValue = "40" Then
+                            Dim valueExists40 As Boolean = dtDetail.AsEnumerable().Any(Function(row) row.Field(Of String)("Size") = "40")
+                            If valueExists40 Then
+                                ' Code to execute if value is found
+                                'ubah Harga ke harga kedua
+                                customNextPrice = CDec(ViewState("CustomNextPrice"))
+                                truckingEMKLNextPrice = CDec(ViewState("TruckingEMKLNextPrice"))
+                                txtTruckingEMKLPrice.Text = CDec(ViewState("TruckingEMKLNextPrice"))
+                                txtCustomEMKLPrice.Text = CDec(ViewState("CustomNextPrice"))
+                            Else
+                                cMsTruckingEMKLPrice.FkCustomer = ddlCustomerFrom.SelectedValue
+                                cMsTruckingEMKLPrice.Size = "40"
+                                cMsTruckingEMKLPrice.FkDestination = ddlDestination.SelectedValue
+                                cMsTruckingEMKLPrice.Type = ddlType.SelectedValue
+                                cMsTruckingEMKLPrice.Uom = ""
+                                If cMsTruckingEMKLPrice.RetrieveTruckingEMKLPriceByFkCustomer(strErrorMessage) Then
+                                    truckingEMKLNextPrice = String.Format("{0, 0:n0}", cMsTruckingEMKLPrice.Price)
+                                End If
+
+                                cMsCustomEMKLPrice.FkCustomer = ddlCustomerFrom.SelectedValue
+                                cMsCustomEMKLPrice.Size = ddlSize.SelectedValue
+                                If cMsCustomEMKLPrice.RetrieveCustomEMKLByFkCustomer(strErrorMessage) Then
+                                    customNextPrice = String.Format("{0, 0:n0}", cMsCustomEMKLPrice.CustomFirst)
+                                End If
+
+                                'jika ada size 20 maka ubah all size 20, ke harga next
+                                For Each row As DataRow In dtDetail.Rows
+                                    If Not String.IsNullOrWhiteSpace(Convert.ToString(row("Size"))) Then
+                                        If row("Size") = "20" Then
+                                            cMsTruckingEMKLPrice.FkCustomer = ddlCustomerFrom.SelectedValue
+                                            cMsTruckingEMKLPrice.Size = "20"
+                                            cMsTruckingEMKLPrice.FkDestination = CInt(row("Fk_Destination"))
+                                            cMsTruckingEMKLPrice.Type = ddlType.SelectedValue
+                                            cMsTruckingEMKLPrice.Uom = ""
+                                            If cMsTruckingEMKLPrice.RetrieveTruckingEMKLPriceByFkCustomer(strErrorMessage) Then
+                                                row("TruckingEMKL_Price") = String.Format("{0, 0:n0}", cMsTruckingEMKLPrice.NextPrice)
+                                            End If
+
+                                            cMsCustomEMKLPrice.FkCustomer = ddlCustomerFrom.SelectedValue
+                                            cMsCustomEMKLPrice.Size = "20"
+                                            If cMsCustomEMKLPrice.RetrieveCustomEMKLByFkCustomer(strErrorMessage) Then
+                                                row("CustomEMKL_Price") = String.Format("{0, 0:n0}", cMsCustomEMKLPrice.CustomNext)
+                                            End If
+
+                                        End If
+                                    End If
+                                Next
+                            End If
+                        Else
+                            Dim valueExists40 As Boolean = dtDetail.AsEnumerable().Any(Function(row) row.Field(Of String)("Size") = "40")
+                            If valueExists40 Then
+                                'size 20 harga seterusnya
+                                cMsTruckingEMKLPrice.FkCustomer = ddlCustomerFrom.SelectedValue
+                                cMsTruckingEMKLPrice.Size = "20"
+                                cMsTruckingEMKLPrice.FkDestination = ddlDestination.SelectedValue
+                                cMsTruckingEMKLPrice.Type = ddlType.SelectedValue
+                                cMsTruckingEMKLPrice.Uom = ""
+                                If cMsTruckingEMKLPrice.RetrieveTruckingEMKLPriceByFkCustomer(strErrorMessage) Then
+                                    truckingEMKLNextPrice = String.Format("{0, 0:n0}", cMsTruckingEMKLPrice.NextPrice)
+                                End If
+
+                                cMsCustomEMKLPrice.FkCustomer = ddlCustomerFrom.SelectedValue
+                                cMsCustomEMKLPrice.Size = ddlSize.SelectedValue
+                                If cMsCustomEMKLPrice.RetrieveCustomEMKLByFkCustomer(strErrorMessage) Then
+                                    customNextPrice = String.Format("{0, 0:n0}", cMsCustomEMKLPrice.CustomNext)
+                                End If
+                            End If
+                        End If
+
                         If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
                             dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
                         Else
@@ -680,6 +789,8 @@ Public Class orderemkl_edit
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("TruckingEMKL_Price") = IIf(ddlSize.SelectedValue = "LCL", String.Format("{0, 0:n0}", txtTruckingEMKLPrice.Text), String.Format("{0, 0:n0}", truckingEMKLNextPrice))
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("CustomEMKL_Price") = String.Format("{0, 0:n0}", customNextPrice)
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("BehandleEMKL_Price") = Trim(txtBehandleEMKLPrice.Text)
+                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "hideMsgWarning();", True)
+                        UpdatePanelMessage.Update()
                     End If
                 Else
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
@@ -694,6 +805,8 @@ Public Class orderemkl_edit
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("TruckingEMKL_Price") = IIf(ddlSize.SelectedValue = "LCL", String.Format("{0, 0:n0}", txtTruckingEMKLPrice.Text), String.Format("{0, 0:n0}", truckingEMKLNextPrice))
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("CustomEMKL_Price") = String.Format("{0, 0:n0}", customNextPrice)
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("BehandleEMKL_Price") = Trim(txtBehandleEMKLPrice.Text)
+                    ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "hideMsgWarning();", True)
+                    UpdatePanelMessage.Update()
                 End If
 
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "vendorChange", "enableSaveButton()", True)
@@ -711,7 +824,7 @@ Public Class orderemkl_edit
                 ddlVendor.SelectedValue = "0"
                 ddlDestination.SelectedValue = "0"
                 ContainerTypeCondition()
-                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();changedTrack();iniDatatable();clearPrice();", True)
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "enableSaveButton();$('.select2').select2();changedTrack();iniDatatable();clearPrice();", True)
                 UpdatePanel2.Update()
             End If
         Catch ex As Exception
@@ -825,10 +938,12 @@ Public Class orderemkl_edit
             Dim lblVendor As Label
             Dim btnEdit As LinkButton
             Dim btnDelete As LinkButton
+            Dim btnPrintSJ As LinkButton
             lblContainerNo = e.Item.FindControl("lblContainerNo")
             lblDestination = e.Item.FindControl("lblDestination")
             lblVendor = e.Item.FindControl("lblVendor")
             btnEdit = e.Item.FindControl("lbEdit")
+            btnPrintSJ = e.Item.FindControl("lbSJ")
             btnDelete = e.Item.FindControl("lbDelete")
             lblTruckingPrice = e.Item.FindControl("lblTruckingPrice")
             lblTruckingEMKLPrice = e.Item.FindControl("lblTruckingEMKLPrice")
@@ -866,6 +981,12 @@ Public Class orderemkl_edit
 
             If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
                 btnEdit.Visible = False
+            End If
+
+            If isTerbitSJ Then
+                btnPrintSJ.Visible = True
+            Else
+                btnPrintSJ.Visible = False
             End If
         End If
         If e.Item.ItemType = ListItemType.Footer Then
@@ -930,16 +1051,14 @@ Public Class orderemkl_edit
         End If
 
         Dim cMsBehandle As New MsBehandleEMKLPrice
-        cMsBehandle.FkCustomer = cOrderEMKL.FkCustomerFrom
+        cMsBehandle.FkCustomer = ddlCustomerFrom.SelectedValue
         cMsBehandle.Size = ddlSize.SelectedValue
-        If ddlContainerType.SelectedValue = "LCL" Then
-            If ddlTrack.SelectedValue = "Red" Then
-                If cMsBehandle.RetrieveBehandleEMKLPriceByFkCustomer(strErrorMessage) = False Then
-                    'call error to js
-                    pnlWarning.Visible = True
-                    lblWarning.Text = strErrorMessage
-                    Exit Sub
-                End If
+        If ddlTrack.SelectedValue = "Red" Then
+            If cMsBehandle.RetrieveBehandleEMKLPriceByFkCustomer(strErrorMessage) = False Then
+                'call error to js
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+                Exit Sub
             End If
         End If
 
@@ -948,7 +1067,7 @@ Public Class orderemkl_edit
         Dim Size As String = ""
         Dim TruckingEMKLPrice As Decimal
         Dim CustomEMKLPrice As Decimal
-        dtContainer = ViewState("Detail_New.dtDetail")
+        dtContainer = ViewState("Detail_Edit.dtDetail")
 
         'get size
         For Each row As DataRow In dtContainer.Rows
@@ -960,10 +1079,11 @@ Public Class orderemkl_edit
         TruckingEMKLPrice = cMsTruckingEMKLPrice.Price
         CustomEMKLPrice = cMsCustomEMKLPrice.CustomFirst
         'jika size sama maka harga selanjutnya
-        If cMsTruckingEMKLPrice.Size = Size Then
-            TruckingEMKLPrice = cMsTruckingEMKLPrice.NextPrice
-            CustomEMKLPrice = cMsCustomEMKLPrice.CustomNext
-        End If
+        'If cMsTruckingEMKLPrice.Size = Size Then
+        '    TruckingEMKLPrice = cMsTruckingEMKLPrice.NextPrice
+        '    CustomEMKLPrice = cMsCustomEMKLPrice.CustomNext
+        'End If
+
         _behandlePrice = cMsBehandle.Price
         ViewState("TruckingEMKLPrice") = cMsTruckingEMKLPrice.Price
         ViewState("TruckingEMKLNextPrice") = cMsTruckingEMKLPrice.NextPrice
@@ -1030,8 +1150,8 @@ Public Class orderemkl_edit
             ddlType.Items.Add(New ListItem("Container", "Container"))
             ddlType.Items.Add(New ListItem("Lowbed", "Lowbed"))
 
-            ddlUOM.Items.Add(New ListItem("Please Select", ""))
-            ddlUOM.Attributes.Add("readonly", "readonly")
+            'ddlUOM.Items.Add(New ListItem("Please Select", ""))
+            'ddlUOM.Attributes.Add("readonly", "readonly")
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "hideCondition", "hideCondition();changedTrack();", True)
         ElseIf ddlContainerType.SelectedValue = "Less Container Load" Then
             ddlSize.Items.Add(New ListItem("LCL", "LCL"))
@@ -1045,13 +1165,12 @@ Public Class orderemkl_edit
         UpdatePanel1.Update()
         UpdatePanel3.Update()
         UpdatePanel4.Update()
-        UpdatePanel5.Update()
         UpdatePanel6.Update()
     End Sub
 
     Protected Sub txtVolume_OnTextChanged(sender As Object, e As EventArgs)
         Try
-            callPrice()
+            'callPrice()
 
             'example :
             ' 1. Tentukan jenis Uom -> Kg
@@ -1090,29 +1209,6 @@ Public Class orderemkl_edit
     Protected Sub ddlUOM_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlUOM.SelectedIndexChanged
         Try
             callPrice()
-            'example :
-            ' 1. Tentukan jenis Uom -> Kg
-            ' 2. Ambil Min. Volume, harga awal, harga selanjutnya dari database dan Volume dari input 
-            ' dari db min. 100 Kg, dari input user 120 Kg, harga awal = 1.000.000, harga Selanjutnya = 500.000
-            '3. x = Min. volume, y = volume input, hgA = Harga Awal, hgSel = Harga Selanjutnya ||  x = 100, y = 120, hgA = 100.000, hgSel = 50.000
-            '4. Ambil Nilai Range, r = 5
-            'sisa qty dari harga awal adalah dibagi range, maka 20/5 = 4 * hgSel = 4 * 500.000 = 2.000.000
-            ' Total Harga = 1.000.000 + 2.000.000 = 3.000.000
-
-            'Tentukan Harga Pertama
-            'Dim MinVolume As Int64
-            'Dim NextVolume As Int64
-            'Dim EmklNextPrice As Decimal
-            'MinVolume = CInt(ViewState("MinVolume"))
-            'NextVolume = CInt(txtVolume.Text) - MinVolume
-            ''hitung harga awal
-
-            'If NextVolume > 0 And MinVolume > 0 Then
-            '    'maka ada hitung next volume 
-            '    EmklNextPrice = (NextVolume / CInt(ViewState("Range"))) * CDec(ViewState("TruckingEMKLNextPrice"))
-            'End If
-            'lblTtlTruckingEMKLPrice.Text = String.Format("{0, 0:n0}", CDec(ViewState("TruckingEMKLPrice")) + EmklNextPrice)
-            'UpdatePanel6.Update()
             ContainerTypeCondition()
         Catch ex As Exception
             Dim stript = $"showMsgWarning('{ex.Message}');"
@@ -1122,4 +1218,17 @@ Public Class orderemkl_edit
         End Try
     End Sub
 
+    Protected Sub ddlCustomerFrom_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlCustomerFrom.SelectedIndexChanged
+        Try
+            LoadDestinationTruckingEMKLPrice()
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelOrder.Update()
+            UpdatePanelDestination.Update()
+        Catch ex As Exception
+            Dim stript = $"showMsgWarning('{ex.Message}');"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();changedTrack();", True)
+            UpdatePanelMessage.Update()
+        End Try
+    End Sub
 End Class

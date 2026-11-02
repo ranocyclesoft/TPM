@@ -78,7 +78,7 @@
             $("#<%=hdnCode.ClientID %>").val(code);
             $("#<%=hdnName.ClientID %>").val(name);
 
-            document.getElementById("<%=chkBL.ClientID%>").style.visibility = "hidden";             
+            document.getElementById("<%=chkBL.ClientID%>").style.visibility = "hidden";
             document.getElementById("<%=chkCO.ClientID%>").style.visibility = "hidden";
             document.getElementById("<%=chkPIB.ClientID%>").style.visibility = "hidden";
             document.getElementById("<%=chkETAShip.ClientID%>").style.visibility = "hidden";
@@ -88,9 +88,9 @@
             document.getElementById("<%=chkBillingPIB.ClientID%>").style.visibility = "hidden";
             document.getElementById("<%=chkSPPB.ClientID%>").style.visibility = "hidden";
             document.getElementById("<%=chkUploadCO.ClientID%>").style.visibility = "hidden";
-            document.getElementById("<%=chkSJ.ClientID%>").style.visibility = "hidden";
+            document.getElementById("<%=chkUploadTILA.ClientID%>").style.visibility = "hidden";
         }
-        function showModal(code, name) { 
+        function showModal(code, name) {
             var labelcode = '<%= lblCode.ClientID %>';
             document.getElementById(labelcode).innerText = code;
             var lblNameOrder = '<%= lblNameOrder.ClientID %>';
@@ -103,7 +103,7 @@
         function hideModal() {
             document.getElementById('modal-progress').style.display = 'none';
             document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
-        } 
+        }
 
     </script>
 </asp:Content>
@@ -139,9 +139,6 @@
                     <div class="col-12">
                         <div class="card table-responsive">
                             <div class="card-header">
-                                <a href="orderemkl_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
-                                <br />
-                                <br />
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -168,6 +165,8 @@
                                     <div class="col-md-3" style="margin-top: 32px">
                                         <div class="form-group">
                                             <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+                                            &nbsp
+                                            <a href="orderemkl_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
                                         </div>
                                     </div>
                                 </div>
@@ -214,7 +213,7 @@
                                             <td><%# Eval("[B/L_No]") %></td>
                                             <td><%# Eval("Status") %></td>
                                             <td class="text-center">
-                                                <a href="#modal-progress" onclick="InitProgressModal('<%# Eval("Pk_OrderEMKL") %>','<%# Eval("Code_OrderEMKL") %>','<%# Eval("CustomerOrder") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Progress</a>
+                                                <a href="#modal-progress" onclick="InitProgressModal('<%# Eval("Pk_OrderEMKL") %>','<%# Eval("Code_OrderEMKL") %>','<%# Eval("CustomerOrder") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Progress Bar</a>
                                                 |
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_OrderEMKL") %>' CommandName="EditOrderEMKL" />
                                                 | 
@@ -267,103 +266,119 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    <p><strong>
-                                        <asp:Label runat="server" ID="lblCode"></asp:Label>
-                                        -
-                                        <asp:Label runat="server" ID="lblNameOrder"></asp:Label></strong></p>
-                                    <asp:HiddenField runat="server" ID="hdnOrderId" />
-                                    <asp:HiddenField runat="server" ID="hdnCode" />
-                                    <asp:HiddenField runat="server" ID="hdnName" />
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="card-body p-0">
-                                                <div class="bs-stepper">
-                                                    <div class="bs-stepper-header" role="tablist">
-                                                        <!-- your steps here -->
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-bl">
-                                                                <span class="bs-stepper-circle">1</span>
-                                                                <span class="bs-stepper-label">B/L <i class="nav-icon fas fa-check" id="chkBL" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-CO">
-                                                                <span class="bs-stepper-circle">2</span>
-                                                                <span class="bs-stepper-label">COO <i class="nav-icon fas fa-check" id="chkCO" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-PIB">
-                                                                <span class="bs-stepper-circle">3</span>
-                                                                <span class="bs-stepper-label">PIB <i class="nav-icon fas fa-check" id="chkPIB" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-ETAShip">
-                                                                <span class="bs-stepper-circle">4</span>
-                                                                <span class="bs-stepper-label">ETA SHIP <i class="nav-icon fas fa-check" id="chkETAShip" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-VA-DO">
-                                                                <span class="bs-stepper-circle">5</span>
-                                                                <span class="bs-stepper-label">VA DO <i class="nav-icon fas fa-check" id="chkDO" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
+                                    <div class="card">
+                                        <p>
+                                            <strong>
+                                                <asp:Label runat="server" ID="lblCode"></asp:Label>
+                                                -
+                                        <asp:Label runat="server" ID="lblNameOrder"></asp:Label></strong>
+                                        </p>
+                                        <asp:HiddenField runat="server" ID="hdnOrderId" />
+                                        <asp:HiddenField runat="server" ID="hdnCode" />
+                                        <asp:HiddenField runat="server" ID="hdnName" />
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="card-body p-0">
+                                                    <div class="bs-stepper">
+                                                        <div class="bs-stepper-header" role="tablist">
+                                                            <!-- your steps here -->
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-bl">
+                                                                    <span class="bs-stepper-circle">1</span>
+                                                                    <span class="bs-stepper-label">B/L <i class="nav-icon fas fa-check" id="chkBL" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-CO">
+                                                                    <span class="bs-stepper-circle">2</span>
+                                                                    <span class="bs-stepper-label">COO <i class="nav-icon fas fa-check" id="chkCO" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-PIB">
+                                                                    <span class="bs-stepper-circle">3</span>
+                                                                    <span class="bs-stepper-label">PIB <i class="nav-icon fas fa-check" id="chkPIB" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-ETAShip">
+                                                                    <span class="bs-stepper-circle">4</span>
+                                                                    <span class="bs-stepper-label">ETA SHIP <i class="nav-icon fas fa-check" id="chkETAShip" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-VA-DO">
+                                                                    <span class="bs-stepper-circle">5</span>
+                                                                    <span class="bs-stepper-label">VA DO <i class="nav-icon fas fa-check" id="chkDO" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
 
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-12">
-                                            <div class="card-body p-0">
-                                                <div class="bs-stepper">
-                                                    <div class="bs-stepper-header" role="tablist">
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-kwDO">
-                                                                <span class="bs-stepper-circle">6</span>
-                                                                <span class="bs-stepper-label">Kwitansi DO <i class="nav-icon fas fa-check" id="chkKwDO" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="card-body p-0">
+                                                    <div class="bs-stepper">
+                                                        <div class="bs-stepper-header" role="tablist">
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-kwDO">
+                                                                    <span class="bs-stepper-circle">6</span>
+                                                                    <span class="bs-stepper-label">Kwitansi DO <i class="nav-icon fas fa-check" id="chkKwDO" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-billingPIB">
+                                                                    <span class="bs-stepper-circle">7</span>
+                                                                    <span class="bs-stepper-label">Billing PIB <i class="nav-icon fas fa-check" id="chkBillingPIB" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-SPPB">
+                                                                    <span class="bs-stepper-circle">8</span>
+                                                                    <span class="bs-stepper-label">SPPB, SPJM, SPBL <i class="nav-icon fas fa-check" id="chkSPPB" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-UploadCO">
+                                                                    <span class="bs-stepper-circle">9</span>
+                                                                    <span class="bs-stepper-label">Upload CO <i class="nav-icon fas fa-check" id="chkUploadCO" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="line"></div>
+                                                            <div class="step">
+                                                                <button type="button" class="step-trigger" id="btn-SJ">
+                                                                    <span class="bs-stepper-circle">10</span>
+                                                                    <span class="bs-stepper-label">Upload TILA <i class="nav-icon fas fa-check" id="chkUploadTILA" runat="server" visible="false" style="color: #007bff"></i></span>
+                                                                </button>
+                                                            </div>
                                                         </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-billingPIB">
-                                                                <span class="bs-stepper-circle">7</span>
-                                                                <span class="bs-stepper-label">Billing PIB <i class="nav-icon fas fa-check" id="chkBillingPIB" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-SPPB">
-                                                                <span class="bs-stepper-circle">8</span>
-                                                                <span class="bs-stepper-label">SPPB, SPJM, SPBL <i class="nav-icon fas fa-check" id="chkSPPB" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-UploadCO">
-                                                                <span class="bs-stepper-circle">9</span>
-                                                                <span class="bs-stepper-label">Upload CO <i class="nav-icon fas fa-check" id="chkUploadCO" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="line"></div>
-                                                        <div class="step">
-                                                            <button type="button" class="step-trigger" id="btn-SJ">
-                                                                <span class="bs-stepper-circle">10</span>
-                                                                <span class="bs-stepper-label">Surat Jalan <i class="nav-icon fas fa-check" id="chkSJ" runat="server" visible="false" style="color:#007bff"></i></span>
-                                                            </button>
-                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="card-body p-0">
+                                                    <div class="alert alert-success alert-dismissible" id="pnlSuccessSJ" runat="server" visible="false">
+                                                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                                        <h5><i class="icon fas fa-check"></i>success</h5>
+                                                        <asp:Label runat="server" ID="lblSuccessSJ"></asp:Label>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="modal-footer justify-content-between">
                                     <button type="button" class="btn btn-default" data-dismiss="modal" onclick="hideModal()">Close</button>
