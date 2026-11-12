@@ -8,11 +8,14 @@ Public Class TrSparepartRequest
     Dim _DateSparepartRequest As DateTime
     Dim _FkVehicleChecker As Int64
     Dim _FkEmployee As Int64
+    Dim _FkDriver As Int64
     Dim _Description As String
+    Dim _Location As String
 
     Dim _dtDetail As DataTable
     Dim _FkItem As Int64
     Dim _Qty As Int64
+    Dim _Remarks As String
 
     Dim _StartDate As DateTime
     Dim _FinishDate As DateTime
@@ -66,12 +69,28 @@ Public Class TrSparepartRequest
             _FkEmployee = value
         End Set
     End Property
+    Public Property FkDriver() As Int64
+        Get
+            FkDriver = _FkDriver
+        End Get
+        Set(ByVal value As Int64)
+            _FkDriver = value
+        End Set
+    End Property
     Public Property Description() As String
         Get
             Description = _Description
         End Get
         Set(ByVal value As String)
             _Description = value
+        End Set
+    End Property
+    Public Property Location() As String
+        Get
+            Location = _Location
+        End Get
+        Set(ByVal value As String)
+            _Location = value
         End Set
     End Property
     Public Property FkItem() As Int64
@@ -88,6 +107,14 @@ Public Class TrSparepartRequest
         End Get
         Set(ByVal value As Int64)
             _Qty = value
+        End Set
+    End Property
+    Public Property Remarks() As String
+        Get
+            Remarks = _Remarks
+        End Get
+        Set(ByVal value As String)
+            _Remarks = value
         End Set
     End Property
     Public Property StartDate() As DateTime
@@ -153,6 +180,32 @@ Public Class TrSparepartRequest
 #End Region
 
 #Region "Retrieve"
+
+    Public Function CheckSparepartRequest(ByRef strErrorMessage As String) As Integer
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkVehicleChecker", SqlDbType.BigInt).Value = _FkVehicleChecker
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "SparepartRequest_Check @FkVehicleChecker"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Result")) Then _Result = SqlDr("Result")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function RetrieveSparepartRequest(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
@@ -192,7 +245,9 @@ Public Class TrSparepartRequest
                 If Not IsDBNull(SqlDr("Date_SparepartRequest")) Then _DateSparepartRequest = SqlDr("Date_SparepartRequest")
                 If Not IsDBNull(SqlDr("Fk_VehicleChecker")) Then _FkVehicleChecker = SqlDr("Fk_VehicleChecker")
                 If Not IsDBNull(SqlDr("Fk_Employee")) Then _FkEmployee = SqlDr("Fk_Employee")
+                If Not IsDBNull(SqlDr("Fk_Driver")) Then _FkDriver = SqlDr("Fk_Driver")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+                If Not IsDBNull(SqlDr("Location")) Then _Location = SqlDr("Location")
             End While
 
             Return True
@@ -260,13 +315,15 @@ Public Class TrSparepartRequest
             SqlCmd.Parameters.Add("@Date", SqlDbType.DateTime).Value = _DateSparepartRequest
             SqlCmd.Parameters.Add("@FkVehicleChecker", SqlDbType.BigInt).Value = _FkVehicleChecker
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
+            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.BigInt).Value = _FkDriver
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
+            SqlCmd.Parameters.Add("@Location", SqlDbType.VarChar, 20).Value = _Location
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "SparepartRequest_Insert @Code, @Date, @FkVehicleChecker, @FkEmployee, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "SparepartRequest_Insert @Code, @Date, @FkVehicleChecker, @FkEmployee, @FkDriver, @Location, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -283,9 +340,10 @@ Public Class TrSparepartRequest
                         SqlCmd.Parameters.Add("@FkSparepartRequest", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@FkItem", SqlDbType.Int).Value = _dtDetail.Rows(i).Item("Fk_Item").ToString
                         SqlCmd.Parameters.Add("@Qty", SqlDbType.Int, 100).Value = _dtDetail.Rows(i).Item("Qty").ToString
+                        SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("Remarks").ToString
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "SparepartRequestDetail_Insert @FkSparepartRequest, @FkItem, @Qty"
+                        SqlCmd.CommandText = "SparepartRequestDetail_Insert @FkSparepartRequest, @FkItem, @Qty, @Remarks"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -316,13 +374,15 @@ Public Class TrSparepartRequest
             SqlCmd.Parameters.Add("@Date", SqlDbType.DateTime).Value = _DateSparepartRequest
             SqlCmd.Parameters.Add("@FkVehicleChecker", SqlDbType.BigInt).Value = _FkVehicleChecker
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
+            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.BigInt).Value = _FkDriver
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
+            SqlCmd.Parameters.Add("@Location", SqlDbType.VarChar, 20).Value = _Location
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "SparepartRequest_Edit @Pk, @Code, @Date, @FkVehicleChecker, @FkEmployee, @Description, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "SparepartRequest_Edit @Pk, @Code, @Date, @FkVehicleChecker, @FkEmployee, @FkDriver, @Location, @Description, @PIC, @PICBranch, @PICPosition"
 
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
@@ -336,9 +396,11 @@ Public Class TrSparepartRequest
                         SqlCmd.Parameters.Add("@FkSparepartRequest", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@FkItem", SqlDbType.Int).Value = CInt(row("Fk_Item").ToString)
                         SqlCmd.Parameters.Add("@Qty", SqlDbType.Int).Value = CInt(row("Qty").ToString)
+                        SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = row("Remarks").ToString
+
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "SparepartRequestDetail_Insert @FkSparepartRequest, @FkItem, @Qty"
+                        SqlCmd.CommandText = "SparepartRequestDetail_Insert @FkSparepartRequest, @FkItem, @Qty, @Remarks"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If

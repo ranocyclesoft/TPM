@@ -14,15 +14,6 @@ Option Explicit On
 Partial Public Class goodsreceived_view
 
     '''<summary>
-    '''btnNew control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnNew As Global.System.Web.UI.HtmlControls.HtmlAnchor
-
-    '''<summary>
     '''txtDateFrom control.
     '''</summary>
     '''<remarks>
@@ -48,6 +39,15 @@ Partial Public Class goodsreceived_view
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents btnSearch As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''btnNew control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btnNew As Global.System.Web.UI.HtmlControls.HtmlAnchor
 
     '''<summary>
     '''pnlAlert control.

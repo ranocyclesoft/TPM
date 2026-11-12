@@ -40,19 +40,8 @@
                     <div class="col-sm-6">
                         <h1 class="m-0">Admin Trucking Coil</h1>
                     </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Admin Trucking</a></li>
-                            <li class="breadcrumb-item"><a href="order_truckingcoil_view">Admin Trucking Coil</a></li>
-                            <li class="breadcrumb-item active">Admin Trucking Coil Update</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->

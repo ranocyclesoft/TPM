@@ -77,17 +77,8 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Edit Vehicle</h1>
+                        <h1 class="m-0">Vehicle</h1>
                     </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Vehicle</a></li>
-                            <li class="breadcrumb-item active">Vehicle Edit</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
                 </div>
                 <!-- /.row -->
             </div>
@@ -215,19 +206,21 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlBrand">Brand</label>
                                     <asp:DropDownList ID="ddlBrand" CssClass="form-control select2" runat="server">
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtYear">Year</label>
                                     <asp:TextBox ID="txtYear" MaxLength="4" runat="server" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlGarage">Garage</label>
@@ -238,28 +231,28 @@
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMachineNo">Machine No</label>
                                     <asp:TextBox ID="txtMachineNo" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtFrameNo">Frame No</label>
                                     <asp:TextBox ID="txtFrameNo" MaxLength="50" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>
                                     <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="chbStatus">Available Status </label>

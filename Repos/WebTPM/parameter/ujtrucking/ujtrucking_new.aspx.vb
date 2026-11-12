@@ -74,9 +74,6 @@ Public Class ujtrucking_new
             If ddlDestination.SelectedValue = "0" Then
                 strErrorMessage += "Destination From Must Be Filled In.<br />"
             End If
-            'If String.IsNullOrEmpty(txtRegion.Text) Then
-            '    strErrorMessage += "Region Number Must Be Filled In.<br />"
-            'End If
             If String.IsNullOrEmpty(txtUJ20.Text) Then
                 strErrorMessage += "UJ 20 Must Be Filled In.<br />"
             End If

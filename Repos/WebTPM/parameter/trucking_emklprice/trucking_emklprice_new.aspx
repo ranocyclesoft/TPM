@@ -8,14 +8,10 @@
             var txtMinVolume = document.getElementById("<%= txtMinVolume.ClientID %>");
             var txtRange = document.getElementById("<%= txtRange.ClientID %>");
             var ddlUom = document.getElementById("<%= ddlUom.ClientID %>");
-            var ddlType = document.getElementById("<%= ddlType.ClientID %>");
-            // Disable the element 
             txtMinTonase.disabled = false;
             txtMinVolume.disabled = false;
             txtRange.disabled = false;
             ddlUom.disabled = false;
-            ddlType.disabled = true;
-            $('#<%= ddlType.ClientID %>').val('').change();
             $('.select2').select2();
         }
 
@@ -38,6 +34,22 @@
             $('.select2').select2();
         }
 
+        function uomSelected() {
+            var ddlSize = document.getElementById("<%= ddlSize.ClientID %>");
+            var SizeText = ddlSize.options[ddlSize.selectedIndex].text;
+            if (SizeText == 'LCL') {
+                var ddlUOM = document.getElementById("<%= ddlUOM.ClientID %>");
+                var selectedText = ddlUOM.options[ddlUOM.selectedIndex].text;
+                if (selectedText == 'KG') {
+                    document.getElementById('<%= txtMinVolume.ClientID %>').disabled = true;
+                    document.getElementById('<%= txtMinTonase.ClientID %>').disabled = false;
+                } else {
+                    document.getElementById('<%= txtMinVolume.ClientID %>').disabled = false;
+                    document.getElementById('<%= txtMinTonase.ClientID %>').disabled = true
+                }
+            }
+        }
+
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -48,21 +60,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Truking EMKL Price</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Truking EMKL Price</a></li>
-                            <li class="breadcrumb-item active">Truking EMKL Price New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">Truking EMKL Price</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -107,6 +108,28 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
+                                <asp:UpdatePanel ID="UpdatePanelType" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlType">Type</label>
+                                            <asp:DropDownList runat="server" ID="ddlType" CssClass="form-control select2" Width="100%" OnSelectedIndexChanged="ddlType_OnSelectedIndexChanged" AutoPostBack="true">
+                                                <asp:ListItem Value="" Selected="True">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Container">Container</asp:ListItem>
+                                                <asp:ListItem Value="Lowbed">Lowbed</asp:ListItem>
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlDestination">Destination</label>
+                                    <asp:DropDownList runat="server" ID="ddlDestination" CssClass="form-control select2"></asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
                                 <asp:UpdatePanel ID="UpdatePanel1" runat="server">
                                     <ContentTemplate>
                                         <div class="form-group">
@@ -122,59 +145,41 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlDestination">Destination</label>
-                                    <asp:DropDownList runat="server" ID="ddlDestination" CssClass="form-control select2"></asp:DropDownList>
+                                    <label for="ddlUom">UOM</label>
+                                    <asp:DropDownList runat="server" ID="ddlUom" CssClass="form-control select2" Enabled="false" onchange="uomSelected()">
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlType">Type</label>
-                                    <asp:DropDownList runat="server" ID="ddlType" CssClass="form-control select2" Width="100%">
-                                        <asp:ListItem Value="" Selected="True">Please Select</asp:ListItem>
-                                        <asp:ListItem Value="Container">Container</asp:ListItem>
-                                        <asp:ListItem Value="Lowbed">Lowbed</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtPrice">Price</label>
                                     <asp:TextBox ID="txtPrice" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-                             <div class="col-md-6">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtNextPrice">Next Price</label>
                                     <asp:TextBox ID="txtNextPrice" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMinTonase">Minimal Tonase</label>
-                                    <asp:TextBox ID="txtMinTonase" MaxLength="2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" Enabled="false"></asp:TextBox>
+                                    <asp:TextBox ID="txtMinTonase" MaxLength="5" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">                            
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtMinVolume">Minimal Volume</label>
-                                    <asp:TextBox ID="txtMinVolume" MaxLength="3" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" Enabled="false"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlUom">UOM</label>
-                                    <asp:DropDownList runat="server" ID="ddlUom" CssClass="form-control select2" Enabled="false"> 
-                                    </asp:DropDownList>
+                                    <asp:TextBox ID="txtMinVolume" MaxLength="3" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
-                        <div class="row"> 
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtRange">Range</label>

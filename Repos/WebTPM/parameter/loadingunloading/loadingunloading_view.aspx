@@ -64,17 +64,8 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Loading Un Loading List</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="loadingunloading_view">Loading Un Loading</a></li>
-                            <li class="breadcrumb-item active">Loading Un Loading View</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
+                        <h1 class="m-0">Bongkar Muat</h1>
+                    </div> 
                 </div>
                 <!-- /.row -->
             </div>
@@ -114,7 +105,7 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr class="text-center">
-                                                    <th>Loading Un Loading Code</th>
+                                                    <th>Bongkar Muat Code</th>
                                                     <th>Trucking Price Name</th>
                                                     <th>Trucking Price</th> 
                                                     <th>Budget Price</th>

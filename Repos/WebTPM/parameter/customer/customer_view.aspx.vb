@@ -11,6 +11,11 @@ Public Class customer_view
             Dim dsData As New DataSet
             If cMsCustomer.RetrieveCustomer(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_Customer = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -63,6 +68,7 @@ Public Class customer_view
                     Session("SuccessInfo") = ""
                 End If
                 GetData()
+                Session("ID") = ""
             Else
                 'handle manual post back from javascript.
                 Dim Parameter As String = Request("__EVENTARGUMENT")
@@ -117,7 +123,7 @@ Public Class customer_view
         If e.CommandName = "EditCustomer" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
-
+            Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
             Response.Redirect("customer_edit.aspx?id=" + ID)
         ElseIf e.CommandName = "NPWPDoc" Then
@@ -136,8 +142,6 @@ Public Class customer_view
                 Response.WriteFile(fileInfo.FullName)
                 Response.End()
             End If
-            ' Open in New tab
-            'ScriptManager.RegisterStartupScript(Page, Page.GetType, "newWindow", $"window.open('{filePath}','_blank');", True)
         End If
     End Sub
 

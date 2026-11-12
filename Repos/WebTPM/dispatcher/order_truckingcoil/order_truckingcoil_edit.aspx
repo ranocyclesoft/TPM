@@ -14,10 +14,7 @@
                 //minDate: new Date(),
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy'
-            });
-
-            var txtHeavy = document.getElementById('<%= txtHeavy.ClientID %>');
-            txtHeavy.disabled = true;
+            }); 
 
             $('.select2').select2();
         })
@@ -41,32 +38,7 @@
 
             // Restore cursor position
             textbox.setSelectionRange(start, end);
-        }
-
-        function OverTime() {
-
-            const formatter = new Intl.NumberFormat('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-            });
-
-            var chk = $("#chkOverTime")
-            var IsChecked = chk[0].checked
-            var txtBox = document.getElementById('<%= txtOverTime.ClientID %>');
-            if (IsChecked) {
-                // input Overtime price here  
-                if (txtBox) {
-                    txtBox.value = formatter.format('100000');
-                }
-            }
-            else {
-                // remove Overtime price here
-                if (txtBox) {
-                    txtBox.value = '';
-                }
-            }
-            chk.attr('value', IsChecked)
-        }
+        } 
 
         function ActiveTabExternal() {
             const internal = document.getElementById("internal-tab");
@@ -76,8 +48,7 @@
             document.getElementById("<%=pnlInternal.ClientID%>").style.display = "none";
             document.getElementById("<%=pnlExternal.ClientID%>").style.display = "inline";
             var ddlTypeCoil = document.getElementById('<%= ddlTypeCoil.ClientID %>');
-            var ddlImportOrderNo = document.getElementById('<%= ddlImportOrderNo.ClientID %>');
-            //$('#<%= ddlImportOrderNo.ClientID %>').val('0').change();
+            var ddlImportOrderNo = document.getElementById('<%= ddlImportOrderNo.ClientID %>'); 
             if (external) {
                 internal.classList.remove('active');
                 showInternal.classList.remove('active');
@@ -101,11 +72,8 @@
             ddlImportOrderNo.disabled = false;
             if (internal) {
                 internal.classList.add('active')
-                showInternal.classList.add('active');
-                ////showInternal.classList.add('show');
-                external.classList.remove('active');
-                //showExternal.classList.remove('active');
-                //showExternal.classList.remove('show');
+                showInternal.classList.add('active'); 
+                external.classList.remove('active'); 
             }
             document.getElementById('pnlWarningDetail1').style.display = 'none';
             document.getElementById('lblWarningDetail1').innerHTML = ''; 
@@ -115,56 +83,138 @@
             var ddlEMKLType = document.getElementById('<%= ddlEMKLType.ClientID %>');
             var ddlImportOrderNo = document.getElementById('<%= ddlImportOrderNo.ClientID %>');
             var selectedValue = ddlEMKLType.options[ddlEMKLType.selectedIndex].value;
+            $('#<%= ddlImportOrderNo.ClientID %>').val('0').change();
             if (selectedValue === 'Internal') {
+                document.getElementById("pnlOrderNo").style.display = "block";
+                $("#<%= txtAJUNo.ClientID %>").prop("readonly", true);
                 ddlImportOrderNo.disabled = false;
                 ActiveTabInternal();
             } else {
+                document.getElementById("pnlOrderNo").style.display = "none";
+                $("#<%= txtAJUNo.ClientID %>").prop("readonly", false);
                 ddlImportOrderNo.disabled = true;
                 ActiveTabExternal();
             }
-
             $('.select2').select2();
         }
 
-        function serviceOrderType() {
-            debugger;
+        function serviceOrderTypeTrucking() {
+            document.getElementById("pnlCoil").style.display = "none";
+            document.getElementById("pnlCoil2").style.display = "none";
+            document.getElementById("pnlCoil3").style.display = "none";
+            document.getElementById("pnlAJU").style.display = "block";
+            document.getElementById("pnlEMKLType").style.display = "block";
+            document.getElementById("pnlOrderNo").style.display = "block";
+
+            document.getElementById('myTab').style.display = 'block';
+        }
+
+        function serviceOrderTypeCoil() { 
+            document.getElementById("pnlCoil").style.display = "block";
+            document.getElementById("pnlCoil2").style.display = "block";
+            document.getElementById("pnlCoil3").style.display = "block";
+            document.getElementById("pnlAJU").style.display = "none";
+            document.getElementById("pnlEMKLType").style.display = "none";
+            document.getElementById("pnlOrderNo").style.display = "none";
+
+            document.getElementById('myTab').style.display = 'none';
+        }
+
+        function serviceOrderType() { 
             // Fetch the DOM elements using ASP.NET generated ClientIDs
             var ddlServiceOrderType = document.getElementById('<%= ddlServiceOrderType.ClientID %>');
             var ddlTypeCoil = document.getElementById('<%= ddlTypeCoil.ClientID %>');
             var txtAJU = document.getElementById('<%= txtAJUNo.ClientID %>');
             var txtOrderNo = document.getElementById('<%= txtOrderNo.ClientID %>');
             var txtHeavy = document.getElementById('<%= txtHeavy.ClientID %>');
+            var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
 
             // Read the currently selected value
             var selectedValue = ddlServiceOrderType.options[ddlServiceOrderType.selectedIndex].value;
-            // Conditionally toggle visibility
+            // Conditionally toggle visibility 
             if (selectedValue === "Trucking") {
                 // Remove the readOnly restriction 
                 txtOrderNo.disabled = true;
-                txtAJU.disabled = false;
-                txtHeavy.disabled = true;
+                txtAJU.disabled = false; 
                 $('#<%= ddlTypeCoil.ClientID %>').val('0').change();
                 ddlTypeCoil.disabled = true
                 txtHeavy.value = "";
                 txtOrderNo.value = "";
+                bindGarasiTrucking();
+                ddlGarasi.disabled = false;
+
                 document.getElementById("pnlCoil").style.display = "none";
                 document.getElementById("pnlCoil2").style.display = "none";
                 document.getElementById("pnlCoil3").style.display = "none";
                 document.getElementById("pnlAJU").style.display = "block";
                 document.getElementById("pnlEMKLType").style.display = "block";
                 document.getElementById("pnlOrderNo").style.display = "block";
+
+                document.getElementById('myTab').style.display = 'block';
             } else {
                 txtOrderNo.disabled = false;
-                txtAJU.disabled = true;
-                txtHeavy.disabled = false;
+                txtAJU.disabled = true; 
                 txtAJU.value = "";
-                ddlTypeCoil.disabled = false;
+                bindGarasiCOIL();
+                ddlGarasi.disabled = true; 
                 document.getElementById("pnlCoil").style.display = "block";
                 document.getElementById("pnlCoil2").style.display = "block";
                 document.getElementById("pnlCoil3").style.display = "block";
                 document.getElementById("pnlAJU").style.display = "none";
                 document.getElementById("pnlEMKLType").style.display = "none";
                 document.getElementById("pnlOrderNo").style.display = "none";
+
+                document.getElementById('myTab').style.display = 'none';
+            }
+            //$('.select2').select2();
+        }
+
+        function bindGarasiTrucking() {
+            // 1. Get the dropdown element using its ClientID
+            var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
+
+
+            // 2. Clear any existing items to prevent duplicates
+            ddlGarasi.length = 0; // 
+
+            // 4. Sample JSON array representing your data source
+            var myData = [
+                { id: "TPM", name: "TPM" },
+                { id: "TPE", name: "TPE" }
+            ];
+
+            // 5. Loop through data and append options manually
+            for (var i = 0; i < myData.length; i++) {
+                var option = document.createElement("option"); //
+
+                option.value = myData[i].id;   // Maps to DataValueField
+                option.text = myData[i].name;   // Maps to DataTextField
+
+                ddlGarasi.appendChild(option);  // Append to the list
+            }
+        }
+
+        function bindGarasiCOIL() {
+            // 1. Get the dropdown element using its ClientID
+            var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
+
+
+            // 2. Clear any existing items to prevent duplicates
+            ddlGarasi.length = 0; // 
+
+            // 4. Sample JSON array representing your data source
+            var myData = [
+                { id: "COIL", name: "COIL" }
+            ];
+
+            // 5. Loop through data and append options manually
+            for (var i = 0; i < myData.length; i++) {
+                var option = document.createElement("option"); //
+
+                option.value = myData[i].id;   // Maps to DataValueField
+                option.text = myData[i].name;   // Maps to DataTextField
+
+                ddlGarasi.appendChild(option);  // Append to the list
             }
         }
 
@@ -219,21 +269,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Edit Order Trucking & Coil</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Import</a></li>
-                            <li class="breadcrumb-item"><a href="#">Order Trucking & Coil</a></li>
-                            <li class="breadcrumb-item active">Order Trucking & Coil Edit</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">Order Trucking & Coil</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -273,7 +312,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -288,7 +327,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlServiceOrderType">Service Order Type</label>
+                                    <label for="ddlServiceOrderType">Service Order Type <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlServiceOrderType" CssClass="form-control select2" Style="width: 100%;" onchange="serviceOrderType()">
                                         <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
                                         <asp:ListItem Value="Trucking">Trucking</asp:ListItem>
@@ -299,12 +338,12 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6" style="display: none" id="pnlCoil">
-                                <label for="txtHeavy">Wight</label>
+                                <label for="txtHeavy">Weight</label>
                                 <asp:TextBox ID="txtHeavy" runat="server" CssClass="form-control text-right" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                             </div>
                             <div class="col-md-6" style="display: none" id="pnlCoil2">
                                 <div class="form-group">
-                                    <label for="ddlTypeCoil">Type Coil</label>
+                                    <label for="ddlTypeCoil">Type Coil  <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlTypeCoil" CssClass="form-control select2" Style="width: 100%;">
                                         <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
                                         <asp:ListItem Value="Tonase">Tonase</asp:ListItem>
@@ -321,8 +360,6 @@
                                 </div>
                             </div>
                             <div class="col-md-6" style="display: none" id="pnlEMKLType">
-                                <%-- <asp:UpdatePanel ID="UpdatePanel1" runat="server">
-                                    <ContentTemplate>--%>
                                 <div class="form-group">
                                     <label for="ddlEMKLType">EMKL Type</label>
                                     <asp:DropDownList runat="server" ID="ddlEMKLType" CssClass="form-control select2" Style="width: 100%;" onchange="serviceEMKLType()">
@@ -331,17 +368,16 @@
                                         <asp:ListItem Value="External">External</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
-                                <%--</ContentTemplate>
-                                </asp:UpdatePanel>--%>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6" style="display: none" id="pnlOrderNo">
-                                <asp:UpdatePanel ID="UpdatePanel2" runat="server">
+                                <asp:UpdatePanel ID="UpdatePanelImportOrderNo" runat="server">
                                     <ContentTemplate>
                                         <div class="form-group">
                                             <label for="ddlImportOrderNo">Import Order No</label>
                                             <asp:DropDownList runat="server" ID="ddlImportOrderNo" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlImportOrderNo_OnSelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                            <asp:HiddenField ID="hdnSize" runat="server" />
                                         </div>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
@@ -353,58 +389,39 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlGarasi">Garasi</label>
-                                    <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;">
-                                        <asp:ListItem Selected="True" Value="TPM">TPM</asp:ListItem>
-                                        <asp:ListItem Value="TPE">TPE</asp:ListItem>
-                                        <asp:ListItem Value="COIL">COIL</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelCustomerOrder" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlCustomerFrom">Customer Order <span class="text-danger">*</span></label>
+                                            <asp:DropDownList runat="server" ID="ddlCustomerFrom" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlDriver">Driver</label>
-                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelCustomerTo" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlCustomerTo">Customer To <span class="text-danger">*</span></label>
+                                            <asp:DropDownList runat="server" ID="ddlCustomerTo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlVehicle">Vehicle</label>
-                                    <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlDriver">Kenek</label><br />
-                                    <input type="checkbox" runat="server" id="chbIsConductor" name="my-checkbox" data-bootstrap-switch>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlCustomerFrom">Customer Order</label>
-                                    <asp:DropDownList runat="server" ID="ddlCustomerFrom" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlCustomerTo">Customer To</label>
-                                    <asp:DropDownList runat="server" ID="ddlCustomerTo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlDestination">Destination</label>
-                                    <asp:DropDownList runat="server" ID="ddlDestination" CssClass="form-control select2" Style="width: 100%;" onchange="destinationChange()"></asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelDestination" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlDestination">Destination <span class="text-danger">*</span></label>
+                                            <asp:DropDownList runat="server" ID="ddlDestination" CssClass="form-control select2" Style="width: 100%;" OnSelectedIndexChanged="ddlDestination_OnSelectedIndexChanged" AutoPostBack="true" onchange="destinationChange()"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -419,7 +436,36 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlDepo">Depo</label>
+                                    <label for="ddlGarasi">Garasi</label>
+                                    <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;">
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlDriver">Driver <span class="text-danger">*</span></label>
+                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlVehicle">Vehicle <span class="text-danger">*</span></label>
+                                    <asp:DropDownList runat="server" ID="ddlVehicle" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlDriver">Kenek</label><br />
+                                    <input type="checkbox" runat="server" id="chbIsConductor" name="my-checkbox" data-bootstrap-switch>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlDepo">Depo <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlDepo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                 </div>
                             </div>
@@ -433,32 +479,23 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtRounduse">Uang Rounduse</label>
-                                    <asp:TextBox ID="txtRounduse" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0"></asp:TextBox>
+                                    <label for="chkRounduse">Uang Rounduse</label>
+                                    <br />
+                                    <input type="checkbox" runat="server" id="chkRounduse" name="my-checkbox" data-bootstrap-switch>
                                 </div>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="chkOverTime">Lembur</label><br />
-                                    <div class="icheck-primary d-inline" onclick="OverTime()">
-                                        <input type="checkbox" id="chkOverTime" name="chkOverTime" runat="server">
-                                        <label for="chkOverTime">
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="form-group">
-                                    <label for="txtOverTime">Uang Lembur</label>
-                                    <asp:TextBox ID="txtOverTime" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0"></asp:TextBox>
+                                    <input type="checkbox" runat="server" id="chkOverTime" name="my-checkbox" data-bootstrap-switch>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="txtChargeStay">Charge Inap</label>
-                                    <asp:TextBox ID="txtChargeStay" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0"></asp:TextBox>
+                                    <label for="chkChargeStay">Charge Inap</label><br />
+                                    <input type="checkbox" runat="server" id="chkChargeStay" name="my-checkbox" data-bootstrap-switch>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -476,10 +513,14 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="txtPocketMoney">Uang Jalan</label>
-                                    <asp:TextBox ID="txtPocketMoney" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0"></asp:TextBox>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelUangJalan" runat="server">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="txtPocketMoney">Uang Jalan</label>
+                                            <asp:TextBox ID="txtPocketMoney" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Text="0" Enabled="false"></asp:TextBox>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                         </div>
                         <div class="row">
@@ -506,7 +547,7 @@
                         </div>
                         <div class="row" style="margin-top: 20px">
                             <div class="col-12">
-                                <div class="card card-primary card-tabs">
+                                <div class="card card-primary card-tabs" id="myTab">
                                     <div class="card-header p-0 pt-1">
                                         <ul class="nav nav-tabs" id="custom-tabs-one-tab" role="tablist">
                                             <li class="nav-item">
@@ -532,14 +573,14 @@
                                                     </asp:UpdatePanel>
                                                     <asp:UpdatePanel ID="pnlUpdatedgvInternal" runat="server">
                                                         <ContentTemplate>
-                                                            <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
+                                                            <asp:Repeater runat="server" ID="rptData">
                                                                 <HeaderTemplate>
                                                                     <table id="datatable" class="table table-striped table-bordered">
                                                                         <thead>
                                                                             <tr>
                                                                                 <th>No</th>
-                                                                                <th>Container No.</th>
-                                                                                <th class="text-center">Action</th>
+                                                                                <th>Container No.</th> 
+                                                                                <th>Size</th>
                                                                             </tr>
                                                                         </thead>
 
@@ -548,15 +589,9 @@
 
                                                                 <ItemTemplate>
                                                                     <tr>
-                                                                        <asp:HiddenField ID="hdnContainer" runat="server" Value='<%# Eval("Container_No") %>' />
                                                                         <td><%# Eval("No") %></td>
-                                                                        <td>
-                                                                            <asp:DropDownList ID="ddlContainer" CssClass="form-control select2" runat="server" Style="width: 100%;"></asp:DropDownList></td>
-                                                                        <td class="text-center">
-                                                                            <asp:LinkButton runat="server" ID="lbAdd" CausesValidation="True" Text="Add" CommandName="Add" />
-                                                                            <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
-                                                                            <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
-                                                                        </td>
+                                                                        <td><%# Eval("Container_No") %></td>
+                                                                        <td><%# Eval("Size") %></td>
                                                                     </tr>
                                                                 </ItemTemplate>
                                                                 <FooterTemplate>

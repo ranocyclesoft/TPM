@@ -11,6 +11,11 @@ Public Class document_import_view
             cTrOrderEMKL.FinishDate = txtDateTo.Text
             If cTrOrderEMKL.RetrieveOrderEMKL(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_OrderEMKL = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -57,12 +62,18 @@ Public Class document_import_view
                 End If
 
                 Dim dsData As New DataSet
-                cTrOrderEMKL.StartDate = Now.AddDays(-7)
-                cTrOrderEMKL.FinishDate = Now
+                cTrOrderEMKL.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrOrderEMKL.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrOrderEMKL.RetrieveOrderEMKL(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_OrderEMKL = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
+                    Session("ID") = ""
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
@@ -76,6 +87,8 @@ Public Class document_import_view
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
+            Session("FromDate") = txtDateFrom.Text
+            Session("ToDate") = txtDateTo.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -86,7 +99,7 @@ Public Class document_import_view
         If e.CommandName = "EditOrderEMKL" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
-
+            Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
             Response.Redirect("document_import_edit.aspx?id=" + ID)
         End If

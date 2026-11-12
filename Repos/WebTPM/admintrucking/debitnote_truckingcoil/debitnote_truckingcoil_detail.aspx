@@ -51,16 +51,7 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Detail Debit Note</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Admin Trucking Coil</a></li>
-                            <li class="breadcrumb-item"><a href="debitnote_truckingcoil_view">Debit Note</a></li>
-                            <li class="breadcrumb-item active">Debit Note Detail</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
+                    </div> 
                 </div>
                 <!-- /.row -->
             </div>

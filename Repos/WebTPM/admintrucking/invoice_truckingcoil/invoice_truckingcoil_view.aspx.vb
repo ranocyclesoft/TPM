@@ -15,6 +15,11 @@ Public Class invoice_truckingcoil_view
             cTrInvoiceTruckingCoil.BankSearch = IIf(ddlBank.SelectedValue = "", 0, ddlBank.SelectedValue)
             If cTrInvoiceTruckingCoil.RetrieveInvoiceTruckingCoil(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_InvoiceTruckingCoil = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -87,12 +92,18 @@ Public Class invoice_truckingcoil_view
                 cTrInvoiceTruckingCoil.BankSearch = IIf(ddlBank.SelectedValue = "", 0, ddlBank.SelectedValue)
                 If cTrInvoiceTruckingCoil.RetrieveInvoiceTruckingCoil(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_InvoiceTruckingCoil = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+                Session("ID") = ""
             Else
 
                 ClientScript.GetPostBackEventReference(Me, String.Empty)
@@ -160,6 +171,7 @@ Public Class invoice_truckingcoil_view
         If e.CommandName = "EditInvoice" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
+            Session("ID") = commandArgs(0)
             Response.Redirect("invoice_truckingcoil_edit.aspx?id=" + ID)
         End If
     End Sub

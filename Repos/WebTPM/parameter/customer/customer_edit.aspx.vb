@@ -74,6 +74,7 @@ Public Class customer_edit
                 cCustomer.Pk = CInt(idDecrypted)
                 If cCustomer.RetrieveCustomerByPk(strErrorMessage) Then
                     lblCustomerCode.Text = cCustomer.Code
+                    lblCodeAlias.Text = cCustomer.CodeAlias
                     txtCustomerName.Text = cCustomer.Name
                     txtAddress.Text = cCustomer.Address
                     txtPhone.Text = cCustomer.Phone

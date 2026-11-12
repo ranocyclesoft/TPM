@@ -192,6 +192,61 @@ Public Class MsUJTrucking
         End Try
     End Function
 
+    Public Function RetrieveUJTrucking20ByDestination(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = _FkDestination
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "UJTrucking20_RetrieveByDestination @FkDestination"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_UJTrucking")) Then _Code = SqlDr("Code_UJTrucking")
+                If Not IsDBNull(SqlDr("Wilayah")) Then _Region = SqlDr("Wilayah")
+                If Not IsDBNull(SqlDr("UJ20")) Then _UJ20 = SqlDr("UJ20")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+    Public Function RetrieveUJTrucking40ByDestination(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.Int).Value = _FkDestination
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "UJTrucking40_RetrieveByDestination @FkDestination"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_UJTrucking")) Then _Code = SqlDr("Code_UJTrucking")
+                If Not IsDBNull(SqlDr("Wilayah")) Then _Region = SqlDr("Wilayah")
+                If Not IsDBNull(SqlDr("UJ40")) Then _UJ40 = SqlDr("U40")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
 #End Region
 
 #Region "Insert"

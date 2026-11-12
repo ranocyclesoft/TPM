@@ -15,6 +15,11 @@ Public Class driversalary_view
             cDriverSalary.DriverSearch = ddlDriver.SelectedValue
             If cDriverSalary.RetrieveDriverSalary(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_DriverSalary = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -86,12 +91,19 @@ Public Class driversalary_view
                 cDriverSalary.DriverSearch = ddlDriver.SelectedValue
                 If cDriverSalary.RetrieveDriverSalary(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_DriverSalary = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+
+                Session("ID") = ""
             Else
 
                 ClientScript.GetPostBackEventReference(Me, String.Empty)
@@ -159,7 +171,7 @@ Public Class driversalary_view
         If e.CommandName = "EditDriverSalary" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = commandArgs(0)
-
+            Session("ID") = commandArgs(0)
             Dim charArray As Array = ID.Split("|")
             Dim PkDriverSalary As String = charArray(0).ToString()
             Dim PkDriver As String = charArray(1).ToString()

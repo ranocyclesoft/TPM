@@ -68,6 +68,15 @@ Partial Public Class sparepartrequest_new
     Protected WithEvents txtSparepartRequestDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''UpdatePanelVehicleChecker control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelVehicleChecker As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''ddlVehicleChecker control.
     '''</summary>
     '''<remarks>
@@ -86,6 +95,24 @@ Partial Public Class sparepartrequest_new
     Protected WithEvents lblGarage As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
+    '''UpdatePanelDriver control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelDriver As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlDriver control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlDriver As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''ddlEmployee control.
     '''</summary>
     '''<remarks>
@@ -95,6 +122,24 @@ Partial Public Class sparepartrequest_new
     Protected WithEvents ddlEmployee As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''rbWorkshop control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rbWorkshop As Global.System.Web.UI.WebControls.RadioButton
+
+    '''<summary>
+    '''rbStoring control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rbStoring As Global.System.Web.UI.WebControls.RadioButton
+
+    '''<summary>
     '''txtDescription control.
     '''</summary>
     '''<remarks>
@@ -102,6 +147,24 @@ Partial Public Class sparepartrequest_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''UpdatePanelMessage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelMessage As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''UpdatePanelDatatable control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelDatatable As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlItem control.
@@ -129,6 +192,24 @@ Partial Public Class sparepartrequest_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents hdnNo As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
+    '''txtRemarks control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtRemarks As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''HiddenField1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents HiddenField1 As Global.System.Web.UI.WebControls.HiddenField
 
     '''<summary>
     '''btnAdd control.

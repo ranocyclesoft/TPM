@@ -244,4 +244,24 @@ Public Class trucking_emklprice_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Protected Sub ddlType_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlType.SelectedIndexChanged
+        Try
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "Type", " $('.select2').select2();", True)
+
+            ddlSize.Items.Clear()
+            If ddlType.SelectedValue = "Lowbed" Then
+                ddlSize.Items.Add(New ListItem("40", "40"))
+            Else
+                ' Syntaxes: New ListItem("Text Displayed", "Value")
+                ddlSize.Items.Add(New ListItem("20", "20"))
+                ddlSize.Items.Add(New ListItem("40", "40"))
+                ddlSize.Items.Add(New ListItem("LCL", "LCL"))
+            End If
+            UpdatePanel1.Update()
+            UpdatePanelType.Update()
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
 End Class

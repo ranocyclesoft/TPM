@@ -71,9 +71,16 @@ Public Class deliverystatus_view
                     lblWarning.Text = strErrorMessage
                 End If
 
+                If Not String.IsNullOrWhiteSpace(Session("FromDate")) Then
+                    txtDateFrom.Text = CDate(Session("FromDate")).ToString("dd MMM yyyy")
+                End If
+                If Not String.IsNullOrWhiteSpace(Session("ToDate")) Then
+                    txtDateTo.Text = CDate(Session("ToDate")).ToString("dd MMM yyyy")
+                End If
+
                 Dim dsData As New DataSet
-                cTrOrderTruckingCoil.StartDate = Now.AddDays(-7)
-                cTrOrderTruckingCoil.FinishDate = Now
+                cTrOrderTruckingCoil.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrOrderTruckingCoil.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrOrderTruckingCoil.RetrieveOrderTruckingCoil(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     rptData.DataSource = dvData
@@ -108,6 +115,8 @@ Public Class deliverystatus_view
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
+            Session("FromDate") = txtDateFrom.Text
+            Session("ToDate") = txtDateTo.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -121,20 +130,29 @@ Public Class deliverystatus_view
                 cTrOrderTruckingCoil.PICBy = Session("Username")
                 cTrOrderTruckingCoil.PICBranch = Session("BranchId")
                 cTrOrderTruckingCoil.PICPosition = Session("PositionId")
-                If cTrOrderTruckingCoil.EditOrderTruckingCoilDeliveryStatus(strErrorMessage) Then
-                    Dim cAuditTrail As New SysAuditTrail
-                    cAuditTrail.Type = "Delete"
-                    cAuditTrail.PICBy = Session("Username")
-                    cAuditTrail.PICDate = Date.Now
-                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Deleting " & EventLabel
-                    If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                        Throw New Exception(strErrorMessage)
+                If cTrOrderTruckingCoil.RetrieveOrderTruckingCoil(strErrorMessage) Then
+                    If EventValue > CInt(cTrOrderTruckingCoil.DeliveryStatus) Then
+                        If cTrOrderTruckingCoil.EditOrderTruckingCoilDeliveryStatus(strErrorMessage) Then
+                            Dim cAuditTrail As New SysAuditTrail
+                            cAuditTrail.Type = "Delete"
+                            cAuditTrail.PICBy = Session("Username")
+                            cAuditTrail.PICDate = Date.Now
+                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                            cAuditTrail.Description = "Deleting " & EventLabel
+                            If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
+                                Throw New Exception(strErrorMessage)
+                            End If
+                            Session("SuccessInfo") = "Succesfully change delivery status of " + EventLabel + " from database."
+                            Response.Redirect("deliverystatus_view")
+                        Else
+                            pnlAlert.Visible = True
+                            lblAlert.Text = strErrorMessage
+                            Throw New Exception(strErrorMessage)
+                        End If
+                    Else
+                        pnlWarning.Visible = True
+                        lblWarning.Text = "Status dokumen " + EventLabel + " tidak bisa diturunkan"
                     End If
-                    Session("SuccessInfo") = "Succesfully change delivery status of " + EventLabel + " from database."
-                    Response.Redirect("deliverystatus_view")
-                Else
-                    Throw New Exception(strErrorMessage)
                 End If
             End If
         Catch ex As Exception

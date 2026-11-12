@@ -21,17 +21,8 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Loading Un Loading</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Loading Un Loading</a></li>
-                            <li class="breadcrumb-item active">Loading Un Loading New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
+                        <h1 class="m-0">Bongkar Muat</h1>
+                    </div> 
                 </div>
                 <!-- /.row -->
             </div>
@@ -44,7 +35,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Loading Un Loading Information</h3>
+                        <h3 class="card-title">Bongkar Muat Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -67,7 +58,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="lblLoadingUnLoadingCode">Loading Un Loading Code</label><br />
+                                    <label for="lblLoadingUnLoadingCode">Bongkar Muat Code</label><br />
                                     <asp:Label ID="lblLoadingUnLoadingCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>

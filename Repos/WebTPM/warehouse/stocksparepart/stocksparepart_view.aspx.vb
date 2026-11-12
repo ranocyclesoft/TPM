@@ -12,6 +12,11 @@ Public Class stocksparepart_view
             cTrStockSparepart.Search = txtSearch.Text
             If cTrStockSparepart.RetrieveStockSparepart(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_StockSparepart = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -73,12 +78,18 @@ Public Class stocksparepart_view
                 cTrStockSparepart.Search = ""
                 If cTrStockSparepart.RetrieveStockSparepart(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_StockSparepart = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+                Session("ID") = ""
             Else
                 'handle manual post back from javascript.
                 Dim Parameter As String = Request("__EVENTARGUMENT")

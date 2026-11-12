@@ -41,7 +41,7 @@ Public Class trucking_emklprice_edit
                     txtDescription.Text = cTruckingEMKLPrice.Description
 
                     If ddlSize.SelectedValue = "LCL" Then
-                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();", True)
+                        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "LCL();uomSelected();", True)
                     Else
                         ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
                     End If
@@ -156,11 +156,14 @@ Public Class trucking_emklprice_edit
                 strErrorMessage += "Price Must Be Filled In.<br />"
             End If
             If ddlSize.SelectedValue = "LCL" Then
-                If String.IsNullOrEmpty(txtMinTonase.Text) Then
-                    strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
-                End If
-                If String.IsNullOrEmpty(txtMinVolume.Text) Then
-                    strErrorMessage += "Minimal Volume Must Be Filled In.<br />"
+                If ddlUom.SelectedItem.Text = "KG" Then
+                    If String.IsNullOrEmpty(txtMinTonase.Text) Then
+                        strErrorMessage += "Minimal Tonase Must Be Filled In.<br />"
+                    End If
+                Else
+                    If String.IsNullOrEmpty(txtMinVolume.Text) Then
+                        strErrorMessage += "Minimal Volume Must Be Filled In.<br />"
+                    End If
                 End If
                 If String.IsNullOrEmpty(txtRange.Text) Then
                     strErrorMessage += "Range Must Be Filled In.<br />"
@@ -245,6 +248,26 @@ Public Class trucking_emklprice_edit
             Else
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "NonLCL();", True)
             End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub ddlType_OnSelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlType.SelectedIndexChanged
+        Try
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "Type", " $('.select2').select2();", True)
+
+            ddlSize.Items.Clear()
+            If ddlType.SelectedValue = "Lowbed" Then
+                ddlSize.Items.Add(New ListItem("40", "40"))
+            Else
+                ' Syntaxes: New ListItem("Text Displayed", "Value")
+                ddlSize.Items.Add(New ListItem("20", "20"))
+                ddlSize.Items.Add(New ListItem("40", "40"))
+                ddlSize.Items.Add(New ListItem("LCL", "LCL"))
+            End If
+            UpdatePanel1.Update()
+            UpdatePanelType.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

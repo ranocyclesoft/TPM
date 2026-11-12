@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="truckingprice_new.aspx.vb" Inherits="WebTPM.truckingprice_new" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Content Wrapper. Contains page content -->
@@ -10,21 +10,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Trucking Price</h1>
+                        <h1 class="m-0">Trucking Price</h1>
                     </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Trucking Price</a></li>
-                            <li class="breadcrumb-item active">Trucking Price New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
                 </div>
-                <!-- /.row -->
             </div>
-            <!-- /.container-fluid -->
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -33,7 +22,7 @@
                 <!-- SELECT2 EXAMPLE -->
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Trucking Price Information</h3> 
+                        <h3 class="card-title">Trucking Price Information</h3>
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -84,14 +73,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="ddlExim">Exim</label>                                    
+                                    <label for="ddlExim">Exim</label>
                                     <asp:DropDownList runat="server" ID="ddlExim" CssClass="form-control select2">
                                         <asp:ListItem Value="EXPORT" Selected="True">EXPORT</asp:ListItem>
                                         <asp:ListItem Value="IMPORT">IMPORT</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlSize">Size</label>
                                     <asp:DropDownList ID="ddlSize" runat="server" CssClass="form-control select2">
@@ -101,18 +90,12 @@
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtPrice">Price</label>
                                     <asp:TextBox ID="txtPrice" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">                            
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="txtDescription">Description</label>
-                                    <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -120,6 +103,14 @@
                                     <label for="chbIsNgepok">Is Ngepok </label>
                                     <br />
                                     <input type="checkbox" runat="server" id="chbIsNgepok" name="my-checkbox" data-bootstrap-switch>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="txtDescription">Description</label>
+                                    <asp:TextBox ID="txtDescription" TextMode="MultiLine" MaxLength="250" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

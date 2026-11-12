@@ -79,17 +79,8 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Delivery Status List</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Delivery Status</a></li>
-                            <li class="breadcrumb-item"><a href="deliverystatus_view">Delivery Status</a></li>
-                            <li class="breadcrumb-item active">Delivery Status View</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
+                        <h1 class="m-0">Delivery Status</h1>
+                    </div> 
                 </div>
                 <!-- /.row -->
             </div>
@@ -178,7 +169,7 @@
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="EditOrder" />
                                                 
-                                                <a href="#modal-update" onclick="InitConfirmModal('<%# Eval("Pk_OrderTruckingCoil") %>','<%# Eval("Code_Order") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Update</a>
+                                                <a href="#modal-update" onclick="InitConfirmModal('<%# Eval("Pk_OrderTruckingCoil") %>','<%# Eval("CustomerOrder") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Update</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>

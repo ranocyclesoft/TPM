@@ -390,9 +390,10 @@ Public Class TrVehicleChecker
                     SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("Remarks").ToString
                     SqlCmd.Parameters.Add("@isChecked", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isChecked").ToString)
                     SqlCmd.Parameters.Add("@Checker", SqlDbType.VarChar, 50).Value = _PICBy
+                    SqlCmd.Parameters.Add("@isSparepart", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isSparepart").ToString)
 
                     SqlCmd.CommandType = CommandType.Text
-                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker"
+                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker, @isSparepart"
                     SqlCmd.Connection = SqlConn
                     SqlCmd.ExecuteNonQuery()
                 End If

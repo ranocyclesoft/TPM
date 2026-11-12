@@ -86,6 +86,15 @@ Partial Public Class customer_new
     Protected WithEvents txtCustomerName As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtCodeAlias control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtCodeAlias As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''txtAddress control.
     '''</summary>
     '''<remarks>

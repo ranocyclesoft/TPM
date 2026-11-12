@@ -27,23 +27,13 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Edit Customer</h1>
+                        <h1 class="m-0">Customer</h1>
                     </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Customer</a></li>
-                            <li class="breadcrumb-item active">Customer Edit</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
                 </div>
                 <!-- /.row -->
             </div>
             <!-- /.container-fluid -->
         </div>
-
         <!-- /.content-header -->
         <!-- Main content -->
         <section class="content">
@@ -75,7 +65,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="lblCustomerCode">Customer Code</label><br />
-                                    <asp:Label ID="lblCustomerCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
+                                    <asp:Label ID="lblCustomerCode" Width="400px" runat="server" Height="18px">
+                                    </asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -88,17 +79,25 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="lblCodeAlias">Code Alias</label><br />
+                                    <asp:Label ID="lblCodeAlias" Width="400px" runat="server" Height="18px"></asp:Label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtAddress">Address</label>
                                     <asp:TextBox ID="txtAddress" MaxLength="250" runat="server" TextMode="MultiLine" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtPhone">Phone</label>
                                     <asp:TextBox ID="txtPhone" runat="server" MaxLength="15" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtEmail">Email Adress</label>
                                     <asp:TextBox ID="txtEmail" runat="server" MaxLength="15" CssClass="form-control"></asp:TextBox>

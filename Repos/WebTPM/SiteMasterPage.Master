@@ -325,7 +325,7 @@
                                     <li class="nav-item">
                                         <a href="<%=ResolveUrl("~") %>parameter/loadingunloading/loadingunloading_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
-                                            <p>Loading Un Loading</p>
+                                            <p>Bongkar Muat</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">

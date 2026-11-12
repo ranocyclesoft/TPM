@@ -42,7 +42,7 @@
                     }
                 ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
-        }); 
+        });
 
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
@@ -66,21 +66,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">User Group List</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Security</a></li>
-                            <li class="breadcrumb-item"><a href="usergroup_view">User group</a></li>
-                            <li class="breadcrumb-item active">User Group View</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">User Group</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->

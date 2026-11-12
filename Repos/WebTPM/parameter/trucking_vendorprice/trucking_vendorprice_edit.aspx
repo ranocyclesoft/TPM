@@ -9,21 +9,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Edit Trucking Vendor Price</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Trucking Vendor Price</a></li>
-                            <li class="breadcrumb-item active">Trucking Vendor Price Edit</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">Trucking Vendor Price</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -84,7 +73,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlSize">Size</label>
                                     <asp:DropDownList ID="ddlSize" runat="server" CssClass="form-control select2">
@@ -94,7 +83,7 @@
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtPrice">Price</label>
                                     <asp:TextBox ID="txtPrice" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>

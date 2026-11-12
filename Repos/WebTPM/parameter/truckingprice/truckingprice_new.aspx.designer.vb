@@ -131,15 +131,6 @@ Partial Public Class truckingprice_new
     Protected WithEvents txtPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtDescription control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''chbIsNgepok control.
     '''</summary>
     '''<remarks>
@@ -147,6 +138,15 @@ Partial Public Class truckingprice_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents chbIsNgepok As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
+
+    '''<summary>
+    '''txtDescription control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''btnSave control.

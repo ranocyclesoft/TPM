@@ -11,6 +11,16 @@
                 defaultDate: new Date()
             });
         })
+        function showMsgWarning(msg) {
+            document.getElementById('pnlWarningDetail').style.display = 'block';
+            document.getElementById('lblWarningDetail').innerHTML = msg;
+            $('.select2').select2();
+        }
+        function hideMsgWarning() {
+            document.getElementById('pnlWarningDetail').style.display = 'none';
+            document.getElementById('lblWarningDetail').innerHTML = '';
+            $('.select2').select2();
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -23,15 +33,6 @@
                     <div class="col-sm-6">
                         <h1 class="m-0">Sparepart Request</h1>
                     </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Mechanic</a></li>
-                            <li class="breadcrumb-item"><a href="#">Sparepart Request</a></li>
-                            <li class="breadcrumb-item active">Sparepart Request New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
                 </div>
                 <!-- /.row -->
             </div>
@@ -76,29 +77,52 @@
                                 </div>
                             </div>
                         </div>
+                        <asp:UpdatePanel ID="UpdatePanelVehicleChecker" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ddlVehicleChecker">Vehicle Checker</label>
+                                            <asp:DropDownList runat="server" ID="ddlVehicleChecker" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicleChecker_OnSelectedIndexChanged">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="lblGarage">Garage</label><br />
+                                            <asp:Label ID="lblGarage" Width="400px" runat="server" Height="18px"></asp:Label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlVehicleChecker">Vehicle Checker</label>
-                                    <asp:DropDownList runat="server" ID="ddlVehicleChecker" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlVehicleChecker_OnSelectedIndexChanged">
-                                    </asp:DropDownList>
-                                </div>
-                            </div> 
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="lblGarage">Garage</label><br />
-                                    <asp:Label ID="lblGarage" Width="400px" runat="server" Height="18px"></asp:Label>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelDriver" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlDriver">Driver</label>
+                                            <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlEmployee">Mechanic</label>
                                     <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
                                     </asp:DropDownList>
                                 </div>
-                            </div> 
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlEmployee">Location</label><br />
+                                    <asp:RadioButton ID="rbWorkshop" runat="server" Text="&nbsp Workshop" GroupName="Gender" Checked="true" />&nbsp&nbsp&nbsp&nbsp
+                                    <asp:RadioButton ID="rbStoring" runat="server" Text="&nbsp Storing" GroupName="Gender" />
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description Pengerjaan</label>
@@ -110,59 +134,82 @@
                         <div class="card-header">
                             <h3 class="card-title">Details</h3>
                         </div>
-                        <br />
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlItem">Item Sparepart</label>
-                                    <asp:DropDownList runat="server" ID="ddlItem" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                        <asp:UpdatePanel ID="UpdatePanelMessage" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="alert alert-warning alert-dismissible" id="pnlWarningDetail" style="display: none">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
+                                    <label id="lblWarningDetail"></label>
                                 </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label for="txtQty">Qty</label>
-                                    <asp:TextBox ID="txtQty" runat="server" CssClass="form-control" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
-                                </div>                                
-                                <asp:HiddenField runat="server" id="hdnNo"/>
-                            </div>
-                        </div>                        
-                        <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                        <asp:UpdatePanel ID="UpdatePanelDatatable" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="row" style="margin-top: 30px">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ddlItem">Item Sparepart</label>
+                                            <asp:DropDownList runat="server" ID="ddlItem" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label for="txtQty">Qty</label>
+                                            <asp:TextBox ID="txtQty" runat="server" CssClass="form-control" MaxLength="3" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
+                                        </div>
+                                        <asp:HiddenField runat="server" ID="hdnNo" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                     <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="txtRemarks">Remarks</label>
+                                            <asp:TextBox ID="txtRemarks" runat="server" CssClass="form-control" MaxLength="250"></asp:TextBox>
+                                        </div>
+                                        <asp:HiddenField runat="server" ID="HiddenField1" />
+                                    </div>
+                                </div>
+                                <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" Style="margin-bottom: 20px; margin-top: 20px" />
+                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
+                                    <HeaderTemplate>
+                                        <table id="datatable" class="table table-striped table-bordered">
+                                            <thead>
+                                                <tr class="text-center">
+                                                    <th>No</th>
+                                                    <th>Item</th>
+                                                    <th>Qty</th>
+                                                    <th>Remarks</th>
+                                                    <th class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
 
-                        <br />
-                        <br />
-                        <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
-                            <HeaderTemplate>
-                                <table id="datatable" class="table table-striped table-bordered">
-                                    <thead>
-                                        <tr class="text-center">
-                                            <th>No</th>
-                                            <th>Item</th> 
-                                            <th>Qty</th>
-                                            <th class="text-center">Action</th>
+                                            <tbody>
+                                    </HeaderTemplate>
+
+                                    <ItemTemplate>
+                                        <tr>
+                                            <asp:HiddenField ID="hdnItem" runat="server" Value='<%# Eval("Fk_Item") %>' />
+                                            <td class="text-center">
+                                                <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
+                                            <td>
+                                                <asp:Label ID="lblItemName" Width="300px" Text='<%# Eval("Name_Item") %>' runat="server" Height="18px"></asp:Label></td>
+                                            <td class="text-center">
+                                                <asp:Label ID="lblQty" Width="100px" Text='<%# Eval("Qty") %>' runat="server" Height="18px"></asp:Label></td>
+                                            <td class="text-center">
+                                                <asp:Label ID="lblRemarks" Width="400px" Text='<%# Eval("Remarks") %>' runat="server" Height="18px"></asp:Label></td>
+                                            <td class="text-center">
+                                                <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
+                                                <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
+                                            </td>
                                         </tr>
-                                    </thead>
-
-                                    <tbody>
-                            </HeaderTemplate>
-
-                            <ItemTemplate>
-                                <tr>
-                                    <asp:HiddenField ID="hdnItem" runat="server" Value='<%# Eval("Fk_Item") %>' /> 
-                                    <td class="text-center"><asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server" ></asp:Label></td>
-                                    <td><asp:Label ID="lblItemName" Width="400px" Text='<%# Eval("Name_Item") %>' runat="server" Height="18px"></asp:Label></td>
-                                    <td class="text-center"><asp:Label ID="lblQty" Width="400px" Text='<%# Eval("Qty") %>' runat="server" Height="18px"></asp:Label></td> 
-                                    <td class="text-center"> 
-                                        <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
-                                        <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
-                                    </td>
-                                </tr>
-                            </ItemTemplate>
-                            <FooterTemplate>
-                                </tbody> 
+                                    </ItemTemplate>
+                                    <FooterTemplate>
+                                        </tbody> 
                                                     </table>
-                            </FooterTemplate>
-                        </asp:Repeater>
-                        <br />
+                                    </FooterTemplate>
+                                </asp:Repeater>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
                         <a href="sparepartrequest_view" class="btn btn-secondary">Back</a>
                     </div>

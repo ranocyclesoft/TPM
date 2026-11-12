@@ -13,6 +13,11 @@ Public Class sparepartrequest_view
             cTrsparepartrequest.FinishDate = txtDateTo.Text
             If cTrsparepartrequest.RetrieveSparepartRequest(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_SparepartRequest = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -71,16 +76,22 @@ Public Class sparepartrequest_view
                 End If
 
                 Dim dsData As New DataSet
-                cTrsparepartrequest.StartDate = Now.AddDays(-7)
-                cTrsparepartrequest.FinishDate = Now
+                cTrsparepartrequest.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrsparepartrequest.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrsparepartrequest.RetrieveSparepartRequest(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_SparepartRequest = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+                Session("ID") = ""
             Else
                 'handle manual post back from javascript.
                 Dim Parameter As String = Request("__EVENTARGUMENT")
@@ -106,6 +117,8 @@ Public Class sparepartrequest_view
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
+            Session("FromDate") = txtDateFrom.Text
+            Session("ToDate") = txtDateTo.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -144,7 +157,7 @@ Public Class sparepartrequest_view
         If e.CommandName = "EditSparepartRequest" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
-
+            Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
             Response.Redirect("sparepartrequest_edit.aspx?id=" + ID)
         End If

@@ -724,6 +724,37 @@ Public Class TrOrderEMKL
         End Try
     End Function
 
+    Public Function RetrieveOrderDetailByContainer(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 11).Value = _ContainerNo
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "OrderContainerDetail_RetrieveByContainer @Pk, @ContainerNo"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Fk_Destination")) Then _FkDestination = SqlDr("Fk_Destination")
+                If Not IsDBNull(SqlDr("Fk_Vendor")) Then _FkVendor = SqlDr("Fk_Vendor")
+                If Not IsDBNull(SqlDr("Size")) Then _Size = SqlDr("Size")
+                If Not IsDBNull(SqlDr("Trucking_Price")) Then _TruckingPrice = SqlDr("Trucking_Price")
+                If Not IsDBNull(SqlDr("TruckingEMKL_Price")) Then _TruckingEMKLPrice = SqlDr("TruckingEMKL_Price")
+                If Not IsDBNull(SqlDr("CustomEMKL_Price")) Then _CustomEMKLPrice = SqlDr("CustomEMKL_Price")
+                If Not IsDBNull(SqlDr("BehandleEMKL_Price")) Then _BehandleEMKLPrice = SqlDr("BehandleEMKL_Price")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function RetrieveOrderDetailByOrderEMKL(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand

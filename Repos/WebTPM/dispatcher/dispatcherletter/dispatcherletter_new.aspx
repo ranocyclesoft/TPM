@@ -67,17 +67,8 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Surat Pengajuan Dispatcher</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Dispatcher</a></li>
-                            <li class="breadcrumb-item"><a href="#">Surat Pengajuan Dispatcher</a></li>
-                            <li class="breadcrumb-item active">Surat Pengajuan Dispatcher New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
+                        <h1 class="m-0">Surat Pengajuan Dispatcher</h1>
+                    </div> 
                 </div>
                 <!-- /.row -->
             </div>

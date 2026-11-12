@@ -14,6 +14,11 @@ Public Class finishing_truckingcoil_view
             cTrFinishingTruckingCoil.FinishDate = txtDateTo.Text
             If cTrFinishingTruckingCoil.RetrieveFinishingTruckingCoil(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_OrderTruckingCoil = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -60,16 +65,22 @@ Public Class finishing_truckingcoil_view
                 End If
 
                 Dim dsData As New DataSet
-                cTrFinishingTruckingCoil.StartDate = Now.AddDays(-7)
-                cTrFinishingTruckingCoil.FinishDate = Now
+                cTrFinishingTruckingCoil.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrFinishingTruckingCoil.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrFinishingTruckingCoil.RetrieveFinishingTruckingCoil(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_OrderTruckingCoil = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+                Session("ID") = ""
             Else
                 'handle manual post back from javascript.
                 Dim Parameter As String = Request("__EVENTARGUMENT")
@@ -95,6 +106,8 @@ Public Class finishing_truckingcoil_view
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
+            Session("FromDate") = txtDateFrom.Text
+            Session("ToDate") = txtDateTo.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -133,6 +146,7 @@ Public Class finishing_truckingcoil_view
         If e.CommandName = "UpdateFinishing" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
+            Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
             Response.Redirect("finishing_truckingcoil_update.aspx?id=" + ID)
         ElseIf e.CommandName = "DeleteFinishing" Then
@@ -143,6 +157,7 @@ Public Class finishing_truckingcoil_view
         Else
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
+            Session("ID") = commandArgs(0)
             Response.Redirect("finishing_truckingcoil_edit.aspx?id=" + ID)
         End If
     End Sub

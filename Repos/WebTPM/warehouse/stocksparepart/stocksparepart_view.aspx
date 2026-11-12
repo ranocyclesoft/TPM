@@ -64,21 +64,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Stock Sparepart List</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Warehouse</a></li>
-                            <li class="breadcrumb-item"><a href="stocksparepart_view">Stock Sparepart</a></li>
-                            <li class="breadcrumb-item active">Stock Sparepart View</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">Stock Sparepart</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -87,10 +76,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card table-responsive">
-                            <div class="card-header">
-                               <%-- <a href="StockSparepart_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
-                                <br />
-                                <br />--%>
+                            <div class="card-header"> 
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">

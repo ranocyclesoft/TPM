@@ -318,6 +318,7 @@ D:\SOURCE\Repos\WebTPM\bin\pt\Microsoft.ReportViewer.WinForms.resources.dll
 D:\SOURCE\Repos\WebTPM\bin\ru\Microsoft.ReportViewer.WinForms.resources.dll
 D:\SOURCE\Repos\WebTPM\bin\zh-CHS\Microsoft.ReportViewer.WinForms.resources.dll
 D:\SOURCE\Repos\WebTPM\bin\zh-CHT\Microsoft.ReportViewer.WinForms.resources.dll
+D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.vbproj.AssemblyReference.cache
 D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.Resources.resources
 D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.vbproj.GenerateResource.cache
 D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.vbproj.CoreCompileInputs.cache
@@ -330,5 +331,4 @@ D:\SOURCE\Repos\WebTPM\bin\Telerik.OpenAccess.dll
 D:\SOURCE\Repos\WebTPM\bin\Dapper.dll
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.pdb
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.dll.config
-D:\SOURCE\Repos\WebTPM\obj\Debug\WebTPM.vbproj.AssemblyReference.cache
 D:\SOURCE\Repos\WebTPM\bin\clsTPM.xml

@@ -7,6 +7,7 @@ Public Class MsCustomer
 #Region "Variable"
     Dim _Pk As Int64
     Dim _Code As String
+    Dim _CodeAlias As String
     Dim _Name As String
     Dim _Address As String
     Dim _Phone As String
@@ -46,6 +47,15 @@ Public Class MsCustomer
         End Get
         Set(ByVal value As String)
             _Code = value
+        End Set
+    End Property
+
+    Public Property CodeAlias() As String
+        Get
+            CodeAlias = _CodeAlias
+        End Get
+        Set(ByVal value As String)
+            _CodeAlias = value
         End Set
     End Property
 
@@ -270,6 +280,7 @@ Public Class MsCustomer
 
             While SqlDr.Read
                 If Not IsDBNull(SqlDr("Code_Customer")) Then _Code = SqlDr("Code_Customer")
+                If Not IsDBNull(SqlDr("Code_Alias")) Then _CodeAlias = SqlDr("Code_Alias")
                 If Not IsDBNull(SqlDr("Name_Customer")) Then _Name = SqlDr("Name_Customer")
                 If Not IsDBNull(SqlDr("Address_Customer")) Then _Address = SqlDr("Address_Customer")
                 If Not IsDBNull(SqlDr("Phone")) Then _Phone = SqlDr("Phone")
@@ -310,6 +321,7 @@ Public Class MsCustomer
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 50).Value = _Code
+            SqlCmd.Parameters.Add("@CodeAlias", SqlDbType.VarChar, 10).Value = _CodeAlias
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@Address", SqlDbType.VarChar, 250).Value = _Address
             SqlCmd.Parameters.Add("@Phone", SqlDbType.VarChar, 15).Value = _Phone
@@ -333,7 +345,7 @@ Public Class MsCustomer
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "Customer_Insert @Code, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PPh, @Email, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "Customer_Insert @Code, @CodeAlias, @Name, @Address, @Phone, @PIC_Name, @Letter_Head, @Fk_BankInvoice, @AccCompanyInvoice, @Fk_BankDebitNote1, @AccCompanyDebitNote1, @Fk_BankDebitNote2, @AccCompanyDebitNote2, @NPWPNo, @NPWPDocument, @PPh, @Email, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 

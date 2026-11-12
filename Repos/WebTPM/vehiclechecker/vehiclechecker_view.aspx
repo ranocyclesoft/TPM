@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="vehiclechecker_view.aspx.vb" Inherits="WebTPM.vehiclechecker_view" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <!-- Page specific script -->
+    <!-- Page specific script -->
     <script>    
         $(function () {
             $('#datePickerDateFrom').datetimepicker({
@@ -76,21 +77,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Vehicle Checker List</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Transaction</a></li>
-                            <li class="breadcrumb-item"><a href="vehicle_checker_view">Vehicle Checker</a></li>
-                            <li class="breadcrumb-item active">Vehicle Checker View</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">Vehicle Checker</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -100,9 +90,6 @@
                     <div class="col-12">
                         <div class="card table-responsive">
                             <div class="card-header">
-                                <a href="vehiclechecker_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
-                                <br />
-                                <br />
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -129,6 +116,8 @@
                                     <div class="col-md-3" style="margin-top: 32px">
                                         <div class="form-group">
                                             <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+                                            &nbsp
+                                            <a href="vehiclechecker_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
                                         </div>
                                     </div>
                                 </div>
@@ -158,12 +147,12 @@
                                                     <th>Code</th>
                                                     <th>Date</th>
                                                     <th>Driver</th>
-                                                    <th>Vehicle</th>   
-                                                    <th>Garage</th>  
-                                                    <th>Status</th>  
+                                                    <th>Vehicle</th>
+                                                    <th>Garage</th>
+                                                    <th>Status</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
-                                            </thead> 
+                                            </thead>
                                             <tbody>
                                     </HeaderTemplate>
 
@@ -172,9 +161,9 @@
                                             <td class="text-center"><%# Eval("Code_VehicleChecker") %></td>
                                             <td class="text-center"><%# Eval("Date_VehicleChecker", "{0:dd MMM yyyy}") %></td>
                                             <td><%# Eval("Driver") %></td>
-                                            <td class="text-center"><%# Eval("Vehicle") %></td>  
-                                            <td class="text-center"><%# Eval("Garage") %></td>  
-                                            <td class="text-center"><%# Eval("Status") %></td> 
+                                            <td class="text-center"><%# Eval("Vehicle") %></td>
+                                            <td class="text-center"><%# Eval("Garage") %></td>
+                                            <td class="text-center"><%# Eval("Status") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_VehicleChecker") %>' CommandName="EditVehicleChecker" />
                                                 | 

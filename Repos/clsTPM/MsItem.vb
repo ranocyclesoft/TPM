@@ -190,7 +190,7 @@ Public Class MsItem
             SqlDr = SqlCmd.ExecuteReader
 
             While SqlDr.Read
-                If Not IsDBNull(SqlDr("Counter")) Then _Counter = SqlDr("Counter")
+                If Not IsDBNull(SqlDr("Counter")) Then _Code = SqlDr("Counter")
             End While
 
             Return True
@@ -265,7 +265,7 @@ Public Class MsItem
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@CodeHuruf", SqlDbType.VarChar, 3).Value = _CodeHuruf
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 6).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@FkBrand", SqlDbType.BigInt).Value = _FkBrand
             SqlCmd.Parameters.Add("@FkItemCategory", SqlDbType.Int).Value = _FkItemCategory
@@ -302,7 +302,7 @@ Public Class MsItem
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
             SqlCmd.Parameters.Add("@CodeHuruf", SqlDbType.VarChar, 3).Value = _CodeHuruf
-            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 6).Value = _Code
+            SqlCmd.Parameters.Add("@Code", SqlDbType.VarChar, 10).Value = _Code
             SqlCmd.Parameters.Add("@Name", SqlDbType.VarChar, 50).Value = _Name
             SqlCmd.Parameters.Add("@FkBrand", SqlDbType.BigInt).Value = _FkBrand
             SqlCmd.Parameters.Add("@FkItemCategory", SqlDbType.BigInt).Value = _FkItemCategory

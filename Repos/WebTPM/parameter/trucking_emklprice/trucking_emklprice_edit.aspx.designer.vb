@@ -86,6 +86,33 @@ Partial Public Class trucking_emklprice_edit
     Protected WithEvents ddlCustomer As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''UpdatePanelType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelType As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''ddlDestination control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''UpdatePanel1 control.
     '''</summary>
     '''<remarks>
@@ -104,22 +131,13 @@ Partial Public Class trucking_emklprice_edit
     Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlDestination control.
+    '''ddlUom control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlType control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents ddlUom As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtPrice control.
@@ -156,15 +174,6 @@ Partial Public Class trucking_emklprice_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtMinVolume As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlUom control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlUom As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''txtRange control.

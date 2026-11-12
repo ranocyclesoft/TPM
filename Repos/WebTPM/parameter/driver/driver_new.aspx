@@ -21,24 +21,14 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Driver</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="driver_view">Driver</a></li>
-                            <li class="breadcrumb-item active">Driver New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
+                        <h1 class="m-0">Driver</h1>
+                    </div> 
                 </div>
                 <!-- /.row -->
             </div>
         </div>
         <!-- /.content-header -->
-        <!-- Main content -->
-        <!-- Main content -->
+        <!-- Main content --> 
         <section class="content">
             <div class="container-fluid">
                 <div class="card card-default">

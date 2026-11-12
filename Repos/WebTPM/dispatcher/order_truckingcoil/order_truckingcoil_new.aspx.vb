@@ -201,7 +201,7 @@ Public Class order_truckingcoil_new
 
                 ddlImportOrderNo.DataSource = dvData
                 ddlImportOrderNo.DataValueField = "Pk_OrderEMKL"
-                ddlImportOrderNo.DataTextField = "Code_OrderEMKL"
+                ddlImportOrderNo.DataTextField = "OrderNo"
                 ddlImportOrderNo.DataBind()
 
                 Dim li As ListItem = New ListItem()
@@ -223,6 +223,7 @@ Public Class order_truckingcoil_new
         Dim dtDetail As New DataTable
         dtDetail.Columns.Add("No")
         dtDetail.Columns.Add("Container_No")
+        dtDetail.Columns.Add("Size")
         dtDetail.Rows.Add()
 
         ViewState("Detail_New.dtDetail") = dtDetail
@@ -358,6 +359,18 @@ Public Class order_truckingcoil_new
                 If ddlTypeCoil.SelectedValue = "0" Then
                     strErrorMessage += "No Type Coil Selected.<br />"
                 End If
+            ElseIf ddlServiceOrderType.SelectedValue = "Trucking" Then
+                If ddlEMKLType.SelectedValue = "Internal" Then
+                    If ddlImportOrderNo.SelectedValue = "0" Then
+                        strErrorMessage += "No Order No to Selected.<br />"
+                    End If
+                    If cOrderTruckingCoil.CheckOrderTruckingCoil(strErrorMessage) Then
+                        If cOrderTruckingCoil.Result > 0 Then
+                            strErrorMessage += ddlImportOrderNo.SelectedItem.Text + " already exist. Please insert different Order No"
+                        End If
+                    End If
+                End If
+
             End If
             If ddlDepo.SelectedValue = "0" Then
                 strErrorMessage += "No Depo to Selected.<br />"
@@ -376,16 +389,7 @@ Public Class order_truckingcoil_new
             End If
             Dim dtDetail As New DataTable
             If ddlServiceOrderType.SelectedValue = "Trucking" Then
-                If ddlEMKLType.SelectedValue = "Internal" Then
-                    If ViewState("Detail_New.dtDetail") IsNot Nothing Then
-                        dtDetail = ViewState("Detail_New.dtDetail")
-                        If dtDetail.Rows.Count <= 1 Then
-                            strErrorMessage += "Order Detail Must be Filled In.<br />"
-                        End If
-                    Else
-                        strErrorMessage += "Order Detail Must be Filled In.<br />"
-                    End If
-                Else
+                If ddlEMKLType.SelectedValue = "External" Then
                     If ViewState("Detail_New.dtDetail2") IsNot Nothing Then
                         dtDetail = ViewState("Detail_New.dtDetail2")
                         If dtDetail.Rows.Count <= 1 Then
@@ -426,21 +430,19 @@ Public Class order_truckingcoil_new
                 cOrderTruckingCoil.FkCustomerTo = Trim(ddlCustomerTo.SelectedValue)
                 cOrderTruckingCoil.NgepokType = Trim(ddlNgepokType.SelectedValue)
                 cOrderTruckingCoil.FkDestination = Trim(ddlDestination.SelectedValue)
-                cOrderTruckingCoil.Size = 0
+                cOrderTruckingCoil.Size = hdnSize.Value
                 cOrderTruckingCoil.Heavy = IIf(txtHeavy.Text = "", 0, txtHeavy.Text)
                 cOrderTruckingCoil.TypeCoil = Trim(ddlTypeCoil.SelectedValue)
                 cOrderTruckingCoil.AJUNo = Trim(txtAJUNo.Text)
                 cOrderTruckingCoil.OrderNo = Trim(txtOrderNo.Text)
                 cOrderTruckingCoil.FkDepo = Trim(ddlDepo.SelectedValue)
                 cOrderTruckingCoil.LoadingPrice = txtLoadingPrice.Text
-                cOrderTruckingCoil.Rounduse = txtRounduse.Text
-                If CDec(txtOverTime.Text) > 0 Then
-                    cOrderTruckingCoil.isOvertime = 1
-                Else
-                    cOrderTruckingCoil.isOvertime = 0
-                End If
-                cOrderTruckingCoil.Overtime = txtOverTime.Text
-                cOrderTruckingCoil.ChargeStay = txtChargeStay.Text
+                cOrderTruckingCoil.isRounduse = chkRounduse.Checked
+                cOrderTruckingCoil.Rounduse = 0
+                cOrderTruckingCoil.isOvertime = chkOverTime.Checked
+                cOrderTruckingCoil.Overtime = 0
+                cOrderTruckingCoil.isChargeStay = chkChargeStay.Checked
+                cOrderTruckingCoil.ChargeStay = 0
                 cOrderTruckingCoil.Escorterd = txtEscorterd.Text
                 cOrderTruckingCoil.Mel = txtMel.Text
                 cOrderTruckingCoil.PocketMoney = txtPocketMoney.Text
@@ -448,6 +450,7 @@ Public Class order_truckingcoil_new
                 cOrderTruckingCoil.UJRefundPrice = txtUJRefundPrice.Text
                 cOrderTruckingCoil.Status = "On Process"
                 cOrderTruckingCoil.Description = Trim(txtDescription.Text)
+                cOrderTruckingCoil.Garasi = IIf(ddlGarasi.SelectedValue = "", "COIL", ddlGarasi.SelectedValue)
                 cOrderTruckingCoil.dtDetail = dtDetail
                 cOrderTruckingCoil.PICBy = Session("Username")
                 cOrderTruckingCoil.PICBranch = Session("BranchId")
@@ -458,11 +461,11 @@ Public Class order_truckingcoil_new
                     cAuditTrail.PICBy = Session("Username")
                     cAuditTrail.PICDate = Date.Now
                     cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & ddlImportOrderNo.SelectedItem.Text
+                    cAuditTrail.Description = "Create New " & ddlCustomerFrom.SelectedItem.Text
                     If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                         Throw New Exception(strErrorMessage)
                     End If
-                    Session("SuccessInfo") = "Succesfully saved " + ddlImportOrderNo.SelectedItem.Text + " to database."
+                    Session("SuccessInfo") = "Succesfully saved " + ddlCustomerFrom.SelectedItem.Text + " to database."
                     Response.Redirect("order_truckingcoil_view")
                 Else
                     pnlWarning.Visible = True
@@ -480,26 +483,53 @@ Public Class order_truckingcoil_new
             End If
         End Try
     End Sub
+    Protected Sub ddlDestination_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlDestination.SelectedIndexChanged
+        Try
+            If ddlServiceOrderType.SelectedValue = "Coil" Then
+                Dim cMsUJCoil As New MsUJCoil
+                cMsUJCoil.FkDestination = CInt(ddlDestination.SelectedValue)
+                If cMsUJCoil.RetrieveUJCoilByFkDestination(strErrorMessage) Then
+                    txtPocketMoney.Text = String.Format("{0, 0:n0}", cMsUJCoil.Price)
+                End If
+            End If
 
-    'Protected Sub ddlEMKLType_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlEMKLType.SelectedIndexChanged
-    '    Try
-    '        If ddlEMKLType.SelectedValue = "Internal" Then
-    '            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabInternal();getCssCombo();", True)
-    '        Else
-    '            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "ActiveTab", "ActiveTabExternal();getCssCombo();", True)
-    '        End If
-    '        UpdatePanel1.Update()
-    '    Catch ex As Exception
-    '        pnlAlert.Visible = True
-    '        lblAlert.Text = ex.Message
-    '    End Try
-    'End Sub
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "JavascriptInvok", "$('.select2').select2();", True)
+            UpdatePanelDestination.Update()
+            UpdatePanelUangJalan.Update()
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
+
     Protected Sub ddlImportOrderNo_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlImportOrderNo.SelectedIndexChanged
         Try
             'get AJU No.
             cTrOrderEMKL.Pk = ddlImportOrderNo.SelectedValue
             If cTrOrderEMKL.RetrieveOrderEMKL(strErrorMessage) Then
                 txtAJUNo.Text = cTrOrderEMKL.AJUNo
+                ddlCustomerFrom.SelectedValue = cTrOrderEMKL.FkCustomerFrom
+                ddlCustomerTo.SelectedValue = cTrOrderEMKL.FkCustomerTo
+                cTrOrderEMKL.ContainerNo = ddlImportOrderNo.SelectedItem.Text.Substring(ddlImportOrderNo.SelectedItem.Text.Length - 11)
+                ' get dastination by Container
+                If cTrOrderEMKL.RetrieveOrderDetailByContainer(strErrorMessage) Then
+                    ddlDestination.SelectedValue = cTrOrderEMKL.FkDestination
+                End If
+                hdnSize.Value = cTrOrderEMKL.Size
+                'fill combo Uang Jalan Trucking here
+                Dim cMsUJTrucking As New MsUJTrucking
+                cMsUJTrucking.FkDestination = cTrOrderEMKL.FkDestination
+                If cTrOrderEMKL.Size = "20" Then
+                    If cMsUJTrucking.RetrieveUJTrucking20ByDestination(strErrorMessage) Then
+                        txtPocketMoney.Text = String.Format("{0, 0:n0}", cMsUJTrucking.UJ20)
+                    End If
+                Else
+                    If cMsUJTrucking.RetrieveUJTrucking40ByDestination(strErrorMessage) Then
+                        txtPocketMoney.Text = String.Format("{0, 0:n0}", cMsUJTrucking.UJ40)
+                    End If
+                End If
+                ddlCustomerFrom.Enabled = False
+                ddlDestination.Enabled = False
             Else
                 txtAJUNo.Text = ""
             End If
@@ -508,140 +538,30 @@ Public Class order_truckingcoil_new
             Dim dtDetail As New DataTable
             dtDetail.Columns.Add("No")
             dtDetail.Columns.Add("Container_No")
-            dtDetail.Rows.Add()
+            dtDetail.Columns.Add("Size")
+
+            Dim dr As DataRow = dtDetail.NewRow
+            dr("No") = "1"
+            dr("Container_No") = ddlImportOrderNo.SelectedItem.Text.Substring(ddlImportOrderNo.SelectedItem.Text.Length - 11)
+            dr("Size") = cTrOrderEMKL.Size
+            dtDetail.Rows.Add(dr)
             ViewState("Detail_New.dtDetail") = dtDetail
             rptData.DataSource = dtDetail
             rptData.DataBind()
             'fill aju no
             Dim stript = $"getCssCombo();fillAJUNO('{cTrOrderEMKL.AJUNo}');serviceOrderType();"
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "Javascriptinvok", stript, True)
-            UpdatePanel2.Update()
+            UpdatePanelImportOrderNo.Update()
             pnlUpdatedgvInternal.Update()
+            UpdatePanelCustomerOrder.Update()
+            UpdatePanelCustomerTo.Update()
+            UpdatePanelDestination.Update()
+            UpdatePanelUangJalan.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
-
-        Dim ddlContainer As DropDownList
-        Dim hdnContainer As HiddenField
-        Dim btnAdd As LinkButton
-        Dim btnEdit As LinkButton
-        Dim btnDelete As LinkButton
-        ddlContainer = e.Item.FindControl("ddlContainer")
-        hdnContainer = e.Item.FindControl("hdnContainer")
-        btnAdd = e.Item.FindControl("lbAdd")
-        btnEdit = e.Item.FindControl("lbEdit")
-        btnDelete = e.Item.FindControl("lbDelete")
-        Dim itemIndex As Integer = e.Item.ItemIndex
-        Dim dtDetail As New DataTable
-        If ViewState("Detail_New.dtDetail") IsNot Nothing Then
-            dtDetail = ViewState("Detail_New.dtDetail")
-        End If
-
-        If ddlContainer.SelectedValue = "" Then
-            strErrorMessage += "Container No Must Be Filled In.<br />"
-        End If
-
-        If e.CommandName = "Add" Then
-            If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            Else
-                If String.IsNullOrEmpty(dtDetail.Rows(0).Item(0).ToString) Then
-                    btnDelete.Visible = True
-                    btnEdit.Visible = True
-                    btnAdd.Visible = False
-                End If
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = ddlContainer.SelectedItem.Text
-                dtDetail.Rows.Add()
-                ViewState("Detail_New.dtDetail") = dtDetail
-                rptData.DataSource = dtDetail
-                rptData.DataBind()
-            End If
-        ElseIf e.CommandName = "Edit" Then
-            If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            Else
-
-                If String.IsNullOrEmpty(dtDetail.Rows(0).Item(0).ToString) Then
-                    btnDelete.Visible = True
-                    btnEdit.Visible = True
-                    btnAdd.Visible = False
-                End If
-                dtDetail.Rows.RemoveAt(itemIndex)
-                dtDetail.Rows(itemIndex).Item("No") = dtDetail.Rows.Count
-                dtDetail.Rows(itemIndex).Item("Container_No") = ddlContainer.SelectedItem.Text
-                dtDetail.Rows.Add()
-                ViewState("Detail_New.dtDetail") = dtDetail
-                rptData.DataSource = dtDetail
-                rptData.DataBind()
-            End If
-        Else
-            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
-            If dtDetail.Rows.Count = 0 Then
-                dtDetail.Rows.Add()
-                ViewState("Detail_New.dtDetail") = dtDetail
-                rptData.DataSource = dtDetail
-                rptData.DataBind()
-                btnDelete.Visible = False
-                btnEdit.Visible = False
-            Else
-                For i As Integer = 0 To dtDetail.Rows.Count - 1
-                    dtDetail.Rows(i).Item("No") = i + 1
-                Next
-                ViewState("Detail_New.dtDetail") = dtDetail
-                rptData.DataSource = dtDetail
-                rptData.DataBind()
-            End If
-        End If
-    End Sub
-
-    Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound
-        'object source, RepeaterCommandEventArgs e
-        If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
-            Dim ddlContainer As DropDownList
-            Dim hdnContainer As HiddenField
-            Dim btnAdd As LinkButton
-            Dim btnEdit As LinkButton
-            Dim btnDelete As LinkButton
-            ddlContainer = e.Item.FindControl("ddlContainer")
-            hdnContainer = e.Item.FindControl("hdnContainer")
-            btnAdd = e.Item.FindControl("lbAdd")
-            btnEdit = e.Item.FindControl("lbEdit")
-            btnDelete = e.Item.FindControl("lbDelete")
-            Dim itemIndex As Integer = e.Item.ItemIndex
-            Dim dtDetail As New DataTable
-            Dim dsData As New DataSet
-            If ddlImportOrderNo.SelectedValue <> "0" Then
-                cTrOrderEMKL.Code = ddlImportOrderNo.SelectedItem.Text
-                If cTrOrderEMKL.RetrieveOrderDetailByOrderEMKL(dsData, strErrorMessage) Then
-                    Dim dvData As DataView = dsData.Tables(0).DefaultView
-                    ddlContainer.DataSource = dvData
-                    ddlContainer.DataValueField = "Container_No"
-                    ddlContainer.DataTextField = "Container_No"
-                    ddlContainer.DataBind()
-
-                    Dim li As ListItem = New ListItem()
-                    li.Text = "Please Select"
-                    li.Value = "0"
-                    ddlContainer.Items.Insert(0, li)
-                End If
-                ddlContainer.SelectedValue = IIf(hdnContainer.Value = "", 0, hdnContainer.Value)
-            End If
-
-            If ddlContainer.SelectedValue = "0" Then
-                btnDelete.Visible = False
-                btnEdit.Visible = False
-            Else
-                btnAdd.Visible = False
-            End If
-        End If
-    End Sub
-
     Protected Sub rptData2_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData2.ItemCommand
         Dim lblNo As Label
         Dim lblContainerNo As Label

@@ -130,7 +130,7 @@
      
     <style>
         .fullbg {
-            background-image: url("<%=ResolveUrl("~") %>dist/img/tpm_truck2.jpg");
+            background-image: url("<%=ResolveUrl("~") %>dist/img/cargo.jpg");
             -webkit-background-size: cover;
             -moz-background-size: cover;
             -o-background-size: cover;

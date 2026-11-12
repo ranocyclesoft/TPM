@@ -14,6 +14,11 @@ Public Class orderemkl_view
             cTrOrderEMKL.FinishDate = txtDateTo.Text
             If cTrOrderEMKL.RetrieveOrderEMKL(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_OrderEMKL = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -71,12 +76,18 @@ Public Class orderemkl_view
                 cTrOrderEMKL.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrOrderEMKL.RetrieveOrderEMKL(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_OrderEMKL = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+                Session("ID") = ""
             Else
                 'handle manual post back from javascript.
                 Dim Parameter As String = Request("__EVENTARGUMENT")
@@ -216,7 +227,7 @@ Public Class orderemkl_view
         If e.CommandName = "EditOrderEMKL" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
-
+            Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
             Response.Redirect("orderemkl_edit.aspx?id=" + ID)
         End If

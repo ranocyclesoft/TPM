@@ -13,6 +13,11 @@ Public Class repair_view
             cTrRepair.FinishDate = txtDateTo.Text
             If cTrRepair.RetrieveRepair(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_Repair = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -71,10 +76,15 @@ Public Class repair_view
                 End If
 
                 Dim dsData As New DataSet
-                cTrRepair.StartDate = Now.AddDays(-7)
-                cTrRepair.FinishDate = Now
+                cTrRepair.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrRepair.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrRepair.RetrieveRepair(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_Repair = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
@@ -106,6 +116,8 @@ Public Class repair_view
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
+            Session("FromDate") = txtDateFrom.Text
+            Session("ToDate") = txtDateTo.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -144,7 +156,7 @@ Public Class repair_view
         If e.CommandName = "EditRepair" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
-
+            Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
             Response.Redirect("repair_edit.aspx?id=" + ID)
         End If

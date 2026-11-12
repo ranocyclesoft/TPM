@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="customer_new.aspx.vb" Inherits="WebTPM.customer_new" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"> 
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
         .myFileUpload {
             background-color: #f0f0f0;
@@ -27,17 +27,8 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Customer</h1>
+                        <h1 class="m-0">Customer</h1>
                     </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">Customer</a></li>
-                            <li class="breadcrumb-item active">Customer New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
                 </div>
                 <!-- /.row -->
             </div>
@@ -50,7 +41,7 @@
                 <div class="card card-default">
                     <div class="card-header">
                         <h3 class="card-title">Customer Information</h3>
-                         
+
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
@@ -88,17 +79,25 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="txtCodeAlias">Code Alias</label>
+                                    <asp:TextBox ID="txtCodeAlias" MaxLength="10" runat="server" CssClass="form-control"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="txtAddress">Address</label>
                                     <asp:TextBox ID="txtAddress" MaxLength="250" runat="server" TextMode="MultiLine" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtPhone">Phone</label>
                                     <asp:TextBox ID="txtPhone" runat="server" MaxLength="15" CssClass="form-control" onkeypress='return $.common.isNumberKey(event)'></asp:TextBox>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtEmail">Email Adress</label>
                                     <asp:TextBox ID="txtEmail" runat="server" MaxLength="15" CssClass="form-control"></asp:TextBox>
@@ -186,10 +185,11 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="chbIsAdmin">Is PPH </label> <br />
+                                    <label for="chbIsAdmin">Is PPH </label>
+                                    <br />
                                     <input type="checkbox" runat="server" id="chbPPh" name="my-checkbox" checked data-bootstrap-switch>
                                 </div>
-                            </div> 
+                            </div>
                         </div>
                         <!-- /.row -->
                         <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />

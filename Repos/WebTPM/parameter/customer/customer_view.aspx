@@ -65,21 +65,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Customer List</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="customer_view">Customer</a></li>
-                            <li class="breadcrumb-item active">Customer View</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">Customer</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
 
@@ -115,7 +104,7 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr class="text-center">
-                                                    <th>Customer Code</th>
+                                                    <th>Code</th>
                                                     <th>Name</th> 
                                                     <th>Address</th>
                                                     <th>Phone</th>
@@ -133,7 +122,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <asp:HiddenField runat="server" ID="hdnNPWPDoc" Value='<%# Eval("NPWPDocument") %>' />
-                                            <td class="text-center"><%# Eval("Code_Customer") %></td>
+                                            <td class="text-center"><%# Eval("Code_Alias") %></td>
                                             <td><%# Eval("Name_Customer") %></td>
                                             <td><%# Eval("Address_Customer") %></td>
                                             <td><%# Eval("Phone") %></td>

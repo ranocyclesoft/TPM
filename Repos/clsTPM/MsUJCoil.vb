@@ -180,6 +180,33 @@ Public Class MsUJCoil
             SqlConn.Close()
         End Try
     End Function
+    Public Function RetrieveUJCoilByFkDestination(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "UJCoil_RetrieveByFkDestination @FkDestination"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_UJCoil")) Then _Code = SqlDr("Code_UJCoil")
+                If Not IsDBNull(SqlDr("Type_UJCoil")) Then _Type = SqlDr("Type_UJCoil")
+                If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")
+                If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
 
 #End Region
 

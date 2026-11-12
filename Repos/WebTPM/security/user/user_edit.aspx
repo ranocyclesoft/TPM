@@ -10,21 +10,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Edit User</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Security</a></li>
-                            <li class="breadcrumb-item"><a href="#">User</a></li>
-                            <li class="breadcrumb-item active">User Edit</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">User</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
 
@@ -67,21 +56,7 @@
                                     <asp:DropDownList ID="ddlEmployee" CssClass="form-control select2" runat="server"></asp:DropDownList>
                                 </div>
                             </div>
-                        </div>
-                        <%-- <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="Password">Password</label>
-                                    <asp:TextBox ID="txtPassword" TextMode="Password" runat="server" CssClass="form-control"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="InputFullName">Re-Enter Password</label>
-                                    <asp:TextBox ID="txtReEnterPassword" TextMode="Password" runat="server" CssClass="form-control"></asp:TextBox>
-                                </div>
-                            </div>
-                        </div>--%>
+                        </div> 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">

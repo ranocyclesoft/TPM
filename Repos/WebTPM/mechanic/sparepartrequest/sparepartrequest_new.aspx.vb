@@ -35,6 +35,7 @@ Public Class sparepartrequest_new
                 LoadVehicleChecker()
                 LoadEmployee()
                 LoadItem()
+                LoadDriver()
                 AddRow()
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
@@ -59,6 +60,7 @@ Public Class sparepartrequest_new
         dtDetail.Columns.Add("Fk_Item")
         dtDetail.Columns.Add("Name_Item")
         dtDetail.Columns.Add("Qty")
+        dtDetail.Columns.Add("Remarks")
         dtDetail.Rows.Add()
         ViewState("Detail_New.dtDetail") = dtDetail
 
@@ -116,6 +118,32 @@ Public Class sparepartrequest_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Private Sub LoadDriver()
+        Try
+            Dim dsData As New DataSet
+            Dim cMsDriver As New MsDriver
+            If cMsDriver.RetrieveDriver(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+
+                ddlDriver.DataSource = dvData
+                ddlDriver.DataValueField = "Pk_Driver"
+                ddlDriver.DataTextField = "Name_Employee"
+                ddlDriver.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlDriver.Items.Insert(0, li)
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+            UpdatePanelDriver.Update()
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
     Private Sub LoadEmployee()
         Try
             Dim dsData As New DataSet
@@ -149,6 +177,7 @@ Public Class sparepartrequest_new
             cTrVehicleChecker.Pk = CInt(ddlVehicleChecker.SelectedValue)
             If cTrVehicleChecker.RetrieveVehicleChecker(strErrorMessage) Then
                 cMsVehicle.Pk = cTrVehicleChecker.FkVehicle
+                ddlDriver.SelectedValue = cTrVehicleChecker.FkDriver
                 If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
                     lblGarage.Text = cMsVehicle.Garage
                 End If
@@ -156,6 +185,9 @@ Public Class sparepartrequest_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelDriver.Update()
+            UpdatePanelVehicleChecker.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -167,11 +199,8 @@ Public Class sparepartrequest_new
             If String.IsNullOrEmpty(txtSparepartRequestDate.Text) Then
                 strErrorMessage += "Sparepart Request Date Must Be Filled In.<br />"
             End If
-            'If ddlVehicleChecker.SelectedValue = "0" Then
-            '    strErrorMessage += "No Vehicle Checker Selected.<br />"
-            'End If
             If ddlEmployee.SelectedValue = "0" Then
-                strErrorMessage += "No Employee Selected.<br />"
+                strErrorMessage += "No Mechanic Selected.<br />"
             End If
             If String.IsNullOrWhiteSpace(txtDescription.Text) Then
                 strErrorMessage += "Description Must be Filled In.<br />"
@@ -189,28 +218,49 @@ Public Class sparepartrequest_new
             Else
                 'save process here
 
+                Dim selectedLocation As String = ""
+                If rbWorkshop.Checked Then
+                    selectedLocation = rbWorkshop.Text
+                ElseIf rbStoring.Checked Then
+                    selectedLocation = rbStoring.Text
+                End If
+
                 cSparepartRequest.Code = ""
                 cSparepartRequest.DateSparepartRequest = txtSparepartRequestDate.Text
                 cSparepartRequest.FkVehicleChecker = ddlVehicleChecker.SelectedValue
                 cSparepartRequest.FkEmployee = ddlEmployee.SelectedValue
+                cSparepartRequest.FkDriver = ddlDriver.SelectedValue
                 cSparepartRequest.Description = Trim(txtDescription.Text)
+                cSparepartRequest.Location = selectedLocation
                 cSparepartRequest.dtDetail = dtDetail
 
                 cSparepartRequest.PICBy = Session("Username")
                 cSparepartRequest.PICBranch = Session("BranchId")
                 cSparepartRequest.PICPosition = Session("PositionId")
-                If cSparepartRequest.CreateSparepartRequest(strErrorMessage) Then
-                    Dim cAuditTrail As New SysAuditTrail
-                    cAuditTrail.Type = "Create New"
-                    cAuditTrail.PICBy = Session("Username")
-                    cAuditTrail.PICDate = Date.Now
-                    cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                    cAuditTrail.Description = "Create New " & ddlVehicleChecker.SelectedItem.Text
-                    If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
-                        Throw New Exception(strErrorMessage)
+                If cSparepartRequest.CheckSparepartRequest(strErrorMessage) Then
+                    If cSparepartRequest.Result = 0 Then
+                        If cSparepartRequest.CreateSparepartRequest(strErrorMessage) Then
+                            Dim cAuditTrail As New SysAuditTrail
+                            cAuditTrail.Type = "Create New"
+                            cAuditTrail.PICBy = Session("Username")
+                            cAuditTrail.PICDate = Date.Now
+                            cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
+                            cAuditTrail.Description = "Create New " & ddlVehicleChecker.SelectedItem.Text
+                            If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
+                                Throw New Exception(strErrorMessage)
+                            End If
+                            Session("SuccessInfo") = "Succesfully saved " + ddlVehicleChecker.SelectedItem.Text + " to database."
+                            Response.Redirect("sparepartrequest_view")
+                        Else
+                            pnlWarning.Visible = True
+                            lblWarning.Text = strErrorMessage
+                            Exit Sub
+                        End If
+                    Else
+                        pnlWarning.Visible = True
+                        lblWarning.Text = "" + ddlVehicleChecker.SelectedItem.Text + " already exist. Please insert different VehicleChecker"
+                        Exit Sub
                     End If
-                    Session("SuccessInfo") = "Succesfully saved " + ddlVehicleChecker.SelectedItem.Text + " to database."
-                    Response.Redirect("sparepartrequest_view")
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
@@ -223,7 +273,6 @@ Public Class sparepartrequest_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
-
     Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
         Try
             Dim dtDetail As New DataTable
@@ -236,48 +285,34 @@ Public Class sparepartrequest_new
                 strErrorMessage += "Qty Must Be Filled In.<br />"
             End If
             If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
+                Dim stript = $"showMsgWarning('{strErrorMessage}');"
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                UpdatePanelMessage.Update()
             Else
 
-                ' cek item id ready, if not ready add new else update
-                dtDetail.Select("Fk_Item = " + ddlItem.SelectedValue + "")
-                If dtDetail.Rows.Count > 1 Then
-                    'delete table by fk item lalu insert kembali
-                    ' Define the target ID to delete
-                    Dim targetId As Integer = CInt(ddlItem.SelectedValue)
-                    ' Find the row using the Primary Key
-                    Dim targetRow() As DataRow = dtDetail.Select("Fk_Item = " & targetId)
-                    ' Verify a matching row was found before deleting
-                    If targetRow.Length > 0 Then
-                        For Each row As DataRow In targetRow
-                            row.Delete()
-                        Next
-                        'If dtDetail.Rows.Count = 1 Then
-                        '    dtDetail.Rows.Add()
-                        'End If
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                    Else
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                    End If
+                If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
                 Else
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
                 End If
+                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
+                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
+                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Remarks") = txtRemarks.Text
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "hideMsgWarning();", True)
+                UpdatePanelMessage.Update()
 
+                hdnNo.Value = ""
                 dtDetail.DefaultView.Sort = "No ASC"
                 dtDetail = dtDetail.DefaultView.ToTable()
-                dtDetail.Rows.Add()
-                ViewState("Detail_New.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
                 LoadItem()
                 txtQty.Text = ""
+                txtRemarks.Text = ""
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+                UpdatePanelDatatable.Update()
             End If
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -288,6 +323,7 @@ Public Class sparepartrequest_new
         Dim hdnItem As HiddenField
         Dim lblNo As Label
         Dim lblQty As Label
+        Dim lblRemarks As Label
         Dim btnAdd As LinkButton
         Dim btnEdit As LinkButton
         Dim btnDelete As LinkButton
@@ -295,17 +331,26 @@ Public Class sparepartrequest_new
         hdnItem = e.Item.FindControl("hdnItem")
         lblQty = e.Item.FindControl("lblQty")
         lblNo = e.Item.FindControl("lblNo")
+        lblRemarks = e.Item.FindControl("lblRemarks")
         btnAdd = e.Item.FindControl("lbAdd")
         btnEdit = e.Item.FindControl("lbEdit")
         btnDelete = e.Item.FindControl("lbDelete")
         Dim itemIndex As Integer = e.Item.ItemIndex
         Dim dtDetail As New DataTable
         dtDetail = ViewState("Detail_New.dtDetail")
+        dtDetail.DefaultView.Sort = "No ASC"
+        dtDetail = dtDetail.DefaultView.ToTable()
 
         If e.CommandName = "Edit" Then
             ddlItem.SelectedValue = hdnItem.Value
             txtQty.Text = lblQty.Text
             hdnNo.Value = lblNo.Text
+            txtRemarks.Text = lblRemarks.Text
+            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
+            ViewState("Detail_New.dtDetail") = dtDetail
+            rptData.DataSource = dtDetail
+            rptData.DataBind()
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
         Else
             dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
             If dtDetail.Rows.Count = 0 Then

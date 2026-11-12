@@ -68,6 +68,33 @@ Partial Public Class vehiclechecker_edit
     Protected WithEvents txtCheckerDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''UpdatePanelGarage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelGarage As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlGarage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlGarage As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelVehicle control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelVehicle As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''ddlVehicle control.
     '''</summary>
     '''<remarks>
@@ -75,6 +102,15 @@ Partial Public Class vehiclechecker_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlVehicle As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelDriver control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelDriver As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlDriver control.

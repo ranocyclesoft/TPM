@@ -122,13 +122,13 @@ Partial Public Class order_truckingcoil_new
     Protected WithEvents ddlEMKLType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''UpdatePanel2 control.
+    '''UpdatePanelImportOrderNo control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents UpdatePanel2 As Global.System.Web.UI.UpdatePanel
+    Protected WithEvents UpdatePanelImportOrderNo As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlImportOrderNo control.
@@ -140,6 +140,15 @@ Partial Public Class order_truckingcoil_new
     Protected WithEvents ddlImportOrderNo As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''hdnSize control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hdnSize As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
     '''txtAJUNo control.
     '''</summary>
     '''<remarks>
@@ -147,6 +156,69 @@ Partial Public Class order_truckingcoil_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtAJUNo As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''UpdatePanelCustomerOrder control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelCustomerOrder As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlCustomerFrom control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlCustomerFrom As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelCustomerTo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelCustomerTo As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlCustomerTo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlCustomerTo As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelDestination control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelDestination As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlDestination control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''ddlNgepokType control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlNgepokType As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''ddlGarasi control.
@@ -185,42 +257,6 @@ Partial Public Class order_truckingcoil_new
     Protected WithEvents chbIsConductor As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
 
     '''<summary>
-    '''ddlCustomerFrom control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlCustomerFrom As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlCustomerTo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlCustomerTo As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlDestination control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlDestination As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlNgepokType control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlNgepokType As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''ddlDepo control.
     '''</summary>
     '''<remarks>
@@ -239,31 +275,31 @@ Partial Public Class order_truckingcoil_new
     Protected WithEvents txtLoadingPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtRounduse control.
+    '''chkRounduse control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtRounduse As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents chkRounduse As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
 
     '''<summary>
-    '''txtOverTime control.
+    '''chkOverTime control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtOverTime As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents chkOverTime As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
 
     '''<summary>
-    '''txtChargeStay control.
+    '''chkChargeStay control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtChargeStay As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents chkChargeStay As Global.System.Web.UI.HtmlControls.HtmlInputCheckBox
 
     '''<summary>
     '''txtEscorterd control.
@@ -282,6 +318,15 @@ Partial Public Class order_truckingcoil_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtMel As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''UpdatePanelUangJalan control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelUangJalan As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''txtPocketMoney control.

@@ -10,21 +10,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New UJ Coil</h1>
+                        <h1 class="m-0">UJ Coil</h1>
                     </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Parameter</a></li>
-                            <li class="breadcrumb-item"><a href="#">UJ Coil</a></li>
-                            <li class="breadcrumb-item active">UJ Coil New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
                 </div>
-                <!-- /.row -->
             </div>
-            <!-- /.container-fluid -->
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -54,13 +43,13 @@
                             <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                         </div>
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="lblUJCoilCode">UJ Coil Code</label><br />
                                     <asp:Label ID="lblUJCoilCode" Width="400px" runat="server" Height="18px">[Auto Generate By System]</asp:Label>
                                 </div>
                             </div>
-                             <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlType">Type</label>
                                     <asp:DropDownList runat="server" ID="ddlType" CssClass="form-control select2">
@@ -69,20 +58,22 @@
                                     </asp:DropDownList>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ddlDestination">Destination</label>
                                     <asp:DropDownList runat="server" ID="ddlDestination" CssClass="form-control select2"></asp:DropDownList>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtPrice">Price</label>
                                     <asp:TextBox ID="txtPrice" MaxLength="20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

@@ -158,16 +158,11 @@ Public Class item_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
-                Dim strCode As String
-                Dim nextNumber As Integer
+                Dim strCode As String = ""
                 cItem.CodeHuruf = ddlItemCode.SelectedValue
                 If cItem.ItemCounter(strErrorMessage) Then
-                    nextNumber = cItem.Counter
+                    strCode = cItem.Code
                 End If
-                ' Format the number: "EMP-" followed by 4 digits padded with zeros (e.g., EMP-0005)
-                strCode = ddlItemCode.SelectedValue & "-" & nextNumber.ToString().PadLeft(4, "0"c)
-
-
                 cItem.Code = Trim(strCode)
                 cItem.Name = Trim(txtItemName.Text)
                 cItem.FkBrand = ddlBrand.SelectedValue

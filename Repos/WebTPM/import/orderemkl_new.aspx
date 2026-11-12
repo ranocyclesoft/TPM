@@ -35,8 +35,7 @@
         }
 
         function iniDatatable() {
-            $("#datatable").DataTable({
-                "responsive": true,
+            $("#datatable").DataTable({ 
                 "lengthChange": false,
                 "autoWidth": false
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
@@ -183,21 +182,10 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">New Order EMKL</h1>
-                    </div>
-                    <!-- /.col -->
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Import</a></li>
-                            <li class="breadcrumb-item"><a href="#">Order EMKL</a></li>
-                            <li class="breadcrumb-item active">Order EMKL New</li>
-                        </ol>
-                    </div>
-                    <!-- /.col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.container-fluid -->
+                        <h1 class="m-0">Order EMKL</h1>
+                    </div> 
+                </div> 
+            </div> 
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -486,66 +474,67 @@
                                 </div>
                                 <asp:HiddenField runat="server" ID="hdnNo" />
                                 <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" Style="margin-bottom: 20px; margin-top: 20px" />
-                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
-                                    <HeaderTemplate>
-                                        <table id="datatable" class="table table-striped table-bordered">
-                                            <thead>
-                                                <tr>
-                                                    <th>No</th>
-                                                    <th>Destination</th>
-                                                    <th>Type</th>
-                                                    <th>Container</th>
-                                                    <th>Size</th>
-                                                    <th>Volume</th>
-                                                    <th>Uom</th>
-                                                    <th>Vendor</th>
-                                                    <th>Trucking Price</th>
-                                                    <th>Trucking EMKL Price</th>
-                                                    <th>Custom EMKL Price</th>
-                                                    <th>Behandle EMKL Price</th>
-                                                    <th class="text-center">Action</th>
-                                                </tr>
-                                            </thead>
+                                <div class="card-body table-responsive p-0" style="width: auto;">
+                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
+                                        <HeaderTemplate>
+                                            <table id="datatable" class="table table-striped table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>No</th>
+                                                        <th>Destination</th>
+                                                        <th>Type</th>
+                                                        <th>Container</th>
+                                                        <th>Size</th>
+                                                        <th>Volume</th>
+                                                        <th>Uom</th>
+                                                        <th>Vendor</th>
+                                                        <th>Trucking Price</th>
+                                                        <th>Trucking EMKL Price</th>
+                                                        <th>Custom EMKL Price</th>
+                                                        <th>Behandle EMKL Price</th>
+                                                        <th class="text-center">Action</th>
+                                                    </tr>
+                                                </thead>
 
-                                            <tbody>
-                                    </HeaderTemplate>
+                                                <tbody>
+                                        </HeaderTemplate>
 
-                                    <ItemTemplate>
-                                        <tr>
-                                            <asp:HiddenField ID="hdnDestination" runat="server" Value='<%# Eval("Fk_Destination") %>' />
-                                            <asp:HiddenField ID="hdnVendor" runat="server" Value='<%# Eval("Fk_Vendor") %>' />
-                                            <td class="text-center">
-                                                <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td>
-                                                <asp:Label ID="lblDestination" runat="server" Height="18px"></asp:Label></td>
-                                            <td>
-                                                <asp:Label ID="lblType" Text='<%# Eval("Type") %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td>
-                                                <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td>
-                                                <asp:Label ID="lblSize" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td>
-                                                <asp:Label ID="lblVolume" Text='<%# Eval("Volume") %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td>
-                                                <asp:Label ID="lblUom" Text='<%# Eval("Uom") %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td>
-                                                <asp:Label ID="lblVendor" runat="server" Height="18px"></asp:Label></td>
-                                            <td class="text-right">
-                                                <asp:Label ID="lblTruckingPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Trucking_Price")) %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td class="text-right">
-                                                <asp:Label ID="lblTruckingEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("TruckingEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td class="text-right">
-                                                <asp:Label ID="lblCustomEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("CustomEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td class="text-right">
-                                                <asp:Label ID="lblBehandleEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("BehandleEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit |" CommandName="Edit" />
-                                                <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="Delete" CommandName="Delete" />
-                                            </td>
-                                        </tr>
-                                    </ItemTemplate>
-                                    <FooterTemplate>
-                                        </tbody> 
+                                        <ItemTemplate>
+                                            <tr>
+                                                <asp:HiddenField ID="hdnDestination" runat="server" Value='<%# Eval("Fk_Destination") %>' />
+                                                <asp:HiddenField ID="hdnVendor" runat="server" Value='<%# Eval("Fk_Vendor") %>' />
+                                                <td class="text-center">
+                                                    <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td>
+                                                    <asp:Label ID="lblDestination" runat="server" Height="18px"></asp:Label></td>
+                                                <td>
+                                                    <asp:Label ID="lblType" Text='<%# Eval("Type") %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td>
+                                                    <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td>
+                                                    <asp:Label ID="lblSize" Text='<%# Eval("Size") %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td>
+                                                    <asp:Label ID="lblVolume" Text='<%# Eval("Volume") %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td>
+                                                    <asp:Label ID="lblUom" Text='<%# Eval("Uom") %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td>
+                                                    <asp:Label ID="lblVendor" runat="server" Height="18px"></asp:Label></td>
+                                                <td class="text-right">
+                                                    <asp:Label ID="lblTruckingPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Trucking_Price")) %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td class="text-right">
+                                                    <asp:Label ID="lblTruckingEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("TruckingEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td class="text-right">
+                                                    <asp:Label ID="lblCustomEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("CustomEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td class="text-right">
+                                                    <asp:Label ID="lblBehandleEMKLPrice" Text='<%# String.Format("{0, 0:n0}", Eval("BehandleEMKL_Price")) %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td class="text-center">
+                                                    <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit |" CommandName="Edit" />
+                                                    <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="Delete" CommandName="Delete" />
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </tbody> 
                                          <tr class="text-right">
                                              <td colspan="8"><strong>Total:</strong></td>
                                              <td>
@@ -562,14 +551,15 @@
                                              </td>
                                              <td></td>
                                          </tr>
-                                        </table>
-                                    </FooterTemplate>
-                                </asp:Repeater>
+                                            </table>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
+                                </div>
                             </ContentTemplate>
                         </asp:UpdatePanel>
                         <br />
-                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                        <a href="orderemkl_view" class="btn btn-secondary">Back</a>
+                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" style="margin-top: 20px"/>
+                        <a href="orderemkl_view" class="btn btn-secondary" style="margin-top: 20px">Back</a>
                     </div>
                 </div>
                 <!-- /.card -->

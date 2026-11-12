@@ -13,6 +13,11 @@ Public Class order_truckingcoil_view
             cTrOrderTruckingCoil.FinishDate = txtDateTo.Text
             If cTrOrderTruckingCoil.RetrieveOrderTruckingCoil(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                If Not Session("ID") Is Nothing Then
+                    If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                        dvData.RowFilter = "Pk_OrderTruckingCoil = " + Session("ID").ToString() + ""
+                    End If
+                End If
                 rptData.DataSource = dvData
                 rptData.DataBind()
             Else
@@ -70,17 +75,30 @@ Public Class order_truckingcoil_view
                     lblWarning.Text = strErrorMessage
                 End If
 
+                If Not String.IsNullOrWhiteSpace(Session("FromDate")) Then
+                    txtDateFrom.Text = CDate(Session("FromDate")).ToString("dd MMM yyyy")
+                End If
+                If Not String.IsNullOrWhiteSpace(Session("ToDate")) Then
+                    txtDateTo.Text = CDate(Session("ToDate")).ToString("dd MMM yyyy")
+                End If
+
                 Dim dsData As New DataSet
-                cTrOrderTruckingCoil.StartDate = Now.AddDays(-7)
-                cTrOrderTruckingCoil.FinishDate = Now
+                cTrOrderTruckingCoil.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrOrderTruckingCoil.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 If cTrOrderTruckingCoil.RetrieveOrderTruckingCoil(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
+                    If Not Session("ID") Is Nothing Then
+                        If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
+                            dvData.RowFilter = "Pk_OrderTruckingCoil = " + Session("ID").ToString() + ""
+                        End If
+                    End If
                     rptData.DataSource = dvData
                     rptData.DataBind()
                 Else
                     pnlWarning.Visible = True
                     lblWarning.Text = strErrorMessage
                 End If
+                Session("ID") = ""
             Else
                 'handle manual post back from javascript.
                 Dim Parameter As String = Request("__EVENTARGUMENT")
@@ -106,6 +124,8 @@ Public Class order_truckingcoil_view
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
+            Session("FromDate") = txtDateFrom.Text
+            Session("ToDate") = txtDateTo.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -144,7 +164,7 @@ Public Class order_truckingcoil_view
         If e.CommandName = "EditOrder" Then
             Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
             Dim ID As String = Secure.Encrypt(commandArgs(0))
-
+            Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
             Response.Redirect("order_truckingcoil_edit.aspx?id=" + ID)
         End If

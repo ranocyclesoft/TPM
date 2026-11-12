@@ -94,6 +94,9 @@ Public Class customer_new
             lblWarning.Text = ""
 
             strErrorMessage = ""
+            If String.IsNullOrEmpty(txtCodeAlias.Text) Then
+                strErrorMessage += "Code Alias Must Be Filled In.<br />"
+            End If
             If String.IsNullOrEmpty(txtCustomerName.Text) Then
                 strErrorMessage += "Customer Name Must Be Filled In.<br />"
             End If
