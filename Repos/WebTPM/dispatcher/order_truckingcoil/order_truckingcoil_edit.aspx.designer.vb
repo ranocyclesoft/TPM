@@ -356,6 +356,15 @@ Partial Public Class order_truckingcoil_edit
     Protected WithEvents txtUJRefundPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''ddlExim control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlExim As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''txtDescription control.
     '''</summary>
     '''<remarks>

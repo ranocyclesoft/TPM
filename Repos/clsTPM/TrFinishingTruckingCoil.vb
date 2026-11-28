@@ -44,6 +44,47 @@ Public Class TrFinishingTruckingCoil
     Dim _TarpaulinPrice As Decimal
     Dim _BillTarpaulin As String
     Dim _ReceiptTarpaulin As Boolean
+
+    Dim _Name13 As String
+    Dim _Price13 As Decimal
+    Dim _Bill13 As String
+    Dim _Receipt13 As Boolean
+
+    Dim _Name14 As String
+    Dim _Price14 As Decimal
+    Dim _Bill14 As String
+    Dim _Receipt14 As Boolean
+
+    Dim _Name15 As String
+    Dim _Price15 As Decimal
+    Dim _Bill15 As String
+    Dim _Receipt15 As Boolean
+
+    Dim _Name16 As String
+    Dim _Price16 As Decimal
+    Dim _Bill16 As String
+    Dim _Receipt16 As Boolean
+
+    Dim _Name17 As String
+    Dim _Price17 As Decimal
+    Dim _Bill17 As String
+    Dim _Receipt17 As Boolean
+
+    Dim _Name18 As String
+    Dim _Price18 As Decimal
+    Dim _Bill18 As String
+    Dim _Receipt18 As Boolean
+
+    Dim _Name19 As String
+    Dim _Price19 As Decimal
+    Dim _Bill19 As String
+    Dim _Receipt19 As Boolean
+
+    Dim _Name20 As String
+    Dim _Price20 As Decimal
+    Dim _Bill20 As String
+    Dim _Receipt20 As Boolean
+
     Dim _TotalPrice As Decimal
     Dim _GoodsDeliveryNote As Boolean
     Dim _SP2 As Boolean
@@ -398,6 +439,266 @@ Public Class TrFinishingTruckingCoil
             _ReceiptTarpaulin = value
         End Set
     End Property
+
+    Public Property Name13() As String
+        Get
+            Name13 = _Name13
+        End Get
+        Set(ByVal value As String)
+            _Name13 = value
+        End Set
+    End Property
+    Public Property Price13() As Decimal
+        Get
+            Price13 = _Price13
+        End Get
+        Set(ByVal value As Decimal)
+            _Price13 = value
+        End Set
+    End Property
+    Public Property Bill13() As String
+        Get
+            Bill13 = _Bill13
+        End Get
+        Set(ByVal value As String)
+            _Bill13 = value
+        End Set
+    End Property
+    Public Property Receipt13() As Boolean
+        Get
+            Receipt13 = _Receipt13
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt13 = value
+        End Set
+    End Property
+
+    Public Property Name14() As String
+        Get
+            Name14 = _Name14
+        End Get
+        Set(ByVal value As String)
+            _Name14 = value
+        End Set
+    End Property
+    Public Property Price14() As Decimal
+        Get
+            Price14 = _Price14
+        End Get
+        Set(ByVal value As Decimal)
+            _Price14 = value
+        End Set
+    End Property
+    Public Property Bill14() As String
+        Get
+            Bill14 = _Bill14
+        End Get
+        Set(ByVal value As String)
+            _Bill14 = value
+        End Set
+    End Property
+    Public Property Receipt14() As Boolean
+        Get
+            Receipt14 = _Receipt14
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt14 = value
+        End Set
+    End Property
+
+    Public Property Name15() As String
+        Get
+            Name15 = _Name15
+        End Get
+        Set(ByVal value As String)
+            _Name15 = value
+        End Set
+    End Property
+    Public Property Price15() As Decimal
+        Get
+            Price15 = _Price15
+        End Get
+        Set(ByVal value As Decimal)
+            _Price15 = value
+        End Set
+    End Property
+    Public Property Bill15() As String
+        Get
+            Bill15 = _Bill15
+        End Get
+        Set(ByVal value As String)
+            _Bill15 = value
+        End Set
+    End Property
+    Public Property Receipt15() As Boolean
+        Get
+            Receipt15 = _Receipt15
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt15 = value
+        End Set
+    End Property
+    Public Property Name16() As String
+        Get
+            Name16 = _Name16
+        End Get
+        Set(ByVal value As String)
+            _Name16 = value
+        End Set
+    End Property
+    Public Property Price16() As Decimal
+        Get
+            Price16 = _Price16
+        End Get
+        Set(ByVal value As Decimal)
+            _Price16 = value
+        End Set
+    End Property
+    Public Property Bill16() As String
+        Get
+            Bill16 = _Bill16
+        End Get
+        Set(ByVal value As String)
+            _Bill16 = value
+        End Set
+    End Property
+    Public Property Receipt16() As Boolean
+        Get
+            Receipt16 = _Receipt16
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt16 = value
+        End Set
+    End Property
+    Public Property Name17() As String
+        Get
+            Name17 = _Name17
+        End Get
+        Set(ByVal value As String)
+            _Name17 = value
+        End Set
+    End Property
+    Public Property Price17() As Decimal
+        Get
+            Price17 = _Price17
+        End Get
+        Set(ByVal value As Decimal)
+            _Price17 = value
+        End Set
+    End Property
+    Public Property Bill17() As String
+        Get
+            Bill17 = _Bill17
+        End Get
+        Set(ByVal value As String)
+            _Bill17 = value
+        End Set
+    End Property
+    Public Property Receipt17() As Boolean
+        Get
+            Receipt17 = _Receipt17
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt17 = value
+        End Set
+    End Property
+
+    Public Property Name18() As String
+        Get
+            Name18 = _Name18
+        End Get
+        Set(ByVal value As String)
+            _Name18 = value
+        End Set
+    End Property
+    Public Property Price18() As Decimal
+        Get
+            Price17 = _Price18
+        End Get
+        Set(ByVal value As Decimal)
+            _Price18 = value
+        End Set
+    End Property
+    Public Property Bill18() As String
+        Get
+            Bill18 = _Bill18
+        End Get
+        Set(ByVal value As String)
+            _Bill18 = value
+        End Set
+    End Property
+    Public Property Receipt18() As Boolean
+        Get
+            Receipt18 = _Receipt18
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt18 = value
+        End Set
+    End Property
+    Public Property Name19() As String
+        Get
+            Name19 = _Name19
+        End Get
+        Set(ByVal value As String)
+            _Name19 = value
+        End Set
+    End Property
+    Public Property Price19() As Decimal
+        Get
+            Price19 = _Price19
+        End Get
+        Set(ByVal value As Decimal)
+            _Price19 = value
+        End Set
+    End Property
+    Public Property Bill19() As String
+        Get
+            Bill19 = _Bill19
+        End Get
+        Set(ByVal value As String)
+            _Bill19 = value
+        End Set
+    End Property
+    Public Property Receipt19() As Boolean
+        Get
+            Receipt19 = _Receipt19
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt19 = value
+        End Set
+    End Property
+    Public Property Name20() As String
+        Get
+            Name20 = _Name20
+        End Get
+        Set(ByVal value As String)
+            _Name20 = value
+        End Set
+    End Property
+    Public Property Price20() As Decimal
+        Get
+            Price20 = _Price20
+        End Get
+        Set(ByVal value As Decimal)
+            _Price20 = value
+        End Set
+    End Property
+    Public Property Bill20() As String
+        Get
+            Bill20 = _Bill20
+        End Get
+        Set(ByVal value As String)
+            _Bill20 = value
+        End Set
+    End Property
+    Public Property Receipt20() As Boolean
+        Get
+            Receipt20 = _Receipt20
+        End Get
+        Set(ByVal value As Boolean)
+            _Receipt19 = value
+        End Set
+    End Property
     Public Property TotalPrice() As Decimal
         Get
             TotalPrice = _TotalPrice
@@ -664,6 +965,46 @@ Public Class TrFinishingTruckingCoil
                 If Not IsDBNull(SqlDr("Bill_Tarpaulin")) Then _BillTarpaulin = SqlDr("Bill_Tarpaulin")
                 If Not IsDBNull(SqlDr("Receipt_Tarpaulin")) Then _ReceiptTarpaulin = SqlDr("Receipt_Tarpaulin")
 
+                If Not IsDBNull(SqlDr("Name13")) Then _Name13 = SqlDr("Name13")
+                If Not IsDBNull(SqlDr("Price13")) Then _Price13 = SqlDr("Price13")
+                If Not IsDBNull(SqlDr("Bill13")) Then _Bill13 = SqlDr("Bill13")
+                If Not IsDBNull(SqlDr("Receipt13")) Then _Receipt13 = SqlDr("Receipt13")
+
+                If Not IsDBNull(SqlDr("Name14")) Then _Name14 = SqlDr("Name14")
+                If Not IsDBNull(SqlDr("Price14")) Then _Price14 = SqlDr("Price14")
+                If Not IsDBNull(SqlDr("Bill14")) Then _Bill14 = SqlDr("Bill14")
+                If Not IsDBNull(SqlDr("Receipt14")) Then _Receipt14 = SqlDr("Receipt14")
+
+                If Not IsDBNull(SqlDr("Name15")) Then _Name15 = SqlDr("Name15")
+                If Not IsDBNull(SqlDr("Price15")) Then _Price15 = SqlDr("Price15")
+                If Not IsDBNull(SqlDr("Bill15")) Then _Bill15 = SqlDr("Bill15")
+                If Not IsDBNull(SqlDr("Receipt15")) Then _Receipt15 = SqlDr("Receipt15")
+
+                If Not IsDBNull(SqlDr("Name16")) Then _Name16 = SqlDr("Name16")
+                If Not IsDBNull(SqlDr("Price16")) Then _Price16 = SqlDr("Price16")
+                If Not IsDBNull(SqlDr("Bill16")) Then _Bill16 = SqlDr("Bill16")
+                If Not IsDBNull(SqlDr("Receipt16")) Then _Receipt16 = SqlDr("Receipt16")
+
+                If Not IsDBNull(SqlDr("Name17")) Then _Name17 = SqlDr("Name17")
+                If Not IsDBNull(SqlDr("Price17")) Then _Price17 = SqlDr("Price17")
+                If Not IsDBNull(SqlDr("Bill17")) Then _Bill17 = SqlDr("Bill17")
+                If Not IsDBNull(SqlDr("Receipt17")) Then _Receipt17 = SqlDr("Receipt17")
+
+                If Not IsDBNull(SqlDr("Name18")) Then _Name18 = SqlDr("Name18")
+                If Not IsDBNull(SqlDr("Price18")) Then _Price18 = SqlDr("Price18")
+                If Not IsDBNull(SqlDr("Bill18")) Then _Bill18 = SqlDr("Bill18")
+                If Not IsDBNull(SqlDr("Receipt18")) Then _Receipt18 = SqlDr("Receipt18")
+
+                If Not IsDBNull(SqlDr("Name19")) Then _Name19 = SqlDr("Name19")
+                If Not IsDBNull(SqlDr("Price19")) Then _Price19 = SqlDr("Price19")
+                If Not IsDBNull(SqlDr("Bill19")) Then _Bill19 = SqlDr("Bill19")
+                If Not IsDBNull(SqlDr("Receipt19")) Then _Receipt19 = SqlDr("Receipt19")
+
+                If Not IsDBNull(SqlDr("Name20")) Then _Name20 = SqlDr("Name20")
+                If Not IsDBNull(SqlDr("Price20")) Then _Price20 = SqlDr("Price20")
+                If Not IsDBNull(SqlDr("Bill20")) Then _Bill20 = SqlDr("Bill20")
+                If Not IsDBNull(SqlDr("Receipt20")) Then _Receipt20 = SqlDr("Receipt20")
+
                 If Not IsDBNull(SqlDr("Total_Price")) Then _TotalPrice = SqlDr("Total_Price")
                 If Not IsDBNull(SqlDr("GoodsDeliveryNote")) Then _GoodsDeliveryNote = SqlDr("GoodsDeliveryNote")
                 If Not IsDBNull(SqlDr("SP2")) Then _SP2 = SqlDr("SP2")
@@ -843,6 +1184,46 @@ Public Class TrFinishingTruckingCoil
             SqlCmd.Parameters.Add("@BillTarpaulin", SqlDbType.VarChar, 25).Value = _BillTarpaulin
             SqlCmd.Parameters.Add("@ReceiptTarpaulin", SqlDbType.Bit).Value = _ReceiptTarpaulin
 
+            SqlCmd.Parameters.Add("@Name13", SqlDbType.VarChar, 50).Value = _Name13
+            SqlCmd.Parameters.Add("@Price13", SqlDbType.Decimal).Value = _Price13
+            SqlCmd.Parameters.Add("@Bill13", SqlDbType.VarChar, 25).Value = _Bill13
+            SqlCmd.Parameters.Add("@Receipt13", SqlDbType.Bit).Value = _Receipt13
+
+            SqlCmd.Parameters.Add("@Name14", SqlDbType.VarChar, 50).Value = _Name14
+            SqlCmd.Parameters.Add("@Price14", SqlDbType.Decimal).Value = _Price14
+            SqlCmd.Parameters.Add("@Bill14", SqlDbType.VarChar, 25).Value = _Bill14
+            SqlCmd.Parameters.Add("@Receipt14", SqlDbType.Bit).Value = _Receipt14
+
+            SqlCmd.Parameters.Add("@Name15", SqlDbType.VarChar, 50).Value = _Name15
+            SqlCmd.Parameters.Add("@Price15", SqlDbType.Decimal).Value = _Price15
+            SqlCmd.Parameters.Add("@Bill15", SqlDbType.VarChar, 25).Value = _Bill15
+            SqlCmd.Parameters.Add("@Receipt15", SqlDbType.Bit).Value = _Receipt15
+
+            SqlCmd.Parameters.Add("@Name16", SqlDbType.VarChar, 50).Value = _Name16
+            SqlCmd.Parameters.Add("@Price16", SqlDbType.Decimal).Value = _Price16
+            SqlCmd.Parameters.Add("@Bill16", SqlDbType.VarChar, 25).Value = _Bill16
+            SqlCmd.Parameters.Add("@Receipt16", SqlDbType.Bit).Value = _Receipt16
+
+            SqlCmd.Parameters.Add("@Name17", SqlDbType.VarChar, 50).Value = _Name17
+            SqlCmd.Parameters.Add("@Price17", SqlDbType.Decimal).Value = _Price17
+            SqlCmd.Parameters.Add("@Bill17", SqlDbType.VarChar, 25).Value = _Bill17
+            SqlCmd.Parameters.Add("@Receipt17", SqlDbType.Bit).Value = _Receipt17
+
+            SqlCmd.Parameters.Add("@Name18", SqlDbType.VarChar, 50).Value = _Name18
+            SqlCmd.Parameters.Add("@Price18", SqlDbType.Decimal).Value = _Price18
+            SqlCmd.Parameters.Add("@Bill18", SqlDbType.VarChar, 25).Value = _Bill18
+            SqlCmd.Parameters.Add("@Receipt18", SqlDbType.Bit).Value = _Receipt18
+
+            SqlCmd.Parameters.Add("@Name19", SqlDbType.VarChar, 50).Value = _Name19
+            SqlCmd.Parameters.Add("@Price19", SqlDbType.Decimal).Value = _Price19
+            SqlCmd.Parameters.Add("@Bill19", SqlDbType.VarChar, 25).Value = _Bill19
+            SqlCmd.Parameters.Add("@Receipt19", SqlDbType.Bit).Value = _Receipt19
+
+            SqlCmd.Parameters.Add("@Name20", SqlDbType.VarChar, 50).Value = _Name20
+            SqlCmd.Parameters.Add("@Price20", SqlDbType.Decimal).Value = _Price20
+            SqlCmd.Parameters.Add("@Bill20", SqlDbType.VarChar, 25).Value = _Bill20
+            SqlCmd.Parameters.Add("@Receipt20", SqlDbType.Bit).Value = _Receipt20
+
             SqlCmd.Parameters.Add("@TotalPrice", SqlDbType.Decimal).Value = _TotalPrice
 
             SqlCmd.Parameters.Add("@GoodsDeliveryNote", SqlDbType.Bit).Value = _GoodsDeliveryNote
@@ -856,6 +1237,39 @@ Public Class TrFinishingTruckingCoil
             SqlCmd.CommandText = "FinishingTruckingCoil_Insert @FkOrderTruckingCoil, @ContainerNo, @DateReturn, @LiftOnOff, @BillLiftOnOff, @ReceiptLiftOnOff, @UnloadingPrice, @BillUnloading, @ReceiptUnloading,
                                 @LoadingPrice, @BillLoading, @ReceiptLoading, @ParkingPrice, @BillParking, @ReceiptParking, @RepairPrice, @BillRepair, @ReceiptRepair, @AdmPrice, @BillAdm, @ReceiptAdm, @TitipanPrice, @BillTitipan, @ReceiptTitipan,
                                 @SSLPrice, @BillSSL, @ReceiptSSL, @EscorterdPrice, @BillEscorterd, @ReceiptEscorterd, @EmpityPrice, @BillEmpity, @ReceiptEmpity, @DemurragePrice, @BillDemurrage, @ReceiptDemurrage, @TarpaulinPrice, @BillTarpaulin, @ReceiptTarpaulin,
+                                @Name13,
+                                @Price13,
+                                @Bill13,
+                                @Receipt13,
+                                @Name14,
+                                @Price14,
+                                @Bill14,
+                                @Receipt14,
+                                @Name15,
+                                @Price15,
+                                @Bill15,
+                                @Receipt15,
+                                @Name16,
+                                @Price16,
+                                @Bill16,
+                                @Receipt16,
+                                @Name17,
+                                @Price17,
+                                @Bill17,
+                                @Receipt17,
+                                @Name18,
+                                @Price18,
+                                @Bill18,
+                                @Receipt18,
+                                @Name19,
+                                @Price19,
+                                @Bill19,
+                                @Receipt19,
+                                @Name20,
+                                @Price20,
+                                @Bill20,
+                                @Receipt20,   
+
                                 @TotalPrice, @GoodsDeliveryNote, @SP2, @SPPB, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
@@ -863,25 +1277,6 @@ Public Class TrFinishingTruckingCoil
                 If Not IsDBNull(SqlDr("Result")) Then _Pk = SqlDr("Result")
             End While
             SqlDr.Close()
-            If _Pk > 0 Then
-                For i As Integer = 0 To _dtDetail.Rows.Count - 1
-                    If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Name").ToString) Then
-                        SqlCmd = New SqlCommand
-                        SqlCmd.Transaction = SqlTransc
-                        SqlCmd.Parameters.Add("@FkFinishingTruckingCoil", SqlDbType.BigInt).Value = _Pk
-                        SqlCmd.Parameters.Add("@TransactionName", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("Name").ToString
-                        SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("Price").ToString
-                        SqlCmd.Parameters.Add("@Bill", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Bill").ToString
-                        SqlCmd.Parameters.Add("@Receipt", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("Receipt").ToString)
-                        SqlCmd.Parameters.Add("@isOther", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOther").ToString)
-
-                        SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "FinishingTruckingCoil_Detail_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt, @isOther"
-                        SqlCmd.Connection = SqlConn
-                        SqlCmd.ExecuteNonQuery()
-                    End If
-                Next
-            End If
             SqlTransc.Commit()
             Return True
         Catch ex As Exception
@@ -957,6 +1352,46 @@ Public Class TrFinishingTruckingCoil
             SqlCmd.Parameters.Add("@BillTarpaulin", SqlDbType.VarChar, 25).Value = _BillTarpaulin
             SqlCmd.Parameters.Add("@ReceiptTarpaulin", SqlDbType.Bit).Value = _ReceiptTarpaulin
 
+            SqlCmd.Parameters.Add("@Name13", SqlDbType.VarChar, 50).Value = _Name13
+            SqlCmd.Parameters.Add("@Price13", SqlDbType.Decimal).Value = _Price13
+            SqlCmd.Parameters.Add("@Bill13", SqlDbType.VarChar, 25).Value = _Bill13
+            SqlCmd.Parameters.Add("@Receipt13", SqlDbType.Bit).Value = _Receipt13
+
+            SqlCmd.Parameters.Add("@Name14", SqlDbType.VarChar, 50).Value = _Name14
+            SqlCmd.Parameters.Add("@Price14", SqlDbType.Decimal).Value = _Price14
+            SqlCmd.Parameters.Add("@Bill14", SqlDbType.VarChar, 25).Value = _Bill14
+            SqlCmd.Parameters.Add("@Receipt14", SqlDbType.Bit).Value = _Receipt14
+
+            SqlCmd.Parameters.Add("@Name15", SqlDbType.VarChar, 50).Value = _Name15
+            SqlCmd.Parameters.Add("@Price15", SqlDbType.Decimal).Value = _Price15
+            SqlCmd.Parameters.Add("@Bill15", SqlDbType.VarChar, 25).Value = _Bill15
+            SqlCmd.Parameters.Add("@Receipt15", SqlDbType.Bit).Value = _Receipt15
+
+            SqlCmd.Parameters.Add("@Name16", SqlDbType.VarChar, 50).Value = _Name16
+            SqlCmd.Parameters.Add("@Price16", SqlDbType.Decimal).Value = _Price16
+            SqlCmd.Parameters.Add("@Bill16", SqlDbType.VarChar, 25).Value = _Bill16
+            SqlCmd.Parameters.Add("@Receipt16", SqlDbType.Bit).Value = _Receipt16
+
+            SqlCmd.Parameters.Add("@Name17", SqlDbType.VarChar, 50).Value = _Name17
+            SqlCmd.Parameters.Add("@Price17", SqlDbType.Decimal).Value = _Price17
+            SqlCmd.Parameters.Add("@Bill17", SqlDbType.VarChar, 25).Value = _Bill17
+            SqlCmd.Parameters.Add("@Receipt17", SqlDbType.Bit).Value = _Receipt17
+
+            SqlCmd.Parameters.Add("@Name18", SqlDbType.VarChar, 50).Value = _Name18
+            SqlCmd.Parameters.Add("@Price18", SqlDbType.Decimal).Value = _Price18
+            SqlCmd.Parameters.Add("@Bill18", SqlDbType.VarChar, 25).Value = _Bill18
+            SqlCmd.Parameters.Add("@Receipt18", SqlDbType.Bit).Value = _Receipt18
+
+            SqlCmd.Parameters.Add("@Name19", SqlDbType.VarChar, 50).Value = _Name19
+            SqlCmd.Parameters.Add("@Price19", SqlDbType.Decimal).Value = _Price19
+            SqlCmd.Parameters.Add("@Bill19", SqlDbType.VarChar, 25).Value = _Bill19
+            SqlCmd.Parameters.Add("@Receipt19", SqlDbType.Bit).Value = _Receipt19
+
+            SqlCmd.Parameters.Add("@Name20", SqlDbType.VarChar, 50).Value = _Name20
+            SqlCmd.Parameters.Add("@Price20", SqlDbType.Decimal).Value = _Price20
+            SqlCmd.Parameters.Add("@Bill20", SqlDbType.VarChar, 25).Value = _Bill20
+            SqlCmd.Parameters.Add("@Receipt20", SqlDbType.Bit).Value = _Receipt20
+
             SqlCmd.Parameters.Add("@TotalPrice", SqlDbType.Decimal).Value = _TotalPrice
             SqlCmd.Parameters.Add("@GoodsDeliveryNote", SqlDbType.Bit).Value = _GoodsDeliveryNote
             SqlCmd.Parameters.Add("@SP2", SqlDbType.Bit).Value = _SP2
@@ -969,28 +1404,49 @@ Public Class TrFinishingTruckingCoil
             SqlCmd.CommandText = "FinishingTruckingCoil_Edit @Pk, @FkOrderTruckingCoil, @ContainerNo, @DateReturn, @LiftOnOff, @BillLiftOnOff, @ReceiptLiftOnOff, @UnloadingPrice, @BillUnloading, @ReceiptUnloading,
                                 @LoadingPrice, @BillLoading, @ReceiptLoading, @ParkingPrice, @BillParking, @ReceiptParking, @RepairPrice, @BillRepair, @ReceiptRepair, @AdmPrice, @BillAdm, @ReceiptAdm, @TitipanPrice, @BillTitipan, @ReceiptTitipan,
                                 @SSLPrice, @BillSSL, @ReceiptSSL, @EscorterdPrice, @BillEscorterd, @ReceiptEscorterd, @EmpityPrice, @BillEmpity, @ReceiptEmpity, @DemurragePrice, @BillDemurrage, @ReceiptDemurrage, @TarpaulinPrice, @BillTarpaulin, @ReceiptTarpaulin,
+                                @Name13,
+                                @Price13,
+                                @Bill13,
+                                @Receipt13,
+
+                                @Name14,
+                                @Price14,
+                                @Bill14,
+                                @Receipt14,
+
+                                @Name15,
+                                @Price15,
+                                @Bill15,
+                                @Receipt15,
+
+                                @Name16,
+                                @Price16,
+                                @Bill16,
+                                @Receipt16,
+
+                                @Name17,
+                                @Price17,
+                                @Bill17,
+                                @Receipt17,
+
+                                @Name18,
+                                @Price18,
+                                @Bill18,
+                                @Receipt18,
+
+                                @Name19,
+                                @Price19,
+                                @Bill19,
+                                @Receipt19,
+
+                                @Name20,
+                                @Price20,
+                                @Bill20,  
+                                @Receipt20,   
+
                                 @TotalPrice, @GoodsDeliveryNote, @SP2, @SPPB, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
-            If _Pk > 0 Then
-                For i As Integer = 0 To _dtDetail.Rows.Count - 1
-                    If Not String.IsNullOrWhiteSpace(_dtDetail.Rows(i).Item("Name").ToString) Then
-                        SqlCmd = New SqlCommand
-                        SqlCmd.Transaction = SqlTransc
-                        SqlCmd.Parameters.Add("@FkFinishingTruckingCoil", SqlDbType.BigInt).Value = _Pk
-                        SqlCmd.Parameters.Add("@TransactionName", SqlDbType.VarChar, 100).Value = _dtDetail.Rows(i).Item("Name").ToString
-                        SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _dtDetail.Rows(i).Item("Price").ToString
-                        SqlCmd.Parameters.Add("@Bill", SqlDbType.VarChar, 25).Value = _dtDetail.Rows(i).Item("Bill").ToString
-                        SqlCmd.Parameters.Add("@Receipt", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("Receipt").ToString)
-                        SqlCmd.Parameters.Add("@isOther", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isOther").ToString)
-
-                        SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "FinishingTruckingCoil_Detail_Insert @FkFinishingTruckingCoil, @TransactionName, @Price, @Bill, @Receipt, @isOther"
-                        SqlCmd.Connection = SqlConn
-                        SqlCmd.ExecuteNonQuery()
-                    End If
-                Next
-            End If
             SqlTransc.Commit()
             Return True
         Catch ex As Exception

@@ -9,6 +9,7 @@ Public Class TrVehicleChecker
     Dim _FkVehicle As Int64
     Dim _FkDriver As Int64
     Dim _Description As String
+    Dim _Garasi As String
 
     Dim _dtDetail As DataTable
     Dim _FkVehicleChecker As Int64
@@ -135,6 +136,14 @@ Public Class TrVehicleChecker
             _Remarks = value
         End Set
     End Property
+    Public Property Garasi() As String
+        Get
+            Garasi = _Garasi
+        End Get
+        Set(ByVal value As String)
+            _Garasi = value
+        End Set
+    End Property
     Public Property StartDate() As DateTime
         Get
             StartDate = _StartDate
@@ -237,6 +246,7 @@ Public Class TrVehicleChecker
                 If Not IsDBNull(SqlDr("Date_VehicleChecker")) Then _DateVehicleChecker = SqlDr("Date_VehicleChecker")
                 If Not IsDBNull(SqlDr("Fk_Vehicle")) Then _FkVehicle = SqlDr("Fk_Vehicle")
                 If Not IsDBNull(SqlDr("Fk_Driver")) Then _FkDriver = SqlDr("Fk_Driver")
+                If Not IsDBNull(SqlDr("Garage")) Then _Garasi = SqlDr("Garage")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
             End While
 
@@ -268,7 +278,26 @@ Public Class TrVehicleChecker
             SqlConn.Close()
         End Try
     End Function
+    Public Function RetrieveVehicleCheckerDetailSparepart(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@fkVehicleChecker", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "VehicleCheckerDetailSparePart_RetrieveByPk @fkVehicleChecker"
+            SqlCmd.Connection = SqlConn
+            Dim SqlDa As New SqlDataAdapter(SqlCmd)
+            SqlDa.Fill(dsData)
 
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
     Public Function RetrieveVehicleCheckerApproved(ByRef dsData As DataSet, ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
         Dim SqlCmd As New SqlCommand
@@ -333,10 +362,12 @@ Public Class TrVehicleChecker
                         SqlCmd.Parameters.Add("@Judgment", SqlDbType.VarChar, 15).Value = _dtDetail.Rows(i).Item("Judgment").ToString
                         SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 250).Value = _dtDetail.Rows(i).Item("Remarks").ToString
                         SqlCmd.Parameters.Add("@isChecked", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isChecked").ToString)
+                        SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("FkItem").ToString
                         SqlCmd.Parameters.Add("@Checker", SqlDbType.VarChar, 50).Value = _PICBy
+                        SqlCmd.Parameters.Add("@isSparepart", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isSparepart").ToString)
 
                         SqlCmd.CommandType = CommandType.Text
-                        SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker"
+                        SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker, @isSparepart, @FkItem"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -391,9 +422,10 @@ Public Class TrVehicleChecker
                     SqlCmd.Parameters.Add("@isChecked", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isChecked").ToString)
                     SqlCmd.Parameters.Add("@Checker", SqlDbType.VarChar, 50).Value = _PICBy
                     SqlCmd.Parameters.Add("@isSparepart", SqlDbType.Bit).Value = CBool(_dtDetail.Rows(i).Item("isSparepart").ToString)
+                    SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("FkItem").ToString
 
                     SqlCmd.CommandType = CommandType.Text
-                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker, @isSparepart"
+                    SqlCmd.CommandText = "VehicleCheckerDetail_Insert @FkVehicleChecker, @Nomor, @ItemCertified, @QualificationRequirement, @Judgment, @Remarks, @isChecked, @Checker, @isSparepart, @FkItem"
                     SqlCmd.Connection = SqlConn
                     SqlCmd.ExecuteNonQuery()
                 End If

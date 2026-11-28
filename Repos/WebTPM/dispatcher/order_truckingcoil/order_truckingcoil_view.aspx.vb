@@ -126,6 +126,7 @@ Public Class order_truckingcoil_view
             GetData()
             Session("FromDate") = txtDateFrom.Text
             Session("ToDate") = txtDateTo.Text
+            Session("ID") = ""
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

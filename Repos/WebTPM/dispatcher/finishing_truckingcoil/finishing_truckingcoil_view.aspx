@@ -144,6 +144,7 @@
                                             <table id="datatable" class="table table-striped table-bordered">
                                                 <thead>
                                                     <tr class="text-center">
+                                                        <th>AJU No.</th>
                                                         <th>Date Order</th>
                                                         <th>Date Execute</th>
                                                         <th>Driver</th>
@@ -154,7 +155,6 @@
                                                         <th>Customer To</th>
 
                                                         <th>Size</th>
-                                                        <th>AJU No.</th>
                                                         <th>Status</th>
                                                         <th class="text-center">Action</th>
                                                     </tr>
@@ -164,6 +164,7 @@
 
                                         <ItemTemplate>
                                             <tr>
+                                                <td><%# Eval("AJU_No") %></td>
                                                 <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
                                                 <td class="text-center"><%# Eval("ExecuteDate_Order", "{0:dd MMM yyyy}") %></td>
                                                 <td><%# Eval("Driver_Name") %></td>
@@ -174,7 +175,6 @@
                                                 <td><%# Eval("CustomerTo") %></td>
 
                                                 <td class="text-center"><%# Eval("Size") %></td>
-                                                <td><%# Eval("AJU_No") %></td>
                                                 <td class="text-center">
                                                     <asp:Label ID="lblStatus" Text='<%# Eval("Status") %>' runat="server" Height="18px"></asp:Label></td>
                                                 <td class="text-center">

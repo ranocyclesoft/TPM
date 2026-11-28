@@ -23,15 +23,6 @@ Partial Public Class cashadvance_view
     Protected WithEvents txtDateFrom As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtDateTo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtDateTo As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''ddlGarasi control.
     '''</summary>
     '''<remarks>

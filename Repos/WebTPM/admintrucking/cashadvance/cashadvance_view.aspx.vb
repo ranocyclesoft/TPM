@@ -10,7 +10,6 @@ Public Class cashadvance_view
         Try
             Dim dsData As New DataSet
             cCashAdvance.StartDate = txtDateFrom.Text
-            cCashAdvance.FinishDate = txtDateTo.Text
             cCashAdvance.GarasiSearch = ddlGarasi.SelectedValue
             cCashAdvance.EmployeeSearch = ddlEmployee.SelectedItem.Text
             If cCashAdvance.RetrieveCashAdvance(dsData, strErrorMessage) Then
@@ -73,9 +72,6 @@ Public Class cashadvance_view
 
                 If Not String.IsNullOrWhiteSpace(Session("FromDate")) Then
                     txtDateFrom.Text = CDate(Session("FromDate")).ToString("dd MMM yyyy")
-                End If
-                If Not String.IsNullOrWhiteSpace(Session("ToDate")) Then
-                    txtDateTo.Text = CDate(Session("ToDate")).ToString("dd MMM yyyy")
                 End If
                 If Not String.IsNullOrWhiteSpace(Session("Garasi")) Then
                     ddlGarasi.SelectedValue = Session("Garasi").ToString
@@ -157,7 +153,6 @@ Public Class cashadvance_view
         Try
             GetData()
             Session("FromDate") = txtDateFrom.Text
-            Session("ToDate") = txtDateTo.Text
             Session("Garasi") = ddlGarasi.SelectedValue
             Session("Employee") = ddlEmployee.SelectedItem.Text
         Catch ex As Exception

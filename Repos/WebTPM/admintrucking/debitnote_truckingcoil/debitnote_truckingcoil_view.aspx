@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="debitnote_truckingcoil_view.aspx.vb" Inherits="WebTPM.debitnote_truckingcoil_view" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <!-- Page specific script -->
+    <!-- Page specific script -->
     <script>    
         $(function () {
             $('#datePickerDateFrom').datetimepicker({
@@ -17,7 +18,6 @@
             });
 
             $("#datatable").DataTable({
-                "responsive": true,
                 "lengthChange": false,
                 "autoWidth": false,
                 "buttons": [
@@ -28,7 +28,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -38,7 +38,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -48,7 +48,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     }
                 ]
@@ -81,9 +81,9 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Debit Note</h1>
-                    </div> 
-                </div> 
-            </div> 
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -92,11 +92,11 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card table-responsive">
-                            <div class="card-header"> 
+                            <div class="card-header">
                                 <div class="row">
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <div class="form-group">
-                                            <label for="txtDateFrom">Date Order From</label>
+                                            <label for="txtDateFrom">Debit Note Date From</label>
                                             <div class="input-group date" id="datePickerDateFrom" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtDateFrom" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#datePickerDateFrom" data-toggle="datetimepicker">
@@ -105,9 +105,9 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <div class="form-group">
-                                            <label for="txtDateTo">Date Order To</label>
+                                            <label for="txtDateTo">Debit Note Date To</label>
                                             <div class="input-group date" id="datePickerDateTo" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtDateTo" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#datePickerDateTo" data-toggle="datetimepicker">
@@ -116,16 +116,10 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="txtDebitNoteNo">Debit Note No.</label>
                                             <asp:TextBox runat="server" ID="txtDebitNoteNo" CssClass="form-control" MaxLength="50"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="ddlBank">Driver</label>
-                                            <asp:DropDownList runat="server" ID="ddlBank" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                         </div>
                                     </div>
                                     <div class="col-md-1" style="margin-top: 32px">
@@ -157,42 +151,44 @@
                                     <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
-                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
-                                    <HeaderTemplate>
-                                        <table id="datatable" class="table table-striped table-bordered">
-                                            <thead>
-                                                <tr class="text-center">
-                                                    <th>Inv. Code</th>
-                                                    <th>Inv. Date</th>
-                                                    <th>Bank</th>
-                                                    <th>Total Price</th>
-                                                    <th>Status</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                    </HeaderTemplate>
+                                <div class="card-body table-responsive p-0" style="width: auto;">
+                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
+                                        <HeaderTemplate>
+                                            <table id="datatable" class="table table-striped table-bordered">
+                                                <thead>
+                                                    <tr class="text-center">
+                                                        <th>Debit Note Code</th>
+                                                        <th>Debit Note Date</th> 
+                                                        <th>Cust. Order</th>  
+                                                        <th>Total Price</th>
+                                                        <th>Status</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                        </HeaderTemplate>
 
-                                    <ItemTemplate>
-                                        <tr>
-                                            <td>
-                                                <asp:Label ID="lblCodeDebitNote" Text='<%# Eval("Code_DebitNote") %>' runat="server"></asp:Label>
-                                            </td>
-                                            <td class="text-center"><%# Eval("Date_DebitNote", "{0:dd MMM yyyy}") %></td>
-                                            <td><%# Eval("Name_Bank") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Total_Price")) %></td>
-                                            <td class="text-center"><%# Eval("Status") %></td>
-                                            <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit |" CommandArgument='<%# Eval("Pk_DebitNoteTruckingCoil") %>' CommandName="EditDebitNote" />
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_DebitNoteTruckingCoil") %>','<%# Eval("Code_DebitNote") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
-                                            </td>
-                                        </tr>
-                                    </ItemTemplate>
-                                    <FooterTemplate>
-                                        </tbody>
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td>
+                                                    <asp:Label ID="lblCodeDebitNote" Text='<%# Eval("Code_DebitNote") %>' runat="server"></asp:Label>
+                                                </td>
+                                                <td class="text-center"><%# Eval("Date_DebitNote", "{0:dd MMM yyyy}") %></td> 
+                                                <td><%# Eval("Name_Customer") %></td>   
+                                                <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Total_Price")) %></td>
+                                                <td class="text-center"><%# Eval("Status") %></td>
+                                                <td class="text-center">
+                                                    <asp:LinkButton runat="server" ID="btnEdit" Text="Edit |" CommandArgument='<%# Eval("Pk_DebitNoteTruckingCoil") %>' CommandName="EditDebitNote" />
+                                                    <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_DebitNoteTruckingCoil") %>','<%# Eval("Code_DebitNote") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </tbody>
                                     </table>
-                                    </FooterTemplate>
-                                </asp:Repeater>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
+                                </div>
                             </div>
                         </div>
                     </div>

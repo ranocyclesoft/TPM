@@ -50,7 +50,7 @@ Partial Public Class debitnote_truckingcoil_new
     Protected WithEvents lblWarning As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''lblDebit NoteCode control.
+    '''lblDebitNoteCode control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
@@ -59,7 +59,7 @@ Partial Public Class debitnote_truckingcoil_new
     Protected WithEvents lblDebitNoteCode As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''txtDebit NoteDate control.
+    '''txtDebitNoteDate control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
@@ -167,15 +167,6 @@ Partial Public Class debitnote_truckingcoil_new
     Protected WithEvents ddlVehicle As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlOrder control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlOrder As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''ddlTo control.
     '''</summary>
     '''<remarks>
@@ -185,6 +176,15 @@ Partial Public Class debitnote_truckingcoil_new
     Protected WithEvents ddlTo As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''txtAJUNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtAJUNo As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''btnSearch control.
     '''</summary>
     '''<remarks>
@@ -192,6 +192,15 @@ Partial Public Class debitnote_truckingcoil_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents btnSearch As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''ddlOrder control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlOrder As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''rptDetail control.

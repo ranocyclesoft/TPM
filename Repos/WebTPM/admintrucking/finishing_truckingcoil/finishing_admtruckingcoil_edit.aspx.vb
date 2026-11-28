@@ -157,9 +157,95 @@ Public Class finishing_admtruckingcoil_edit
                         ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.TarpaulinPrice
                     End If
 
-                    hdnTotal.Value = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TotalPrice)
-                    lblTotalInvoicePrice.Text = String.Format("{0, 0:n0}", ttlInvoicePrice)
-                    lblTotalLO.Text = String.Format("{0, 0:n0}", ttlLOPrice)
+                    txtName13.Text = cFinishingTruckingCoil.Name13
+                    txtPrice13.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price13)
+                    ddlBill13.SelectedValue = cFinishingTruckingCoil.Bill13
+                    chbReceipt13.Checked = cFinishingTruckingCoil.Receipt13
+                    If cFinishingTruckingCoil.Bill13 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price13
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price13
+                    End If
+
+                    txtName14.Text = cFinishingTruckingCoil.Name14
+                    txtPrice14.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price14)
+                    ddlBill14.SelectedValue = cFinishingTruckingCoil.Bill14
+                    chbReceipt14.Checked = cFinishingTruckingCoil.Receipt14
+                    If cFinishingTruckingCoil.Bill14 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price14
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price14
+                    End If
+
+                    txtName15.Text = cFinishingTruckingCoil.Name15
+                    txtPrice15.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price15)
+                    ddlBill15.SelectedValue = cFinishingTruckingCoil.Bill15
+                    chbReceipt15.Checked = cFinishingTruckingCoil.Receipt15
+                    If cFinishingTruckingCoil.Bill15 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price15
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price15
+                    End If
+
+                    txtName16.Text = cFinishingTruckingCoil.Name16
+                    txtPrice16.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price16)
+                    ddlBill16.SelectedValue = cFinishingTruckingCoil.Bill16
+                    chbReceipt16.Checked = cFinishingTruckingCoil.Receipt16
+                    If cFinishingTruckingCoil.Bill16 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price16
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price16
+                    End If
+
+                    txtName17.Text = cFinishingTruckingCoil.Name17
+                    txtPrice17.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price17)
+                    ddlBill17.SelectedValue = cFinishingTruckingCoil.Bill17
+                    chbReceipt17.Checked = cFinishingTruckingCoil.Receipt17
+                    If cFinishingTruckingCoil.Bill17 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price17
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price17
+                    End If
+
+                    txtName18.Text = cFinishingTruckingCoil.Name18
+                    txtPrice18.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price18)
+                    ddlBill18.SelectedValue = cFinishingTruckingCoil.Bill18
+                    chbReceipt18.Checked = cFinishingTruckingCoil.Receipt18
+                    If cFinishingTruckingCoil.Bill18 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price18
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price18
+                    End If
+
+                    txtName19.Text = cFinishingTruckingCoil.Name19
+                    txtPrice19.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price19)
+                    ddlBill19.SelectedValue = cFinishingTruckingCoil.Bill19
+                    chbReceipt19.Checked = cFinishingTruckingCoil.Receipt19
+                    If cFinishingTruckingCoil.Bill19 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price19
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price19
+                    End If
+
+                    txtName20.Text = cFinishingTruckingCoil.Name20
+                    txtPrice20.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.Price20)
+                    ddlBill20.SelectedValue = cFinishingTruckingCoil.Bill20
+                    chbReceipt20.Checked = cFinishingTruckingCoil.Receipt20
+                    If cFinishingTruckingCoil.Bill20 = "Invoice" Then
+                        ttlInvoicePrice = ttlInvoicePrice + cFinishingTruckingCoil.Price20
+                    Else
+                        ttlLOPrice = ttlLOPrice + cFinishingTruckingCoil.Price20
+                    End If
+
+                    If Not String.IsNullOrWhiteSpace(cFinishingTruckingCoil.BillLiftOnOff) Then
+                        hdnTotal.Value = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TotalPrice)
+                        lblTotalInvoicePrice.Text = String.Format("{0, 0:n0}", ttlInvoicePrice)
+                        lblTotalLO.Text = String.Format("{0, 0:n0}", ttlLOPrice)
+                    Else
+                        hdnTotal.Value = String.Format("{0, 0:n0}", 0)
+                        lblTotalInvoicePrice.Text = String.Format("{0, 0:n0}", 0)
+                        lblTotalLO.Text = String.Format("{0, 0:n0}", 0)
+                    End If
 
                     If cFinishingTruckingCoil.GoodsDeliveryNote Then
                         chkGoodsDeliveryNote.Checked = True
@@ -175,17 +261,6 @@ Public Class finishing_admtruckingcoil_edit
                         chkSPPB.Checked = True
                     Else
                         chkSPPB.Checked = False
-                    End If
-                    Dim dsDataDetail As New DataSet
-                    If cFinishingTruckingCoil.RetrieveFinishingTruckingCoilDetail(dsDataDetail, strErrorMessage) Then
-                        ViewState("Detail_Edit.dtDetail") = ""
-                        Dim dtDetail As DataTable = dsDataDetail.Tables(0)
-                        ViewState("Detail_Edit.dtDetail") = dtDetail
-                        rptData.DataSource = dtDetail
-                        rptData.DataBind()
-                        dtDetail.Rows.Add()
-                        ViewState("Detail_Edit.dtDetail") = dtDetail
-                        'lblTotalInvoicePrice.Text = String.Format("{0, 0:n0}", cFinishingTruckingCoil.TotalPrice - CDec(TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text))
                     End If
 
                 End If
@@ -224,7 +299,6 @@ Public Class finishing_admtruckingcoil_edit
     End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
-            Dim dtDetail As New DataTable
             If String.IsNullOrWhiteSpace(txtLiftOnOff.Text) Then
                 strErrorMessage += "Lift On/Off Must Be Filled In.<br />"
             End If
@@ -266,105 +340,6 @@ Public Class finishing_admtruckingcoil_edit
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
-
-                dtDetail = ViewState("Detail_Edit.dtDetail")
-
-                '1. add Lift Of/On
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Lift On/Off"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptLiftOnOff.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtLiftOnOff.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillLiftOnOff.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '2. Bongkar Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Bongkar Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptUnloading.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtUnloadingPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillUnloading.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '3. Bongkar Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Muat Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptLoading.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtLoadingPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillLoading.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '4. Parkir Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Parkir Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptParking.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtParkingPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillParking.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '5. Repair Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Repair Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptRepair.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtRepairPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillRepair.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '6. ADM Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "ADM Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptAdm.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtADMPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillAdm.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '7. Titipan Isi
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Titipan Isi"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptTitipan.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtTitipanIsi.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillTitipan.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '8. SSL Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "SSL Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptSSL.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtSSLPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillSSL.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '9. Kawalan Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Kawalan Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptEscorterd.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtEscorterdPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillEscorterd.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '10. Empity/Kosongan Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Empity/Kosongan Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptEmpity.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtEmpityPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillEmpty.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '11. Demurrage Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Demurrage Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptDemurage.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtDemurragePrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillDemurage.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-                dtDetail.Rows.Add()
-                '12. Terpal Price
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = 0
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = "Terpal Price"
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = chbReceiptTerpaulin.Checked
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = Trim(txtTerpalPrice.Text)
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlBillTerpaulin.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 0
-
                 Dim cFinishingTruckingCoil As New TrFinishingTruckingCoil
                 Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
@@ -420,7 +395,48 @@ Public Class finishing_admtruckingcoil_edit
                 cFinishingTruckingCoil.TarpaulinPrice = Trim(txtTerpalPrice.Text)
                 cFinishingTruckingCoil.BillTarpaulin = ddlBillTerpaulin.SelectedValue
                 cFinishingTruckingCoil.ReceiptTarpaulin = chbReceiptTerpaulin.Checked
-                cFinishingTruckingCoil.TotalPrice = CDec(hdnTotal.Value) + CDec(TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text)
+
+                cFinishingTruckingCoil.Name13 = Trim(txtName13.Text)
+                cFinishingTruckingCoil.Price13 = Trim(txtPrice13.Text)
+                cFinishingTruckingCoil.Bill13 = ddlBill13.SelectedValue
+                cFinishingTruckingCoil.Receipt13 = chbReceipt13.Checked
+
+                cFinishingTruckingCoil.Name14 = Trim(txtName14.Text)
+                cFinishingTruckingCoil.Price14 = Trim(txtPrice14.Text)
+                cFinishingTruckingCoil.Bill14 = ddlBill14.SelectedValue
+                cFinishingTruckingCoil.Receipt14 = chbReceipt14.Checked
+
+                cFinishingTruckingCoil.Name15 = Trim(txtName15.Text)
+                cFinishingTruckingCoil.Price15 = Trim(txtPrice15.Text)
+                cFinishingTruckingCoil.Bill15 = ddlBill15.SelectedValue
+                cFinishingTruckingCoil.Receipt15 = chbReceipt15.Checked
+
+                cFinishingTruckingCoil.Name16 = Trim(txtName16.Text)
+                cFinishingTruckingCoil.Price16 = Trim(txtPrice16.Text)
+                cFinishingTruckingCoil.Bill16 = ddlBill16.SelectedValue
+                cFinishingTruckingCoil.Receipt16 = chbReceipt16.Checked
+
+                cFinishingTruckingCoil.Name17 = Trim(txtName17.Text)
+                cFinishingTruckingCoil.Price17 = Trim(txtPrice17.Text)
+                cFinishingTruckingCoil.Bill17 = ddlBill17.SelectedValue
+                cFinishingTruckingCoil.Receipt17 = chbReceipt17.Checked
+
+                cFinishingTruckingCoil.Name18 = Trim(txtName18.Text)
+                cFinishingTruckingCoil.Price18 = Trim(txtPrice18.Text)
+                cFinishingTruckingCoil.Bill18 = ddlBill18.SelectedValue
+                cFinishingTruckingCoil.Receipt18 = chbReceipt18.Checked
+
+                cFinishingTruckingCoil.Name19 = Trim(txtName19.Text)
+                cFinishingTruckingCoil.Price19 = Trim(txtPrice19.Text)
+                cFinishingTruckingCoil.Bill19 = ddlBill19.SelectedValue
+                cFinishingTruckingCoil.Receipt19 = chbReceipt19.Checked
+
+                cFinishingTruckingCoil.Name20 = Trim(txtName20.Text)
+                cFinishingTruckingCoil.Price20 = Trim(txtPrice20.Text)
+                cFinishingTruckingCoil.Bill20 = ddlBill20.SelectedValue
+                cFinishingTruckingCoil.Receipt20 = chbReceipt20.Checked
+
+                cFinishingTruckingCoil.TotalPrice = CDec(hdnTotal.Value)
 
                 If chkGoodsDeliveryNote.Checked Then
                     cFinishingTruckingCoil.GoodsDeliveryNote = 1
@@ -437,7 +453,6 @@ Public Class finishing_admtruckingcoil_edit
                 Else
                     cFinishingTruckingCoil.SPPB = 0
                 End If
-                cFinishingTruckingCoil.dtDetail = dtDetail
                 cFinishingTruckingCoil.PICBy = Session("Username")
                 cFinishingTruckingCoil.PICBranch = Session("BranchId")
                 cFinishingTruckingCoil.PICPosition = Session("PositionId")
@@ -451,7 +466,7 @@ Public Class finishing_admtruckingcoil_edit
                     If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                         Throw New Exception(strErrorMessage)
                     End If
-                    Session("SuccessInfo") = "Succesfully update saved Contaner " + lblContainerNo.Text + " to database."
+                    Session("SuccessInfo") = "Succesfully update saved Container " + lblContainerNo.Text + " to database."
                     Response.Redirect("finishing_admtruckingcoil_view")
                 Else
                     pnlWarning.Visible = True
@@ -464,215 +479,5 @@ Public Class finishing_admtruckingcoil_edit
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
         End Try
-    End Sub
-    Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
-        Try
-            Dim TotalPrice As Decimal
-            Dim LastTotalPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text
-            TotalPrice = CDec(IIf(LastTotalPrice = "", 0, LastTotalPrice))
-
-            Dim dtDetail As New DataTable
-            dtDetail = ViewState("Detail_Edit.dtDetail")
-            If String.IsNullOrWhiteSpace(txtOtherName.Text) Then
-                strErrorMessage += "Name Be Filled In.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtOtherPrice.Text) Then
-                strErrorMessage += "Harga Be Filled In.<br />"
-            End If
-
-            If Not String.IsNullOrEmpty(strErrorMessage) Then
-                Dim stript = $"showMsgWarning('{strErrorMessage}');"
-                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
-                UpdatePanelMessage.Update()
-            Else
-                ' cek item id ready, if not ready add new else update 
-                If dtDetail.Rows.Count > 1 Then
-                    ' Find the row using the Primary Key
-                    Dim targetRow() As DataRow = dtDetail.Select("Name = '" & txtOtherName.Text & "'")
-                    If targetRow.Length > 0 Then
-                        For Each row As DataRow In targetRow
-                            row.Delete()
-                        Next
-                        If dtDetail.Rows.Count = 1 Then
-                            dtDetail.Rows.Add()
-                        End If
-
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = txtOtherName.Text
-                        If chbOtherReceipt.Checked Then
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = 1
-                        Else
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = 0
-                        End If
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = txtOtherPrice.Text
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlOtherBill.SelectedValue
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 1
-                    Else
-                        If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        Else
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                        End If
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = txtOtherName.Text
-                        If chbOtherReceipt.Checked Then
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = 1
-                        Else
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = 0
-                        End If
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = txtOtherPrice.Text
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlOtherBill.SelectedValue
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 1
-                    End If
-                Else
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Name") = txtOtherName.Text
-                    If chbOtherReceipt.Checked Then
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = 1
-                    Else
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Receipt") = 0
-                    End If
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = txtOtherPrice.Text
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Bill") = ddlOtherBill.SelectedValue
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("isOther") = 1
-                End If
-                TotalPrice = TotalPrice + CDec(txtOtherPrice.Text)
-                dtDetail.DefaultView.Sort = "No ASC"
-                dtDetail = dtDetail.DefaultView.ToTable()
-                rptData.DataSource = dtDetail
-                rptData.DataBind()
-                dtDetail.Rows.Add()
-                ViewState("Detail_Edit.dtDetail") = dtDetail
-                txtOtherName.Text = ""
-                txtOtherPrice.Text = ""
-                chbOtherReceipt.Checked = False
-                ddlOtherBill.SelectedValue = 0
-                TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n0}", TotalPrice)
-                ClientScript.RegisterStartupScript(Me.GetType(), "PopupScript", "calculateSum();", True)
-                UpdatePanelMessage.Update()
-                UpdatePanelDgv.Update()
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
-    Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
-        Dim TotalPrice As Decimal
-        Dim LastTotalPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text
-        TotalPrice = CDec(IIf(LastTotalPrice = "", 0, LastTotalPrice))
-
-        Dim lblNo As Label
-        Dim lblName As Label
-        Dim lblPrice As Label
-        Dim lblBill As Label
-        Dim hdnReceiptOther As HiddenField
-        Dim btnAdd As LinkButton
-        Dim btnEdit As LinkButton
-        Dim btnDelete As LinkButton
-
-        lblNo = e.Item.FindControl("lblNo")
-        lblName = e.Item.FindControl("lblName")
-        lblPrice = e.Item.FindControl("lblPrice")
-        lblBill = e.Item.FindControl("lblBill")
-        hdnReceiptOther = e.Item.FindControl("hdnReceiptOther")
-
-        btnAdd = e.Item.FindControl("lbAdd")
-        btnEdit = e.Item.FindControl("lbEdit")
-        btnDelete = e.Item.FindControl("lbDelete")
-        Dim itemIndex As Integer = e.Item.ItemIndex
-        Dim dtDetail As New DataTable
-        dtDetail = ViewState("Detail_Edit.dtDetail")
-        If e.CommandName = "Edit" Then
-            hdnNo.Value = lblNo.Text
-            txtOtherName.Text = lblName.Text
-            txtOtherPrice.Text = lblPrice.Text
-            ddlOtherBill.SelectedValue = lblBill.Text
-
-            If Not String.IsNullOrWhiteSpace(hdnReceiptOther.Value) Then
-                If CBool(hdnReceiptOther.Value) Then
-                    chbOtherReceipt.Checked = True
-                Else
-                    chbOtherReceipt.Checked = False
-                End If
-            End If
-
-            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
-            ViewState("Detail_Edit.dtDetail") = dtDetail
-            rptData.DataSource = dtDetail
-            rptData.DataBind()
-        Else
-            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
-            If dtDetail.Rows.Count = 0 Then
-                dtDetail.Rows.Add()
-                ViewState("Detail_Edit.dtDetail") = dtDetail
-                rptData.DataSource = dtDetail
-                rptData.DataBind()
-                btnDelete.Visible = False
-                btnEdit.Visible = False
-            Else
-                If dtDetail.Rows.Count > 1 Then
-                    For i As Integer = 0 To dtDetail.Rows.Count - 1
-                        dtDetail.Rows(i).Item("No") = i + 1
-                    Next
-                Else
-                    dtDetail.Rows.Clear()
-                    dtDetail.Rows.Add()
-                End If
-                ViewState("Detail_Edit.dtDetail") = dtDetail
-                rptData.DataSource = dtDetail
-                rptData.DataBind()
-
-                TotalPrice = TotalPrice - CDec(lblPrice.Text)
-                TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n0}", TotalPrice)
-
-            End If
-
-        End If
-    End Sub
-    Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound
-        'object source, RepeaterCommandEventArgs e
-
-        If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
-            Dim lblName As Label
-            Dim lblPrice As Label
-            Dim lblBill As Label
-            Dim hdnReceiptOther As HiddenField
-            Dim chbReceiptOther As CheckBox
-            Dim btnEdit As LinkButton
-            Dim btnDelete As LinkButton
-            lblName = e.Item.FindControl("lblName")
-            lblBill = e.Item.FindControl("lblBill")
-            lblPrice = e.Item.FindControl("lblPrice")
-            hdnReceiptOther = e.Item.FindControl("hdnReceiptOther")
-            chbReceiptOther = e.Item.FindControl("chbReceiptOther")
-            btnEdit = e.Item.FindControl("lbEdit")
-            btnDelete = e.Item.FindControl("lbDelete")
-            ttlPrice = ttlPrice + CDec(IIf(lblPrice.Text = "", 0, lblPrice.Text))
-            If String.IsNullOrWhiteSpace(lblName.Text) Then
-                btnDelete.Visible = False
-                btnEdit.Visible = False
-            End If
-
-            If Not String.IsNullOrWhiteSpace(hdnReceiptOther.Value) Then
-                If CBool(hdnReceiptOther.Value) Then
-                    chbReceiptOther.Checked = True
-                Else
-                    chbReceiptOther.Checked = False
-                End If
-            Else
-                chbReceiptOther.Enabled = False
-            End If
-
-            If lblBill.Text = "0" Then
-                lblBill.Text = "-"
-            End If
-        End If
-
-        If e.Item.ItemType = ListItemType.Footer Then
-            Dim lblTotal As Label = TryCast(e.Item.FindControl("lblTotalPrice"), Label)
-            If lblTotal IsNot Nothing Then
-                lblTotal.Text = String.Format("{0, 0:n0}", ttlPrice)
-            End If
-        End If
     End Sub
 End Class

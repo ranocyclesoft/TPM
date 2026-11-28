@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="finishing_admtruckingcoil_view.aspx.vb" Inherits="WebTPM.finishing_admtruckingcoil_view" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <!-- Page specific script -->
     <script>    
@@ -17,7 +18,6 @@
             });
 
             $("#datatable").DataTable({
-                "responsive": true,
                 "lengthChange": false,
                 "autoWidth": false,
                 "buttons": [
@@ -53,7 +53,7 @@
                     }
                 ]
             }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
-        }); 
+        });
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -65,9 +65,9 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Finishing Admin Trucking Coil</h1>
-                    </div> 
-                </div> 
-            </div> 
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -124,53 +124,56 @@
                                     <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
-                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
-                                    <HeaderTemplate>
-                                        <table id="datatable" class="table table-striped table-bordered">
-                                            <thead>
-                                                <tr class="text-center">
-                                                    <th>Date Order</th>
-                                                    <th>Date Execute</th>
-                                                    <th>Driver</th>
+                                <div class="card-body table-responsive p-0" style="width: auto;">
+                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
+                                        <HeaderTemplate>
+                                            <table id="datatable" class="table table-striped table-bordered">
+                                                <thead>
+                                                    <tr class="text-center">
+                                                        <th>AJU No.</th>
+                                                        <th>Date Order</th>
+                                                        <th>Date Execute</th>
+                                                        <th>Driver</th>
 
-                                                    <th>Vehicle</th>
-                                                    <th>Container No.</th>
-                                                    <th>Customer Order</th>
-                                                    <th>Customer To</th>
+                                                        <th>Vehicle</th>
+                                                        <th>Container No.</th>
+                                                        <th>Customer Order</th>
+                                                        <th>Customer To</th>
 
-                                                    <th>Size</th>
-                                                    <th>AJU No.</th>
-                                                    <th>Status</th>
-                                                    <th class="text-center">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                    </HeaderTemplate>
+                                                        <th>Size</th>
+                                                        <th>Status</th>
+                                                        <th class="text-center">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                        </HeaderTemplate>
 
-                                    <ItemTemplate>
-                                        <tr>
-                                            <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
-                                            <td class="text-center"><%# Eval("ExecuteDate_Order", "{0:dd MMM yyyy}") %></td>
-                                            <td><%# Eval("Driver_Name") %></td>
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td><%# Eval("AJU_No") %></td>
+                                                <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
+                                                <td class="text-center"><%# Eval("ExecuteDate_Order", "{0:dd MMM yyyy}") %></td>
+                                                <td><%# Eval("Driver_Name") %></td>
 
-                                            <td class="text-center"><%# Eval("Code_Vehicle") %></td>
-                                            <td><%# Eval("Container_No") %></td>
-                                            <td><%# Eval("CustomerOrder") %></td>
-                                            <td><%# Eval("CustomerTo") %></td>
+                                                <td class="text-center"><%# Eval("Code_Vehicle") %></td>
+                                                <td><%# Eval("Container_No") %></td>
+                                                <td><%# Eval("CustomerOrder") %></td>
+                                                <td><%# Eval("CustomerTo") %></td>
 
-                                            <td class="text-center"><%# Eval("Size") %></td>
-                                            <td><%# Eval("AJU_No") %></td>
-                                            <td class="text-center"><asp:Label ID="lblStatus" Text='<%# Eval("Status") %>' runat="server" Height="18px"></asp:Label></td>
-                                            <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnUpdate" Text="Edit" CommandArgument='<%# Eval("Pk_FinishingTruckingCoil") %>' CommandName="UpdateFinishing" /> 
-                                            </td>
-                                        </tr>
-                                    </ItemTemplate>
-                                    <FooterTemplate>
-                                        </tbody>
+                                                <td class="text-center"><%# Eval("Size") %></td>
+                                                <td class="text-center">
+                                                    <asp:Label ID="lblStatus" Text='<%# Eval("Status") %>' runat="server" Height="18px"></asp:Label></td>
+                                                <td class="text-center">
+                                                    <asp:LinkButton runat="server" ID="btnUpdate" Text="Edit" CommandArgument='<%# Eval("Pk_FinishingTruckingCoil") %>' CommandName="UpdateFinishing" />
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </tbody>
                                     </table>
-                                    </FooterTemplate>
-                                </asp:Repeater>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
+                                </div>
                             </div>
                         </div>
                     </div>

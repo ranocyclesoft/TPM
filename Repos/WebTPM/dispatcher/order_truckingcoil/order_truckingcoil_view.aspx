@@ -18,9 +18,8 @@
             });
 
             $("#datatable").DataTable({
-                "responsive": true,
                 "lengthChange": false,
-                "autoWidth": false,
+                "autoWidth": true,
                 "buttons": [
                     {
                         extend: 'copy',
@@ -29,7 +28,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
                         }
                     },
                     {
@@ -39,7 +38,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
                         }
                     },
                     {
@@ -49,7 +48,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8]
                         }
                     }
                 ]
@@ -78,9 +77,9 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Order Trucking Coil</h1>
-                    </div> 
-                </div> 
-            </div> 
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -89,7 +88,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card table-responsive">
-                            <div class="card-header"> 
+                            <div class="card-header">
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -142,49 +141,53 @@
                                     <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
-                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
-                                    <HeaderTemplate>
-                                        <table id="datatable" class="table table-striped table-bordered">
-                                            <thead>
-                                                <tr class="text-center">
-                                                    <th>Date Order</th>
-                                                    <th>Container</th>
-                                                    <th>Driver</th>
-                                                    <th>Vehicle</th>
-                                                    <th>Customer Order</th>
-                                                    <th>Customer To</th>
-                                                    <th>Size</th>
-                                                    <th>AJU No.</th>
-                                                    <th>Status</th>
-                                                    <th class="text-center">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                    </HeaderTemplate>
+                                <div class="card-body table-responsive p-0" style="width: auto;">
+                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
+                                        <HeaderTemplate>
+                                            <table id="datatable" class="table table-striped table-bordered">
+                                                <thead>
+                                                    <tr class="text-center">
+                                                        <th>Code Order</th>
+                                                        <th>Date Order</th>
+                                                        <th>Container</th>
+                                                        <th>Driver</th>
+                                                        <th>Vehicle</th>
+                                                        <th>Customer Order</th>
+                                                        <th>Customer To</th>
+                                                        <th>Size</th>
+                                                        <th>AJU No.</th>
+                                                        <th>Status</th>
+                                                        <th class="text-center">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                        </HeaderTemplate>
 
-                                    <ItemTemplate>
-                                        <tr>
-                                            <td><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
-                                            <td><%# Eval("Container_No") %></td>
-                                            <td><%# Eval("Driver") %></td>
-                                            <td><%# Eval("Vehicle") %></td>
-                                            <td><%# Eval("CustomerOrder") %></td>
-                                            <td><%# Eval("CustomerTo") %></td>
-                                            <td><%# Eval("Size") %></td>
-                                            <td><%# Eval("AJU_No") %></td>
-                                            <td><%# Eval("Status") %></td>
-                                            <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="EditOrder" />
-                                                | 
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td><%# Eval("Code_Order", "{0:dd MMM yyyy}") %></td>
+                                                <td><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
+                                                <td><%# Eval("Container_No") %></td>
+                                                <td><%# Eval("Driver") %></td>
+                                                <td><%# Eval("Vehicle") %></td>
+                                                <td><%# Eval("CustomerOrder") %></td>
+                                                <td><%# Eval("CustomerTo") %></td>
+                                                <td><%# Eval("Size") %></td>
+                                                <td><%# Eval("AJU_No") %></td>
+                                                <td><%# Eval("Status") %></td>
+                                                <td class="text-center">
+                                                    <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_OrderTruckingCoil") %>' CommandName="EditOrder" />
+                                                    | 
                                                 <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_OrderTruckingCoil") %>','<%# Eval("Code_Order") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
-                                            </td>
-                                        </tr>
-                                    </ItemTemplate>
-                                    <FooterTemplate>
-                                        </tbody>
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </tbody>
                                     </table>
-                                    </FooterTemplate>
-                                </asp:Repeater>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
+                                </div>
                             </div>
                         </div>
                     </div>

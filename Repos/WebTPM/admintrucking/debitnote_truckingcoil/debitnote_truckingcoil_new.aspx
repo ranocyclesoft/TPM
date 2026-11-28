@@ -14,8 +14,16 @@
                 defaultDate: new Date()
             });
 
+            intiDatatableHead();
             intializeDetail();
         });
+
+        function intiDatatableHead() {
+            $("#datatable").DataTable({
+                "lengthChange": false,
+                "autoWidth": false
+            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
+        }
 
         function intializeDetail() {
             $('#datePickerDateFrom').datetimepicker({
@@ -60,7 +68,6 @@
             });
 
             $("#datatableDetail").DataTable({
-                "responsive": true,
                 "lengthChange": false,
                 "autoWidth": false
             }).buttons().container().appendTo('#datatableDetail_wrapper .col-md-6:eq(0)');
@@ -89,9 +96,9 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Debit Note</h1>
-                    </div> 
-                </div> 
-            </div> 
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -144,65 +151,65 @@
                                         </asp:UpdatePanel>
                                     </div>
                                 </div>
-                                <div class="card-header">
-                                    <div class="row">
-                                        <div class="col-md-3">
-                                            <h3 class="card-title">Debit Note Details</h3>
-                                        </div>
-                                        <div class="col-md-8">
-                                        </div>
-                                        <div class="col-md-1">
-                                            <a href="#modal-list" data-animation="blur" class="btn-sm btn-primary" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal" onclick="intializeDetail()" style="margin-top: 10px; width: 120px">Add</a>
-                                        </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <h3 class="card-title">Debit Note Details</h3>
+                                    </div>
+                                    <div class="col-md-8">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <a href="#modal-list" data-animation="blur" class="btn-sm btn-primary" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal" onclick="intializeDetail()" style="margin-top: 10px; width: 120px">Add</a>
                                     </div>
                                 </div>
-                                <asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
-                                    <ContentTemplate>
-                                        <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
-                                            <HeaderTemplate>
-                                                <table id="datatable" class="table table-striped table-bordered" style="margin-top: 10px">
-                                                    <thead>
-                                                        <tr class="text-center">
-                                                            <th>No</th>
-                                                            <th>Container No.</th>
-                                                            <th>Price</th>
-                                                            <th class="text-center">Action</th>
-                                                        </tr>
-                                                    </thead>
+                                <div class="container-fluid h-100" style="margin-top: 20px">
+                                    <asp:UpdatePanel ID="UpdatePanel2" runat="server" UpdateMode="Conditional">
+                                        <ContentTemplate>
+                                            <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
+                                                <HeaderTemplate>
+                                                    <table id="datatable" class="table table-striped table-bordered" style="margin-top: 10px">
+                                                        <thead>
+                                                            <tr class="text-center">
+                                                                <th>No</th>
+                                                                <th>Container No.</th>
+                                                                <th>Price</th>
+                                                                <th class="text-center">Action</th>
+                                                            </tr>
+                                                        </thead>
 
-                                                    <tbody>
-                                            </HeaderTemplate>
+                                                        <tbody>
+                                                </HeaderTemplate>
 
-                                            <ItemTemplate>
-                                                <tr>
-                                                    <td class="text-center">
-                                                        <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
-                                                    <td>
-                                                        <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
-                                                    <td class="text-right">
-                                                        <asp:Label ID="lblPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server" Height="18px"></asp:Label></td>
-                                                    <td class="text-center">
-                                                        <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="Delete" CommandName="Delete" />
-                                                    </td>
-                                                </tr>
-                                            </ItemTemplate>
-                                            <FooterTemplate>
-                                                </tbody> 
+                                                <ItemTemplate>
+                                                    <tr>
+                                                        <td class="text-center">
+                                                            <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
+                                                        <td>
+                                                            <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server" Height="18px"></asp:Label></td>
+                                                        <td class="text-right">
+                                                            <asp:Label ID="lblPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server" Height="18px"></asp:Label></td>
+                                                        <td class="text-center">
+                                                            <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="Delete" CommandName="Delete" />
+                                                        </td>
+                                                    </tr>
+                                                </ItemTemplate>
+                                                <FooterTemplate>
+                                                    </tbody> 
                                                  <tr class="text-right">
-                                                     <td colspan="2"><strong>Total:</strong></td>
+                                                     <td colspan="2"><strong>Total Price:</strong></td>
                                                      <td>
                                                          <asp:Label ID="lblTotalPrice" runat="server" />
                                                      </td>
                                                      <td></td>
                                                  </tr>
-                                                </table>
-                                            </FooterTemplate>
-                                        </asp:Repeater>
-                                        <br />
-                                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                                        <a href="debitnote_truckingcoil_view" class="btn btn-secondary">Back</a>
-                                    </ContentTemplate>
-                                </asp:UpdatePanel>
+                                                    </table>
+                                                </FooterTemplate>
+                                            </asp:Repeater>
+                                            <br />
+                                            <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                                            <a href="debitnote_truckingcoil_view" class="btn btn-secondary">Back</a>
+                                        </ContentTemplate>
+                                    </asp:UpdatePanel>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -214,7 +221,7 @@
                         <div class="modal-dialog modal-xl">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h4 class="modal-title">Debit Note Trucking Coil Detail</h4>
+                                    <h4 class="modal-title">Debit Note Trucking Coil Details</h4>
                                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="hideModal()">
                                         <span aria-hidden="true">&times;</span>
                                     </button>
@@ -265,14 +272,14 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label for="ddlOrder">Order</label>
-                                                <asp:DropDownList runat="server" ID="ddlOrder" CssClass="form-control select2" Style="width: 100%;" Enabled="false"></asp:DropDownList>
+                                                <label for="ddlTo">To</label>
+                                                <asp:DropDownList runat="server" ID="ddlTo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label for="ddlTo">To</label>
-                                                <asp:DropDownList runat="server" ID="ddlTo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                                <label for="txtAJUNo">AJU No.</label>
+                                                <asp:TextBox runat="server" ID="txtAJUNo" CssClass="form-control" MaxLength="50"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="col-md-3" style="margin-top: 32px">
@@ -280,56 +287,66 @@
                                                 <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
                                             </div>
                                         </div>
+                                        <div class="col-md-3" style="display: none">
+                                            <div class="form-group">
+                                                <label for="ddlOrder">Order</label>
+                                                <asp:DropDownList runat="server" ID="ddlOrder" CssClass="form-control select2" Style="width: 100%;" Enabled="false"></asp:DropDownList>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <asp:Repeater runat="server" ID="rptDetail">
-                                        <HeaderTemplate>
-                                            <table id="datatableDetail" class="table table-striped table-bordered">
-                                                <thead>
-                                                    <tr>
-                                                        <th>No</th>
-                                                        <th>Date Order</th>
-                                                        <th>Container</th>
-                                                        <th>Vehicle</th>
-                                                        <th>Driver</th>
-                                                        <th>Order</th>
-                                                        <th>To</th>
-                                                        <th>Price</th>
-                                                        <th class="text-center">Select 
-                                                        </th>
-                                                    </tr>
-                                                </thead>
+                                    <div class="container-fluid h-100" style="margin-top: 20px">
+                                        <asp:Repeater runat="server" ID="rptDetail">
+                                            <HeaderTemplate>
+                                                <table id="datatableDetail" class="table table-striped table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>No</th>
+                                                            <th>AJU No.</th>
+                                                            <th>Date Order</th>
+                                                            <th>Container</th>
+                                                            <th>Vehicle</th>
+                                                            <th>Driver</th>
+                                                            <th>Order</th>
+                                                            <th>To</th>
+                                                            <th>Price</th>
+                                                            <th class="text-center">Select 
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
 
-                                                <tbody>
-                                        </HeaderTemplate>
+                                                    <tbody>
+                                            </HeaderTemplate>
 
-                                        <ItemTemplate>
-                                            <tr>
-                                                <asp:HiddenField ID="hdnFkFinishingTruckingCoil" runat="server" Value='<%# Eval("Pk_FinishingTruckingCoil") %>' />
-                                                <td class="text-center">
-                                                    <asp:Label ID="lblNo" Text='<%# Container.ItemIndex + 1 %>' runat="server"></asp:Label>
-                                                </td>
-                                                <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
-                                                <td>
-                                                    <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server"></asp:Label></td>
-                                                <td class="text-center"><%# Eval("Code_Vehicle") %></td>
-                                                <td><%# Eval("Driver_Name") %></td>
-                                                <td><%# Eval("OrderFrom") %></td>
-                                                <td><%# Eval("OrderTo") %></td>
-                                                <td class="text-right">
-                                                    <asp:Label ID="lblPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server"></asp:Label>
-                                                </td>
-                                                <td class="text-center">
-                                                    <div class="icheck-primary d-inline">
-                                                        &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbCeklist" runat="server" class="form-check-input" CssClass="target-checkbox" />
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </ItemTemplate>
-                                        <FooterTemplate>
-                                            </tbody> 
+                                            <ItemTemplate>
+                                                <tr>
+                                                    <asp:HiddenField ID="hdnFkFinishingTruckingCoil" runat="server" Value='<%# Eval("Pk_FinishingTruckingCoil") %>' />
+                                                    <td class="text-center">
+                                                        <asp:Label ID="lblNo" Text='<%# Container.ItemIndex + 1 %>' runat="server"></asp:Label>
+                                                    </td>
+                                                    <td><%# Eval("AJU_No") %></td>
+                                                    <td class="text-center"><%# Eval("Date_Order", "{0:dd MMM yyyy}") %></td>
+                                                    <td>
+                                                        <asp:Label ID="lblContainerNo" Text='<%# Eval("Container_No") %>' runat="server"></asp:Label></td>
+                                                    <td class="text-center"><%# Eval("Code_Vehicle") %></td>
+                                                    <td><%# Eval("Driver_Name") %></td>
+                                                    <td><%# Eval("OrderFrom") %></td>
+                                                    <td><%# Eval("OrderTo") %></td>
+                                                    <td class="text-right">
+                                                        <asp:Label ID="lblPrice" Text='<%# String.Format("{0, 0:n0}", Eval("Price")) %>' runat="server"></asp:Label>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <div class="icheck-primary d-inline">
+                                                            &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbCeklist" runat="server" class="form-check-input" CssClass="target-checkbox" />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                </tbody> 
                                                     </table>
-                                        </FooterTemplate>
-                                    </asp:Repeater>
+                                            </FooterTemplate>
+                                        </asp:Repeater>
+                                    </div>
                                 </div>
                                 <div class="modal-footer justify-content-between">
                                     <button type="button" class="btn btn-default" data-dismiss="modal" onclick="hideModal()">Close</button>

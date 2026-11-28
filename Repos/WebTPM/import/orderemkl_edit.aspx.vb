@@ -916,9 +916,6 @@ Public Class orderemkl_edit
                     For i As Integer = 0 To dtDetail.Rows.Count - 1
                         dtDetail.Rows(i).Item("No") = i + 1
                     Next
-                Else
-                    dtDetail.Rows.Clear()
-                    dtDetail.Rows.Add()
                 End If
                 ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail

@@ -239,13 +239,13 @@ Partial Public Class order_admtruckingcoil_edit
     Protected WithEvents lblLoadingPrice As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''lblRounduse control.
+    '''txtRounduse control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblRounduse As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents txtRounduse As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''lblOverTime control.
@@ -257,22 +257,22 @@ Partial Public Class order_admtruckingcoil_edit
     Protected WithEvents lblOverTime As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''lblOverTimePrice control.
+    '''txtOverTimePrice control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblOverTimePrice As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents txtOverTimePrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''lblChargeStay control.
+    '''txtChargeStay control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblChargeStay As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents txtChargeStay As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''lblEscorterd control.
@@ -372,69 +372,6 @@ Partial Public Class order_admtruckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents pnlExternal As Global.System.Web.UI.WebControls.Panel
-
-    '''<summary>
-    '''txtFirst3 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtFirst3 As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtU control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtU As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtLast7 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtLast7 As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''hdnNo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents hdnNo As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''ddlSize control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlSize As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''HiddenField1 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents HiddenField1 As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''btnAdd control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
     '''rptData2 control.

@@ -176,15 +176,6 @@ Partial Public Class finishing_truckingcoil_update
     Protected WithEvents txtLiftOnOff As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtTitipanIsi control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtTitipanIsi As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''txtUnloadingPrice control.
     '''</summary>
     '''<remarks>
@@ -192,15 +183,6 @@ Partial Public Class finishing_truckingcoil_update
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtUnloadingPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtSSLPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSSLPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtLoadingPrice control.
@@ -212,15 +194,6 @@ Partial Public Class finishing_truckingcoil_update
     Protected WithEvents txtLoadingPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtEscorterdPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtEscorterdPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''txtParkingPrice control.
     '''</summary>
     '''<remarks>
@@ -228,15 +201,6 @@ Partial Public Class finishing_truckingcoil_update
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtParkingPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtEmpityPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtEmpityPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtRepairPrice control.
@@ -248,15 +212,6 @@ Partial Public Class finishing_truckingcoil_update
     Protected WithEvents txtRepairPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtDemurragePrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtDemurragePrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''txtADMPrice control.
     '''</summary>
     '''<remarks>
@@ -266,6 +221,51 @@ Partial Public Class finishing_truckingcoil_update
     Protected WithEvents txtADMPrice As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtTitipanIsi control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtTitipanIsi As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtSSLPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSSLPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtEscorterdPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtEscorterdPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtEmpityPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtEmpityPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtDemurragePrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtDemurragePrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''txtTerpalPrice control.
     '''</summary>
     '''<remarks>
@@ -273,6 +273,150 @@ Partial Public Class finishing_truckingcoil_update
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtTerpalPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName13 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName13 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice13 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice13 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName14 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName14 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice14 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice14 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName15 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName15 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice15 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice15 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName16 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName16 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice16 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice16 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName17 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName17 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice17 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice17 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName18 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName18 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice18 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice18 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName19 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName19 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice19 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice19 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtName20 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName20 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPrice20 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice20 As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''hdnTotal control.
@@ -291,51 +435,6 @@ Partial Public Class finishing_truckingcoil_update
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblTotalPrice As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''txtOtherName control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtOtherName As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtOtherPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtOtherPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''hdnNo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents hdnNo As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''btnAdd control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
-
-    '''<summary>
-    '''rptData control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents rptData As Global.System.Web.UI.WebControls.Repeater
 
     '''<summary>
     '''btnSave control.

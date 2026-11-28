@@ -449,6 +449,7 @@ Public Class order_truckingcoil_new
                 cOrderTruckingCoil.UJPrice = txtUJPrice.Text
                 cOrderTruckingCoil.UJRefundPrice = txtUJRefundPrice.Text
                 cOrderTruckingCoil.Status = "On Process"
+                cOrderTruckingCoil.Exim = ddlExim.SelectedValue
                 cOrderTruckingCoil.Description = Trim(txtDescription.Text)
                 cOrderTruckingCoil.Garasi = IIf(ddlGarasi.SelectedValue = "", "COIL", ddlGarasi.SelectedValue)
                 cOrderTruckingCoil.dtDetail = dtDetail
@@ -603,9 +604,6 @@ Public Class order_truckingcoil_new
                     For i As Integer = 0 To dtDetail.Rows.Count - 1
                         dtDetail.Rows(i).Item("No") = i + 1
                     Next
-                Else
-                    dtDetail.Rows.Clear()
-                    dtDetail.Rows.Add()
                 End If
                 ViewState("Detail_New.dtDetail") = dtDetail
                 rptData2.DataSource = dtDetail

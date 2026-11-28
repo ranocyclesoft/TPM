@@ -215,6 +215,35 @@ Public Class MsTruckingVedorPrice
         End Try
     End Function
 
+    Public Function RetrieveTruckingVendorPriceByVendorDestEximSize(ByRef strErrorMessage As String) As Boolean
+        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
+        Dim SqlCmd As New SqlCommand
+        Dim SqlDr As SqlDataReader
+        Try
+            SqlConn.Open()
+            SqlCmd.Parameters.Add("@FkVendor", SqlDbType.BigInt).Value = _Fkvendor
+            SqlCmd.Parameters.Add("@FkDestination", SqlDbType.BigInt).Value = _FkDestination
+            SqlCmd.Parameters.Add("@Exim", SqlDbType.VarChar, 6).Value = _Exim
+            SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 3).Value = _Size
+            SqlCmd.CommandType = CommandType.Text
+            SqlCmd.CommandText = "TruckingVendorPrice_RetrieveByVendorDestEximSize @FkVendor, @FkDestination, @Exim, @Size"
+            SqlCmd.Connection = SqlConn
+            SqlDr = SqlCmd.ExecuteReader
+
+            While SqlDr.Read
+                If Not IsDBNull(SqlDr("Code_TruckingVendorPrice")) Then _Code = SqlDr("Code_TruckingVendorPrice")
+                If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")
+            End While
+
+            Return True
+        Catch ex As Exception
+            strErrorMessage = ex.Message
+            Return False
+        Finally
+            SqlConn.Close()
+        End Try
+    End Function
+
 #End Region
 
 #Region "Insert"

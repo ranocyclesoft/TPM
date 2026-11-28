@@ -43,31 +43,6 @@
             // Restore cursor position
             textbox.setSelectionRange(start, end);
         }
-
-        <%--function OverTime() {
-
-            const formatter = new Intl.NumberFormat('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-            });
-
-            var chk = $("#chkOverTime")
-            var IsChecked = chk[0].checked
-            var txtBox = document.getElementById('<%= txtOverTime.ClientID %>');
-            if (IsChecked) {
-                // input Overtime price here  
-                if (txtBox) {
-                    txtBox.value = formatter.format('100000');
-                }
-            }
-            else {
-                // remove Overtime price here
-                if (txtBox) {
-                    txtBox.value = '';
-                }
-            }
-            chk.attr('value', IsChecked)
-        }--%> 
         function ActiveTabExternal() {
             const internal = document.getElementById("internal-tab");
             const external = document.getElementById("external-tab");
@@ -234,7 +209,7 @@
             var ddlNgepokType = document.getElementById('<%= ddlNgepokType.ClientID %>');
             var selectedValue = ddlDestination.options[ddlDestination.selectedIndex].value;
             if (selectedValue != '0') {
-                $('#<%= ddlNgepokType.ClientID %>').val('Ngepok').change();
+                $('#<%= ddlNgepokType.ClientID %>').val('Kosongan').change();
             } else {
                 $('#<%= ddlNgepokType.ClientID %>').val('Isi').change();
             }
@@ -433,7 +408,7 @@
                                 <div class="form-group">
                                     <label for="ddlNgepokType">Ngepok Type</label>
                                     <asp:DropDownList runat="server" ID="ddlNgepokType" CssClass="form-control select2" Style="width: 100%;">
-                                        <asp:ListItem Selected="True" Value="Ngepok">Ngepok</asp:ListItem>
+                                        <asp:ListItem Selected="True" Value="Kosongan">Kosongan</asp:ListItem>
                                         <asp:ListItem Value="Isi">Isi</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
@@ -544,6 +519,15 @@
                             </div>
                         </div>
                         <div class="row">
+                             <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ddlExim">Exim <span class="text-danger">*</span></label>
+                                    <asp:DropDownList runat="server" ID="ddlExim" CssClass="form-control select2" Style="width: 100%;">
+                                        <asp:ListItem Value="Export" Selected="True">Export</asp:ListItem>
+                                        <asp:ListItem Value="Import">Import</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="txtDescription">Description</label>

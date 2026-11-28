@@ -88,10 +88,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card table-responsive">
-                            <div class="card-header">
-                                <a href="repair_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
-                                <br />
-                                <br />
+                            <div class="card-header"> 
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -117,7 +114,8 @@
                                     </div>
                                     <div class="col-md-3" style="margin-top: 32px">
                                         <div class="form-group">
-                                            <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+                                            <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" /> &nbsp
+                                            <a href="repair_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
                                         </div>
                                     </div>
                                 </div>
@@ -161,7 +159,7 @@
                                         <tr>
                                             <td class="text-center"><%# Eval("Code_Repair") %></td>
                                             <td class="text-center"><%# Eval("Date_Repair", "{0:dd MMM yyyy}") %></td>
-                                            <td><%# Eval("Name_Location") %></td>
+                                            <td><%# Eval("Location") %></td>
                                             <td class="text-center"><%# Eval("Code_Vehicle") %></td> 
                                             <td class="text-center"><%# Eval("Garage") %></td> 
                                             <td><%# Eval("Driver") %></td> 

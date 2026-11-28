@@ -45,9 +45,9 @@ Public Class order_admtruckingcoil_edit
                     lblOrderCode.Text = cOrderTruckingCoil.Code
                     lblOrderDate.Text = cOrderTruckingCoil.DateOrder.ToString("dd MMMM yyyy")
                     lblExecuteDate.Text = cOrderTruckingCoil.ExecuteDateOrder.ToString("dd MMMM yyyy")
-                    lblImportOrderNo.Text = IIf(cOrderTruckingCoil.ImportOrderNo > 0, cOrderTruckingCoil.ImportOrderNo, "-")
+                    lblImportOrderNo.Text = IIf(cOrderTruckingCoil.CodeOrderEMKL = "", "-", cOrderTruckingCoil.CodeOrderEMKL)
                     lblServiceOrderType.Text = cOrderTruckingCoil.TypeServiceOrder
-                    lblEMKLType.Text = cOrderTruckingCoil.TypeEMKL
+                    lblEMKLType.Text = IIf(cOrderTruckingCoil.TypeEMKL = "0", "-", cOrderTruckingCoil.TypeEMKL)
                     lblGarasi.Text = cOrderTruckingCoil.Garasi
                     lblDriver.Text = cOrderTruckingCoil.Driver
                     If cOrderTruckingCoil.isConductor Then
@@ -61,28 +61,88 @@ Public Class order_admtruckingcoil_edit
                     lblNgepokType.Text = cOrderTruckingCoil.NgepokType
                     lblDestination.Text = cOrderTruckingCoil.Destination
                     lblSize.Text = cOrderTruckingCoil.Size
-                    lblHeavy.Text = cOrderTruckingCoil.Heavy
-                    lblTypeCoil.Text = cOrderTruckingCoil.TypeCoil
+                    lblHeavy.Text = IIf(cOrderTruckingCoil.Heavy = "0", "-", cOrderTruckingCoil.Heavy)
+                    lblTypeCoil.Text = IIf(cOrderTruckingCoil.TypeCoil = "0", "-", cOrderTruckingCoil.TypeCoil)
                     lblAJUNo.Text = cOrderTruckingCoil.AJUNo
-                    lblOrderNo.Text = cOrderTruckingCoil.OrderNo
-                    lblDepo.Text = cOrderTruckingCoil.FkDepo
+                    lblOrderNo.Text = IIf(cOrderTruckingCoil.OrderNo = "", "-", cOrderTruckingCoil.OrderNo)
                     lblLoadingPrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.LoadingPrice)
-                    lblRounduse.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Rounduse)
-                    lblOverTimePrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Overtime)
-                    If CDec(lblOverTimePrice.Text) > 0 Then
+                    If cOrderTruckingCoil.isOvertime Then
                         lblOverTime.Text = "YES"
                     Else
                         lblOverTime.Text = "NO"
                     End If
-                    lblChargeStay.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.ChargeStay)
                     lblEscorterd.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Escorterd)
                     lblMel.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Mel)
                     lblPocketMoney.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.PocketMoney)
                     lblUJPrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.UJPrice)
                     lblUJRefundPrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.UJRefundPrice)
+                    txtRounduse.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Rounduse)
+                    txtOverTimePrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Overtime)
+                    txtChargeStay.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.ChargeStay)
                     txtVendorPrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.VendorPrice)
                     txtPrice.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Price)
                     lblDescription.Text = String.Format("{0, 0:n0}", cOrderTruckingCoil.Description)
+
+                    ' get type container, if lowbed then vendor price enable else disabled
+                    cTrOrderEMKL.Pk = cOrderTruckingCoil.ImportOrderNo
+                    cTrOrderEMKL.ContainerNo = cOrderTruckingCoil.ContainerNo
+                    If cTrOrderEMKL.RetrieveOrderDetailByContainer(strErrorMessage) Then
+                        If cTrOrderEMKL.FkVendor > 0 Then
+                            ' get vendor price form param
+                            Dim cMSTruckingVendorPrice As New MsTruckingVedorPrice
+                            cMSTruckingVendorPrice.FkVendor = cTrOrderEMKL.FkVendor
+                            cMSTruckingVendorPrice.FkDestination = cOrderTruckingCoil.FkDestination
+                            cMSTruckingVendorPrice.Exim = cOrderTruckingCoil.Exim
+                            cMSTruckingVendorPrice.Size = cOrderTruckingCoil.Size
+                            If cMSTruckingVendorPrice.RetrieveTruckingVendorPriceByVendorDestEximSize(strErrorMessage) Then
+                                txtVendorPrice.Enabled = True
+                                txtVendorPrice.Text = String.Format("{0, 0:n0}", cMSTruckingVendorPrice.Price)
+                            End If
+                        Else
+                            txtVendorPrice.Text = 0
+                            txtVendorPrice.Enabled = False
+                        End If
+                    End If
+
+                    'get depo
+
+                    Dim cMsDepo As New MsDepo
+                    cMsDepo.Pk = cOrderTruckingCoil.FkDepo
+                    If cMsDepo.RetrieveDepo(strErrorMessage) Then
+                        lblDepo.Text = cMsDepo.Name
+                    End If
+
+                    'get price from param
+                    Dim cMSTruckingPrice As New MsTruckingPrice
+                    cMSTruckingPrice.FkCustomerFrom = cOrderTruckingCoil.FkCustomerFrom
+                    cMSTruckingPrice.FkCustomerTo = cOrderTruckingCoil.FkCustomerTo
+                    cMSTruckingPrice.FkDestination = cOrderTruckingCoil.FkDestination
+                    cMSTruckingPrice.Exim = cOrderTruckingCoil.Exim
+                    cMSTruckingPrice.Size = cOrderTruckingCoil.Size
+                    If cMSTruckingPrice.RetrieveTruckingPriceByFkCustFromCustToDestEximSize(strErrorMessage) Then
+                        txtPrice.Text = String.Format("{0, 0:n0}", cMSTruckingPrice.Price)
+                        If cOrderTruckingCoil.isRounduse Then
+                            txtRounduse.Enabled = True
+                            txtRounduse.Text = String.Format("{0, 0:n0}", cMSTruckingPrice.Price * 0.25)
+                        Else
+                            txtRounduse.Enabled = False
+                            txtRounduse.Text = 0
+                        End If
+                        If cOrderTruckingCoil.isChargeStay Then
+                            txtChargeStay.Enabled = True
+                            txtChargeStay.Text = String.Format("{0, 0:n0}", cMSTruckingPrice.Price * 0.5)
+                        Else
+                            txtChargeStay.Enabled = False
+                            txtChargeStay.Text = 0
+                        End If
+                    End If
+                    If cOrderTruckingCoil.isOvertime Then
+                        txtOverTimePrice.Enabled = True
+                        txtOverTimePrice.Text = String.Format("{0, 0:n0}", 100000)
+                    Else
+                        txtOverTimePrice.Text = 0
+                        txtOverTimePrice.Enabled = False
+                    End If
 
                     Dim dsDataDetail As New DataSet
                     If cOrderTruckingCoil.RetrieveOrderTruckingCoilDetail(dsDataDetail, strErrorMessage) Then
@@ -91,25 +151,15 @@ Public Class order_admtruckingcoil_edit
                         ViewState("Detail_Edit.dtDetail") = dtDetail
 
                         If cOrderTruckingCoil.TypeEMKL = "External" Then
-                            Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
                             If dtDetail.Rows.Count > 0 Then
-                                dtDetail.Rows.Add()
-                                rptData2.DataSource = dtDetail
-                                rptData2.DataBind()
-                            Else
                                 dtDetail.Rows.Add()
                                 rptData2.DataSource = dtDetail
                                 rptData2.DataBind()
                             End If
                             pnlExternal.Visible = True
                             pnlInternal.Visible = False
-                        Else
-                            Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabInternal()", True)
+                        ElseIf cOrderTruckingCoil.TypeEMKL = "Internal" Then
                             If dtDetail.Rows.Count > 0 Then
-                                dtDetail.Rows.Add()
-                                rptData.DataSource = dtDetail
-                                rptData.DataBind()
-                            Else
                                 dtDetail.Rows.Add()
                                 rptData.DataSource = dtDetail
                                 rptData.DataBind()
@@ -148,12 +198,6 @@ Public Class order_admtruckingcoil_edit
                 strErrorMessage += "Price Must Be Filled In.<br />"
             End If
 
-            Dim dtDetail As New DataTable
-            dtDetail = ViewState("Detail_Edit.dtDetail")
-            If dtDetail.Rows.Count <= 1 Then
-                strErrorMessage += "Order Detail Must be Filled In.<br />"
-            End If
-
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
@@ -162,9 +206,11 @@ Public Class order_admtruckingcoil_edit
                 idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
 
                 cOrderTruckingCoil.Pk = CInt(idDecrypted)
+                cOrderTruckingCoil.Rounduse = txtRounduse.Text
+                cOrderTruckingCoil.Overtime = txtOverTimePrice.Text
+                cOrderTruckingCoil.ChargeStay = txtChargeStay.Text
                 cOrderTruckingCoil.VendorPrice = txtVendorPrice.Text
                 cOrderTruckingCoil.Price = txtPrice.Text
-                cOrderTruckingCoil.dtDetail = dtDetail
                 cOrderTruckingCoil.PICBy = Session("Username")
                 cOrderTruckingCoil.PICBranch = Session("BranchId")
                 cOrderTruckingCoil.PICPosition = Session("PositionId")
@@ -181,83 +227,6 @@ Public Class order_admtruckingcoil_edit
                     Session("SuccessInfo") = "Succesfully update saved Order Number " + lblOrderCode.Text + " to database."
                     Response.Redirect("order_admtruckingcoil_view")
                 End If
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
-    Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
-        Try
-            Dim dtDetail As New DataTable
-            dtDetail = ViewState("Detail_Edit.dtDetail")
-
-            If String.IsNullOrWhiteSpace(txtFirst3.Text) Then
-                strErrorMessage += "First Container No. Be Filled In.<br />"
-            End If
-            If Not String.IsNullOrWhiteSpace(txtFirst3.Text) Then
-                If txtFirst3.Text.Length < 3 Then
-                    strErrorMessage += "First Container No. Must Be 3 Character.<br />"
-                End If
-            End If
-            If String.IsNullOrWhiteSpace(txtLast7.Text) Then
-                strErrorMessage += "Last Container No Be Filled In.<br />"
-            End If
-            If Not String.IsNullOrWhiteSpace(txtLast7.Text) Then
-                If txtLast7.Text.Length < 7 Then
-                    strErrorMessage += "Last Container No Must Be 7 Character.<br />"
-                End If
-            End If
-            If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            Else
-                Dim containerNo As String
-                containerNo = txtFirst3.Text & "" & txtU.Text & "" & txtLast7.Text
-                ' cek item id ready, if not ready add new else update
-                dtDetail.Select("Container_No = '" & containerNo & "' ")
-                If dtDetail.Rows.Count > 1 Then
-                    'delete table by fk item lalu insert kembali
-                    ' Define the target ID to delete 
-                    ' Find the row using the Primary Key
-                    Dim targetRow() As DataRow = dtDetail.Select("Container_No = '" & containerNo & "'")
-                    ' Verify a matching row was found before deleting
-                    If targetRow.Length > 0 Then
-                        For Each row As DataRow In targetRow
-                            row.Delete()
-                        Next
-                        If dtDetail.Rows.Count = 1 Then
-                            dtDetail.Rows.Add()
-                        End If
-
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
-                    Else
-                        If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        Else
-                            dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                        End If
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
-                    End If
-                Else
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_no") = containerNo
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Size") = ddlSize.SelectedValue
-                End If
-
-                dtDetail.DefaultView.Sort = "No ASC"
-                dtDetail = dtDetail.DefaultView.ToTable()
-                dtDetail.Rows.Add()
-                ViewState("Detail_Edit.dtDetail") = dtDetail
-                rptData2.DataSource = dtDetail
-                rptData2.DataBind()
-                txtFirst3.Text = ""
-                txtLast7.Text = ""
-                Page.ClientScript.RegisterStartupScript(Me.GetType(), "ActiveTab", "ActiveTabExternal()", True)
-
             End If
         Catch ex As Exception
             pnlAlert.Visible = True

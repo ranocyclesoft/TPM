@@ -207,11 +207,10 @@ Public Class TrCashAdvance
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = _StartDate
-            SqlCmd.Parameters.Add("@FinishDate", SqlDbType.DateTime).Value = _FinishDate
             SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 10).Value = _GarasiSearch
             SqlCmd.Parameters.Add("@Employee", SqlDbType.VarChar, 50).Value = _EmployeeSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "CashAdvance_RetrieveAll @StartDate, @FinishDate, @Garasi, @Employee"
+            SqlCmd.CommandText = "CashAdvance_RetrieveAll @StartDate, @Garasi, @Employee"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)

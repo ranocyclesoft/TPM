@@ -16,7 +16,7 @@ Public Class finishing_truckingcoil_view
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 If Not Session("ID") Is Nothing Then
                     If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
-                        dvData.RowFilter = "Pk_OrderTruckingCoil = " + Session("ID").ToString() + ""
+                        dvData.RowFilter = "Pk_FinishingTruckingCoil = " + Session("ID").ToString() + ""
                     End If
                 End If
                 rptData.DataSource = dvData
@@ -71,7 +71,7 @@ Public Class finishing_truckingcoil_view
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     If Not Session("ID") Is Nothing Then
                         If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
-                            dvData.RowFilter = "Pk_OrderTruckingCoil = " + Session("ID").ToString() + ""
+                            dvData.RowFilter = "Pk_FinishingTruckingCoil = " + Session("ID").ToString() + ""
                         End If
                     End If
                     rptData.DataSource = dvData
@@ -108,6 +108,7 @@ Public Class finishing_truckingcoil_view
             GetData()
             Session("FromDate") = txtDateFrom.Text
             Session("ToDate") = txtDateTo.Text
+            Session("ID") = ""
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

@@ -4,18 +4,11 @@
     <!-- Page specific script -->
     <script>    
         $(function () {
-            $('#datePickerDateFrom').datetimepicker({
+            $('#datePickerDate').datetimepicker({
                 format: 'DD MMM yyyy',
                 icons: { time: 'far fa-clock' },
                 defaultDate: new Date()
-            });
-
-            $('#datePickerDateTo').datetimepicker({
-                ignoreReadonly: true,
-                format: 'DD MMM yyyy',
-                icons: { time: 'far fa-clock' },
-                defaultDate: new Date()
-            });
+            }); 
 
             $("#datatable").DataTable({
                 "responsive": true,
@@ -100,25 +93,14 @@
                                     <div class="col-md-2">
                                         <div class="form-group">
                                             <label for="txtDateFrom">Date Salary From</label>
-                                            <div class="input-group date" id="datePickerDateFrom" data-target-input="nearest">
+                                            <div class="input-group date" id="datePickerDate" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtDateFrom" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
-                                                <div class="input-group-append" data-target="#datePickerDateFrom" data-toggle="datetimepicker">
+                                                <div class="input-group-append" data-target="#datePickerDate" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="txtDateTo">Date Salary To</label>
-                                            <div class="input-group date" id="datePickerDateTo" data-target-input="nearest">
-                                                <asp:TextBox runat="server" ID="txtDateTo" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
-                                                <div class="input-group-append" data-target="#datePickerDateTo" data-toggle="datetimepicker">
-                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    </div> 
                                     <div class="col-md-2">
                                         <div class="form-group">
                                             <label for="ddlGarasi">Garasi</label>

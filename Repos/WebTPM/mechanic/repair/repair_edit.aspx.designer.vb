@@ -86,22 +86,31 @@ Partial Public Class repair_edit
     Protected WithEvents ddlSparepartRequest As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''UpdatePanel2 control.
+    '''hdnFkVehicle control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents UpdatePanel2 As Global.System.Web.UI.UpdatePanel
+    Protected WithEvents hdnFkVehicle As Global.System.Web.UI.WebControls.HiddenField
 
     '''<summary>
-    '''ddlVehicleChecker control.
+    '''UpdatePanelGarasi control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlVehicleChecker As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents UpdatePanelGarasi As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlGarasi control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlGarasi As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''UpdatePanel3 control.
@@ -122,13 +131,13 @@ Partial Public Class repair_edit
     Protected WithEvents ddlVehicle As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''lblGarage control.
+    '''UpdatePanelDriver control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblGarage As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents UpdatePanelDriver As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlDriver control.
@@ -140,6 +149,15 @@ Partial Public Class repair_edit
     Protected WithEvents ddlDriver As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''UpdatePanelMechanic control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelMechanic As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''ddlEmployee control.
     '''</summary>
     '''<remarks>
@@ -149,13 +167,31 @@ Partial Public Class repair_edit
     Protected WithEvents ddlEmployee As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlLocation control.
+    '''UpdatePanelLocation control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlLocation As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents UpdatePanelLocation As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''rbWorkshop control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rbWorkshop As Global.System.Web.UI.WebControls.RadioButton
+
+    '''<summary>
+    '''rbStoring control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rbStoring As Global.System.Web.UI.WebControls.RadioButton
 
     '''<summary>
     '''txtDescription control.
@@ -165,6 +201,105 @@ Partial Public Class repair_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtDescription As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''pnlDataTable control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents pnlDataTable As Global.System.Web.UI.WebControls.Panel
+
+    '''<summary>
+    '''UpdatePanelMessage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelMessage As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''UpdatePanelDatatable control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelDatatable As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlItem control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlItem As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtQty control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtQty As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtRemarks control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtRemarks As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''hdnNo control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hdnNo As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
+    '''hdnStatus control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents hdnStatus As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
+    '''btnAdd control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''btnCancel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btnCancel As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''rptData control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents rptData As Global.System.Web.UI.WebControls.Repeater
 
     '''<summary>
     '''btnSave control.

@@ -12,7 +12,6 @@ Public Class driversalary_view
             cDriverSalary.StartDate = txtDateFrom.Text
             cDriverSalary.FinishDate = txtDateTo.Text
             cDriverSalary.GarasiSearch = ddlGarasi.SelectedValue
-            cDriverSalary.DriverSearch = ddlDriver.SelectedValue
             If cDriverSalary.RetrieveDriverSalary(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 If Not Session("ID") Is Nothing Then
@@ -60,7 +59,6 @@ Public Class driversalary_view
                 Session("WarningInfo") = ""
             End If
             If Not Page.IsPostBack Then
-                LoadDriver()
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -80,15 +78,11 @@ Public Class driversalary_view
                 If Not String.IsNullOrWhiteSpace(Session("Garasi")) Then
                     ddlGarasi.SelectedValue = Session("Garasi").ToString
                 End If
-                If Not String.IsNullOrWhiteSpace(Session("Driver")) Then
-                    ddlDriver.SelectedValue = Session("Driver").ToString
-                End If
 
                 Dim dsData As New DataSet
                 cDriverSalary.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
                 cDriverSalary.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 cDriverSalary.GarasiSearch = ddlGarasi.SelectedValue
-                cDriverSalary.DriverSearch = ddlDriver.SelectedValue
                 If cDriverSalary.RetrieveDriverSalary(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     If Not Session("ID") Is Nothing Then
@@ -129,38 +123,12 @@ Public Class driversalary_view
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadDriver()
-        Try
-            Dim dsData As New DataSet
-            Dim cMsDriver As New MsDriver
-            If cMsDriver.RetrieveDriver(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-
-                ddlDriver.DataSource = dvData
-                ddlDriver.DataValueField = "Pk_Driver"
-                ddlDriver.DataTextField = "Name_Employee"
-                ddlDriver.DataBind()
-
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = ""
-                ddlDriver.Items.Insert(0, li)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
             Session("FromDate") = txtDateFrom.Text
             Session("ToDate") = txtDateTo.Text
             Session("Garasi") = ddlGarasi.SelectedValue
-            Session("Driver") = ddlDriver.SelectedValue
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

@@ -167,6 +167,8 @@ Public Class debitnote_truckingcoil_edit
             Session("Order") = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder)
             Session("To") = IIf(ddlTo.SelectedValue = "", 0, ddlTo)
             Session("TypeBill") = "LO"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "getCssCombo();", True)
+            UpdatePanel3.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -190,11 +192,12 @@ Public Class debitnote_truckingcoil_edit
             cDebitNoteTruckingCoil.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
             cDebitNoteTruckingCoil.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
             cDebitNoteTruckingCoil.ContainerSearch = txtContainer.Text
-            cDebitNoteTruckingCoil.DriverSearch = IIf(ddlDriver.SelectedValue = "", 0, ddlDriver.SelectedValue)
-            cDebitNoteTruckingCoil.VehicleSearch = IIf(ddlVehicle.SelectedValue = "", 0, ddlVehicle.SelectedValue)
-            cDebitNoteTruckingCoil.OrderSearch = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder.SelectedValue)
-            cDebitNoteTruckingCoil.ToSearch = IIf(ddlTo.SelectedValue = "", 0, ddlTo.SelectedValue)
+            cDebitNoteTruckingCoil.DriverSearch = IIf(ddlDriver.SelectedValue = "0", "", ddlDriver.SelectedValue)
+            cDebitNoteTruckingCoil.VehicleSearch = IIf(ddlVehicle.SelectedValue = "0", "", ddlVehicle.SelectedValue)
+            cDebitNoteTruckingCoil.OrderSearch = IIf(ddlOrder.SelectedValue = "0", "", ddlOrder.SelectedValue)
+            cDebitNoteTruckingCoil.ToSearch = IIf(ddlTo.SelectedValue = "0", "", ddlTo.SelectedValue)
             cDebitNoteTruckingCoil.TypeBillSearch = "LO"
+            cDebitNoteTruckingCoil.AjuSearch = txtAJUNo.Text
             If cDebitNoteTruckingCoil.RetrieveDebitNoteTruckingCoilCreate(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 rptDetail.DataSource = dvData

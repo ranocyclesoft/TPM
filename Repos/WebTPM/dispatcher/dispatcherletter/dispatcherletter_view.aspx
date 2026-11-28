@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/SiteMasterPage.Master" CodeBehind="dispatcherletter_view.aspx.vb" Inherits="WebTPM.dispatcherletter_view" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <!-- Page specific script -->
+    <!-- Page specific script -->
     <script>    
         $(function () {
             $('#datePickerDateFrom').datetimepicker({
@@ -59,7 +60,7 @@
                         }
                     }
                 ]
-            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)'); 
+            }).buttons().container().appendTo('#datatable_wrapper .col-md-6:eq(0)');
         });
         function InitConfirmModal(id, name) {
             document.getElementById('lblName').innerText = name;
@@ -84,7 +85,7 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Surat Pengajuan Dispatcher</h1>
-                    </div> 
+                    </div>
                 </div>
                 <!-- /.row -->
             </div>
@@ -98,9 +99,6 @@
                     <div class="col-12">
                         <div class="card table-responsive">
                             <div class="card-header">
-                                <a href="dispatcherletter_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
-                                <br />
-                                <br />
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -127,6 +125,7 @@
                                     <div class="col-md-3" style="margin-top: 32px">
                                         <div class="form-group">
                                             <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+                                            <a href="dispatcherletter_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>
                                         </div>
                                     </div>
                                 </div>
@@ -157,11 +156,11 @@
                                                     <th>Letter Date</th>
                                                     <th>Garasi</th>
                                                     <th>Refund Date</th>
-                                                    <th>Vehicle</th>  
-                                                    <th>Status</th>   
+                                                    <th>Vehicle</th>
+                                                    <th>Status</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
-                                            </thead> 
+                                            </thead>
                                             <tbody>
                                     </HeaderTemplate>
 
@@ -171,8 +170,8 @@
                                             <td class="text-center"><%# Eval("Date_DispatcherLetter", "{0:dd MMM yyyy}") %></td>
                                             <td class="text-center"><%# Eval("Garage") %></td>
                                             <td class="text-center"><%# Eval("RefundDate", "{0:dd MMM yyyy}") %></td>
-                                            <td class="text-center"><%# Eval("Code_Vehicle") %></td> 
-                                            <td class="text-center"><%# Eval("Status") %></td> 
+                                            <td class="text-center"><%# Eval("Code_Vehicle") %></td>
+                                            <td class="text-center"><%# Eval("Status") %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_DispatcherLetter") %>' CommandName="EditDispatcherLetter" />
                                                 | 

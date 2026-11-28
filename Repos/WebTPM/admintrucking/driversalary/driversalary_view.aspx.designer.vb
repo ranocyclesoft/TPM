@@ -41,15 +41,6 @@ Partial Public Class driversalary_view
     Protected WithEvents ddlGarasi As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''ddlDriver control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlDriver As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''btnSearch control.
     '''</summary>
     '''<remarks>

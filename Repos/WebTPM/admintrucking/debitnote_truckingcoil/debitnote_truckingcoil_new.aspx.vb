@@ -83,6 +83,7 @@ Public Class debitnote_truckingcoil_new
         dtDetail.Columns.Add("OrderFrom")
         dtDetail.Columns.Add("OrderTo")
         dtDetail.Columns.Add("Price")
+        dtDetail.Columns.Add("AJU_No")
         dtDetail.Rows.Add()
 
         rptDetail.DataSource = dtDetail
@@ -190,6 +191,8 @@ Public Class debitnote_truckingcoil_new
             Session("Order") = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder)
             Session("To") = IIf(ddlTo.SelectedValue = "", 0, ddlTo)
             Session("TypeBill") = "LO"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "getCssCombo();", True)
+            UpdatePanel3.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -213,13 +216,15 @@ Public Class debitnote_truckingcoil_new
             cdebitnoteTruckingCoil.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
             cdebitnoteTruckingCoil.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
             cdebitnoteTruckingCoil.ContainerSearch = txtContainer.Text
-            cdebitnoteTruckingCoil.DriverSearch = IIf(ddlDriver.SelectedValue = "", 0, ddlDriver.SelectedValue)
-            cdebitnoteTruckingCoil.VehicleSearch = IIf(ddlVehicle.SelectedValue = "", 0, ddlVehicle.SelectedValue)
-            cdebitnoteTruckingCoil.OrderSearch = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder.SelectedValue)
-            cdebitnoteTruckingCoil.ToSearch = IIf(ddlTo.SelectedValue = "", 0, ddlTo.SelectedValue)
+            cdebitnoteTruckingCoil.DriverSearch = IIf(ddlDriver.SelectedValue = "0", "", ddlDriver.SelectedValue)
+            cdebitnoteTruckingCoil.VehicleSearch = IIf(ddlVehicle.SelectedValue = "0", "", ddlVehicle.SelectedValue)
+            cdebitnoteTruckingCoil.OrderSearch = IIf(ddlOrder.SelectedValue = "0", "", ddlOrder.SelectedValue)
+            cdebitnoteTruckingCoil.ToSearch = IIf(ddlTo.SelectedValue = "0", "", ddlTo.SelectedValue)
             cdebitnoteTruckingCoil.TypeBillSearch = "LO"
+            cdebitnoteTruckingCoil.AjuSearch = txtAJUNo.Text
             If cdebitnoteTruckingCoil.RetrieveDebitNoteTruckingCoilCreate(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                dvData.RowFilter = "Price > 0"
                 rptDetail.DataSource = dvData
                 rptDetail.DataBind()
             Else
@@ -321,12 +326,17 @@ Public Class debitnote_truckingcoil_new
                 'get total bill debitnote only
 
                 If chbCeklist.Checked Then
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_FinishingTruckingCoil") = hdnFkFinishingTruckingCoil.Value
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = lblContainerNo.Text
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = lblPrice.Text
+                    Dim targetRow() As DataRow = dtDetail.Select("Container_No = '" + lblContainerNo.Text + "'")
+                    If targetRow.Length > 0 Then
+                    Else
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_FinishingTruckingCoil") = hdnFkFinishingTruckingCoil.Value
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = lblContainerNo.Text
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = lblPrice.Text
 
-                    TotalPrice = TotalPrice + CDec(lblPrice.Text)
+                        dtDetail.Rows.Add()
+                        TotalPrice = TotalPrice + CDec(lblPrice.Text)
+                    End If
                 End If
             Next
 

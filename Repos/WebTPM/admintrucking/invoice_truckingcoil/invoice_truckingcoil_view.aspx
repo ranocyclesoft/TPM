@@ -18,7 +18,6 @@
             });
 
             $("#datatable").DataTable({
-                "responsive": true,
                 "lengthChange": false,
                 "autoWidth": false,
                 "buttons": [
@@ -29,7 +28,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -39,7 +38,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -49,7 +48,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     }
                 ]
@@ -95,11 +94,11 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card table-responsive">
-                            <div class="card-header"> 
+                            <div class="card-header">
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label for="txtDateFrom">Date Order From</label>
+                                            <label for="txtDateFrom">Inv. Date From</label>
                                             <div class="input-group date" id="datePickerDateFrom" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtDateFrom" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#datePickerDateFrom" data-toggle="datetimepicker">
@@ -110,7 +109,7 @@
                                     </div>
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label for="txtDateTo">Date Order To</label>
+                                            <label for="txtDateTo">Inv.  Date To</label>
                                             <div class="input-group date" id="datePickerDateTo" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtDateTo" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
                                                 <div class="input-group-append" data-target="#datePickerDateTo" data-toggle="datetimepicker">
@@ -123,12 +122,6 @@
                                         <div class="form-group">
                                             <label for="txtInvoiceNo">Invoice No.</label>
                                             <asp:TextBox runat="server" ID="txtInvoiceNo" CssClass="form-control" MaxLength="11"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="ddlBank">Driver</label>
-                                            <asp:DropDownList runat="server" ID="ddlBank" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                         </div>
                                     </div>
                                     <div class="col-md-1" style="margin-top: 32px">
@@ -160,42 +153,44 @@
                                     <h5><i class="icon fas fa-check"></i>success</h5>
                                     <asp:Label runat="server" ID="lblsuccess"></asp:Label>
                                 </div>
-                                <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
-                                    <HeaderTemplate>
-                                        <table id="datatable" class="table table-striped table-bordered">
-                                            <thead>
-                                                <tr class="text-center">
-                                                    <th>Code</th>
-                                                    <th>Date</th>
-                                                    <th>Customer</th>
-                                                    <th>Total Price</th>
-                                                    <th>Status</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                    </HeaderTemplate>
+                                <div class="card-body table-responsive p-0" style="width: auto;">
+                                    <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand">
+                                        <HeaderTemplate>
+                                            <table id="datatable" class="table table-striped table-bordered">
+                                                <thead>
+                                                    <tr class="text-center">
+                                                        <th>Invoice Code</th> 
+                                                        <th>Order Date</th>
+                                                        <th>Cust. Order</th>  
+                                                        <th>Total Price</th>
+                                                        <th>Status</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                        </HeaderTemplate>
 
-                                    <ItemTemplate>
-                                        <tr>
-                                            <td>
-                                                <asp:Label ID="lblCodeInvoice" Text='<%# Eval("Code_Invoice") %>' runat="server"></asp:Label>
-                                            </td>
-                                            <td class="text-center"><%# Eval("Date_Invoice", "{0:dd MMM yyyy}") %></td>
-                                            <td><%# Eval("Name_Customer") %></td>
-                                            <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Total_Price")) %></td>
-                                            <td class="text-center"><%# Eval("Status") %></td>
-                                            <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Edit |" CommandArgument='<%# Eval("Pk_InvoiceTruckingCoil") %>' CommandName="EditInvoice" />
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_InvoiceTruckingCoil") %>','<%# Eval("Code_Invoice") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
-                                            </td>
-                                        </tr>
-                                    </ItemTemplate>
-                                    <FooterTemplate>
-                                        </tbody>
+                                        <ItemTemplate>
+                                            <tr>
+                                                <td>
+                                                    <asp:Label ID="lblCodeInvoice" Text='<%# Eval("Code_Invoice") %>' runat="server"></asp:Label>
+                                                </td>
+                                                <td class="text-center"><%# Eval("Date_Invoice", "{0:dd MMM yyyy}") %></td> 
+                                                <td><%# Eval("Name_Customer") %></td>  
+                                                <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("Total_Price")) %></td>
+                                                <td class="text-center"><%# Eval("Status") %></td>
+                                                <td class="text-center">
+                                                    <asp:LinkButton runat="server" ID="btnEdit" Text="Edit |" CommandArgument='<%# Eval("Pk_InvoiceTruckingCoil") %>' CommandName="EditInvoice" />
+                                                    <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_InvoiceTruckingCoil") %>','<%# Eval("Code_Invoice") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                        <FooterTemplate>
+                                            </tbody>
                                     </table>
-                                    </FooterTemplate>
-                                </asp:Repeater>
+                                        </FooterTemplate>
+                                    </asp:Repeater>
+                                </div>
                             </div>
                         </div>
                     </div>

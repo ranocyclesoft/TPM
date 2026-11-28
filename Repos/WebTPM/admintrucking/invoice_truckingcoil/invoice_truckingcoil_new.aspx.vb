@@ -83,6 +83,7 @@ Public Class invoice_truckingcoil_new
         dtDetail.Columns.Add("OrderFrom")
         dtDetail.Columns.Add("OrderTo")
         dtDetail.Columns.Add("Price")
+        dtDetail.Columns.Add("AJU_No")
         dtDetail.Rows.Add()
 
         rptDetail.DataSource = dtDetail
@@ -190,6 +191,7 @@ Public Class invoice_truckingcoil_new
             Session("Order") = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder)
             Session("To") = IIf(ddlTo.SelectedValue = "", 0, ddlTo)
             Session("TypeBill") = "Invoice"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "getCssCombo();", True)
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -206,7 +208,6 @@ Public Class invoice_truckingcoil_new
         End Try
     End Sub
     Private Sub GetdataDetail()
-
         Try
             ddlOrder.SelectedValue = ddlCustomerOrder.SelectedValue
             Dim dsData As New DataSet
@@ -218,9 +219,23 @@ Public Class invoice_truckingcoil_new
             cInvoiceTruckingCoil.OrderSearch = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder.SelectedValue)
             cInvoiceTruckingCoil.ToSearch = IIf(ddlTo.SelectedValue = "", 0, ddlTo.SelectedValue)
             cInvoiceTruckingCoil.TypeBillSearch = "Invoice"
+            cInvoiceTruckingCoil.AjuSearch = txtAJUNo.Text
             If cInvoiceTruckingCoil.RetrieveInvoiceTruckingCoilCreate(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-                rptDetail.DataSource = dvData
+                dvData.RowFilter = "Price > 0"
+
+                Dim DTNew As New DataTable
+                DTNew = dvData.ToTable()
+                For i As Integer = DTNew.Rows.Count - 1 To 0 Step -1
+                    Dim row As DataRow = DTNew.Rows(i)
+                    ' Check if every item in the row is Null, Nothing, or whitespace
+                    Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                    If isEmpty Then
+                        DTNew.Rows.RemoveAt(i)
+                    End If
+                Next
+                rptDetail.DataSource = DTNew
                 rptDetail.DataBind()
             Else
                 pnlWarning.Visible = True
@@ -228,6 +243,7 @@ Public Class invoice_truckingcoil_new
             End If
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", $"showModal();getCssCombo();", True)
             UpdatePanel1.Update()
+            UpdatePanel2.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -293,6 +309,7 @@ Public Class invoice_truckingcoil_new
             Dim TotalPrice As Decimal
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_New.dtDetail")
+
             Dim LastTotalPrice As String = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text
             TotalPrice = CDec(IIf(LastTotalPrice = "", 0, LastTotalPrice))
 
@@ -304,14 +321,18 @@ Public Class invoice_truckingcoil_new
                 Dim lblPrice As Label = item.FindControl("lblPrice")
 
                 'get total bill invoice only
-
                 If chbCeklist.Checked Then
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_FinishingTruckingCoil") = hdnFkFinishingTruckingCoil.Value
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = lblContainerNo.Text
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = lblPrice.Text
+                    Dim targetRow() As DataRow = dtDetail.Select("Container_No = '" + lblContainerNo.Text + "'")
+                    If targetRow.Length > 0 Then
+                    Else
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_FinishingTruckingCoil") = hdnFkFinishingTruckingCoil.Value
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = lblContainerNo.Text
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = lblPrice.Text
 
-                    TotalPrice = TotalPrice + CDec(lblPrice.Text)
+                        dtDetail.Rows.Add()
+                        TotalPrice = TotalPrice + CDec(lblPrice.Text)
+                    End If
                 End If
             Next
 
@@ -352,9 +373,6 @@ Public Class invoice_truckingcoil_new
                     For i As Integer = 0 To dtDetail.Rows.Count - 1
                         dtDetail.Rows(i).Item("No") = i + 1
                     Next
-                Else
-                    dtDetail.Rows.Clear()
-                    dtDetail.Rows.Add()
                 End If
                 ViewState("Detail_New.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail

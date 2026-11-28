@@ -75,6 +75,13 @@ Public Class repair_view
                     lblWarning.Text = strErrorMessage
                 End If
 
+                If Not String.IsNullOrWhiteSpace(Session("FromDate")) Then
+                    txtDateFrom.Text = CDate(Session("FromDate")).ToString("dd MMM yyyy")
+                End If
+                If Not String.IsNullOrWhiteSpace(Session("ToDate")) Then
+                    txtDateTo.Text = CDate(Session("ToDate")).ToString("dd MMM yyyy")
+                End If
+
                 Dim dsData As New DataSet
                 cTrRepair.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
                 cTrRepair.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
@@ -118,6 +125,7 @@ Public Class repair_view
             GetData()
             Session("FromDate") = txtDateFrom.Text
             Session("ToDate") = txtDateTo.Text
+            Session("ID") = ""
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

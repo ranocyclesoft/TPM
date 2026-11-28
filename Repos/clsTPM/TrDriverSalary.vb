@@ -158,9 +158,8 @@ Public Class TrDriverSalary
             SqlCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = _StartDate
             SqlCmd.Parameters.Add("@FinishDate", SqlDbType.DateTime).Value = _FinishDate
             SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 20).Value = _GarasiSearch
-            SqlCmd.Parameters.Add("@Driver", SqlDbType.VarChar, 50).Value = _DriverSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "DriverSalary_RetrieveAll @StartDate, @FinishDate, @Garasi, @Driver"
+            SqlCmd.CommandText = "DriverSalary_RetrieveAll @StartDate, @FinishDate, @Garasi"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)

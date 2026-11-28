@@ -12,7 +12,6 @@ Public Class debitnote_truckingcoil_view
             cDebitNoteTruckingCoil.StartDate = txtDateFrom.Text
             cDebitNoteTruckingCoil.FinishDate = txtDateTo.Text
             cDebitNoteTruckingCoil.DebitNoteSearch = txtDebitNoteNo.Text
-            cDebitNoteTruckingCoil.BankSearch = IIf(ddlBank.SelectedValue = "", 0, ddlBank.SelectedValue)
             If cDebitNoteTruckingCoil.RetrieveDebitNoteTruckingCoil(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 If Not Session("ID") Is Nothing Then
@@ -61,7 +60,6 @@ Public Class debitnote_truckingcoil_view
                 Session("WarningInfo") = ""
             End If
             If Not Page.IsPostBack Then
-                LoadBank()
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -81,15 +79,11 @@ Public Class debitnote_truckingcoil_view
                 If Not String.IsNullOrWhiteSpace(Session("DebitNote")) Then
                     txtDebitNoteNo.Text = Session("DebitNote").ToString
                 End If
-                If Not String.IsNullOrWhiteSpace(Session("Bank")) Then
-                    ddlBank.SelectedValue = Session("Bank").ToString
-                End If
 
                 Dim dsData As New DataSet
                 cDebitNoteTruckingCoil.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
                 cDebitNoteTruckingCoil.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
                 cDebitNoteTruckingCoil.DebitNoteSearch = txtDebitNoteNo.Text
-                cDebitNoteTruckingCoil.BankSearch = IIf(ddlBank.SelectedValue = "", 0, ddlBank.SelectedValue)
                 If cDebitNoteTruckingCoil.RetrieveDebitNoteTruckingCoil(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     If Not Session("ID") Is Nothing Then
@@ -129,38 +123,13 @@ Public Class debitnote_truckingcoil_view
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadBank()
-        Try
-            Dim dsData As New DataSet
-            Dim cMsBank As New MsBank
-            If cMsBank.RetrieveBank(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-
-                ddlBank.DataSource = dvData
-                ddlBank.DataValueField = "Pk_Bank"
-                ddlBank.DataTextField = "Name_Bank"
-                ddlBank.DataBind()
-
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = ""
-                ddlBank.Items.Insert(0, li)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
             Session("FromDate") = txtDateFrom.Text
             Session("ToDate") = txtDateTo.Text
             Session("DebitNote") = txtDebitNoteNo.Text
-            Session("Bank") = ddlBank.SelectedValue
+            Session("ID") = ""
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

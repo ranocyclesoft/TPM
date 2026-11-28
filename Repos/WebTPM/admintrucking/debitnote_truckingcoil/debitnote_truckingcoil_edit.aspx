@@ -188,7 +188,7 @@
                                             <FooterTemplate>
                                                 </tbody> 
                                                  <tr class="text-right">
-                                                     <td colspan="2"><strong>Total:</strong></td>
+                                                     <td colspan="2"><strong>Total Price :</strong></td>
                                                      <td>
                                                          <asp:Label ID="lblTotalPrice" runat="server" />
                                                      </td>
@@ -212,7 +212,7 @@
                         <div class="modal-dialog modal-xl">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h4 class="modal-title">DebitNote Trucking Coil Detail</h4>
+                                    <h4 class="modal-title">Debit Note Trucking Coil Details</h4>
                                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="hideModal()">
                                         <span aria-hidden="true">&times;</span>
                                     </button>
@@ -246,7 +246,7 @@
                                                 <label for="txtContainer">Container</label>
                                                 <asp:TextBox runat="server" ID="txtContainer" CssClass="form-control" MaxLength="11"></asp:TextBox>
                                             </div>
-                                        </div>
+                                        </div> 
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label for="ddlDriver">Driver</label>
@@ -263,19 +263,25 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label for="ddlOrder">Order</label>
-                                                <asp:DropDownList runat="server" ID="ddlOrder" CssClass="form-control select2" Style="width: 100%;" Enabled="false"></asp:DropDownList>
+                                                <label for="ddlTo">To</label>
+                                                <asp:DropDownList runat="server" ID="ddlTo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label for="ddlTo">To</label>
-                                                <asp:DropDownList runat="server" ID="ddlTo" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                                <label for="txtAJUNo">AJU No.</label>
+                                                <asp:TextBox runat="server" ID="txtAJUNo" CssClass="form-control" MaxLength="50"></asp:TextBox>
                                             </div>
                                         </div>
                                         <div class="col-md-3" style="margin-top: 32px">
                                             <div class="form-group">
                                                 <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3" style="display: none">
+                                            <div class="form-group">
+                                                <label for="ddlOrder">Order</label>
+                                                <asp:DropDownList runat="server" ID="ddlOrder" CssClass="form-control select2" Style="width: 100%;" Enabled="false"></asp:DropDownList>
                                             </div>
                                         </div>
                                     </div>

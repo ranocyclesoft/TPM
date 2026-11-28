@@ -23,6 +23,7 @@ Public Class TrInvoiceTruckingCoil
     Dim _InvoiceSearch As String
     Dim _BankSearch As Int64
     Dim _TypeBillSearch As String
+    Dim _AJUSearch As String
 
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -167,6 +168,14 @@ Public Class TrInvoiceTruckingCoil
             _TypeBillSearch = value
         End Set
     End Property
+    Public Property AJUSearch() As String
+        Get
+            AJUSearch = _AJUSearch
+        End Get
+        Set(ByVal value As String)
+            _AJUSearch = value
+        End Set
+    End Property
     Public Property BankSearch() As Int64
         Get
             BankSearch = _BankSearch
@@ -227,8 +236,9 @@ Public Class TrInvoiceTruckingCoil
             SqlCmd.Parameters.Add("@Order", SqlDbType.VarChar, 10).Value = _OrderSearch
             SqlCmd.Parameters.Add("@To", SqlDbType.VarChar, 10).Value = _ToSearch
             SqlCmd.Parameters.Add("@Bill", SqlDbType.VarChar, 15).Value = _TypeBillSearch
+            SqlCmd.Parameters.Add("@AjuNo", SqlDbType.VarChar, 50).Value = _AJUSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "InvoiceTruckingCoilCreate_RetrieveAll @StartDate, @FinishDate, @ContainerNo, @Driver, @Vehicle, @Order, @To, @Bill"
+            SqlCmd.CommandText = "InvoiceTruckingCoilCreate_RetrieveAll @StartDate, @FinishDate, @ContainerNo, @Driver, @Vehicle, @Order, @To, @Bill, @AjuNo"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
@@ -250,9 +260,8 @@ Public Class TrInvoiceTruckingCoil
             SqlCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = _StartDate
             SqlCmd.Parameters.Add("@FinishDate", SqlDbType.DateTime).Value = _FinishDate
             SqlCmd.Parameters.Add("@InvoiceNo", SqlDbType.VarChar, 50).Value = _InvoiceSearch
-            SqlCmd.Parameters.Add("@Bank", SqlDbType.Int).Value = _BankSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "InvoiceTruckingCoil_RetrieveAll @StartDate, @FinishDate, @InvoiceNo, @Bank"
+            SqlCmd.CommandText = "InvoiceTruckingCoil_RetrieveAll @StartDate, @FinishDate, @InvoiceNo"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)

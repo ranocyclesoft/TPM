@@ -86,13 +86,40 @@ Partial Public Class sparepartrequest_new
     Protected WithEvents ddlVehicleChecker As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''lblGarage control.
+    '''UpdatePanelGarage control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblGarage As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents UpdatePanelGarage As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlGarasi control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlGarasi As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelVehicle control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelVehicle As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlVehicle control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlVehicle As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''UpdatePanelDriver control.
@@ -203,15 +230,6 @@ Partial Public Class sparepartrequest_new
     Protected WithEvents txtRemarks As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''HiddenField1 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents HiddenField1 As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
     '''btnAdd control.
     '''</summary>
     '''<remarks>
@@ -219,6 +237,15 @@ Partial Public Class sparepartrequest_new
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''btnCancel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btnCancel As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
     '''rptData control.

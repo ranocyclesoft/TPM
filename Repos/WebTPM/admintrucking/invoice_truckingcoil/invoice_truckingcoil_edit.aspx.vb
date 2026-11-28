@@ -167,6 +167,7 @@ Public Class invoice_truckingcoil_edit
             Session("Order") = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder)
             Session("To") = IIf(ddlTo.SelectedValue = "", 0, ddlTo)
             Session("TypeBill") = "Invoice"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "getCssCombo();", True)
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -195,16 +196,18 @@ Public Class invoice_truckingcoil_edit
             cInvoiceTruckingCoil.OrderSearch = IIf(ddlOrder.SelectedValue = "", 0, ddlOrder.SelectedValue)
             cInvoiceTruckingCoil.ToSearch = IIf(ddlTo.SelectedValue = "", 0, ddlTo.SelectedValue)
             cInvoiceTruckingCoil.TypeBillSearch = "Invoice"
+            cInvoiceTruckingCoil.AJUSearch = txtAJUNo.Text
             If cInvoiceTruckingCoil.RetrieveInvoiceTruckingCoilCreate(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
+                dvData.RowFilter = "Price > 0"
                 rptDetail.DataSource = dvData
                 rptDetail.DataBind()
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", $"showModal();getCssCombo();", True)
             UpdatePanel1.Update()
-            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", "showModal();", True)
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
@@ -280,13 +283,19 @@ Public Class invoice_truckingcoil_edit
                 Dim lblContainerNo As Label = item.FindControl("lblContainerNo")
                 Dim lblPrice As Label = item.FindControl("lblPrice")
 
+                'get total bill invoice only
                 If chbCeklist.Checked Then
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_FinishingTruckingCoil") = hdnFkFinishingTruckingCoil.Value
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = lblContainerNo.Text
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = lblPrice.Text
+                    Dim targetRow() As DataRow = dtDetail.Select("Container_No = '" + lblContainerNo.Text + "'")
+                    If targetRow.Length > 0 Then
+                    Else
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_FinishingTruckingCoil") = hdnFkFinishingTruckingCoil.Value
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Container_No") = lblContainerNo.Text
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Price") = lblPrice.Text
 
-                    TotalPrice = TotalPrice + CDec(lblPrice.Text)
+                        dtDetail.Rows.Add()
+                        TotalPrice = TotalPrice + CDec(lblPrice.Text)
+                    End If
                 End If
             Next
 
@@ -327,9 +336,6 @@ Public Class invoice_truckingcoil_edit
                     For i As Integer = 0 To dtDetail.Rows.Count - 1
                         dtDetail.Rows(i).Item("No") = i + 1
                     Next
-                Else
-                    dtDetail.Rows.Clear()
-                    dtDetail.Rows.Add()
                 End If
                 ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
@@ -348,17 +354,17 @@ Public Class invoice_truckingcoil_edit
             Dim lblContainerNo As Label
             Dim lblPrice As Label
             Dim btnDelete As LinkButton
-            Dim btnDetail As LinkButton
+            'Dim btnDetail As LinkButton
             lblContainerNo = e.Item.FindControl("lblContainerNo")
             lblPrice = e.Item.FindControl("lblPrice")
             btnDelete = e.Item.FindControl("lbDelete")
-            btnDetail = e.Item.FindControl("lbDetail")
+            'btnDetail = e.Item.FindControl("lbDetail")
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_Edit.dtDetail")
             ttlPrice = ttlPrice + CDec(IIf(lblPrice.Text = "", 0, lblPrice.Text))
             If String.IsNullOrWhiteSpace(lblContainerNo.Text) Then
                 btnDelete.Visible = False
-                btnDetail.Visible = False
+                'btnDetail.Visible = False
             End If
         End If
 

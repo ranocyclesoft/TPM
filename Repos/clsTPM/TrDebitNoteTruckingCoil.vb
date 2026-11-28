@@ -6,6 +6,7 @@ Public Class TrDebitNoteTruckingCoil
     Dim _Pk As Int64
     Dim _Code As String
     Dim _DateInv As DateTime
+
     Dim _FkCustOrder As Int64
     Dim _TotalPrice As Decimal
 
@@ -23,6 +24,7 @@ Public Class TrDebitNoteTruckingCoil
     Dim _DebitNoteSearch As String
     Dim _BankSearch As Int64
     Dim _TypeBillSearch As String
+    Dim _AjuSearch As String
 
     Dim _PICBranch As Int64
     Dim _PICPosition As Int64
@@ -167,6 +169,14 @@ Public Class TrDebitNoteTruckingCoil
             _TypeBillSearch = value
         End Set
     End Property
+    Public Property AjuSearch() As String
+        Get
+            AjuSearch = _AjuSearch
+        End Get
+        Set(ByVal value As String)
+            _AjuSearch = value
+        End Set
+    End Property
     Public Property BankSearch() As Int64
         Get
             BankSearch = _BankSearch
@@ -227,8 +237,9 @@ Public Class TrDebitNoteTruckingCoil
             SqlCmd.Parameters.Add("@Order", SqlDbType.VarChar, 10).Value = _OrderSearch
             SqlCmd.Parameters.Add("@To", SqlDbType.VarChar, 10).Value = _ToSearch
             SqlCmd.Parameters.Add("@Bill", SqlDbType.VarChar, 15).Value = _TypeBillSearch
+            SqlCmd.Parameters.Add("@AjuNo", SqlDbType.VarChar, 50).Value = _AjuSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "InvoiceTruckingCoilCreate_RetrieveAll @StartDate, @FinishDate, @ContainerNo, @Driver, @Vehicle, @Order, @To, @Bill"
+            SqlCmd.CommandText = "InvoiceTruckingCoilCreate_RetrieveAll @StartDate, @FinishDate, @ContainerNo, @Driver, @Vehicle, @Order, @To, @Bill, @AjuNo"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
@@ -250,9 +261,8 @@ Public Class TrDebitNoteTruckingCoil
             SqlCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = _StartDate
             SqlCmd.Parameters.Add("@FinishDate", SqlDbType.DateTime).Value = _FinishDate
             SqlCmd.Parameters.Add("@DebitNoteNo", SqlDbType.VarChar, 50).Value = _DebitNoteSearch
-            SqlCmd.Parameters.Add("@Bank", SqlDbType.Int).Value = _BankSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "DebitNoteTruckingCoil_RetrieveAll @StartDate, @FinishDate, @DebitNoteNo, @Bank"
+            SqlCmd.CommandText = "DebitNoteTruckingCoil_RetrieveAll @StartDate, @FinishDate, @DebitNoteNo"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)

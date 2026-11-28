@@ -127,13 +127,7 @@
                                                 <asp:ListItem Value="COIL">COIL</asp:ListItem>
                                             </asp:DropDownList>
                                         </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="ddlDriver">Driver</label>
-                                            <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                        </div>
-                                    </div>
+                                    </div> 
                                     <div class="col-md-1" style="margin-top: 32px">
                                         <div class="form-group">
                                             <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />

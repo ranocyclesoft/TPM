@@ -8,6 +8,7 @@ Public Class TrOrderTruckingCoil
     Dim _DateOrder As DateTime
     Dim _ExecuteDateOrder As DateTime
     Dim _ImportOrderNo As Int64
+    Dim _CodeOrderEMKL As String
     Dim _ContainerNo As String
     Dim _TypeServiceOrder As String
     Dim _TypeEMKL As String
@@ -40,6 +41,7 @@ Public Class TrOrderTruckingCoil
     Dim _VendorPrice As Decimal
     Dim _Price As Decimal
     Dim _Status As String
+    Dim _Exim As String
     Dim _Description As String
     Dim _dtDetail As DataTable
 
@@ -102,6 +104,14 @@ Public Class TrOrderTruckingCoil
         End Get
         Set(ByVal value As Int64)
             _ImportOrderNo = value
+        End Set
+    End Property
+    Public Property CodeOrderEMKL() As String
+        Get
+            CodeOrderEMKL = _CodeOrderEMKL
+        End Get
+        Set(ByVal value As String)
+            _CodeOrderEMKL = value
         End Set
     End Property
     Public Property ContainerNo() As String
@@ -377,7 +387,14 @@ Public Class TrOrderTruckingCoil
             _DeliveryStatus = value
         End Set
     End Property
-
+    Public Property Exim() As String
+        Get
+            Exim = _Exim
+        End Get
+        Set(ByVal value As String)
+            _Exim = value
+        End Set
+    End Property
     Public Property Description() As String
         Get
             Description = _Description
@@ -582,6 +599,7 @@ Public Class TrOrderTruckingCoil
                 If Not IsDBNull(SqlDr("Date_Order")) Then _DateOrder = SqlDr("Date_Order")
                 If Not IsDBNull(SqlDr("ExecuteDate_Order")) Then _ExecuteDateOrder = SqlDr("ExecuteDate_Order")
                 If Not IsDBNull(SqlDr("ImportOrder_No")) Then _ImportOrderNo = SqlDr("ImportOrder_No")
+                If Not IsDBNull(SqlDr("Code_OrderEMKL")) Then _CodeOrderEMKL = SqlDr("Code_OrderEMKL")
                 If Not IsDBNull(SqlDr("Type_ServiceOrder")) Then _TypeServiceOrder = SqlDr("Type_ServiceOrder")
                 If Not IsDBNull(SqlDr("Type_EMKL")) Then _TypeEMKL = SqlDr("Type_EMKL")
                 If Not IsDBNull(SqlDr("Garasi")) Then _Garasi = SqlDr("Garasi")
@@ -614,6 +632,7 @@ Public Class TrOrderTruckingCoil
                 If Not IsDBNull(SqlDr("Vendor_Price")) Then _VendorPrice = SqlDr("Vendor_Price")
                 If Not IsDBNull(SqlDr("Price")) Then _Price = SqlDr("Price")
                 If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
+                If Not IsDBNull(SqlDr("Exim")) Then _Exim = SqlDr("Exim")
                 If Not IsDBNull(SqlDr("Description")) Then _Description = SqlDr("Description")
                 If Not IsDBNull(SqlDr("Delivery_Status")) Then _DeliveryStatus = SqlDr("Delivery_Status")
 
@@ -777,6 +796,7 @@ Public Class TrOrderTruckingCoil
             SqlCmd.Parameters.Add("@UJRefundPrice", SqlDbType.Decimal).Value = _UJRefundPrice
 
             SqlCmd.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = _Status
+            SqlCmd.Parameters.Add("@Exim", SqlDbType.VarChar, 6).Value = _Exim
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
@@ -784,7 +804,7 @@ Public Class TrOrderTruckingCoil
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "OrderTruckingCoil_Insert @Code, @Date, @ExecuteDate, @ImportOrderNo, @TypeServiceOrder, @TypeEMKL, @Garasi, @FkDriver, @isConductor, @FkVehicle, @FkCustomerFrom, @FkCustomerTo, 
                                         @NgepokType, @FkDestination, @Size, @Heavy, @TypeCoil, @AJUNo, @OrderNo, @FkDepo, @LoadingPrice, @isRounduse, @Rounduse, @isOvertime, @Overtime, @isChargeStay, @ChargeStay, @Escorterd, @Mel, @PocketMoney, @UJPrice, @UJRefundPrice, 
-                                        @Status, @Description, @PIC, @PICBranch, @PICPosition"
+                                        @Status, @Exim, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlDr = SqlCmd.ExecuteReader
 
@@ -799,9 +819,10 @@ Public Class TrOrderTruckingCoil
                         SqlCmd.Transaction = SqlTransc
                         SqlCmd.Parameters.Add("@FkOrderTruckingCoil", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                        SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("Size").ToString
                         SqlCmd.CommandType = CommandType.Text
 
-                        SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo"
+                        SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo, @Size"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -868,6 +889,7 @@ Public Class TrOrderTruckingCoil
             SqlCmd.Parameters.Add("@UJRefundPrice", SqlDbType.Decimal).Value = _UJRefundPrice
 
             SqlCmd.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = _Status
+            SqlCmd.Parameters.Add("@Exim", SqlDbType.VarChar, 6).Value = _Exim
             SqlCmd.Parameters.Add("@Description", SqlDbType.VarChar, 250).Value = _Description
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
@@ -876,7 +898,7 @@ Public Class TrOrderTruckingCoil
             SqlCmd.CommandType = CommandType.Text
             SqlCmd.CommandText = "OrderTruckingCoil_Edit @Pk, @Code, @Date, @ExecuteDate, @ImportOrderNo, @TypeServiceOrder, @TypeEMKL, @Garasi, @FkDriver, @isConductor, @FkVehicle, @FkCustomerFrom, @FkCustomerTo, 
                                         @NgepokType, @FkDestination, @Size, @Heavy, @TypeCoil, @AJUNo, @OrderNo, @FkDepo, @LoadingPrice, @isRounduse, @Rounduse, @isOvertime, @Overtime, @isChargeStay, @ChargeStay, @Escorterd, @Mel, @PocketMoney, @UJPrice, @UJRefundPrice,
-                                        @Status, @Description, @PIC, @PICBranch, @PICPosition"
+                                        @Status, @Exim, @Description, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
 
             SqlCmd.ExecuteNonQuery()
@@ -888,9 +910,10 @@ Public Class TrOrderTruckingCoil
                         SqlCmd.Transaction = SqlTransc
                         SqlCmd.Parameters.Add("@FkOrderTruckingCoil", SqlDbType.BigInt).Value = _Pk
                         SqlCmd.Parameters.Add("@ContainerNo", SqlDbType.VarChar, 12).Value = _dtDetail.Rows(i).Item("Container_No").ToString
+                        SqlCmd.Parameters.Add("@Size", SqlDbType.VarChar, 5).Value = _dtDetail.Rows(i).Item("Size").ToString
                         SqlCmd.CommandType = CommandType.Text
 
-                        SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo"
+                        SqlCmd.CommandText = "OrderTruckingCoilDetail_Insert @FkOrderTruckingCoil, @ContainerNo, @Size"
                         SqlCmd.Connection = SqlConn
                         SqlCmd.ExecuteNonQuery()
                     End If
@@ -914,6 +937,9 @@ Public Class TrOrderTruckingCoil
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
             SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
+            SqlCmd.Parameters.Add("@RoundusePrice", SqlDbType.Decimal).Value = _Rounduse
+            SqlCmd.Parameters.Add("@OverTimePrice", SqlDbType.Decimal).Value = _Overtime
+            SqlCmd.Parameters.Add("@ChargeStayPrice", SqlDbType.Decimal).Value = _ChargeStay
             SqlCmd.Parameters.Add("@VendorPrice", SqlDbType.Decimal).Value = _VendorPrice
             SqlCmd.Parameters.Add("@Price", SqlDbType.Decimal).Value = _Price
 
@@ -922,7 +948,7 @@ Public Class TrOrderTruckingCoil
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
 
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "OrderAdminTruckingCoil_Edit @Pk, @VendorPrice, @Price, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "OrderAdminTruckingCoil_Edit @Pk, @RoundusePrice, @OverTimePrice, @ChargeStayPrice, @VendorPrice, @Price, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
 
             SqlCmd.ExecuteNonQuery()

@@ -126,19 +126,20 @@ Public Class deliverystatus_view
         Try
             If EventValue > 0 Then
                 cTrOrderTruckingCoil.Pk = EventValue
-                cTrOrderTruckingCoil.DeliveryStatus = EventStatus
                 cTrOrderTruckingCoil.PICBy = Session("Username")
                 cTrOrderTruckingCoil.PICBranch = Session("BranchId")
                 cTrOrderTruckingCoil.PICPosition = Session("PositionId")
                 If cTrOrderTruckingCoil.RetrieveOrderTruckingCoil(strErrorMessage) Then
-                    If EventValue > CInt(cTrOrderTruckingCoil.DeliveryStatus) Then
+                    If cTrOrderTruckingCoil.DeliveryStatus <= CInt(EventStatus) Then
+                        ' change status now
+                        cTrOrderTruckingCoil.DeliveryStatus = EventStatus
                         If cTrOrderTruckingCoil.EditOrderTruckingCoilDeliveryStatus(strErrorMessage) Then
                             Dim cAuditTrail As New SysAuditTrail
-                            cAuditTrail.Type = "Delete"
+                            cAuditTrail.Type = "Delivery Status"
                             cAuditTrail.PICBy = Session("Username")
                             cAuditTrail.PICDate = Date.Now
                             cAuditTrail.Page = Path.GetFileName(Request.PhysicalPath)
-                            cAuditTrail.Description = "Deleting " & EventLabel
+                            cAuditTrail.Description = "Change Delivery Status " & EventLabel
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 Throw New Exception(strErrorMessage)
                             End If

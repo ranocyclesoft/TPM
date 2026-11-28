@@ -60,6 +60,16 @@
             var val11 = document.getElementById(txtADMPrice).value;
             var val12 = document.getElementById(txtTerpalPrice).value;
 
+
+            var val13 = document.getElementById(txtPrice13).value;
+            var val14 = document.getElementById(txtPrice14).value;
+            var val15 = document.getElementById(txtPrice15).value;
+            var val16 = document.getElementById(txtPrice16).value;
+            var val17 = document.getElementById(txtPrice17).value;
+            var val18 = document.getElementById(txtPrice18).value;
+            var val19 = document.getElementById(txtPrice19).value;
+            var val20 = document.getElementById(txtPrice20).value;
+
             // Convert string inputs to floats (fallback to 0 if blank/invalid)
             var number1 = parseFloat(val1.replace(",", "")) || 0;
             var number2 = parseFloat(val2.replace(",", "")) || 0;
@@ -75,8 +85,17 @@
             var number11 = parseFloat(val11.replace(",", "")) || 0;
             var number12 = parseFloat(val12.replace(",", "")) || 0;
 
+            var number13 = parseFloat(val13.replace(",", "")) || 0;
+            var number14 = parseFloat(val14.replace(",", "")) || 0;
+            var number15 = parseFloat(val15.replace(",", "")) || 0;
+            var number16 = parseFloat(val16.replace(",", "")) || 0;
+            var number17 = parseFloat(val17.replace(",", "")) || 0;
+            var number18 = parseFloat(val18.replace(",", "")) || 0;
+            var number19 = parseFloat(val19.replace(",", "")) || 0;
+            var number20 = parseFloat(val20.replace(",", "")) || 0;
+
             // Execute calculation
-            var total = number1 + number2 + number3 + number4 + number5 + number6 + number7 + number8 + number9 + number10 + number11 + number12;
+            var total = number1 + number2 + number3 + number4 + number5 + number6 + number7 + number8 + number9 + number10 + number11 + number12 + number13 + number14 + number15 + number16 + number17 + number18 + number19 + number20;
             var result = total.toLocaleString('en-US');
 
             document.getElementById(TotalPrice).textContent = result;
@@ -93,7 +112,7 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Finishing Trucking & Coil</h1>
-                    </div> 
+                    </div>
                 </div>
                 <!-- /.row -->
             </div>
@@ -129,8 +148,8 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="ddlContainerNo">Container No.</label>
-                                    <asp:Label ID="lblContainerNo" runat="server" Height="18px"></asp:Label>  
+                                    <label for="ddlContainerNo">Container No.</label><br />
+                                    <asp:Label ID="lblContainerNo" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
                             <div class="col-md-3">
@@ -186,7 +205,7 @@
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label for="chkGoodsDeliveryNote">Goods Delivery Note</label><br />
+                                    <label for="chkGoodsDeliveryNote">Surat Jalan</label><br />
                                     <div class="icheck-primary d-inline">
                                         &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chkGoodsDeliveryNote" runat="server" class="form-check-input" />
                                     </div>
@@ -209,124 +228,219 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="container-fluid h-100" style="margin-top:20px"">
+
+                        <div class="container-fluid h-100" style="margin-top: 20px">
                             <div class="card-body table-responsive p-0" style="width: auto;">
                                 <table class="table table-striped table-bordered" id="datatable">
                                     <thead>
                                         <tr>
-                                            <td style="width:10px"><b>No</b></td>
-                                            <td><b>Name</b></td> 
-                                            <td><b>Price</b></td> 
                                             <td><b>No</b></td>
-                                            <td><b>Name</b></td> 
-                                            <td><b>Price</b></td> 
+                                            <td><b>Name</b></td>
+                                            <td><b>Price</b></td>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
                                             <td>1.</td>
-                                            <td>Lift On/Off</td> 
+                                            <td>Lift On/Off</td>
                                             <td>
                                                 <div class="form-group">
-                                                    <asp:TextBox ID="txtLiftOnOff" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
+                                                    <asp:TextBox ID="txtLiftOnOff" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                                 </div>
-                                            </td> 
-                                            <td>7.</td>
-                                            <td>Titipan Isi</td> 
-                                            <td>
-                                                <div class="form-group">
-                                                    <asp:TextBox ID="txtTitipanIsi" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
-                                                </div>
-                                            </td> 
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>2.</td>
-                                            <td>Bongkar Price</td> 
+                                            <td>Bongkar Price</td>
                                             <td>
                                                 <div class="form-group">
-                                                    <asp:TextBox ID="txtUnloadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
+                                                    <asp:TextBox ID="txtUnloadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                                 </div>
-                                            </td> 
-
-                                            <td>8.</td>
-                                            <td>SSL Price</td> 
-                                            <td>
-                                                <div class="form-group">
-                                                    <asp:TextBox ID="txtSSLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
-                                                </div>
-                                            </td> 
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>3.</td>
-                                            <td>Muat Price</td> 
+                                            <td>Muat Price</td>
                                             <td>
                                                 <div class="form-group">
-                                                    <asp:TextBox ID="txtLoadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
+                                                    <asp:TextBox ID="txtLoadingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                                 </div>
-                                            </td> 
-                                            <td>9.</td>
-                                            <td>Kawalan Price</td> 
-                                            <td>
-                                                <div class="form-group">
-                                                    <asp:TextBox ID="txtEscorterdPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
-                                                </div>
-                                            </td> 
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>4.</td>
-                                            <td>Parking Price</td> 
+                                            <td>Parkir Price</td>
                                             <td>
                                                 <div class="form-group">
-                                                    <asp:TextBox ID="txtParkingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
+                                                    <asp:TextBox ID="txtParkingPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                                 </div>
-                                            </td> 
-                                            <td>10.</td>
-                                            <td>Kosongan Price</td> 
-                                            <td>
-                                                <div class="form-group">
-                                                    <asp:TextBox ID="txtEmpityPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
-                                                </div>
-                                            </td> 
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>5.</td>
-                                            <td>Repair Price</td> 
+                                            <td>Repair Price</td>
                                             <td>
                                                 <div class="form-group">
-                                                    <asp:TextBox ID="txtRepairPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
+                                                    <asp:TextBox ID="txtRepairPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                                 </div>
-                                            </td> 
-
-                                            <td>11.</td>
-                                            <td>Demurrage Price</td> 
-                                            <td>
-                                                <div class="form-group">
-                                                    <asp:TextBox ID="txtDemurragePrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
-                                                </div>
-                                            </td> 
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>6.</td>
-                                            <td>ADM Price</td> 
+                                            <td>ADM Price</td>
                                             <td>
                                                 <div class="form-group">
-                                                    <asp:TextBox ID="txtADMPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
+                                                    <asp:TextBox ID="txtADMPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                                 </div>
-                                            </td> 
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>7.</td>
+                                            <td>Titipan Isi</td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtTitipanIsi" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>8.</td>
+                                            <td>SSL Price</td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtSSLPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>9.</td>
+                                            <td>Kawalan Price</td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtEscorterdPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>10.</td>
+                                            <td>Empity/Kosongan Price</td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtEmpityPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>11.</td>
+                                            <td>Demurrage Price</td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtDemurragePrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
                                             <td>12.</td>
-                                            <td>Terpal Price</td> 
+                                            <td>Terpal Price</td>
                                             <td>
                                                 <div class="form-group">
-                                                    <asp:TextBox ID="txtTerpalPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" Width="200px" oninput="calculateSum();"></asp:TextBox>
+                                                    <asp:TextBox ID="txtTerpalPrice" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
                                                 </div>
-                                            </td> 
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>13.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName13" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice13" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>14.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName14" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice14" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>15.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName15" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice15" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>16.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName16" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice16" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>17.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName17" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice17" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>18.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName18" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice18" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>19.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName19" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice19" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>20.</td>
+                                            <td>
+                                                <asp:TextBox ID="txtName20" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <asp:TextBox ID="txtPrice20" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calculateSum();"></asp:TextBox>
+                                                </div>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
-                        </div> 
-
-                        <div class="row">
+                        </div>
+                        <div class="row" style="margin-top: 20px">
                             <asp:HiddenField runat="server" ID="hdnTotal" />
                             <div class="col-md-9">
                                 <div class="form-group text-right">
@@ -338,93 +452,9 @@
                                     <asp:Label ID="lblTotalPrice" Width="400px" runat="server" Height="18px"></asp:Label>
                                 </div>
                             </div>
-                        </div> 
-                        <div class="card-header" style="margin-top:20px">
-                            <h3 class="card-title">Biaya Lain-Lain</h3>
-                        </div> 
-                        <div class="row" style="margin-top:20px">
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="txtOtherName">Name</label>
-                                    <asp:TextBox ID="txtOtherName" runat="server" CssClass="form-control" MaxLength="100"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="txtOtherPrice">Harga</label>
-                                    <asp:TextBox ID="txtOtherPrice" runat="server" CssClass="form-control text-right" MaxLength="100" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="ddlOtherBill">Tagihan</label>
-                                    <asp:DropDownList ID="ddlOtherBill" runat="server" CssClass="form-control select2" Style="width: 100%;">
-                                        <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
-                                        <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
-                                        <asp:ListItem Value="LO">LO (Debit Note)</asp:ListItem>
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="chbOtherReceipt">Kuitansi</label><br />
-                                    <div class="icheck-primary d-inline">
-                                        &nbsp&nbsp&nbsp&nbsp&nbsp<asp:CheckBox ID="chbOtherReceipt" runat="server" class="form-check-input" />
-                                    </div>
-                                </div>
-                            </div>
-                            <asp:HiddenField runat="server" ID="hdnNo" />
                         </div>
-                        <asp:Button runat="server" ID="btnAdd" Text="Add" CssClass="btn btn-primary" OnClick="btnAdd_Click" />
-                                              <div class="card-body table-responsive p-0" style="width: auto;margin-top:20px">
-                            <asp:Repeater runat="server" ID="rptData" OnItemCommand="rptData_ItemCommand" OnItemDataBound="rptData_ItemDataBound">
-                                <HeaderTemplate>
-                                    <table id="datatableOther" class="table table-striped table-bordered">
-                                        <thead>
-                                            <tr>
-                                                <td style="width:10px"><b>No</b></td>
-                                                <td><b>Name</b></td> 
-                                                <td><b>Price</b></td> 
-                                                <th class="text-center">Action</th>
-                                            </tr>
-                                        </thead>
-
-                                        <tbody>
-                                </HeaderTemplate>
-
-                                <ItemTemplate>
-                                    <tr> 
-                                        <td class="text-center">
-                                            <asp:Label ID="lblNo" Text='<%# Eval("No") %>' runat="server"></asp:Label></td>
-                                        <td>
-                                            <asp:Label ID="lblName" Width="200px" Text='<%# Eval("Name") %>' runat="server" Height="18px"></asp:Label>
-                                        </td> 
-                                        <td class="text-right">
-                                            <asp:Label ID="lblPrice" Width="200px" Text='<%# String.Format("{0, 0:n0}", Eval("Price"))%>' runat="server" Height="18px"></asp:Label>
-                                        </td> 
-                                        <td class="text-center">
-                                            <asp:LinkButton runat="server" ID="lbEdit" CausesValidation="True" Text="Edit" CommandName="Edit" />
-                                            <asp:LinkButton runat="server" ID="lbDelete" CausesValidation="True" Text="| Delete" CommandName="Delete" />
-                                        </td>
-                                    </tr>
-                                </ItemTemplate>
-                                <FooterTemplate>
-                                    </tbody> 
-                                 <tr class="text-right">
-                                     <td colspan="2"><strong>Total:</strong></td>
-                                     <td>
-                                         <asp:Label ID="lblTotalPrice" runat="server" />
-                                     </td>
-                                     <td colspan="1"></td>
-                                 </tr>
-                                    </table>
-                                </FooterTemplate>
-                            </asp:Repeater>
-                        </div>
-
-                        <br />
-                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                        <a href="finishing_truckingcoil_view" class="btn btn-secondary">Back</a>
+                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" Style="margin-top: 20px" />
+                        <a href="finishing_truckingcoil_view" class="btn btn-secondary" style="margin-top: 20px">Back</a>
                     </div>
                 </div>
             </div>

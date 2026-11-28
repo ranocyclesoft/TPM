@@ -194,33 +194,6 @@ Partial Public Class finishing_admtruckingcoil_edit
     Protected WithEvents ddlBillLiftOnOff As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''chbReceiptTitipan control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents chbReceiptTitipan As Global.System.Web.UI.WebControls.CheckBox
-
-    '''<summary>
-    '''txtTitipanIsi control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtTitipanIsi As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlBillTitipan control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlBillTitipan As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''chbReceiptUnloading control.
     '''</summary>
     '''<remarks>
@@ -246,33 +219,6 @@ Partial Public Class finishing_admtruckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlBillUnloading As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''chbReceiptSSL control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents chbReceiptSSL As Global.System.Web.UI.WebControls.CheckBox
-
-    '''<summary>
-    '''txtSSLPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtSSLPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlBillSSL control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlBillSSL As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''chbReceiptLoading control.
@@ -302,33 +248,6 @@ Partial Public Class finishing_admtruckingcoil_edit
     Protected WithEvents ddlBillLoading As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''chbReceiptEscorterd control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents chbReceiptEscorterd As Global.System.Web.UI.WebControls.CheckBox
-
-    '''<summary>
-    '''txtEscorterdPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtEscorterdPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlBillEscorterd control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlBillEscorterd As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''chbReceiptParking control.
     '''</summary>
     '''<remarks>
@@ -354,33 +273,6 @@ Partial Public Class finishing_admtruckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlBillParking As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''chbReceiptEmpity control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents chbReceiptEmpity As Global.System.Web.UI.WebControls.CheckBox
-
-    '''<summary>
-    '''txtEmpityPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtEmpityPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlBillEmpty control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlBillEmpty As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''chbReceiptRepair control.
@@ -410,33 +302,6 @@ Partial Public Class finishing_admtruckingcoil_edit
     Protected WithEvents ddlBillRepair As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''chbReceiptDemurage control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents chbReceiptDemurage As Global.System.Web.UI.WebControls.CheckBox
-
-    '''<summary>
-    '''txtDemurragePrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtDemurragePrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlBillDemurage control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlBillDemurage As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''chbReceiptAdm control.
     '''</summary>
     '''<remarks>
@@ -462,6 +327,141 @@ Partial Public Class finishing_admtruckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlBillAdm As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''chbReceiptTitipan control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceiptTitipan As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtTitipanIsi control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtTitipanIsi As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBillTitipan control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBillTitipan As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''chbReceiptSSL control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceiptSSL As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtSSLPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSSLPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBillSSL control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBillSSL As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''chbReceiptEscorterd control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceiptEscorterd As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtEscorterdPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtEscorterdPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBillEscorterd control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBillEscorterd As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''chbReceiptEmpity control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceiptEmpity As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtEmpityPrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtEmpityPrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBillEmpty control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBillEmpty As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''chbReceiptDemurage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceiptDemurage As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtDemurragePrice control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtDemurragePrice As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBillDemurage control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBillDemurage As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''chbReceiptTerpaulin control.
@@ -491,6 +491,294 @@ Partial Public Class finishing_admtruckingcoil_edit
     Protected WithEvents ddlBillTerpaulin As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
+    '''txtName13 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName13 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt13 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt13 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice13 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice13 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill13 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill13 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtName14 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName14 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt14 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt14 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice14 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice14 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill14 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill14 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtName15 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName15 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt15 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt15 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice15 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice15 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill15 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill15 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtName16 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName16 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt16 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt16 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice16 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice16 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill16 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill16 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtName17 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName17 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt17 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt17 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice17 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice17 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill17 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill17 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtName18 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName18 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt18 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt18 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice18 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice18 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill18 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill18 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtName19 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName19 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt19 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt19 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice19 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice19 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill19 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill19 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtName20 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtName20 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''chbReceipt20 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chbReceipt20 As Global.System.Web.UI.WebControls.CheckBox
+
+    '''<summary>
+    '''txtPrice20 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPrice20 As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''ddlBill20 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlBill20 As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
     '''hdnTotal control.
     '''</summary>
     '''<remarks>
@@ -516,87 +804,6 @@ Partial Public Class finishing_admtruckingcoil_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblTotalLO As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''UpdatePanelMessage control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents UpdatePanelMessage As Global.System.Web.UI.UpdatePanel
-
-    '''<summary>
-    '''UpdatePanelDgv control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents UpdatePanelDgv As Global.System.Web.UI.UpdatePanel
-
-    '''<summary>
-    '''txtOtherName control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtOtherName As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtOtherPrice control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtOtherPrice As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlOtherBill control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlOtherBill As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''chbOtherReceipt control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents chbOtherReceipt As Global.System.Web.UI.WebControls.CheckBox
-
-    '''<summary>
-    '''hdnNo control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents hdnNo As Global.System.Web.UI.WebControls.HiddenField
-
-    '''<summary>
-    '''btnAdd control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
-
-    '''<summary>
-    '''rptData control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents rptData As Global.System.Web.UI.WebControls.Repeater
 
     '''<summary>
     '''btnSave control.

@@ -3,6 +3,7 @@ Imports System.IO
 Public Class sparepartrequest_new
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
+    Dim isEdit As Boolean
     Dim cSparepartRequest As New TrSparepartRequest
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
@@ -32,11 +33,14 @@ Public Class sparepartrequest_new
                 Session("AlertInfo") = ""
             End If
             If Not Page.IsPostBack Then
+                LoadVehicle()
                 LoadVehicleChecker()
                 LoadEmployee()
                 LoadItem()
                 LoadDriver()
                 AddRow()
+                btnCancel.Enabled = False
+
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -61,6 +65,7 @@ Public Class sparepartrequest_new
         dtDetail.Columns.Add("Name_Item")
         dtDetail.Columns.Add("Qty")
         dtDetail.Columns.Add("Remarks")
+        dtDetail.Columns.Add("isChecker")
         dtDetail.Rows.Add()
         ViewState("Detail_New.dtDetail") = dtDetail
 
@@ -92,7 +97,31 @@ Public Class sparepartrequest_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Private Sub LoadVehicle()
+        Try
+            Dim dsData As New DataSet
+            Dim cMsVehicle As New MsVehicle
+            If cMsVehicle.RetrieveVehicle(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
 
+                ddlVehicle.DataSource = dvData
+                ddlVehicle.DataValueField = "Pk_Vehicle"
+                ddlVehicle.DataTextField = "Code_Vehicle"
+                ddlVehicle.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlVehicle.Items.Insert(0, li)
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+    End Sub
     Private Sub LoadItem()
         Try
             Dim dsData As New DataSet
@@ -178,15 +207,76 @@ Public Class sparepartrequest_new
             If cTrVehicleChecker.RetrieveVehicleChecker(strErrorMessage) Then
                 cMsVehicle.Pk = cTrVehicleChecker.FkVehicle
                 ddlDriver.SelectedValue = cTrVehicleChecker.FkDriver
-                If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
-                    lblGarage.Text = cMsVehicle.Garage
+                ddlVehicle.SelectedValue = cTrVehicleChecker.FkVehicle
+                ddlGarasi.SelectedValue = cTrVehicleChecker.Garasi
+
+                ' get load Item sparepart detail here
+                Dim dsDataDetail As New DataSet
+                If cTrVehicleChecker.RetrieveVehicleCheckerDetailSparepart(dsDataDetail, strErrorMessage) Then
+                    Dim dtDetail As DataTable = dsDataDetail.Tables(0)
+                    ViewState("Detail_New.dtDetail") = ""
+                    If dtDetail.Rows.Count > 0 Then
+                        rptData.DataSource = dtDetail
+                        rptData.DataBind()
+                        ViewState("Detail_New.dtDetail") = dtDetail
+                        ViewState("Detail_Cancel.dtDetail") = dtDetail
+                        UpdatePanelDatatable.Update()
+                    Else
+                        AddRow()
+                        rptData.DataSource = Nothing
+                        rptData.DataBind()
+                        UpdatePanelDatatable.Update()
+                    End If
                 End If
             Else
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
-            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
-            UpdatePanelDriver.Update()
+        Catch ex As Exception
+            pnlAlert.Visible = True
+            lblAlert.Text = ex.Message
+        End Try
+
+        If CInt(ddlVehicleChecker.SelectedValue) > 0 Then
+            ddlVehicle.Enabled = False
+        Else
+            ddlVehicle.Enabled = True
+        End If
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();retrieveChecker();", True)
+        UpdatePanelDriver.Update()
+        UpdatePanelVehicleChecker.Update()
+        UpdatePanelGarage.Update()
+        UpdatePanelVehicle.Update()
+    End Sub
+
+    Protected Sub ddlGarasi_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlGarasi.SelectedIndexChanged
+        Try
+            Dim dsData As New DataSet
+            Dim MsVehicle As New MsVehicle
+            If MsVehicle.RetrieveVehicle(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                Dim strFilter As String = ""
+                strFilter = "Garage = '" + ddlGarasi.SelectedValue + "'"
+
+                dvData.RowFilter = strFilter
+                ddlVehicle.DataSource = dvData
+                ddlVehicle.DataValueField = "Pk_Vehicle"
+                ddlVehicle.DataTextField = "Code_Vehicle"
+                ddlVehicle.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = "0"
+                ddlVehicle.Items.Insert(0, li)
+                UpdatePanelVehicle.Update()
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+            ddlVehicleChecker.SelectedValue = 0
+            ddlVehicle.Enabled = True
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combocss", "$('.select2').select2();retrieveChecker();", True)
+            UpdatePanelGarage.Update()
             UpdatePanelVehicleChecker.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
@@ -201,9 +291,6 @@ Public Class sparepartrequest_new
             End If
             If ddlEmployee.SelectedValue = "0" Then
                 strErrorMessage += "No Mechanic Selected.<br />"
-            End If
-            If String.IsNullOrWhiteSpace(txtDescription.Text) Then
-                strErrorMessage += "Description Must be Filled In.<br />"
             End If
 
             Dim dtDetail As New DataTable
@@ -220,14 +307,15 @@ Public Class sparepartrequest_new
 
                 Dim selectedLocation As String = ""
                 If rbWorkshop.Checked Then
-                    selectedLocation = rbWorkshop.Text
+                    selectedLocation = "Workshop"
                 ElseIf rbStoring.Checked Then
-                    selectedLocation = rbStoring.Text
+                    selectedLocation = "Storing"
                 End If
 
                 cSparepartRequest.Code = ""
                 cSparepartRequest.DateSparepartRequest = txtSparepartRequestDate.Text
                 cSparepartRequest.FkVehicleChecker = ddlVehicleChecker.SelectedValue
+                cSparepartRequest.FkVehicle = ddlVehicle.SelectedValue
                 cSparepartRequest.FkEmployee = ddlEmployee.SelectedValue
                 cSparepartRequest.FkDriver = ddlDriver.SelectedValue
                 cSparepartRequest.Description = Trim(txtDescription.Text)
@@ -268,9 +356,39 @@ Public Class sparepartrequest_new
                 End If
 
             End If
+
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combocss", "retrieveChecker();", True)
+            UpdatePanelGarage.Update()
+            UpdatePanelVehicleChecker.Update()
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub btnCancel_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCancel.Click
+        Try
+            Dim dtDetail As DataTable = ViewState("Detail_Cancel.dtDetail")
+            If dtDetail.Rows.Count > 0 Then
+
+                rptData.DataSource = Nothing
+                rptData.DataBind()
+
+                rptData.DataSource = dtDetail
+                rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+                LoadItem()
+                txtQty.Text = ""
+                txtRemarks.Text = ""
+                btnCancel.Enabled = False
+                UpdatePanelDatatable.Update()
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            End If
+            isEdit = False
+        Catch ex As Exception
+            Dim stript = $"showMsgWarning('{ ex.Message}');"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+            UpdatePanelMessage.Update()
         End Try
     End Sub
     Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
@@ -289,19 +407,41 @@ Public Class sparepartrequest_new
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
                 UpdatePanelMessage.Update()
             Else
-
-                If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
+                Dim foundRows() As DataRow = dtDetail.Select("Fk_Item = '" & ddlItem.SelectedValue & "'")
+                If foundRows.Length > 0 Then
+                    Dim targetRow As DataRow = foundRows(0)
+                    If Not String.IsNullOrWhiteSpace(ViewState("isEdit")) Then
+                        targetRow("Qty") = CInt(txtQty.Text)
+                    Else
+                        targetRow("Qty") = CInt(txtQty.Text) + CInt(IIf(targetRow(3) = "", 0, targetRow(3)))
+                    End If
+                    ViewState("isEdit") = ""
+                    targetRow("Remarks") = txtRemarks.Text
                 Else
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                    If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
+                    Else
+                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
+                    End If
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
+                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Remarks") = txtRemarks.Text
                 End If
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Remarks") = txtRemarks.Text
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "hideMsgWarning();", True)
                 UpdatePanelMessage.Update()
 
+                For i As Integer = dtDetail.Rows.Count - 1 To 0 Step -1
+                    Dim row As DataRow = dtDetail.Rows(i)
+                    ' Check if every item in the row is Null, Nothing, or whitespace
+                    Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                    If isEmpty Then
+                        dtDetail.Rows.RemoveAt(i)
+                    End If
+                Next
+
                 hdnNo.Value = ""
+                btnCancel.Enabled = False
                 dtDetail.DefaultView.Sort = "No ASC"
                 dtDetail = dtDetail.DefaultView.ToTable()
                 rptData.DataSource = dtDetail
@@ -315,12 +455,14 @@ Public Class sparepartrequest_new
                 UpdatePanelDatatable.Update()
             End If
         Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
+            Dim stript = $"showMsgWarning('{ ex.Message}');"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+            UpdatePanelMessage.Update()
         End Try
     End Sub
     Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
         Dim hdnItem As HiddenField
+        Dim hdnisChecker As HiddenField
         Dim lblNo As Label
         Dim lblQty As Label
         Dim lblRemarks As Label
@@ -329,6 +471,7 @@ Public Class sparepartrequest_new
         Dim btnDelete As LinkButton
 
         hdnItem = e.Item.FindControl("hdnItem")
+        hdnisChecker = e.Item.FindControl("hdnisChecker")
         lblQty = e.Item.FindControl("lblQty")
         lblNo = e.Item.FindControl("lblNo")
         lblRemarks = e.Item.FindControl("lblRemarks")
@@ -342,15 +485,30 @@ Public Class sparepartrequest_new
         dtDetail = dtDetail.DefaultView.ToTable()
 
         If e.CommandName = "Edit" Then
+            isEdit = True
+            ViewState("isEdit") = True
+            Dim dtNew As New DataTable
+            Dim filteredRows() As DataRow = dtDetail.Select("CONVERT(No, 'System.String') <> ''")
+            dtNew = filteredRows.CopyToDataTable
+            ViewState("Detail_Cancel.dtDetail") = dtNew
             ddlItem.SelectedValue = hdnItem.Value
             txtQty.Text = lblQty.Text
             hdnNo.Value = lblNo.Text
             txtRemarks.Text = lblRemarks.Text
-            dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
-            ViewState("Detail_New.dtDetail") = dtDetail
+            btnCancel.Enabled = False
+            dtDetail.Rows.RemoveAt(e.Item.ItemIndex + 1)
+
+            For i As Integer = dtDetail.Rows.Count - 1 To 0 Step -1
+                Dim row As DataRow = dtDetail.Rows(i)
+                ' Check if every item in the row is Null, Nothing, or whitespace
+                Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                If isEmpty Then
+                    dtDetail.Rows.RemoveAt(i)
+                End If
+            Next
             rptData.DataSource = dtDetail
             rptData.DataBind()
-            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
         Else
             dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
             If dtDetail.Rows.Count = 0 Then
@@ -361,46 +519,67 @@ Public Class sparepartrequest_new
                 btnDelete.Visible = False
                 btnEdit.Visible = False
             Else
-                If dtDetail.Rows.Count > 1 Then
+                For i As Integer = dtDetail.Rows.Count - 1 To 0 Step -1
+                    Dim row As DataRow = dtDetail.Rows(i)
+                    ' Check if every item in the row is Null, Nothing, or whitespace
+                    Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                    If isEmpty Then
+                        dtDetail.Rows.RemoveAt(i)
+                    End If
+                Next
+
+                If dtDetail.Rows.Count > 0 Then
                     For i As Integer = 0 To dtDetail.Rows.Count - 1
                         dtDetail.Rows(i).Item("No") = i + 1
                     Next
-                Else
-                    dtDetail.Rows.Clear()
-                    dtDetail.Rows.Add()
                 End If
                 ViewState("Detail_New.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
             End If
         End If
+        UpdatePanelDatatable.Update()
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
     End Sub
 
     Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound
         'object source, RepeaterCommandEventArgs e
         If e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem Then
             Dim hdnItem As HiddenField
+            Dim hdnisChecker As HiddenField
             Dim btnEdit As LinkButton
             Dim btnDelete As LinkButton
             Dim lblItemName As Label
 
             hdnItem = e.Item.FindControl("hdnItem")
+            hdnisChecker = e.Item.FindControl("hdnisChecker")
             btnEdit = e.Item.FindControl("lbEdit")
             btnDelete = e.Item.FindControl("lbDelete")
             lblItemName = e.Item.FindControl("lblItemName")
 
-            If Not String.IsNullOrWhiteSpace(hdnItem.Value) Then
-                Dim cItem As New MsItem
-                cItem.Pk = CInt(hdnItem.Value)
-                If cItem.RetrieveItem(strErrorMessage) Then
-                    lblItemName.Text = cItem.Name
-                    btnDelete.Visible = True
-                    btnEdit.Visible = True
-                End If
+            If CBool(IIf(hdnisChecker.Value = "", 0, hdnisChecker.Value)) Then
+                lblItemName.Text = lblItemName.Text
             Else
-                lblItemName.Text = ""
+                If Not String.IsNullOrWhiteSpace(hdnItem.Value) Then
+                    Dim cItem As New MsItem
+                    cItem.Pk = CInt(hdnItem.Value)
+                    If cItem.RetrieveItem(strErrorMessage) Then
+                        lblItemName.Text = cItem.Name
+                        btnDelete.Visible = True
+                        btnEdit.Visible = True
+                    End If
+                Else
+                    lblItemName.Text = ""
+                    btnDelete.Visible = False
+                    btnEdit.Visible = False
+                End If
+            End If
+
+            If isEdit Then
                 btnDelete.Visible = False
                 btnEdit.Visible = False
+                btnCancel.Enabled = True
             End If
         End If
     End Sub

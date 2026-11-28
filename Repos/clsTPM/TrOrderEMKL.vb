@@ -745,6 +745,7 @@ Public Class TrOrderEMKL
                 If Not IsDBNull(SqlDr("TruckingEMKL_Price")) Then _TruckingEMKLPrice = SqlDr("TruckingEMKL_Price")
                 If Not IsDBNull(SqlDr("CustomEMKL_Price")) Then _CustomEMKLPrice = SqlDr("CustomEMKL_Price")
                 If Not IsDBNull(SqlDr("BehandleEMKL_Price")) Then _BehandleEMKLPrice = SqlDr("BehandleEMKL_Price")
+                If Not IsDBNull(SqlDr("Type")) Then _TypeContainer = SqlDr("Type")
             End While
 
             Return True
