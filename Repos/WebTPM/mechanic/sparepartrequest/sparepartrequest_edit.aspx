@@ -48,6 +48,7 @@
                 $("#chbChecker").prop("checked", true);
             }
             else {
+                $('#<%= ddlVehicleChecker.ClientID %>').val('0').change();
                 ddlVehicleChecker.disabled = true;
                 ddlGarasi.disabled = false;
                 ddlVehicle.disabled = false

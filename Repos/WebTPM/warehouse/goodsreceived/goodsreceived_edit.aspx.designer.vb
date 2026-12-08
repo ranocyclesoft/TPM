@@ -77,22 +77,22 @@ Partial Public Class goodsreceived_edit
     Protected WithEvents txtNotesCode As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''hdnTotalQty control.
+    '''UpdatePanelMessage control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents hdnTotalQty As Global.System.Web.UI.WebControls.HiddenField
+    Protected WithEvents UpdatePanelMessage As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
-    '''hdnTotalPrice control.
+    '''UpdatePanelDatatable control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents hdnTotalPrice As Global.System.Web.UI.WebControls.HiddenField
+    Protected WithEvents UpdatePanelDatatable As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlItem control.
@@ -138,6 +138,15 @@ Partial Public Class goodsreceived_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents btnAdd As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''btnCancel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents btnCancel As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
     '''rptData control.

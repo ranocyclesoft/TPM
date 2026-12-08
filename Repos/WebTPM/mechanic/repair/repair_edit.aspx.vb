@@ -43,77 +43,7 @@ Public Class repair_edit
                 LoadDriver()
                 rbWorkshop.Enabled = False
                 rbStoring.Enabled = False
-                Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
-                idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
-                cTrRepair.Pk = CInt(idDecrypted)
-                If cTrRepair.RetrieveRepair(strErrorMessage) Then
-                    lblRepairCode.Text = cTrRepair.Code
-                    txtRepairDate.Text = cTrRepair.DateRepair.ToString("dd MMMM yyyy")
-                    ddlSparepartRequest.SelectedValue = cTrRepair.FkSparepartRequest
-                    txtDescription.Text = cTrRepair.Description
-                    ddlEmployee.SelectedValue = cTrRepair.FkEmployee
-                    ddlVehicle.SelectedValue = cTrRepair.FkVehicle
-                    ddlDriver.SelectedValue = cTrRepair.FkDriver
-
-                    If cTrRepair.FkSparepartRequest > 0 Then
-                        ddlVehicle.Enabled = False
-                    Else
-                        ddlVehicle.Enabled = True
-                    End If
-
-                    If cTrRepair.Location = "Workshop" Then
-                        rbWorkshop.Checked = True
-                    ElseIf cTrRepair.Location = "Storing" Then
-                        rbStoring.Checked = True
-                    End If
-
-                    Dim cMsVehicle As New MsVehicle
-                    cMsVehicle.Pk = CInt(IIf(cTrRepair.FkVehicleChecker = 0, cTrRepair.FkVehicle, cTrRepair.FkVehicleChecker))
-                    If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
-                        ddlGarasi.SelectedValue = cMsVehicle.Garage
-                    Else
-                        pnlWarning.Visible = True
-                        lblWarning.Text = strErrorMessage
-                    End If
-                    If cTrRepair.FkVehicleChecker = 0 Then
-                        ddlSparepartRequest.Attributes.Add("disabled", "disabled")
-                    End If
-
-                    If cTrRepair.Location = "Storing" Then
-                        'get detail item form Sparepart request
-                        Dim dsDataDetail As New DataSet
-                        Dim cSparepartRequest As New TrSparepartRequest
-                        cSparepartRequest.Pk = cTrRepair.FkSparepartRequest
-                        If cSparepartRequest.RetrieveSparepartRequestDetail(dsDataDetail, strErrorMessage) Then
-                            Dim dtDetail As DataTable = dsDataDetail.Tables(0)
-                            If dtDetail.Rows.Count > 0 Then
-                                rptData.DataSource = dtDetail
-                                rptData.DataBind()
-                                ViewState("Detail_Edit.dtDetail") = dtDetail
-
-                                pnlDataTable.Visible = True
-                                UpdatePanelLocation.Update()
-                                UpdatePanelDatatable.Update()
-                                UpdatePanelMechanic.Update()
-                                UpdatePanelLocation.Update()
-                            Else
-                                pnlDataTable.Visible = False
-                                UpdatePanelLocation.Update()
-                                UpdatePanelDatatable.Update()
-                                UpdatePanelMechanic.Update()
-                                UpdatePanelLocation.Update()
-                            End If
-                        End If
-                    Else
-                        pnlDataTable.Visible = False
-                        UpdatePanelLocation.Update()
-                        UpdatePanelDatatable.Update()
-                        UpdatePanelMechanic.Update()
-                        UpdatePanelLocation.Update()
-                    End If
-                    ScriptManager.RegisterStartupScript(Me, Me.GetType(), "isSparepart", "retrieveSparepart();", True)
-                End If
-
+                Load_Data()
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -130,6 +60,80 @@ Public Class repair_edit
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message
         End Try
+    End Sub
+
+    Private Sub Load_Data()
+        Dim id As String = HttpContext.Current.Server.UrlDecode(HttpContext.Current.Request.QueryString("id"))
+        idDecrypted = Secure.Decrypt(Replace(id, " ", "+"))
+        cTrRepair.Pk = CInt(idDecrypted)
+        If cTrRepair.RetrieveRepair(strErrorMessage) Then
+            lblRepairCode.Text = cTrRepair.Code
+            txtRepairDate.Text = cTrRepair.DateRepair.ToString("dd MMMM yyyy")
+            ddlSparepartRequest.SelectedValue = cTrRepair.FkSparepartRequest
+            txtDescription.Text = cTrRepair.Description
+            ddlEmployee.SelectedValue = cTrRepair.FkEmployee
+            ddlVehicle.SelectedValue = cTrRepair.FkVehicle
+            ddlDriver.SelectedValue = cTrRepair.FkDriver
+
+            If cTrRepair.FkSparepartRequest > 0 Then
+                ddlVehicle.Enabled = False
+            Else
+                ddlVehicle.Enabled = True
+            End If
+
+            If cTrRepair.Location = "Workshop" Then
+                rbWorkshop.Checked = True
+            ElseIf cTrRepair.Location = "Storing" Then
+                rbStoring.Checked = True
+            End If
+
+            Dim cMsVehicle As New MsVehicle
+            cMsVehicle.Pk = CInt(IIf(cTrRepair.FkVehicleChecker = 0, cTrRepair.FkVehicle, cTrRepair.FkVehicleChecker))
+            If cMsVehicle.RetrieveVehicle(strErrorMessage) Then
+                ddlGarasi.SelectedValue = cMsVehicle.Garage
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+            If cTrRepair.FkVehicleChecker = 0 Then
+                ddlSparepartRequest.Attributes.Add("disabled", "disabled")
+            End If
+
+            If cTrRepair.Location = "Storing" Then
+                'get detail item form Sparepart request
+                Dim dsDataDetail As New DataSet
+                Dim cSparepartRequest As New TrSparepartRequest
+                cSparepartRequest.Pk = cTrRepair.FkSparepartRequest
+                If cSparepartRequest.RetrieveSparepartRequestDetail(dsDataDetail, strErrorMessage) Then
+                    Dim dtDetail As DataTable = dsDataDetail.Tables(0)
+                    If dtDetail.Rows.Count > 0 Then
+                        rptData.DataSource = dtDetail
+                        rptData.DataBind()
+                        ViewState("Detail_Edit.dtDetail") = dtDetail
+
+                        pnlDataTable.Visible = True
+                        UpdatePanelLocation.Update()
+                        UpdatePanelDatatable.Update()
+                        UpdatePanelMechanic.Update()
+                        UpdatePanelLocation.Update()
+                    Else
+                        pnlDataTable.Visible = False
+                        UpdatePanelLocation.Update()
+                        UpdatePanelDatatable.Update()
+                        UpdatePanelMechanic.Update()
+                        UpdatePanelLocation.Update()
+                    End If
+                End If
+            Else
+                pnlDataTable.Visible = False
+                UpdatePanelLocation.Update()
+                UpdatePanelDatatable.Update()
+                UpdatePanelMechanic.Update()
+                UpdatePanelLocation.Update()
+            End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "isSparepart", "retrieveSparepart();", True)
+        End If
+
     End Sub
     Private Sub SparepartRequest()
         Try
@@ -161,7 +165,7 @@ Public Class repair_edit
             Dim cMsEmployee As New MsEmployee
             If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-                dvData.RowFilter = "Name_Position = 'Mekanik'"
+                dvData.RowFilter = "Name_Position = 'Montir' Or Name_Position = 'Kenek Montir' Or Name_Position = 'Kepala Bengkel'"
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
                 ddlEmployee.DataTextField = "Name_Employee"
@@ -270,17 +274,21 @@ Public Class repair_edit
                 ddlDriver.SelectedValue = CtrSparepartRequest.FkDriver
                 ddlEmployee.SelectedValue = CtrSparepartRequest.FkEmployee
 
-                If CInt(ddlSparepartRequest.SelectedValue) > 0 Then
-                    ddlVehicle.Enabled = False
-                Else
-                    ddlVehicle.Enabled = True
-                End If
-
                 If CtrSparepartRequest.Location = "Workshop" Then
                     rbWorkshop.Checked = True
                 ElseIf CtrSparepartRequest.Location = "Storing" Then
                     rbStoring.Checked = True
                 End If
+            End If
+
+            If CInt(ddlSparepartRequest.SelectedValue) > 0 Then
+                ddlVehicle.Enabled = False
+                rbWorkshop.Enabled = False
+                rbStoring.Enabled = False
+            Else
+                ddlVehicle.Enabled = True
+                rbWorkshop.Enabled = True
+                rbStoring.Enabled = True
             End If
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", " $('.select2').select2();retrieveSparepart();", True)
             UpdatePanelGarasi.Update()
@@ -310,12 +318,15 @@ Public Class repair_edit
                 ddlSparepartRequest.Items.Insert(0, li)
             End If
             If ddlEmployee.SelectedValue = "0" Then
-                strErrorMessage += "No Employee Selected.<br />"
+                strErrorMessage += "No Mechanic Selected.<br />"
             End If
 
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
+                Dim stript = $"showMsgWarningHeader('{strErrorMessage}');"
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                UpdatePanelMessageHeader.Update()
             Else
                 'save process here 
                 Dim selectedLocation As String = ""
@@ -387,6 +398,9 @@ Public Class repair_edit
                             If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                                 Throw New Exception(strErrorMessage)
                             End If
+
+                            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "hideMsgWarningHeader();", True)
+                            UpdatePanelMessageHeader.Update()
                             Session("SuccessInfo") = "Succesfully saved " + ddlVehicle.SelectedItem.Text + " to database."
                             Response.Redirect("repair_view")
                         Else
@@ -444,34 +458,6 @@ Public Class repair_edit
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    'Protected Sub ddlLocation_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlLocation.SelectedIndexChanged
-    '    Try
-    '        If ddlLocation.SelectedValue = "Storing" Then
-    '            'get detail item form Sparepart request
-    '            Dim dsDataDetail As New DataSet
-    '            Dim cSparepartRequest As New TrSparepartRequest
-    '            cSparepartRequest.Pk = CInt(ddlSparepartRequest.SelectedValue)
-    '            If cSparepartRequest.RetrieveSparepartRequestDetail(dsDataDetail, strErrorMessage) Then
-    '                Dim dtDetail As DataTable = dsDataDetail.Tables(0)
-    '                If dtDetail.Rows.Count > 0 Then
-    '                    rptData.DataSource = dtDetail
-    '                    rptData.DataBind()
-    '                End If
-    '            End If
-
-    '            pnlDataTable.Visible = True
-    '        Else
-    '            rptData.DataSource = Nothing
-    '            rptData.DataBind()
-    '        End If
-    '        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combocss", "$('.select2').select2();", True)
-    '        UpdatePanelLocation.Update()
-    '        UpdatePanelDatatable.Update()
-    '    Catch ex As Exception
-    '        pnlAlert.Visible = True
-    '        lblAlert.Text = ex.Message
-    '    End Try
-    'End Sub
     Protected Sub btnCancel_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCancel.Click
         Try
             Dim dtDetail As DataTable = ViewState("Detail_Cancel.dtDetail")
@@ -483,7 +469,7 @@ Public Class repair_edit
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
                 dtDetail.Rows.Add()
-                ViewState("Detail_New.dtDetail") = dtDetail
+                ViewState("Detail_Edit.dtDetail") = dtDetail
                 LoadItem()
                 txtQty.Text = ""
                 txtRemarks.Text = ""
@@ -552,7 +538,7 @@ Public Class repair_edit
                 dtDetail = dtDetail.DefaultView.ToTable()
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
-                ViewState("Detail_New.dtDetail") = dtDetail
+                ViewState("Detail_Edit.dtDetail") = dtDetail
                 LoadItem()
                 txtQty.Text = ""
                 txtRemarks.Text = ""
@@ -598,6 +584,15 @@ Public Class repair_edit
             hdnNo.Value = lblNo.Text
             txtRemarks.Text = lblRemarks.Text
             dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
+            For i As Integer = dtDetail.Rows.Count - 1 To 0 Step -1
+                Dim row As DataRow = dtDetail.Rows(i)
+                ' Check if every item in the row is Null, Nothing, or whitespace
+                Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                If isEmpty Then
+                    dtDetail.Rows.RemoveAt(i)
+                End If
+            Next
             rptData.DataSource = dtDetail
             rptData.DataBind()
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
@@ -619,7 +614,7 @@ Public Class repair_edit
                     dtDetail.Rows.Clear()
                     dtDetail.Rows.Add()
                 End If
-                ViewState("Detail_New.dtDetail") = dtDetail
+                ViewState("Detail_Edit.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
             End If

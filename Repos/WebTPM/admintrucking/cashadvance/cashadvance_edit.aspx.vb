@@ -6,6 +6,7 @@ Public Class cashadvance_edit
     Dim cCashAdvance As New TrCashAdvance
     Dim idDecrypted As String
     Private ttlInstallment As Decimal = 0D
+    Dim cMsEmployee As New MsEmployee
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
             If Not CType(Session("isSysAdmin"), Boolean) Then
@@ -22,8 +23,7 @@ Public Class cashadvance_edit
             End If
             pnlWarning.Visible = False
             pnlAlert.Visible = False
-            txtOutStanding.Attributes.Add("readonly", "readonly")
-            txtInstallmentAmount.Attributes.Add("readonly", "readonly")
+            txtInstallmentAmount.Enabled = False
             If Not String.IsNullOrEmpty(Session("WarningInfo")) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = Session("WarningInfo").ToString()
@@ -46,10 +46,43 @@ Public Class cashadvance_edit
                     ddlGarasi.SelectedValue = cCashAdvance.Garasi
                     ddlEmployee.SelectedValue = cCashAdvance.FkEmployee
                     txtTotalCashAdvance.Text = String.Format("{0, 0:n0}", cCashAdvance.TotalCashAdvance)
-                    ddlTypePaymemt.SelectedValue = cCashAdvance.TypePayment
+                    ddlTypePayment.SelectedValue = cCashAdvance.TypePayment
                     ddlTypeInstallment.SelectedValue = cCashAdvance.TypeInstalment
                     txtInstallmentAmount.Text = String.Format("{0, 0:n0}", cCashAdvance.InstallmentAmount)
                     Session("isSysAdmin") = cCashAdvance.FkEmployee
+
+                    If cCashAdvance.TypePayment = "Installment" Then
+                        ddlTypeInstallment.Enabled = True
+                    Else
+                        ddlTypeInstallment.Enabled = False
+                    End If
+
+                    If ddlTypePayment.SelectedValue = "Cash" Then
+                        txtInstallmentAmount.Text = txtTotalCashAdvance.Text
+                        txtInstallmentAmount.Enabled = False
+                    Else
+                        ddlTypeInstallment.SelectedValue = "0"
+                        txtInstallmentAmount.Text = 0
+                    End If
+
+                    If cCashAdvance.TypeInstalment = "Automatic" Then
+                        txtInstallmentAmount.Text = String.Format("{0, 0:n0}", 100000)
+                        txtInstallmentAmount.Enabled = False
+                    Else
+                        txtInstallmentAmount.Text = 0
+                        txtInstallmentAmount.Enabled = True
+                    End If
+
+                    If cCashAdvance.Status = "APPROVED" Then
+                        txtCashAdvanceDate.Enabled = False
+                        ddlGarasi.Enabled = False
+                        ddlEmployee.Enabled = False
+                        txtTotalCashAdvance.Enabled = False
+                        ddlTypePayment.Enabled = False
+                        ddlTypeInstallment.Enabled = False
+                        txtInstallmentAmount.Enabled = False
+                        btnSave.Enabled = False
+                    End If
 
                     Dim dsDataDetail As New DataSet
                     If cCashAdvance.RetrieveCashAdvanceInstallment(dsDataDetail, strErrorMessage) Then
@@ -61,6 +94,16 @@ Public Class cashadvance_edit
                             rptData.DataBind()
                         End If
                     End If
+
+                    If cCashAdvance.TotalCashAdvance = ttlInstallment Then
+                        chbPaidOff.Checked = True
+                    Else
+                        chbPaidOff.Checked = False
+                    End If
+
+                    ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+                    UpdatePanelTypePayment.Update()
+                    UpdatePanelTypeInstallment.Update()
                 End If
 
                 Dim cAuditTrail As New SysAuditTrail
@@ -117,10 +160,10 @@ Public Class cashadvance_edit
             If ddlEmployee.SelectedValue = "" Then
                 strErrorMessage += "No Employee Selected.<br />"
             End If
-            If String.IsNullOrWhiteSpace(txtTotalCashAdvance.Text) Then
+            If String.IsNullOrWhiteSpace(txtTotalCashAdvance.Text) Or txtTotalCashAdvance.Text = "0" Then
                 strErrorMessage += "Total CashAdvance Amount Must be Filled In.<br />"
             End If
-            If String.IsNullOrWhiteSpace(txtInstallmentAmount.Text) Then
+            If String.IsNullOrWhiteSpace(txtInstallmentAmount.Text) Or txtInstallmentAmount.Text = "0" Then
                 strErrorMessage += "Installment Amount Must be Filled In.<br />"
             End If
 
@@ -131,7 +174,7 @@ Public Class cashadvance_edit
             cCashAdvance.Garasi = ddlGarasi.SelectedValue
             cCashAdvance.FkEmployee = ddlEmployee.SelectedValue
             cCashAdvance.TotalCashAdvance = txtTotalCashAdvance.Text
-            cCashAdvance.TypePayment = ddlTypePaymemt.SelectedValue
+            cCashAdvance.TypePayment = ddlTypePayment.SelectedValue
             cCashAdvance.TypeInstalment = ddlTypeInstallment.SelectedValue
             cCashAdvance.InstallmentAmount = txtInstallmentAmount.Text
             cCashAdvance.isPaidOff = chbPaidOff.Checked
@@ -197,5 +240,74 @@ Public Class cashadvance_edit
                 txtOutStanding.Text = String.Format("{0, 0:n0}", CDec(txtTotalCashAdvance.Text) - ttlInstallment)
             End If
         End If
+    End Sub
+
+    Protected Sub ddlTypePayment_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlTypePayment.SelectedIndexChanged
+        Try
+            If ddlTypePayment.SelectedValue = "Installment" Then
+                ddlTypeInstallment.Enabled = True
+            Else
+                ddlTypeInstallment.Enabled = False
+            End If
+            If ddlTypePayment.SelectedValue = "Cash" Then
+                txtInstallmentAmount.Text = txtTotalCashAdvance.Text
+                txtInstallmentAmount.Enabled = False
+            Else
+                ddlTypeInstallment.SelectedValue = "0"
+                txtInstallmentAmount.Text = 0
+            End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelTypePayment.Update()
+            UpdatePanelTypeInstallment.Update()
+            UpdatePanelInstallmentAmount.Update()
+        Catch ex As Exception
+            pnlWarning.Visible = True
+            lblWarning.Text = strErrorMessage
+        End Try
+    End Sub
+    Protected Sub ddlTypeInstallment_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlTypeInstallment.SelectedIndexChanged
+        Try
+            If ddlTypeInstallment.SelectedValue = "Automatic" Then
+                txtInstallmentAmount.Text = String.Format("{0, 0:n0}", 100000)
+                txtInstallmentAmount.Enabled = False
+            Else
+                txtInstallmentAmount.Text = 0
+                txtInstallmentAmount.Enabled = True
+            End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelTypeInstallment.Update()
+            UpdatePanelInstallmentAmount.Update()
+        Catch ex As Exception
+            pnlWarning.Visible = True
+            lblWarning.Text = strErrorMessage
+        End Try
+    End Sub
+    Protected Sub ddlGarasi_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlGarasi.SelectedIndexChanged
+        Try
+            Dim dsData As New DataSet
+            If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                dvData.RowFilter = "Installment_Type = 'MINGGUAN' AND Garasi = '" + ddlGarasi.SelectedValue + "'"
+                ddlEmployee.DataSource = dvData
+                ddlEmployee.DataValueField = "Pk_Employee"
+                ddlEmployee.DataTextField = "Name_Employee"
+                ddlEmployee.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = ""
+                ddlEmployee.Items.Insert(0, li)
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelEmployee.Update()
+            UpdatePanelEmployee.Update()
+        Catch ex As Exception
+            pnlWarning.Visible = True
+            lblWarning.Text = strErrorMessage
+        End Try
     End Sub
 End Class

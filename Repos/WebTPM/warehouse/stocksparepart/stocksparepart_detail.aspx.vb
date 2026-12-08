@@ -70,9 +70,9 @@ Public Class stocksparepart_detail
             hdnType = e.Item.FindControl("hdnType")
 
             If hdnType.Value = "Out" Then
-                qty = -CInt(hdnQty.Value)
+                qty = -CInt(IIf(hdnQty.Value = "", 0, hdnQty.Value))
             Else
-                qty = CInt(hdnQty.Value)
+                qty = CInt(IIf(hdnQty.Value = "", 0, hdnQty.Value))
             End If
 
             totalQty = totalQty + qty

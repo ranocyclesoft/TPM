@@ -1,15 +1,15 @@
 ﻿Imports clsTPM
 Imports System.IO
-Public Class document_import_view
+Public Class documentEMKL_view
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
-    Dim cTrOrderEMKL As New TrOrderEMKL
+    Dim cTrAdminEMKL As New TrAdminEMKL
     Private Sub GetData()
         Try
             Dim dsData As New DataSet
-            cTrOrderEMKL.StartDate = txtDateFrom.Text
-            cTrOrderEMKL.FinishDate = txtDateTo.Text
-            If cTrOrderEMKL.RetrieveOrderEMKL(dsData, strErrorMessage) Then
+            cTrAdminEMKL.StartDate = txtDateFrom.Text
+            cTrAdminEMKL.FinishDate = txtDateTo.Text
+            If cTrAdminEMKL.RetrieveDocumentEMKL(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 If Not Session("ID") Is Nothing Then
                     If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
@@ -62,9 +62,9 @@ Public Class document_import_view
                 End If
 
                 Dim dsData As New DataSet
-                cTrOrderEMKL.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
-                cTrOrderEMKL.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
-                If cTrOrderEMKL.RetrieveOrderEMKL(dsData, strErrorMessage) Then
+                cTrAdminEMKL.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
+                cTrAdminEMKL.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
+                If cTrAdminEMKL.RetrieveDocumentEMKL(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     If Not Session("ID") Is Nothing Then
                         If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
@@ -101,7 +101,7 @@ Public Class document_import_view
             Dim ID As String = Secure.Encrypt(commandArgs(0))
             Session("ID") = commandArgs(0)
             'navigate to edit page with secure query string.
-            Response.Redirect("document_import_edit.aspx?id=" + ID)
+            Response.Redirect("documentEMKL_edit.aspx?id=" + ID)
         End If
     End Sub
     Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound

@@ -523,7 +523,8 @@
                                 <div class="form-group">
                                     <label for="ddlExim">Exim <span class="text-danger">*</span></label>
                                     <asp:DropDownList runat="server" ID="ddlExim" CssClass="form-control select2" Style="width: 100%;">
-                                        <asp:ListItem Value="Export" Selected="True">Export</asp:ListItem>
+                                        <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
+                                        <asp:ListItem Value="Export">Export</asp:ListItem>
                                         <asp:ListItem Value="Import">Import</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>

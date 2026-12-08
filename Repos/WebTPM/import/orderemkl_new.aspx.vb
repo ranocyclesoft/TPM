@@ -139,7 +139,7 @@ Public Class orderemkl_new
             If cEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ' Apply the filter
-                dvData.RowFilter = "Name_Position = 'Messenger' OR Name_Position = 'Admin Messenger'"
+                dvData.RowFilter = "Name_Position = 'Messenger Customer' OR Name_Position = 'Messenger Depo & Pelayaran' OR Name_Position = 'Messenger Depo & Pelayaran' OR Name_Position = 'Messenger Dokumen'"
 
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
@@ -711,6 +711,9 @@ Public Class orderemkl_new
             End If
             If lblTotalCustomEMKLPrice.Text IsNot Nothing Then
                 lblTotalCustomEMKLPrice.Text = String.Format("{0, 0:n0}", ttlCustomEMKL_Price)
+            End If
+            If lblTotalBehandleEMKLPrice.Text IsNot Nothing Then
+                lblTotalBehandleEMKLPrice.Text = 0
             End If
         End If
     End Sub

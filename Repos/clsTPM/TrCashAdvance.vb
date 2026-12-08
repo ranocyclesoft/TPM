@@ -12,6 +12,7 @@ Public Class TrCashAdvance
     Dim _TypePayment As String
     Dim _TypeInstalment As String
     Dim _InstallmentAmount As Decimal
+    Dim _Status As String
     Dim _isPaidOff As Boolean
 
     Dim _StartDate As DateTime
@@ -104,6 +105,14 @@ Public Class TrCashAdvance
         End Get
         Set(ByVal value As Boolean)
             _isPaidOff = value
+        End Set
+    End Property
+    Public Property Status() As String
+        Get
+            Status = _Status
+        End Get
+        Set(ByVal value As String)
+            _Status = value
         End Set
     End Property
     Public Property StartDate() As DateTime
@@ -207,10 +216,11 @@ Public Class TrCashAdvance
         Try
             SqlConn.Open()
             SqlCmd.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = _StartDate
-            SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 10).Value = _GarasiSearch
-            SqlCmd.Parameters.Add("@Employee", SqlDbType.VarChar, 50).Value = _EmployeeSearch
+            SqlCmd.Parameters.Add("@FinishDate", SqlDbType.DateTime).Value = _FinishDate
+            'SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 10).Value = _GarasiSearch
+            'SqlCmd.Parameters.Add("@Employee", SqlDbType.VarChar, 50).Value = _EmployeeSearch
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "CashAdvance_RetrieveAll @StartDate, @Garasi, @Employee"
+            SqlCmd.CommandText = "CashAdvance_RetrieveAll @StartDate, @FinishDate"
             SqlCmd.Connection = SqlConn
             Dim SqlDa As New SqlDataAdapter(SqlCmd)
             SqlDa.Fill(dsData)
@@ -243,6 +253,7 @@ Public Class TrCashAdvance
                 If Not IsDBNull(SqlDr("Type_Payment")) Then _TypePayment = SqlDr("Type_Payment")
                 If Not IsDBNull(SqlDr("Type_Instalment")) Then _TypeInstalment = SqlDr("Type_Instalment")
                 If Not IsDBNull(SqlDr("Installment_Amount")) Then _InstallmentAmount = SqlDr("Installment_Amount")
+                If Not IsDBNull(SqlDr("Status")) Then _Status = SqlDr("Status")
             End While
 
             Return True
@@ -290,8 +301,8 @@ Public Class TrCashAdvance
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 5).Value = _Garasi
             SqlCmd.Parameters.Add("@TotalCashAdvance", SqlDbType.Decimal).Value = _TotalCashAdvance
-            SqlCmd.Parameters.Add("@TypePayment", SqlDbType.VarChar, 10).Value = _TypePayment
-            SqlCmd.Parameters.Add("@TypeInstalment", SqlDbType.VarChar, 10).Value = _TypeInstalment
+            SqlCmd.Parameters.Add("@TypePayment", SqlDbType.VarChar, 20).Value = _TypePayment
+            SqlCmd.Parameters.Add("@TypeInstalment", SqlDbType.VarChar, 20).Value = _TypeInstalment
             SqlCmd.Parameters.Add("@InstallmentAmount", SqlDbType.Decimal).Value = _InstallmentAmount
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
@@ -327,8 +338,8 @@ Public Class TrCashAdvance
             SqlCmd.Parameters.Add("@FkEmployee", SqlDbType.BigInt).Value = _FkEmployee
             SqlCmd.Parameters.Add("@Garasi", SqlDbType.VarChar, 5).Value = _Garasi
             SqlCmd.Parameters.Add("@TotalCashAdvance", SqlDbType.Decimal).Value = _TotalCashAdvance
-            SqlCmd.Parameters.Add("@TypePayment", SqlDbType.VarChar, 10).Value = _TypePayment
-            SqlCmd.Parameters.Add("@TypeInstalment", SqlDbType.VarChar, 10).Value = _TypeInstalment
+            SqlCmd.Parameters.Add("@TypePayment", SqlDbType.VarChar, 20).Value = _TypePayment
+            SqlCmd.Parameters.Add("@TypeInstalment", SqlDbType.VarChar, 20).Value = _TypeInstalment
             SqlCmd.Parameters.Add("@InstallmentAmount", SqlDbType.Decimal).Value = _InstallmentAmount
             SqlCmd.Parameters.Add("@isPaidOff", SqlDbType.Bit).Value = _isPaidOff
 

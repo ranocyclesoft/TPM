@@ -131,8 +131,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="access_denied.aspx" />
-    <Content Include="adminemkl\document_import\document_import_edit.aspx" />
-    <Content Include="adminemkl\document_import\document_import_view.aspx" />
+    <Content Include="adminEMKL\documentEMKL\documentEMKL_edit.aspx" />
+    <Content Include="adminEMKL\documentEMKL\documentEMKL_view.aspx" />
     <Content Include="admintrucking\cashadvance\cashadvance_edit.aspx" />
     <Content Include="admintrucking\cashadvance\cashadvance_new.aspx" />
     <Content Include="admintrucking\cashadvance\cashadvance_view.aspx" />
@@ -166,6 +166,7 @@
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_edit.aspx" />
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_new.aspx" />
     <Content Include="dispatcher\order_truckingcoil\order_truckingcoil_view.aspx" />
+    <Content Include="dist\img\cargo.jpg" />
     <Content Include="dist\img\tpm_truck.jpg" />
     <Content Include="dist\img\tpm_truck2.jpg" />
     <Content Include="dist\js\common.js" />
@@ -2259,18 +2260,18 @@
       <DependentUpon>access_denied.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="adminemkl\document_import\document_import_edit.aspx.designer.vb">
-      <DependentUpon>document_import_edit.aspx</DependentUpon>
+    <Compile Include="adminEMKL\documentEMKL\documentEMKL_edit.aspx.designer.vb">
+      <DependentUpon>documentEMKL_edit.aspx</DependentUpon>
     </Compile>
-    <Compile Include="adminemkl\document_import\document_import_edit.aspx.vb">
-      <DependentUpon>document_import_edit.aspx</DependentUpon>
+    <Compile Include="adminEMKL\documentEMKL\documentEMKL_edit.aspx.vb">
+      <DependentUpon>documentEMKL_edit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="adminemkl\document_import\document_import_view.aspx.designer.vb">
-      <DependentUpon>document_import_view.aspx</DependentUpon>
+    <Compile Include="adminEMKL\documentEMKL\documentEMKL_view.aspx.designer.vb">
+      <DependentUpon>documentEMKL_view.aspx</DependentUpon>
     </Compile>
-    <Compile Include="adminemkl\document_import\document_import_view.aspx.vb">
-      <DependentUpon>document_import_view.aspx</DependentUpon>
+    <Compile Include="adminEMKL\documentEMKL\documentEMKL_view.aspx.vb">
+      <DependentUpon>documentEMKL_view.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="admintrucking\cashadvance\cashadvance_edit.aspx.designer.vb">
@@ -3782,9 +3783,8 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="adminemkl\invoice_emkl\" />
+    <Folder Include="adminEMKL\invoice_emkl\" />
     <Folder Include="App_Data\" />
-    <Folder Include="Models\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -14,7 +14,7 @@ Public Class stocksparepart_view
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 If Not Session("ID") Is Nothing Then
                     If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
-                        dvData.RowFilter = "Pk_StockSparepart = " + Session("ID").ToString() + ""
+                        dvData.RowFilter = "Pk_Item = " + Session("ID").ToString() + ""
                     End If
                 End If
                 rptData.DataSource = dvData
@@ -80,7 +80,7 @@ Public Class stocksparepart_view
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     If Not Session("ID") Is Nothing Then
                         If Not String.IsNullOrWhiteSpace(Session("ID").ToString()) Then
-                            dvData.RowFilter = "Pk_StockSparepart = " + Session("ID").ToString() + ""
+                            dvData.RowFilter = "Pk_Item = " + Session("ID").ToString() + ""
                         End If
                     End If
                     rptData.DataSource = dvData
@@ -152,26 +152,12 @@ Public Class stocksparepart_view
         'object source, RepeaterCommandEventArgs e
         Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
         Dim ID As String = Secure.Encrypt(commandArgs(0))
+        Session("ID") = commandArgs(0)
         If e.CommandName = "EditStockSparepart" Then
             'navigate to edit page with secure query string.
             Response.Redirect("stocksparepart_edit.aspx?id=" + ID)
         Else
             Response.Redirect("stocksparepart_detail.aspx?id=" + ID)
-        End If
-    End Sub
-    Protected Sub rptData_ItemDataBound(ByVal sender As Object, ByVal e As RepeaterItemEventArgs) Handles rptData.ItemDataBound
-        If (e.Item.ItemType = ListItemType.Item Or e.Item.ItemType = ListItemType.AlternatingItem) Then
-            'find the edit button And detect the type.
-            'Dim btn As LinkButton = e.Item.FindControl("btnEdit")
-
-            'If Not String.IsNullOrEmpty(btn.CommandArgument) Then
-            '    Dim lngID As Int32 = 0
-            '    lngID = CInt(btn.CommandArgument)
-
-            '    If lngID = 0 Then
-            '        btn.Visible = False
-            '    End If
-            'End If
         End If
     End Sub
 End Class

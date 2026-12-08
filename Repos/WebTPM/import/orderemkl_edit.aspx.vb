@@ -333,7 +333,7 @@ Public Class orderemkl_edit
             If cEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 ' Apply the filter
-                dvData.RowFilter = "Name_Position = 'Messenger' OR Name_Position = 'Admin Messenger'"
+                dvData.RowFilter = "Name_Position = 'Messenger Customer' OR Name_Position = 'Messenger Depo & Pelayaran' OR Name_Position = 'Messenger Depo & Pelayaran' OR Name_Position = 'Messenger Dokumen'"
 
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"

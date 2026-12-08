@@ -4,7 +4,7 @@ Public Class cashadvance_new
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
     Dim cCashAdvance As New TrCashAdvance
-
+    Dim cMsEmployee As New MsEmployee
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
             If Not CType(Session("isSysAdmin"), Boolean) Then
@@ -21,6 +21,7 @@ Public Class cashadvance_new
             End If
             pnlWarning.Visible = False
             pnlAlert.Visible = False
+            txtInstallmentAmount.Enabled = False
             If Not String.IsNullOrEmpty(Session("WarningInfo")) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = Session("WarningInfo").ToString()
@@ -33,8 +34,6 @@ Public Class cashadvance_new
                 Session("AlertInfo") = ""
             End If
             If Not Page.IsPostBack Then
-                LoadEmployee()
-
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -50,31 +49,6 @@ Public Class cashadvance_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadEmployee()
-        Try
-            Dim dsData As New DataSet
-            Dim cMsEmployee As New MsEmployee
-            If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-                dvData.RowFilter = "Installment_Type = 'Mingguan'"
-                ddlEmployee.DataSource = dvData
-                ddlEmployee.DataValueField = "Pk_Employee"
-                ddlEmployee.DataTextField = "Name_Employee"
-                ddlEmployee.DataBind()
-
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = ""
-                ddlEmployee.Items.Insert(0, li)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
     Protected Sub btnSave_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Try
             Dim cCounter As New MsCounter
@@ -82,21 +56,37 @@ Public Class cashadvance_new
             If String.IsNullOrWhiteSpace(txtCashAdvanceDate.Text) Then
                 strErrorMessage += "Cash Advance Date Must be Filled In.<br />"
             End If
+            If ddlGarasi.SelectedValue = "0" Then
+                strErrorMessage += "No Garasi Selected.<br />"
+            End If
             If ddlEmployee.SelectedValue = "" Then
                 strErrorMessage += "No Employee Selected.<br />"
             End If
-            If String.IsNullOrWhiteSpace(txtTotalCashAdvance.Text) Then
-                strErrorMessage += "Total CashAdvance Amount Must be Filled In.<br />"
+            If ddlTypePayment.SelectedValue = "0" Then
+                strErrorMessage += "No Type Payment Selected.<br />"
             End If
-            If String.IsNullOrWhiteSpace(txtInstallmentAmount.Text) Then
+            If ddlTypeInstallment.SelectedValue = "0" Then
+                strErrorMessage += "No Type Installment Selected.<br />"
+            End If
+            If String.IsNullOrWhiteSpace(txtTotalCashAdvance.Text) Or txtTotalCashAdvance.Text = "0" Then
+                strErrorMessage += "Total Kasbon Must be Filled In.<br />"
+            End If
+            If String.IsNullOrWhiteSpace(txtInstallmentAmount.Text) Or txtInstallmentAmount.Text = "0" Then
                 strErrorMessage += "Installment Amount Must be Filled In.<br />"
             End If
-            cCashAdvance.Code = "EMP" + ddlEmployee.SelectedValue + "/" + ddlGarasi.SelectedValue + "/" + Now.ToString("ddMMyyyyHHmm")
+
+            'get employee code 
+            Dim strCodeEmp As String = ""
+            cMsEmployee.Pk = CInt(ddlEmployee.SelectedValue)
+            If cMsEmployee.RetrieveEmployeePK(strErrorMessage) Then
+                strCodeEmp = cMsEmployee.Code
+            End If
+            cCashAdvance.Code = strCodeEmp + "/" + ddlGarasi.SelectedValue + "/" + Now.ToString("ddMMyyyyHHmm")
             cCashAdvance.DateCashAdvance = txtCashAdvanceDate.Text
             cCashAdvance.Garasi = ddlGarasi.SelectedValue
             cCashAdvance.FkEmployee = ddlEmployee.SelectedValue
             cCashAdvance.TotalCashAdvance = txtTotalCashAdvance.Text
-            cCashAdvance.TypePayment = ddlTypePaymemt.SelectedValue
+            cCashAdvance.TypePayment = ddlTypePayment.SelectedValue
             cCashAdvance.TypeInstalment = ddlTypeInstallment.SelectedValue
             cCashAdvance.InstallmentAmount = txtInstallmentAmount.Text
 
@@ -131,6 +121,76 @@ Public Class cashadvance_new
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             End If
+        Catch ex As Exception
+            pnlWarning.Visible = True
+            lblWarning.Text = strErrorMessage
+        End Try
+    End Sub
+    Protected Sub ddlTypePayment_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlTypePayment.SelectedIndexChanged
+        Try
+            If ddlTypePayment.SelectedValue = "Installment" Then
+                ddlTypeInstallment.Enabled = True
+            Else
+                ddlTypeInstallment.Enabled = False
+            End If
+
+            If ddlTypePayment.SelectedValue = "Cash" Then
+                txtInstallmentAmount.Text = txtTotalCashAdvance.Text
+                txtInstallmentAmount.Enabled = False
+            Else
+                ddlTypeInstallment.SelectedValue = "0"
+                txtInstallmentAmount.Text = 0
+            End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelTypePayment.Update()
+            UpdatePanelTypeInstallment.Update()
+            UpdatePanelInstallmentAmount.Update()
+        Catch ex As Exception
+            pnlWarning.Visible = True
+            lblWarning.Text = strErrorMessage
+        End Try
+    End Sub
+    Protected Sub ddlTypeInstallment_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlTypeInstallment.SelectedIndexChanged
+        Try
+            If ddlTypeInstallment.SelectedValue = "Automatic" Then
+                txtInstallmentAmount.Text = String.Format("{0, 0:n0}", 100000)
+                txtInstallmentAmount.Enabled = False
+            Else
+                txtInstallmentAmount.Text = 0
+                txtInstallmentAmount.Enabled = True
+            End If
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelTypeInstallment.Update()
+            UpdatePanelInstallmentAmount.Update()
+        Catch ex As Exception
+            pnlWarning.Visible = True
+            lblWarning.Text = strErrorMessage
+        End Try
+    End Sub
+
+    Protected Sub ddlGarasi_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlGarasi.SelectedIndexChanged
+        Try
+            Dim dsData As New DataSet
+            If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
+                Dim dvData As DataView = dsData.Tables(0).DefaultView
+                dvData.RowFilter = "Installment_Type = 'MINGGUAN' AND Garasi = '" + ddlGarasi.SelectedValue + "'"
+                ddlEmployee.DataSource = dvData
+                ddlEmployee.DataValueField = "Pk_Employee"
+                ddlEmployee.DataTextField = "Name_Employee"
+                ddlEmployee.DataBind()
+
+                Dim li As ListItem = New ListItem()
+                li.Text = "Please Select"
+                li.Value = ""
+                ddlEmployee.Items.Insert(0, li)
+            Else
+                pnlWarning.Visible = True
+                lblWarning.Text = strErrorMessage
+            End If
+
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            UpdatePanelEmployee.Update()
+            UpdatePanelEmployee.Update()
         Catch ex As Exception
             pnlWarning.Visible = True
             lblWarning.Text = strErrorMessage

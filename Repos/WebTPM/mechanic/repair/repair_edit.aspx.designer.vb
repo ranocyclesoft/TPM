@@ -14,6 +14,15 @@ Option Explicit On
 Partial Public Class repair_edit
 
     '''<summary>
+    '''UpdatePanelMessageHeader control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelMessageHeader As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''pnlAlert control.
     '''</summary>
     '''<remarks>
@@ -300,6 +309,15 @@ Partial Public Class repair_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents rptData As Global.System.Web.UI.WebControls.Repeater
+
+    '''<summary>
+    '''UpdatePanelSave control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelSave As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''btnSave control.

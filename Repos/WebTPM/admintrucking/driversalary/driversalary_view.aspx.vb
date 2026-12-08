@@ -137,21 +137,13 @@ Public Class driversalary_view
     Protected Sub rptData_ItemCommand(ByVal sender As Object, ByVal e As RepeaterCommandEventArgs) Handles rptData.ItemCommand
         'object source, RepeaterCommandEventArgs e
         If e.CommandName = "EditDriverSalary" Then
-            Dim commandArgs As String() = e.CommandArgument.ToString().Split(New Char() {","})
-            Dim ID As String = commandArgs(0)
-            Session("ID") = commandArgs(0)
-            Dim charArray As Array = ID.Split("|")
-            Dim PkDriverSalary As String = charArray(0).ToString()
-            Dim PkDriver As String = charArray(1).ToString()
-            Dim DriverName As String = charArray(2).ToString()
-
             strErrorMessage = ""
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 pnlWarning.Visible = True
                 lblWarning.Text = strErrorMessage
             Else
-                cDriverSalary.Pk = CInt(PkDriverSalary)
-                cDriverSalary.FkDriver = CInt(PkDriver)
+                cDriverSalary.DateFrom = txtDateFrom.Text
+                cDriverSalary.DateTo = txtDateTo.Text
                 cDriverSalary.PICBy = Session("Username")
                 cDriverSalary.PICBranch = Session("BranchId")
                 cDriverSalary.PICPosition = Session("PositionId")
@@ -166,7 +158,7 @@ Public Class driversalary_view
                         Throw New Exception(strErrorMessage)
                     End If
                     pnlSuccess.Visible = True
-                    lblsuccess.Text = "Succesfully Process Generate Salary Driver " & DriverName
+                    lblsuccess.Text = "Succesfully Process Generate Salary Driver " & txtDateFrom.Text & " to " & txtDateTo.Text
                     btnSearch_Click(sender, e)
                 Else
                     pnlWarning.Visible = True

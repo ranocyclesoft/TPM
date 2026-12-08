@@ -1020,46 +1020,6 @@ Public Class TrOrderEMKL
     End Function
 #End Region
 
-#Region "Edit Admin EMKL"
-    Public Function EditOrderAdminEMKL(ByRef strErrorMessage As String) As Boolean
-        Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)
-        Dim SqlTransc As SqlTransaction
-        Dim SqlCmd As New SqlCommand
-        Try
-            SqlConn.Open()
-            SqlTransc = SqlConn.BeginTransaction
-            SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@TaxInvoiceNo", SqlDbType.VarChar, 50).Value = _TaxInvoiceNo
-            SqlCmd.Parameters.Add("@DateReceivedDoc", SqlDbType.DateTime).Value = _DateReceivedDoc
-            SqlCmd.Parameters.Add("@DateComplated", SqlDbType.DateTime).Value = _DateComplated
-            SqlCmd.Parameters.Add("@DateReportDO", SqlDbType.DateTime).Value = _DateReportDO
-
-            SqlCmd.Parameters.Add("@Location", SqlDbType.VarChar, 50).Value = _Location
-            SqlCmd.Parameters.Add("@BeacukaiStaff", SqlDbType.BigInt).Value = _BeacukaiStaff
-            SqlCmd.Parameters.Add("@isDASI", SqlDbType.Bit).Value = _isDASI
-            SqlCmd.Parameters.Add("@isTaxInvoice", SqlDbType.Bit).Value = _isTaxInvoice
-            SqlCmd.Parameters.Add("@isInvoicePaidDO", SqlDbType.Bit).Value = _isInvoicePaidDO
-
-            SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
-            SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
-            SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
-
-            SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "OrderAdminEMKL_Edit @Pk, @TaxInvoiceNo, @DateReceivedDoc, @DateComplated, @DateReportDO, @Location, @BeacukaiStaff, @isDASI, @isTaxInvoice, @isInvoicePaidDO, @PIC, @PICBranch, @PICPosition"
-            SqlCmd.Connection = SqlConn
-            SqlCmd.ExecuteNonQuery()
-            SqlTransc.Commit()
-            Return True
-        Catch ex As Exception
-            strErrorMessage = ex.Message
-            Return False
-        Finally
-            SqlConn.Close()
-        End Try
-    End Function
-#End Region
-
 #Region "Delete"
     Public Function RemoveOrderEMKL(ByRef strErrorMessage As String) As Boolean
         Dim SqlConn As New SqlConnection(OverrideVariable._TPMConnectionString)

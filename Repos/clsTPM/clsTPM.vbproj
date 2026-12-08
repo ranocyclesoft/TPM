@@ -123,6 +123,7 @@
     <Compile Include="MsBehandleEMKLPrice.vb" />
     <Compile Include="MsContainer.vb" />
     <Compile Include="MsSetting.vb" />
+    <Compile Include="TrAdminEMKL.vb" />
     <Compile Include="TrDashboard.vb" />
     <Compile Include="TrDebitNoteTruckingCoil.vb" />
     <Compile Include="TrCashAdvance.vb" />

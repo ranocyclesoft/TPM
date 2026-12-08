@@ -179,7 +179,7 @@ Public Class sparepartrequest_new
             Dim cMsEmployee As New MsEmployee
             If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-                dvData.RowFilter = "Name_Position = 'Mekanik'"
+                dvData.RowFilter = "Name_Position = 'Montir' Or Name_Position = 'Kenek Montir' Or Name_Position = 'Kepala Bengkel'"
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
                 ddlEmployee.DataTextField = "Name_Employee"
@@ -402,6 +402,8 @@ Public Class sparepartrequest_new
             If String.IsNullOrWhiteSpace(txtQty.Text) Then
                 strErrorMessage += "Qty Must Be Filled In.<br />"
             End If
+
+            'cek item in stock
             If Not String.IsNullOrEmpty(strErrorMessage) Then
                 Dim stript = $"showMsgWarning('{strErrorMessage}');"
                 ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)

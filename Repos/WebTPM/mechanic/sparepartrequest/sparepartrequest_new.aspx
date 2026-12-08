@@ -5,10 +5,9 @@
         $(function () {
             $('#SparepartRequestDate').datetimepicker({
                 minDate: 0,
-                //minDate: new Date(),
+                minDate: new Date(),
                 ignoreReadonly: true,
-                format: 'DD MMM yyyy',
-                defaultDate: new Date()
+                format: 'DD MMM yyyy'
             });
             isChecker();
         })
@@ -37,12 +36,12 @@
             }
         }
 
-        function isChecker() {
+        function isChecker() { 
             var ddlVehicleChecker = document.getElementById('<%= ddlVehicleChecker.ClientID %>');
             var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
             var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
             var chk = $("#chbChecker");
-            var IsChecked = chk[0].checked;
+            var IsChecked = chk[0].checked; 
             if (IsChecked) {
                 ddlVehicleChecker.disabled = false;
                 ddlVehicle.disabled = true;
@@ -50,9 +49,10 @@
                 $("#chbChecker").prop("checked", true);
             }
             else {
+                 
                 ddlVehicleChecker.disabled = true;
-                ddlVehicle.disabled = false
-                ddlGarasi.disabled = false
+                ddlVehicle.disabled = false;
+                ddlGarasi.disabled = false;
                 $("#chbChecker").prop("checked", false);
             }
         }

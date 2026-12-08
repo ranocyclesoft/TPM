@@ -10,8 +10,9 @@ Public Class cashadvance_view
         Try
             Dim dsData As New DataSet
             cCashAdvance.StartDate = txtDateFrom.Text
-            cCashAdvance.GarasiSearch = ddlGarasi.SelectedValue
-            cCashAdvance.EmployeeSearch = ddlEmployee.SelectedItem.Text
+            cCashAdvance.FinishDate = txtDateTo.Text
+            'cCashAdvance.GarasiSearch = ddlGarasi.SelectedValue
+            'cCashAdvance.EmployeeSearch = ddlEmployee.SelectedItem.Text
             If cCashAdvance.RetrieveCashAdvance(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
                 If Not Session("ID") Is Nothing Then
@@ -59,7 +60,6 @@ Public Class cashadvance_view
                 Session("WarningInfo") = ""
             End If
             If Not Page.IsPostBack Then
-                LoadEmployee()
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -73,18 +73,21 @@ Public Class cashadvance_view
                 If Not String.IsNullOrWhiteSpace(Session("FromDate")) Then
                     txtDateFrom.Text = CDate(Session("FromDate")).ToString("dd MMM yyyy")
                 End If
-                If Not String.IsNullOrWhiteSpace(Session("Garasi")) Then
-                    ddlGarasi.SelectedValue = Session("Garasi").ToString
+                If Not String.IsNullOrWhiteSpace(Session("ToDate")) Then
+                    txtDateTo.Text = CDate(Session("ToDate")).ToString("dd MMM yyyy")
                 End If
-                If Not String.IsNullOrWhiteSpace(Session("Driver")) Then
-                    ddlEmployee.SelectedValue = Session("Driver").ToString
-                End If
+                'If Not String.IsNullOrWhiteSpace(Session("Garasi")) Then
+                '    ddlGarasi.SelectedValue = Session("Garasi").ToString
+                'End If
+                'If Not String.IsNullOrWhiteSpace(Session("Driver")) Then
+                '    ddlEmployee.SelectedValue = Session("Driver").ToString
+                'End If
 
                 Dim dsData As New DataSet
                 cCashAdvance.StartDate = IIf(String.IsNullOrWhiteSpace(Session("FromDate")), Now.AddDays(-7), Session("FromDate"))
                 cCashAdvance.FinishDate = IIf(String.IsNullOrWhiteSpace(Session("ToDate")), Now, Session("ToDate"))
-                cCashAdvance.GarasiSearch = ddlGarasi.SelectedValue
-                cCashAdvance.EmployeeSearch = ddlEmployee.SelectedItem.Text
+                'cCashAdvance.GarasiSearch = ddlGarasi.SelectedValue
+                'cCashAdvance.EmployeeSearch = ddlEmployee.SelectedItem.Text
                 If cCashAdvance.RetrieveCashAdvance(dsData, strErrorMessage) Then
                     Dim dvData As DataView = dsData.Tables(0).DefaultView
                     If Not Session("ID") Is Nothing Then
@@ -124,37 +127,38 @@ Public Class cashadvance_view
             lblAlert.Text = ex.Message
         End Try
     End Sub
-    Private Sub LoadEmployee()
-        Try
-            Dim dsData As New DataSet
-            Dim cMsEmployee As New MsEmployee
-            If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
-                Dim dvData As DataView = dsData.Tables(0).DefaultView
-                dvData.RowFilter = "Installment_Type = 'Mingguan'"
-                ddlEmployee.DataSource = dvData
-                ddlEmployee.DataValueField = "Pk_Employee"
-                ddlEmployee.DataTextField = "Name_Employee"
-                ddlEmployee.DataBind()
+    'Private Sub LoadEmployee()
+    '    Try
+    '        Dim dsData As New DataSet
+    '        Dim cMsEmployee As New MsEmployee
+    '        If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
+    '            Dim dvData As DataView = dsData.Tables(0).DefaultView
+    '            dvData.RowFilter = "Installment_Type = 'Mingguan'"
+    '            ddlEmployee.DataSource = dvData
+    '            ddlEmployee.DataValueField = "Pk_Employee"
+    '            ddlEmployee.DataTextField = "Name_Employee"
+    '            ddlEmployee.DataBind()
 
-                Dim li As ListItem = New ListItem()
-                li.Text = "Please Select"
-                li.Value = ""
-                ddlEmployee.Items.Insert(0, li)
-            Else
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
-            End If
-        Catch ex As Exception
-            pnlAlert.Visible = True
-            lblAlert.Text = ex.Message
-        End Try
-    End Sub
+    '            Dim li As ListItem = New ListItem()
+    '            li.Text = "Please Select"
+    '            li.Value = ""
+    '            ddlEmployee.Items.Insert(0, li)
+    '        Else
+    '            pnlWarning.Visible = True
+    '            lblWarning.Text = strErrorMessage
+    '        End If
+    '    Catch ex As Exception
+    '        pnlAlert.Visible = True
+    '        lblAlert.Text = ex.Message
+    '    End Try
+    'End Sub
     Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
         Try
             GetData()
             Session("FromDate") = txtDateFrom.Text
-            Session("Garasi") = ddlGarasi.SelectedValue
-            Session("Employee") = ddlEmployee.SelectedItem.Text
+            Session("ToDate") = txtDateTo.Text
+            'Session("Garasi") = ddlGarasi.SelectedValue
+            'Session("Employee") = ddlEmployee.SelectedItem.Text
         Catch ex As Exception
             pnlAlert.Visible = True
             lblAlert.Text = ex.Message

@@ -10,7 +10,6 @@
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy'
             });
-            isSparepart();
         })
 
         function retrieveSparepart() {
@@ -31,18 +30,25 @@
             var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>');
             var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
             var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
+            var rbWorkshop = document.getElementById('<%= rbWorkshop.ClientID %>');
+            var rbStoring = document.getElementById('<%= rbStoring.ClientID %>'); 
             var chk = $("#chbSparepart");
             var IsChecked = chk[0].checked;
             if (IsChecked) {
                 ddlSparepartRequest.disabled = false;
                 ddlVehicle.disabled = true;
                 ddlGarasi.disabled = true;
+                rbWorkshop.disabled = true;
+                rbStoring.disabled = true;
                 $("#chbSparepart").prop("checked", true);
             }
-            else {
+            else { 
+                $('#<%= ddlSparepartRequest.ClientID %>').val('0').change();
                 ddlSparepartRequest.disabled = true;
-                ddlVehicle.disabled = false
-                ddlGarasi.disabled = false
+                ddlVehicle.disabled = false;
+                ddlGarasi.disabled = false;
+                rbWorkshop.disabled = false;
+                rbStoring.disabled = false;
                 $("#chbSparepart").prop("checked", false);
             }
         }

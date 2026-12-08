@@ -59,6 +59,15 @@ Partial Public Class cashadvance_edit
     Protected WithEvents txtCashAdvanceDate As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''UpdatePanelGarasi control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelGarasi As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
     '''ddlGarasi control.
     '''</summary>
     '''<remarks>
@@ -66,6 +75,15 @@ Partial Public Class cashadvance_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlGarasi As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelEmployee control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelEmployee As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlEmployee control.
@@ -86,13 +104,31 @@ Partial Public Class cashadvance_edit
     Protected WithEvents txtTotalCashAdvance As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlTypePaymemt control.
+    '''UpdatePanelTypePayment control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlTypePaymemt As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents UpdatePanelTypePayment As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlTypePayment control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlTypePayment As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelTypeInstallment control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelTypeInstallment As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''ddlTypeInstallment control.
@@ -102,6 +138,15 @@ Partial Public Class cashadvance_edit
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlTypeInstallment As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanelInstallmentAmount control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanelInstallmentAmount As Global.System.Web.UI.UpdatePanel
 
     '''<summary>
     '''txtInstallmentAmount control.

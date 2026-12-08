@@ -431,6 +431,9 @@ Public Class order_truckingcoil_edit
             If String.IsNullOrWhiteSpace(txtUJRefundPrice.Text) Then
                 strErrorMessage += "UJ Refund Price Must Be Filled In.<br />"
             End If
+            If ddlExim.SelectedValue = "0" Then
+                strErrorMessage += "No Exim to Selected.<br />"
+            End If
             Dim dtDetail As New DataTable
             dtDetail = ViewState("Detail_Edit.dtDetail")
             If ddlServiceOrderType.SelectedValue = "Trucking" Then
@@ -578,12 +581,10 @@ Public Class order_truckingcoil_edit
     End Sub
     Protected Sub ddlDestination_OnSelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlDestination.SelectedIndexChanged
         Try
-            If ddlServiceOrderType.SelectedValue = "Coil" Then
-                Dim cMsUJCoil As New MsUJCoil
-                cMsUJCoil.FkDestination = CInt(ddlDestination.SelectedValue)
-                If cMsUJCoil.RetrieveUJCoilByFkDestination(strErrorMessage) Then
-                    txtPocketMoney.Text = String.Format("{0, 0:n0}", cMsUJCoil.Price)
-                End If
+            Dim cMsUJCoil As New MsUJCoil
+            cMsUJCoil.FkDestination = CInt(ddlDestination.SelectedValue)
+            If cMsUJCoil.RetrieveUJCoilByFkDestination(strErrorMessage) Then
+                txtPocketMoney.Text = String.Format("{0, 0:n0}", cMsUJCoil.Price)
             End If
 
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "JavascriptInvok", "$('.select2').select2();", True)

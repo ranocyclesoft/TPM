@@ -215,14 +215,14 @@ Public Class TrDriverSalary
             SqlConn.Open()
             SqlTransc = SqlConn.BeginTransaction
             SqlCmd.Transaction = SqlTransc
-            SqlCmd.Parameters.Add("@Pk", SqlDbType.BigInt).Value = _Pk
-            SqlCmd.Parameters.Add("@FkDriver", SqlDbType.BigInt).Value = _FkDriver
+            SqlCmd.Parameters.Add("@DateFrom", SqlDbType.DateTime).Value = _DateFrom
+            SqlCmd.Parameters.Add("@DateTo", SqlDbType.DateTime).Value = _DateTo
 
             SqlCmd.Parameters.Add("@PIC", SqlDbType.VarChar, 50).Value = _PICBy
             SqlCmd.Parameters.Add("@PICBranch", SqlDbType.BigInt).Value = _PICBranch
             SqlCmd.Parameters.Add("@PICPosition", SqlDbType.BigInt).Value = _PICPosition
             SqlCmd.CommandType = CommandType.Text
-            SqlCmd.CommandText = "DriverSalary_Edit @Pk, @FkDriver, @PIC, @PICBranch, @PICPosition"
+            SqlCmd.CommandText = "DriverSalary_Edit @DateFrom, @DateTo, @PIC, @PICBranch, @PICPosition"
             SqlCmd.Connection = SqlConn
             SqlCmd.ExecuteNonQuery()
             SqlTransc.Commit()

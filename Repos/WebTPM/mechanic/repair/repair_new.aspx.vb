@@ -38,6 +38,7 @@ Public Class repair_new
                 LoadVehicle()
                 rbWorkshop.Enabled = False
                 rbStoring.Enabled = False
+                ddlSparepartRequest.Enabled = False
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -59,7 +60,7 @@ Public Class repair_new
             Dim cMsEmployee As New MsEmployee
             If cMsEmployee.RetrieveEmployee(dsData, strErrorMessage) Then
                 Dim dvData As DataView = dsData.Tables(0).DefaultView
-                dvData.RowFilter = "Name_Position = 'Mekanik'"
+                dvData.RowFilter = "Name_Position = 'Montir' Or Name_Position = 'Kenek Montir' Or Name_Position = 'Kepala Bengkel'"
                 ddlEmployee.DataSource = dvData
                 ddlEmployee.DataValueField = "Pk_Employee"
                 ddlEmployee.DataTextField = "Name_Employee"
@@ -236,12 +237,6 @@ Public Class repair_new
                 ddlDriver.SelectedValue = CtrSparepartRequest.FkDriver
                 ddlEmployee.SelectedValue = CtrSparepartRequest.FkEmployee
 
-                If CInt(ddlSparepartRequest.SelectedValue) > 0 Then
-                    ddlVehicle.Enabled = False
-                Else
-                    ddlVehicle.Enabled = True
-                End If
-
                 If CtrSparepartRequest.Location = "Workshop" Then
                     rbWorkshop.Checked = True
                 ElseIf CtrSparepartRequest.Location = "Storing" Then
@@ -257,6 +252,16 @@ Public Class repair_new
                         End If
                     End If
                 End If
+            End If
+
+            If CInt(ddlSparepartRequest.SelectedValue) > 0 Then
+                ddlVehicle.Enabled = False
+                rbWorkshop.Enabled = False
+                rbStoring.Enabled = False
+            Else
+                ddlVehicle.Enabled = True
+                rbWorkshop.Enabled = True
+                rbStoring.Enabled = True
             End If
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PopModal", " $('.select2').select2();retrieveSparepart();", True)
             UpdatePanelGarasi.Update()
@@ -287,7 +292,7 @@ Public Class repair_new
 
             End If
             If ddlEmployee.SelectedValue = "0" Then
-                strErrorMessage += "No Employee Selected.<br />"
+                strErrorMessage += "No Mechanic Selected.<br />"
             End If
 
             Dim selectedLocation As String = ""

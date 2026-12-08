@@ -117,6 +117,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '---
             row = dt.NewRow
@@ -132,6 +133,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '---
             row = dt.NewRow
@@ -147,6 +149,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '---
             row = dt.NewRow
@@ -162,6 +165,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '---
             row = dt.NewRow
@@ -177,6 +181,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '---
             row = dt.NewRow
@@ -192,6 +197,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
 
             '2. Administrasi Kendaraan
@@ -208,6 +214,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -223,6 +230,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -238,6 +246,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -252,8 +261,9 @@ Public Class vehiclechecker_new
                 row(5) = 0
             End If
             row(6) = Session("Username")
-            dt.Rows.Add(row)
             row(7) = 0
+            row(8) = 0
+            dt.Rows.Add(row)
             '--
             row = dt.NewRow
             row(0) = "2.5"
@@ -268,6 +278,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -283,6 +294,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -298,6 +310,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -313,6 +326,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -328,6 +342,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '-- 
             row = dt.NewRow
@@ -343,6 +358,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
 
             '3. Perlengkapan Alat Keamanan
@@ -359,6 +375,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -374,6 +391,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -389,6 +407,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -404,6 +423,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -419,6 +439,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -434,6 +455,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
 
             '4. Kondisi Truck
@@ -449,6 +471,8 @@ Public Class vehiclechecker_new
                 row(5) = 0
             End If
             row(6) = Session("Username")
+            row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -464,6 +488,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -479,6 +504,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 13
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -494,6 +520,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 14
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -508,7 +535,8 @@ Public Class vehiclechecker_new
                 row(5) = 1
             End If
             row(6) = Session("Username")
-            row(7) = 0
+            row(7) = 1
+            row(8) = 15
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -524,6 +552,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 16
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -539,6 +568,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -554,6 +584,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -569,6 +600,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -584,6 +616,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -599,6 +632,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -614,6 +648,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -629,6 +664,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -644,6 +680,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -659,6 +696,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -674,6 +712,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -689,6 +728,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -704,6 +744,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -719,6 +760,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -733,7 +775,8 @@ Public Class vehiclechecker_new
                 row(5) = 0
             End If
             row(6) = Session("Username")
-            row(7) = 0
+            row(7) = 1
+            row(8) = 12
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -749,6 +792,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 0
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -764,6 +808,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -779,6 +824,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -794,6 +840,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
             '--
             row = dt.NewRow
@@ -809,6 +856,7 @@ Public Class vehiclechecker_new
             End If
             row(6) = Session("Username")
             row(7) = 1
+            row(8) = 0
             dt.Rows.Add(row)
 
             Return True
@@ -839,6 +887,7 @@ Public Class vehiclechecker_new
             dtDetail.Columns.Add("isChecked")
             dtDetail.Columns.Add("Checker")
             dtDetail.Columns.Add("isSparepart")
+            dtDetail.Columns.Add("FkItem")
 
             If GetValueTable(dtDetail, strErrorMessage) Then
             Else

@@ -22,7 +22,7 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Vehicle Checker</h1>
-                    </div> 
+                    </div>
                 </div>
                 <!-- /.row -->
             </div>
@@ -74,7 +74,8 @@
                                         <div class="form-group">
                                             <label for="ddlGarage">Garage</label>
                                             <asp:DropDownList ID="ddlGarage" CssClass="form-control select2" runat="server" OnSelectedIndexChanged="ddlGarage_OnSelectedIndexChanged" AutoPostBack="true">
-                                                <asp:ListItem Selected="True" Value="TPM">TPM</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="TPM">TPM</asp:ListItem>
                                                 <asp:ListItem Value="TPE">TPE</asp:ListItem>
                                                 <asp:ListItem Value="COIL">COIL</asp:ListItem>
                                             </asp:DropDownList>
@@ -125,9 +126,9 @@
                                         <td>Qualification Requirement</td>
                                         <td>Judgment</td>
                                         <td>Remark</td>
-                                        <td>Checked</td>
+                                        <td>Check</td>
                                     </tr>
-                                    <tr>
+                                    <tr style="background-color: yellow">
                                         <td><b>1.</b></td>
                                         <td colspan="5"><b>APD</b></td>
                                     </tr>
@@ -139,7 +140,8 @@
                                             <asp:Label runat="server" ID="lblAPDQualification1">Seragam atas nama perusahaan</asp:Label></td>
                                         <td class="text-center" id="trColorAPD">
                                             <asp:DropDownList runat="server" ID="ddlAPD1" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -159,7 +161,8 @@
                                             <asp:Label runat="server" ID="lblAPDQualification2">Kondisi layak, digunakan dengan baik & benar</asp:Label></td>
                                         <td class="text-center" id="trColorAPD2">
                                             <asp:DropDownList runat="server" ID="ddlAPD2" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -179,7 +182,8 @@
                                             <asp:Label runat="server" ID="lblAPDQualification3">Kondisi layak, digunakan dengan baik & benar</asp:Label></td>
                                         <td class="text-center" id="trColorAPD3">
                                             <asp:DropDownList runat="server" ID="ddlAPD3" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -199,7 +203,8 @@
                                             <asp:Label runat="server" ID="lblAPDQualification4">Kondisi layak (tidak pecah), bertali, digunakan dengan baik & benar</asp:Label></td>
                                         <td class="text-center" id="trColorAPD4">
                                             <asp:DropDownList runat="server" ID="ddlAPD4" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -219,7 +224,8 @@
                                             <asp:Label runat="server" ID="lblAPDQualification5">Memakai / membawa sarung tangan dengan kondisi layak (tidak sobek)</asp:Label></td>
                                         <td class="text-center" id="trColorAPD5">
                                             <asp:DropDownList runat="server" ID="ddlAPD5" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -239,7 +245,8 @@
                                             <asp:Label runat="server" ID="lblAPDQualification6">Memakai badge forklift sesuai assessment Dojo VPLD</asp:Label></td>
                                         <td class="text-center" id="trColorAPD6">
                                             <asp:DropDownList runat="server" ID="ddlAPD6" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -251,7 +258,7 @@
                                             <input type="checkbox" runat="server" id="chbCheckedAPD6" name="my-checkbox">
                                         </td>
                                     </tr>
-                                    <tr>
+                                    <tr style="background-color: yellow">
                                         <td><b>2.</b></td>
                                         <td colspan="5"><b>Administrasi Kendaraan</b></td>
                                     </tr>
@@ -263,7 +270,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification1">Masih berlaku, usia ( maksimal 10th TC, 8th LP ) & dokumen asli</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan1" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -283,7 +291,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification2">Masih berlaku & dokumen asli (TC head & Chasis)</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan2">
                                             <asp:DropDownList runat="server" ID="ddlAdmKendaraan2" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -303,7 +312,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification3">Masih berlaku & dokumen asli</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan3">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan3" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -323,7 +333,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification4">Dokumen asli</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan4">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan4" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -343,7 +354,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification5">Dokumen asli & sesuai perusahaan</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan5">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan5" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -363,7 +375,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification6">Membawa & aktif datanya</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan6">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan6" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -383,7 +396,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification7">Kendaraan terdaftar di TMMIN</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan7">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan7" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -403,7 +417,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification8">Masih berlaku & dokumen asli</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan8">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan8" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -423,7 +438,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification9">Membawa & memfungsikan basket dengan baik</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan9">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan9" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -443,7 +459,8 @@
                                             <asp:Label runat="server" ID="lblAdmQualification10">Membawa, berfungsi dengan baik (Pastikan Tidak Lowbat)</asp:Label></td>
                                         <td class="text-center" id="trAdmKendaraan10">
                                             <asp:DropDownList runat="server" ID="ddlADMKendaraan10" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -455,7 +472,7 @@
                                             <input type="checkbox" runat="server" id="chbCheckedADM10" name="my-checkbox">
                                         </td>
                                     </tr>
-                                    <tr>
+                                    <tr style="background-color: yellow">
                                         <td><b>3.</b></td>
                                         <td colspan="5"><b>Perlengkapan Alat Keamanan</b></td>
                                     </tr>
@@ -467,7 +484,8 @@
                                             <asp:Label runat="server" ID="lblKeamananQualification1">Ada pegangan, tali pengait, tidak rapuh & digunakan dengan benar</asp:Label></td>
                                         <td class="text-center" id="trAlatKeamanan">
                                             <asp:DropDownList runat="server" ID="ddlAlatKeamanan1" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -487,7 +505,8 @@
                                             <asp:Label runat="server" ID="lblKeamananQualification2">Ada & Berfungsi dengan baik ( menyala )</asp:Label></td>
                                         <td class="text-center" id="trAlatKeamanan2">
                                             <asp:DropDownList runat="server" ID="ddlAlatKeamanan2" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -507,7 +526,8 @@
                                             <asp:Label runat="server" ID="lblKeamananQualification3">Indikator jarum diwarna hijau & tidak expired</asp:Label></td>
                                         <td class="text-center" id="trAlatKeamanan3">
                                             <asp:DropDownList runat="server" ID="ddlAlatKeamanan3" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -527,7 +547,8 @@
                                             <asp:Label runat="server" ID="lblKeamananQualification4">Ada & tidak expired</asp:Label></td>
                                         <td class="text-center" id="trAlatKeamanan4">
                                             <asp:DropDownList runat="server" ID="ddlAlatKeamanan4" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -547,7 +568,8 @@
                                             <asp:Label runat="server" ID="lblKeamananQualification5">Ada & berfungsi dengan baik</asp:Label></td>
                                         <td class="text-center" id="trAlatKeamanan5">
                                             <asp:DropDownList runat="server" ID="ddlAlatKeamanan5" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -567,7 +589,8 @@
                                             <asp:Label runat="server" ID="lblKeamananQualification6">Dongkrak,konci roda,tuas pengungkit dan berfungsi dengan baik</asp:Label></td>
                                         <td class="text-center" id="trAlatKeamanan6">
                                             <asp:DropDownList runat="server" ID="ddlAlatKeamanan6" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -579,7 +602,7 @@
                                             <input type="checkbox" runat="server" id="chbCheckedKeamanan6" name="my-checkbox">
                                         </td>
                                     </tr>
-                                    <tr>
+                                    <tr style="background-color: yellow">
                                         <td><b>4.</b></td>
                                         <td colspan="5"><b>Kondisi Truck</b></td>
                                     </tr>
@@ -591,7 +614,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification1">GPS aktif cek by web</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk1" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -608,10 +632,11 @@
                                         <td>
                                             <asp:Label runat="server" ID="lblKondisiTruk2">Body truck</asp:Label></td>
                                         <td>
-                                            <asp:Label runat="server" ID="lblKondisiQualification2"></asp:Label>Head truck tidak keropos ( Pintu, base, pijakan & atap )</td>
+                                            <asp:Label runat="server" ID="lblKondisiQualification2">Head truck tidak keropos (Pintu, base, pijakan & atap)</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk2">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk2" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -631,7 +656,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification3">Ban original dan layak pakai ketebalan min 3mm</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk3">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk3" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -651,7 +677,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification4">Ban original / vulkanisir dan layak pakai ketebalan min 3 mm</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk4">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk4" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -671,7 +698,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification5">Ban original / vulkanisir dan layak pakai ketebalan min 3 mm</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk5">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk5" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -691,7 +719,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification6">Ban original / vulkanisir dan layak pakai ketebalan min 3 mm</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk6">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk6" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -711,7 +740,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification7">Semua lampu menyala dan cover lampu tidak retak atau pecah</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk7">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk7" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -731,7 +761,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification8">Kondisi baik tidak ada retak atau pecah</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk8">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk8" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -751,7 +782,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification9">Terpasang dengan baik dan tidak bocor</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk9">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk9" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -771,7 +803,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification10">Bergerak, karet wiper dalam kondisi baik dan kaluar air</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk10">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk10" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -791,7 +824,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification11">Berbunyi dan tidak ada modifikasi suara</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk11">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk11" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -811,7 +845,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification12">Pengunci safety belt berfungsi dengan baik</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk12">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk12" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -831,7 +866,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification13">Kondisi bersih dan barang sesuai dengan tempatnya</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk13">
                                             <asp:DropDownList runat="server" ID="ddlKondisitruk13" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -851,7 +887,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification14">Rem berfungsi dengan baik ( indikator tekanan angin normal )</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk14">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk14" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -871,7 +908,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification15">Kondisi tidak keropos dan berkarat</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk15">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk15" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -891,7 +929,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification16">Terpasang dengan baik dan tidak ada kabel yang terkelupas</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk16">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk16" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -911,7 +950,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification17">Terpasang dengan baik dan tidak ada bocor</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk17">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk17" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -931,7 +971,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification18">Chasis tidak keropos dan berkarat</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk18">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk18" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -951,7 +992,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification19">Berfungsi dengan baik dan tidak patah</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk19">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk19" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -971,7 +1013,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification20">Ada marking speed warna putih di bagian kanan dan kiri</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk20">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk20" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -991,7 +1034,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification21">Tidak bocor,  wing tidak patah, tali / hidrolik berfungsi dengan baik</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk21">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk21" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -1011,7 +1055,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification22">Alarm berbunyi atau E/G Off</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk22">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk22" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -1031,7 +1076,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification23">Menyala dan menerangi area wing box</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk23">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk23" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -1051,7 +1097,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification24">Membawa atau memasang dan kondisi berfungsi dengan baik</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk24">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk24" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>
@@ -1071,7 +1118,8 @@
                                             <asp:Label runat="server" ID="lblKondisiQualification25">Tersedia dan berfungsi dengan baik</asp:Label></td>
                                         <td class="text-center" id="trKondisiTruk25">
                                             <asp:DropDownList runat="server" ID="ddlKondisiTruk25" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Selected="True" Value="Layak">Layak</asp:ListItem>
+                                                <asp:ListItem Selected="True" Value="0">Please Select</asp:ListItem>
+                                                <asp:ListItem Value="Layak">Layak</asp:ListItem>
                                                 <asp:ListItem Value="Siaga">Siaga</asp:ListItem>
                                                 <asp:ListItem Value="Tidak Layak">Tidak Layak</asp:ListItem>
                                             </asp:DropDownList>

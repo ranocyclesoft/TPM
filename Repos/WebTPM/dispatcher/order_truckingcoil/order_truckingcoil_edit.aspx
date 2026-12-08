@@ -364,7 +364,7 @@
                                     <label for="ddlEMKLType">EMKL Type</label>
                                     <asp:DropDownList runat="server" ID="ddlEMKLType" CssClass="form-control select2" Style="width: 100%;" onchange="serviceEMKLType()">
                                         <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
-                                        <asp:ListItem Value="Internal">Internal</asp:ListItem>
+                                        <asp:ListItem Value="Export">Export</asp:ListItem>
                                         <asp:ListItem Value="External">External</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>

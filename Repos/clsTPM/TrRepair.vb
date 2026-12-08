@@ -338,12 +338,13 @@ Public Class TrRepair
                     SqlCmd.Transaction = SqlTransc
                     SqlCmd.Parameters.Add("@PkSparepartRequestDetail", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("Pk_SparepartRequestDetail").ToString
                     SqlCmd.Parameters.Add("@FkSparepartRequest", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("Fk_SparepartRequest").ToString
+                    SqlCmd.Parameters.Add("@FkItem", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("Fk_Item").ToString
                     SqlCmd.Parameters.Add("@Qty", SqlDbType.BigInt).Value = _dtDetail.Rows(i).Item("Qty").ToString
                     SqlCmd.Parameters.Add("@Remarks", SqlDbType.VarChar, 200).Value = _dtDetail.Rows(i).Item("Remarks").ToString
                     SqlCmd.Parameters.Add("@isStoring", SqlDbType.Bit).Value = _dtDetail.Rows(i).Item("isStoring").ToString
 
                     SqlCmd.CommandType = CommandType.Text
-                    SqlCmd.CommandText = "SparepartRequestDetail_UpdateStoring @PkSparepartRequestDetail, @FkSparepartRequest, @Qty, @Remarks, @isStoring"
+                    SqlCmd.CommandText = "SparepartRequestDetail_UpdateStoring @PkSparepartRequestDetail, @FkSparepartRequest, @FkItem, @Qty, @Remarks, @isStoring"
                     SqlCmd.Connection = SqlConn
                     SqlCmd.ExecuteNonQuery()
                 End If

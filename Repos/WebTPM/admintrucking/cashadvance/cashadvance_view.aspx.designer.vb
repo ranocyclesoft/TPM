@@ -23,22 +23,13 @@ Partial Public Class cashadvance_view
     Protected WithEvents txtDateFrom As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlGarasi control.
+    '''txtDateTo control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlGarasi As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlEmployee control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlEmployee As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents txtDateTo As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''btnSearch control.

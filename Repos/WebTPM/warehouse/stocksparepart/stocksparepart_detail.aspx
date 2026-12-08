@@ -51,9 +51,8 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">Detail Stock Sparepart
-                        <br />
-                            <asp:Label runat="server" ID="lblNameItem"></asp:Label></h1>
+                        <h1 class="m-0">Detail Stock Sparepart 
+                            </h1>
                     </div>
                 </div>
             </div>
@@ -64,12 +63,10 @@
             <div class="container-fluid">
                 <div class="card card-default">
                     <div class="card-header">
-                        <h3 class="card-title">Stock Sparepart Information</h3>
-                        <br />
-                        <br />
+                        <h3 class="card-title"><asp:Label runat="server" ID="lblNameItem"></asp:Label></h3>
+                        <br /> 
                         <label for="lblTotalStock">Total Qty Stock : </label>
                         <asp:Label runat="server" ID="lblTotalStock" Width="400px" Height="18px"></asp:Label>
-
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">

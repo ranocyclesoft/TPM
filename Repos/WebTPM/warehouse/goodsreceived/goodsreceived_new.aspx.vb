@@ -4,8 +4,9 @@ Public Class goodsreceived_new
     Inherits System.Web.UI.Page
     Dim strErrorMessage As String
     Dim cGoodsReceived As New TrGoodsReceived
-    Dim totalPrice As Decimal
-    Dim totalQty As Int64
+    Dim totalPrice As Decimal = 0D
+    Dim totalQty As Int64 = 0I
+    Dim isEdit As Boolean
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try
@@ -38,6 +39,7 @@ Public Class goodsreceived_new
                 LoadVendor()
                 LoadItem()
                 AddRow()
+                btnCancel.Enabled = False
                 Dim cAuditTrail As New SysAuditTrail
                 cAuditTrail.PICBy = Session("Username")
                 cAuditTrail.PICDate = Date.Now
@@ -144,8 +146,8 @@ Public Class goodsreceived_new
                 cGoodsReceived.DateGR = txtGRDate.Text
                 cGoodsReceived.FkVendor = ddlVendor.SelectedValue
                 cGoodsReceived.CodeNote = Trim(txtNotesCode.Text)
-                cGoodsReceived.TotalQty = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalQty"), Label).Text
-                cGoodsReceived.TotalPrice = TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text
+                cGoodsReceived.TotalQty = CDec(ViewState("totalQty"))
+                cGoodsReceived.TotalPrice = CDec(ViewState("totalPrice"))
                 cGoodsReceived.dtDetail = dtDetail
 
                 cGoodsReceived.PICBy = Session("Username")
@@ -161,6 +163,8 @@ Public Class goodsreceived_new
                     If Not cAuditTrail.CreateActionTrail(strErrorMessage) Then
                         Throw New Exception(strErrorMessage)
                     End If
+                    ViewState("totalQty") = ""
+                    ViewState("totalPrice") = ""
                     Session("SuccessInfo") = "Succesfully saved " + ddlVendor.SelectedItem.Text + " to database."
                     Response.Redirect("goodsreceived_view")
                 Else
@@ -175,7 +179,33 @@ Public Class goodsreceived_new
             lblAlert.Text = ex.Message
         End Try
     End Sub
+    Protected Sub btnCancel_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnCancel.Click
+        Try
+            Dim dtDetail As DataTable = ViewState("Detail_Cancel.dtDetail")
+            If dtDetail.Rows.Count > 0 Then
 
+                rptData.DataSource = Nothing
+                rptData.DataBind()
+
+                rptData.DataSource = dtDetail
+                rptData.DataBind()
+                dtDetail.Rows.Add()
+                ViewState("Detail_New.dtDetail") = dtDetail
+                LoadItem()
+
+                txtQty.Text = ""
+                txtUnitPrice.Text = ""
+                btnCancel.Enabled = False
+                UpdatePanelDatatable.Update()
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
+            End If
+            isEdit = False
+        Catch ex As Exception
+            Dim stript = $"showMsgWarning('{ ex.Message}');"
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+            UpdatePanelMessage.Update()
+        End Try
+    End Sub
     Protected Sub btnAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnAdd.Click
         Try
             Dim dtDetail As New DataTable
@@ -191,43 +221,49 @@ Public Class goodsreceived_new
                 strErrorMessage += "Unit Price Must Be Filled In.<br />"
             End If
             If Not String.IsNullOrEmpty(strErrorMessage) Then
-                pnlWarning.Visible = True
-                lblWarning.Text = strErrorMessage
+                Dim stript = $"showMsgWarning('{strErrorMessage}');"
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", stript, True)
+                UpdatePanelMessage.Update()
             Else
-
-                ' cek item id ready, if not ready add new else update
-                dtDetail.Select("Fk_Item = " + ddlItem.SelectedValue + "")
-                If dtDetail.Rows.Count > 1 Then
-                    'delete table by fk item lalu insert kembali
-                    ' Define the target ID to delete
-                    Dim targetId As Integer = CInt(ddlItem.SelectedValue)
-                    ' Find the row using the Primary Key
-                    Dim targetRow() As DataRow = dtDetail.Select("Fk_Item = " & targetId)
-                    ' Verify a matching row was found before deleting
-                    If targetRow.Length > 0 Then
-                        For Each row As DataRow In targetRow
-                            row.Delete()
-                        Next
+                Dim foundRows() As DataRow = dtDetail.Select("Fk_Item = '" & ddlItem.SelectedValue & "'")
+                If foundRows.Length > 0 Then
+                    Dim targetRow As DataRow = foundRows(0)
+                    If Not String.IsNullOrWhiteSpace(ViewState("isEdit")) Then
+                        targetRow("Qty") = CInt(txtQty.Text)
+                        targetRow("ItemPrice") = CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
+                    Else
+                        Dim TotalQty As Int64 = CInt(txtQty.Text) + CInt(IIf(targetRow(3) = "", 0, targetRow(3)))
+                        targetRow("Qty") = TotalQty
+                        targetRow("ItemPrice") = TotalQty * CDec(txtUnitPrice.Text)
+                    End If
+                    ViewState("isEdit") = ""
+                    targetRow("UnitPrice") = String.Format("{0, 0:n0}", CDec(txtUnitPrice.Text))
+                Else
+                    If Not String.IsNullOrWhiteSpace(hdnNo.Value) Then
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = hdnNo.Value
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n0}", CDec(txtUnitPrice.Text))
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("ItemPrice") = CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
                     Else
                         dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n0}", CDec(txtUnitPrice.Text))
-                        dtDetail.Rows(dtDetail.Rows.Count - 1).Item("ItemPrice") = CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
                     End If
-                Else
-                    dtDetail.Rows(dtDetail.Rows.Count - 1).Item("No") = dtDetail.Rows.Count
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Fk_Item") = ddlItem.SelectedValue
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("Qty") = txtQty.Text
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("UnitPrice") = String.Format("{0, 0:n0}", CDec(txtUnitPrice.Text))
                     dtDetail.Rows(dtDetail.Rows.Count - 1).Item("ItemPrice") = CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
                 End If
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "hideMsgWarning();$('.select2').select2();", True)
+                UpdatePanelMessage.Update()
 
+                For i As Integer = dtDetail.Rows.Count - 1 To 0 Step -1
+                    Dim row As DataRow = dtDetail.Rows(i)
+                    ' Check if every item in the row is Null, Nothing, or whitespace
+                    Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                    If isEmpty Then
+                        dtDetail.Rows.RemoveAt(i)
+                    End If
+                Next
+
+                hdnNo.Value = ""
+                btnCancel.Enabled = False
                 dtDetail.DefaultView.Sort = "No ASC"
                 dtDetail = dtDetail.DefaultView.ToTable()
                 rptData.DataSource = dtDetail
@@ -236,20 +272,8 @@ Public Class goodsreceived_new
                 ViewState("Detail_New.dtDetail") = dtDetail
                 LoadItem()
 
-                If Not String.IsNullOrWhiteSpace(hdnTotalPrice.Value) Then
-                    totalPrice = hdnTotalPrice.Value
-                End If
-                If Not String.IsNullOrWhiteSpace(hdnTotalQty.Value) Then
-                    totalQty = hdnTotalQty.Value
-                End If
-
-                totalQty = totalQty + CInt(txtQty.Text)
-                totalPrice = totalPrice + CDec(txtQty.Text) * CDec(txtUnitPrice.Text)
-                TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalQty"), Label).Text = totalQty
-                TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n0}", totalPrice)
-
-                hdnTotalQty.Value = totalQty
-                hdnTotalPrice.Value = totalPrice
+                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "msg", "hideMsgWarning();$('.select2').select2();", True)
+                UpdatePanelMessage.Update()
                 txtQty.Text = ""
                 txtUnitPrice.Text = ""
             End If
@@ -279,12 +303,34 @@ Public Class goodsreceived_new
         Dim itemIndex As Integer = e.Item.ItemIndex
         Dim dtDetail As New DataTable
         dtDetail = ViewState("Detail_New.dtDetail")
+        dtDetail.DefaultView.Sort = "No ASC"
+        dtDetail = dtDetail.DefaultView.ToTable()
 
         If e.CommandName = "Edit" Then
+            ViewState("isEdit") = True
+            isEdit = True
+            Dim dtNew As New DataTable
+            Dim filteredRows() As DataRow = dtDetail.Select("CONVERT(No, 'System.String') <> ''")
+            dtNew = filteredRows.CopyToDataTable
+            ViewState("Detail_Cancel.dtDetail") = dtNew
             ddlItem.SelectedValue = hdnItem.Value
             txtQty.Text = lblQty.Text
             txtUnitPrice.Text = lblUnitPrice.Text
             hdnNo.Value = lblNo.Text
+            btnCancel.Enabled = False
+            dtDetail.Rows.RemoveAt(e.Item.ItemIndex + 1)
+            For i As Integer = dtDetail.Rows.Count - 1 To 0 Step -1
+                Dim row As DataRow = dtDetail.Rows(i)
+                ' Check if every item in the row is Null, Nothing, or whitespace
+                Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                If isEmpty Then
+                    dtDetail.Rows.RemoveAt(i)
+                End If
+            Next
+            rptData.DataSource = dtDetail
+            rptData.DataBind()
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
         Else
             dtDetail.Rows.RemoveAt(e.Item.ItemIndex)
             If dtDetail.Rows.Count = 0 Then
@@ -295,30 +341,27 @@ Public Class goodsreceived_new
                 btnDelete.Visible = False
                 btnEdit.Visible = False
             Else
-                If dtDetail.Rows.Count > 1 Then
+                For i As Integer = dtDetail.Rows.Count - 1 To 0 Step -1
+                    Dim row As DataRow = dtDetail.Rows(i)
+                    ' Check if every item in the row is Null, Nothing, or whitespace
+                    Dim isEmpty As Boolean = row.ItemArray.All(Function(field) field Is Nothing OrElse IsDBNull(field) OrElse String.IsNullOrWhiteSpace(field.ToString()))
+
+                    If isEmpty Then
+                        dtDetail.Rows.RemoveAt(i)
+                    End If
+                Next
+
+                If dtDetail.Rows.Count > 0 Then
                     For i As Integer = 0 To dtDetail.Rows.Count - 1
                         dtDetail.Rows(i).Item("No") = i + 1
                     Next
-                Else
-                    dtDetail.Rows.Clear()
-                    dtDetail.Rows.Add()
                 End If
                 ViewState("Detail_New.dtDetail") = dtDetail
                 rptData.DataSource = dtDetail
                 rptData.DataBind()
             End If
-
-            If Not String.IsNullOrWhiteSpace(hdnTotalPrice.Value) Then
-                totalPrice = CDec(hdnTotalPrice.Value) - CDec(lblItemPrice.Text)
-            End If
-            If Not String.IsNullOrWhiteSpace(hdnTotalQty.Value) Then
-                totalQty = CInt(hdnTotalQty.Value) - CInt(lblQty.Text)
-            End If
-            TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalQty"), Label).Text = totalQty
-            TryCast(rptData.Controls(rptData.Controls.Count - 1).Controls(0).FindControl("lblTotalPrice"), Label).Text = String.Format("{0, 0:n0}", totalPrice)
-
-            hdnTotalQty.Value = totalQty
-            hdnTotalPrice.Value = totalPrice
+            UpdatePanelDatatable.Update()
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "combo", "$('.select2').select2();", True)
         End If
     End Sub
 
@@ -355,8 +398,26 @@ Public Class goodsreceived_new
                 btnEdit.Visible = False
             End If
 
+            If isEdit Then
+                btnDelete.Visible = False
+                btnEdit.Visible = False
+                btnCancel.Enabled = True
+            End If
+
             If Not String.IsNullOrWhiteSpace(lblQty.Text) And Not String.IsNullOrWhiteSpace(lblUnitPrice.Text) Then
                 lblItemPrice.Text = String.Format("{0, 0:n0}", CDec(lblQty.Text) * CDec(lblUnitPrice.Text))
+            End If
+            totalPrice = totalPrice + CDec(IIf(lblItemPrice.Text = "", 0, lblItemPrice.Text))
+            totalQty = totalQty + CInt(IIf(lblQty.Text = "", 0, lblQty.Text))
+
+            ViewState("totalQty") = totalQty
+            ViewState("totalPrice") = totalPrice
+        Else
+            If e.Item.ItemType = ListItemType.Footer Then
+                Dim lblTotal As Label = TryCast(e.Item.FindControl("lblTotalPrice"), Label)
+                If lblTotal IsNot Nothing Then
+                    lblTotal.Text = String.Format("{0, 0:n0}", totalPrice)
+                End If
             End If
         End If
     End Sub

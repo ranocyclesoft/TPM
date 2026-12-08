@@ -19,7 +19,7 @@
 
             $("#datatable").DataTable({
                 "responsive": true,
-                "lengthChange": false,
+                "lengthChange": true,
                 "autoWidth": false,
                 "bStateSave": true,
                 "fnStateSave": function (oSettings, oData) {
