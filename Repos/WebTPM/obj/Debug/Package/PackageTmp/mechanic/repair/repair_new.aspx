@@ -10,21 +10,17 @@
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy'
             });
-            isSparepart();
         })
 
         function retrieveSparepart() {
-            var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>');
-            var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
+            var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>'); 
             var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
             if (ddlSparepartRequest.value !== '0') {
-                $("#chbSparepart").prop("checked", true);
-                ddlVehicle.disabled = true;
+                $("#chbSparepart").prop("checked", true); 
                 ddlSparepartRequest.disabled = false;
                 ddlGarasi.disabled = true;
             } else {
-                $("#chbSparepart").prop("checked", false);
-                ddlVehicle.disabled = false;
+                $("#chbSparepart").prop("checked", false); 
                 ddlSparepartRequest.disabled = true;
                 ddlGarasi.disabled = false;
             }
@@ -34,18 +30,25 @@
             var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>');
             var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
             var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
+            var rbWorkshop = document.getElementById('<%= rbWorkshop.ClientID %>');
+            var rbStoring = document.getElementById('<%= rbStoring.ClientID %>'); 
             var chk = $("#chbSparepart");
             var IsChecked = chk[0].checked;
             if (IsChecked) {
                 ddlSparepartRequest.disabled = false;
                 ddlVehicle.disabled = true;
                 ddlGarasi.disabled = true;
+                rbWorkshop.disabled = true;
+                rbStoring.disabled = true;
                 $("#chbSparepart").prop("checked", true);
             }
-            else {
+            else { 
+                $('#<%= ddlSparepartRequest.ClientID %>').val('0').change();
                 ddlSparepartRequest.disabled = true;
-                ddlVehicle.disabled = false
-                ddlGarasi.disabled = false
+                ddlVehicle.disabled = false;
+                ddlGarasi.disabled = false;
+                rbWorkshop.disabled = false;
+                rbStoring.disabled = false;
                 $("#chbSparepart").prop("checked", false);
             }
         }
@@ -133,9 +136,7 @@
                                 <asp:UpdatePanel ID="UpdatePanelGarasi" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <div class="form-group">
-                                            <label for="
-                                                ">
-                                                Garasi</label><br />
+                                            <label for="ddlGarasi">Garasi</label><br />
                                             <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlGarasi_OnSelectedIndexChanged">
                                                 <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
                                                 <asp:ListItem Value="TPM">TPM</asp:ListItem>
@@ -160,18 +161,26 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="lblDriver">Driver</label><br />
-                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;">
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelDriver" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="lblDriver">Driver</label><br />
+                                            <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlEmployee">Mechanic</label>
-                                    <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelMechanic" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlEmployee">Mechanic</label>
+                                            <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                         </div>
                         <div class="row">
@@ -180,8 +189,8 @@
                                     <ContentTemplate>
                                         <div class="form-group">
                                             <label for="Location">Location</label><br />
-                                            <asp:RadioButton ID="rbWorkshop" runat="server" Text="&nbsp Workshop" value="Workshop" GroupName="Gender" Checked="true" OnCheckedChanged="rbWorkshop_OnCheckedChanged" AutoPostBack="true" />&nbsp&nbsp&nbsp&nbsp
-                                            <asp:RadioButton ID="rbStoring" runat="server" Text="&nbsp Storing" value="Storing" GroupName="Gender"  OnCheckedChanged="rbStoring_OnCheckedChanged" AutoPostBack="true" />
+                                            <asp:RadioButton ID="rbWorkshop" runat="server" Text="&nbsp Workshop" value="Workshop" GroupName="Gender" OnCheckedChanged="rbWorkshop_OnCheckedChanged" AutoPostBack="true" />&nbsp&nbsp&nbsp&nbsp
+                                            <asp:RadioButton ID="rbStoring" runat="server" Text="&nbsp Storing" value="Storing" GroupName="Gender" OnCheckedChanged="rbStoring_OnCheckedChanged" AutoPostBack="true" />
                                         </div>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>

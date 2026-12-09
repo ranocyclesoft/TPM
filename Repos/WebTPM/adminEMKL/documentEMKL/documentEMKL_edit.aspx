@@ -29,8 +29,8 @@
         })
 
         function calcIDRSummary1() {
-            var txtHPIRP1 = '<%= txtHPIRP1.ClientID %>'; 
-            var txtInvoiceRP1 = '<%= txtInvoiceRP1.ClientID %>'; 
+            var txtHPIRP1 = '<%= txtHPIRP1.ClientID %>';
+            var txtInvoiceRP1 = '<%= txtInvoiceRP1.ClientID %>';
             var lblIncomeRP1 = '<%= lblIncomeRP1.ClientID %>';
 
             var valHPIRP1 = document.getElementById(txtHPIRP1).value;
@@ -48,7 +48,7 @@
 
         function calcIDRSummary2() {
             var txtHPIRP2 = '<%= txtHPIRP2.ClientID %>';
-            var txtInvoiceRP2 = '<%= txtInvoiceRP2.ClientID %>'; 
+            var txtInvoiceRP2 = '<%= txtInvoiceRP2.ClientID %>';
             var lblIncomeRP2 = '<%= lblIncomeRP2.ClientID %>';
 
             var valHPIRP2 = document.getElementById(txtHPIRP2).value;
@@ -66,7 +66,7 @@
 
         function calcIDRSummary3() {
             var txtHPIRP3 = '<%= txtHPIRP3.ClientID %>';
-            var txtInvoiceRP3 = '<%= txtInvoiceRP3.ClientID %>'; 
+            var txtInvoiceRP3 = '<%= txtInvoiceRP3.ClientID %>';
             var lblIncomeRP3 = '<%= lblIncomeRP3.ClientID %>';
 
             var valHPIRP3 = document.getElementById(txtHPIRP3).value;
@@ -84,7 +84,7 @@
 
         function calcIDRSummary4() {
             var txtHPIRP4 = '<%= txtHPIRP4.ClientID %>';
-            var txtInvoiceRP4 = '<%= txtInvoiceRP4.ClientID %>'; 
+            var txtInvoiceRP4 = '<%= txtInvoiceRP4.ClientID %>';
             var lblIncomeRP4 = '<%= lblIncomeRP4.ClientID %>';
 
             var valHPIRP4 = document.getElementById(txtHPIRP4).value;
@@ -102,7 +102,7 @@
 
         function calcIDRSummary5() {
             var txtHPIRP5 = '<%= txtHPIRP5.ClientID %>';
-            var txtInvoiceRP5 = '<%= txtInvoiceRP5.ClientID %>'; 
+            var txtInvoiceRP5 = '<%= txtInvoiceRP5.ClientID %>';
             var lblIncomeRP5 = '<%= lblIncomeRP5.ClientID %>';
 
             var valHPIRP5 = document.getElementById(txtHPIRP5).value;
@@ -120,7 +120,7 @@
 
         function calcIDRSummary6() {
             var txtHPIRP6 = '<%= txtHPIRP6.ClientID %>';
-            var txtInvoiceRP6 = '<%= txtInvoiceRP6.ClientID %>'; 
+            var txtInvoiceRP6 = '<%= txtInvoiceRP6.ClientID %>';
             var lblIncomeRP6 = '<%= lblIncomeRP6.ClientID %>';
 
             var valHPIRP6 = document.getElementById(txtHPIRP6).value;
@@ -138,7 +138,7 @@
 
         function calcIDRSummary7() {
             var txtHPIRP7 = '<%= txtHPIRP7.ClientID %>';
-            var txtInvoiceRP7 = '<%= txtInvoiceRP7.ClientID %>'; 
+            var txtInvoiceRP7 = '<%= txtInvoiceRP7.ClientID %>';
             var lblIncomeRP7 = '<%= lblIncomeRP7.ClientID %>';
 
             var valHPIRP7 = document.getElementById(txtHPIRP7).value;
@@ -155,7 +155,7 @@
         }
         function calcIDRSummary8() {
             var txtHPIRP8 = '<%= txtHPIRP8.ClientID %>';
-            var txtInvoiceRP8 = '<%= txtInvoiceRP8.ClientID %>'; 
+            var txtInvoiceRP8 = '<%= txtInvoiceRP8.ClientID %>';
             var lblIncomeRP8 = '<%= lblIncomeRP8.ClientID %>';
 
             var valHPIRP8 = document.getElementById(txtHPIRP8).value;
@@ -172,7 +172,7 @@
         }
         function calcIDRSummary9() {
             var txtHPIRP9 = '<%= txtHPIRP9.ClientID %>';
-            var txtInvoiceRP9 = '<%= txtInvoiceRP9.ClientID %>'; 
+            var txtInvoiceRP9 = '<%= txtInvoiceRP9.ClientID %>';
             var lblIncomeRP9 = '<%= lblIncomeRP9.ClientID %>';
 
             var valHPIRP9 = document.getElementById(txtHPIRP9).value;
@@ -189,7 +189,7 @@
         }
         function calcIDRSummary10() {
             var txtHPIRP10 = '<%= txtHPIRP10.ClientID %>';
-            var txtInvoiceRP10 = '<%= txtInvoiceRP10.ClientID %>'; 
+            var txtInvoiceRP10 = '<%= txtInvoiceRP10.ClientID %>';
             var lblIncomeRP10 = '<%= lblIncomeRP10.ClientID %>';
 
             var valHPIRP10 = document.getElementById(txtHPIRP10).value;
@@ -206,7 +206,7 @@
         }
         function calcIDRSummary11() {
             var txtHPIRP11 = '<%= txtHPIRP11.ClientID %>';
-            var txtInvoiceRP11 = '<%= txtInvoiceRP11.ClientID %>'; 
+            var txtInvoiceRP11 = '<%= txtInvoiceRP11.ClientID %>';
             var lblIncomeRP11 = '<%= lblIncomeRP11.ClientID %>';
 
             var valHPIRP11 = document.getElementById(txtHPIRP11).value;
@@ -223,378 +223,940 @@
         }
         function calcIDRSummary12() {
             var txtHPIRP12 = '<%= txtHPIRP12.ClientID %>';
-             var txtInvoiceRP12 = '<%= txtInvoiceRP12.ClientID %>'; 
-             var lblIncomeRP12 = '<%= lblIncomeRP12.ClientID %>';
+            var txtInvoiceRP12 = '<%= txtInvoiceRP12.ClientID %>';
+            var lblIncomeRP12 = '<%= lblIncomeRP12.ClientID %>';
 
-             var valHPIRP12 = document.getElementById(txtHPIRP12).value;
-             var valInvoiceRP12 = document.getElementById(txtInvoiceRP12).value;
+            var valHPIRP12 = document.getElementById(txtHPIRP12).value;
+            var valInvoiceRP12 = document.getElementById(txtInvoiceRP12).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP12 = parseFloat(valHPIRP12.replace(",", "")) || 0;
-             var numberInvoiceRP12 = parseFloat(valInvoiceRP12.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP12 = parseFloat(valHPIRP12.replace(",", "")) || 0;
+            var numberInvoiceRP12 = parseFloat(valInvoiceRP12.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP12 - numberHPIRP12
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP12 - numberHPIRP12
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP12).textContent = result;
+            document.getElementById(lblIncomeRP12).textContent = result;
         }
         function calcIDRSummary13() {
             var txtHPIRP13 = '<%= txtHPIRP13.ClientID %>';
-             var txtInvoiceRP13 = '<%= txtInvoiceRP13.ClientID %>'; 
-             var lblIncomeRP13 = '<%= lblIncomeRP13.ClientID %>';
+            var txtInvoiceRP13 = '<%= txtInvoiceRP13.ClientID %>';
+            var lblIncomeRP13 = '<%= lblIncomeRP13.ClientID %>';
 
-             var valHPIRP13 = document.getElementById(txtHPIRP13).value;
-             var valInvoiceRP13 = document.getElementById(txtInvoiceRP13).value;
+            var valHPIRP13 = document.getElementById(txtHPIRP13).value;
+            var valInvoiceRP13 = document.getElementById(txtInvoiceRP13).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP13 = parseFloat(valHPIRP13.replace(",", "")) || 0;
-             var numberInvoiceRP13 = parseFloat(valInvoiceRP13.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP13 = parseFloat(valHPIRP13.replace(",", "")) || 0;
+            var numberInvoiceRP13 = parseFloat(valInvoiceRP13.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP13 - numberHPIRP13
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP13 - numberHPIRP13
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP13).textContent = result;
+            document.getElementById(lblIncomeRP13).textContent = result;
         }
         function calcIDRSummary14() {
             var txtHPIRP14 = '<%= txtHPIRP14.ClientID %>';
-             var txtInvoiceRP14 = '<%= txtInvoiceRP14.ClientID %>'; 
-             var lblIncomeRP14 = '<%= lblIncomeRP14.ClientID %>';
+            var txtInvoiceRP14 = '<%= txtInvoiceRP14.ClientID %>';
+            var lblIncomeRP14 = '<%= lblIncomeRP14.ClientID %>';
 
-             var valHPIRP14 = document.getElementById(txtHPIRP14).value;
-             var valInvoiceRP14 = document.getElementById(txtInvoiceRP14).value;
+            var valHPIRP14 = document.getElementById(txtHPIRP14).value;
+            var valInvoiceRP14 = document.getElementById(txtInvoiceRP14).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP14 = parseFloat(valHPIRP14.replace(",", "")) || 0;
-             var numberInvoiceRP14 = parseFloat(valInvoiceRP14.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP14 = parseFloat(valHPIRP14.replace(",", "")) || 0;
+            var numberInvoiceRP14 = parseFloat(valInvoiceRP14.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP14 - numberHPIRP14
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP14 - numberHPIRP14
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP14).textContent = result;
+            document.getElementById(lblIncomeRP14).textContent = result;
         }
         function calcIDRSummary15() {
             var txtHPIRP15 = '<%= txtHPIRP15.ClientID %>';
-             var txtInvoiceRP15 = '<%= txtInvoiceRP15.ClientID %>'; 
-             var lblIncomeRP15 = '<%= lblIncomeRP15.ClientID %>';
+            var txtInvoiceRP15 = '<%= txtInvoiceRP15.ClientID %>';
+            var lblIncomeRP15 = '<%= lblIncomeRP15.ClientID %>';
 
-             var valHPIRP15 = document.getElementById(txtHPIRP15).value;
-             var valInvoiceRP15 = document.getElementById(txtInvoiceRP15).value;
+            var valHPIRP15 = document.getElementById(txtHPIRP15).value;
+            var valInvoiceRP15 = document.getElementById(txtInvoiceRP15).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP15 = parseFloat(valHPIRP15.replace(",", "")) || 0;
-             var numberInvoiceRP15 = parseFloat(valInvoiceRP15.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP15 = parseFloat(valHPIRP15.replace(",", "")) || 0;
+            var numberInvoiceRP15 = parseFloat(valInvoiceRP15.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP15 - numberHPIRP15
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP15 - numberHPIRP15
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP15).textContent = result;
+            document.getElementById(lblIncomeRP15).textContent = result;
         }
         function calcIDRSummary16() {
             var txtHPIRP16 = '<%= txtHPIRP16.ClientID %>';
-             var txtInvoiceRP16 = '<%= txtInvoiceRP16.ClientID %>'; 
-             var lblIncomeRP16 = '<%= lblIncomeRP16.ClientID %>';
+            var txtInvoiceRP16 = '<%= txtInvoiceRP16.ClientID %>';
+            var lblIncomeRP16 = '<%= lblIncomeRP16.ClientID %>';
 
-             var valHPIRP16 = document.getElementById(txtHPIRP16).value;
-             var valInvoiceRP16 = document.getElementById(txtInvoiceRP16).value;
+            var valHPIRP16 = document.getElementById(txtHPIRP16).value;
+            var valInvoiceRP16 = document.getElementById(txtInvoiceRP16).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP16 = parseFloat(valHPIRP16.replace(",", "")) || 0;
-             var numberInvoiceRP16 = parseFloat(valInvoiceRP16.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP16 = parseFloat(valHPIRP16.replace(",", "")) || 0;
+            var numberInvoiceRP16 = parseFloat(valInvoiceRP16.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP16 - numberHPIRP16
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP16 - numberHPIRP16
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP16).textContent = result;
+            document.getElementById(lblIncomeRP16).textContent = result;
         }
         function calcIDRSummary17() {
             var txtHPIRP17 = '<%= txtHPIRP17.ClientID %>';
-             var txtInvoiceRP17 = '<%= txtInvoiceRP17.ClientID %>'; 
-             var lblIncomeRP17 = '<%= lblIncomeRP17.ClientID %>';
+            var txtInvoiceRP17 = '<%= txtInvoiceRP17.ClientID %>';
+            var lblIncomeRP17 = '<%= lblIncomeRP17.ClientID %>';
 
-             var valHPIRP17 = document.getElementById(txtHPIRP17).value;
-             var valInvoiceRP17 = document.getElementById(txtInvoiceRP17).value;
+            var valHPIRP17 = document.getElementById(txtHPIRP17).value;
+            var valInvoiceRP17 = document.getElementById(txtInvoiceRP17).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP17 = parseFloat(valHPIRP17.replace(",", "")) || 0;
-             var numberInvoiceRP17 = parseFloat(valInvoiceRP17.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP17 = parseFloat(valHPIRP17.replace(",", "")) || 0;
+            var numberInvoiceRP17 = parseFloat(valInvoiceRP17.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP17 - numberHPIRP17
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP17 - numberHPIRP17
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP17).textContent = result;
+            document.getElementById(lblIncomeRP17).textContent = result;
         }
         function calcIDRSummary18() {
             var txtHPIRP18 = '<%= txtHPIRP18.ClientID %>';
-             var txtInvoiceRP18 = '<%= txtInvoiceRP18.ClientID %>'; 
-             var lblIncomeRP18 = '<%= lblIncomeRP18.ClientID %>';
+            var txtInvoiceRP18 = '<%= txtInvoiceRP18.ClientID %>';
+            var lblIncomeRP18 = '<%= lblIncomeRP18.ClientID %>';
 
-             var valHPIRP18 = document.getElementById(txtHPIRP18).value;
-             var valInvoiceRP18 = document.getElementById(txtInvoiceRP18).value;
+            var valHPIRP18 = document.getElementById(txtHPIRP18).value;
+            var valInvoiceRP18 = document.getElementById(txtInvoiceRP18).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP18 = parseFloat(valHPIRP18.replace(",", "")) || 0;
-             var numberInvoiceRP18 = parseFloat(valInvoiceRP18.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP18 = parseFloat(valHPIRP18.replace(",", "")) || 0;
+            var numberInvoiceRP18 = parseFloat(valInvoiceRP18.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP18 - numberHPIRP18
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP18 - numberHPIRP18
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP18).textContent = result;
+            document.getElementById(lblIncomeRP18).textContent = result;
         }
         function calcIDRSummary19() {
             var txtHPIRP19 = '<%= txtHPIRP19.ClientID %>';
-             var txtInvoiceRP19 = '<%= txtInvoiceRP19.ClientID %>'; 
-             var lblIncomeRP19 = '<%= lblIncomeRP19.ClientID %>';
+            var txtInvoiceRP19 = '<%= txtInvoiceRP19.ClientID %>';
+            var lblIncomeRP19 = '<%= lblIncomeRP19.ClientID %>';
 
-             var valHPIRP19 = document.getElementById(txtHPIRP19).value;
-             var valInvoiceRP19 = document.getElementById(txtInvoiceRP19).value;
+            var valHPIRP19 = document.getElementById(txtHPIRP19).value;
+            var valInvoiceRP19 = document.getElementById(txtInvoiceRP19).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP19 = parseFloat(valHPIRP19.replace(",", "")) || 0;
-             var numberInvoiceRP19 = parseFloat(valInvoiceRP19.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP19 = parseFloat(valHPIRP19.replace(",", "")) || 0;
+            var numberInvoiceRP19 = parseFloat(valInvoiceRP19.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP19 - numberHPIRP19
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP19 - numberHPIRP19
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP19).textContent = result;
+            document.getElementById(lblIncomeRP19).textContent = result;
         }
         function calcIDRSummary20() {
             var txtHPIRP20 = '<%= txtHPIRP20.ClientID %>';
-             var txtInvoiceRP20 = '<%= txtInvoiceRP20.ClientID %>'; 
-             var lblIncomeRP20 = '<%= lblIncomeRP20.ClientID %>';
+            var txtInvoiceRP20 = '<%= txtInvoiceRP20.ClientID %>';
+            var lblIncomeRP20 = '<%= lblIncomeRP20.ClientID %>';
 
-             var valHPIRP20 = document.getElementById(txtHPIRP20).value;
-             var valInvoiceRP20 = document.getElementById(txtInvoiceRP20).value;
+            var valHPIRP20 = document.getElementById(txtHPIRP20).value;
+            var valInvoiceRP20 = document.getElementById(txtInvoiceRP20).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP20 = parseFloat(valHPIRP20.replace(",", "")) || 0;
-             var numberInvoiceRP20 = parseFloat(valInvoiceRP20.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP20 = parseFloat(valHPIRP20.replace(",", "")) || 0;
+            var numberInvoiceRP20 = parseFloat(valInvoiceRP20.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP20 - numberHPIRP20
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP20 - numberHPIRP20
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP20).textContent = result;
+            document.getElementById(lblIncomeRP20).textContent = result;
         }
         function calcIDRSummary21() {
             var txtHPIRP21 = '<%= txtHPIRP21.ClientID %>';
-             var txtInvoiceRP21 = '<%= txtInvoiceRP21.ClientID %>'; 
-             var lblIncomeRP21 = '<%= lblIncomeRP21.ClientID %>';
+            var txtInvoiceRP21 = '<%= txtInvoiceRP21.ClientID %>';
+            var lblIncomeRP21 = '<%= lblIncomeRP21.ClientID %>';
 
-             var valHPIRP21 = document.getElementById(txtHPIRP21).value;
-             var valInvoiceRP21 = document.getElementById(txtInvoiceRP21).value;
+            var valHPIRP21 = document.getElementById(txtHPIRP21).value;
+            var valInvoiceRP21 = document.getElementById(txtInvoiceRP21).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP21 = parseFloat(valHPIRP21.replace(",", "")) || 0;
-             var numberInvoiceRP21 = parseFloat(valInvoiceRP21.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP21 = parseFloat(valHPIRP21.replace(",", "")) || 0;
+            var numberInvoiceRP21 = parseFloat(valInvoiceRP21.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP21 - numberHPIRP21
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP21 - numberHPIRP21
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP21).textContent = result;
+            document.getElementById(lblIncomeRP21).textContent = result;
         }
         function calcIDRSummary22() {
             var txtHPIRP22 = '<%= txtHPIRP22.ClientID %>';
-             var txtInvoiceRP22 = '<%= txtInvoiceRP22.ClientID %>'; 
-             var lblIncomeRP22 = '<%= lblIncomeRP22.ClientID %>';
+            var txtInvoiceRP22 = '<%= txtInvoiceRP22.ClientID %>';
+            var lblIncomeRP22 = '<%= lblIncomeRP22.ClientID %>';
 
-             var valHPIRP22 = document.getElementById(txtHPIRP22).value;
-             var valInvoiceRP22 = document.getElementById(txtInvoiceRP22).value;
+            var valHPIRP22 = document.getElementById(txtHPIRP22).value;
+            var valInvoiceRP22 = document.getElementById(txtInvoiceRP22).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP22 = parseFloat(valHPIRP22.replace(",", "")) || 0;
-             var numberInvoiceRP22 = parseFloat(valInvoiceRP22.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP22 = parseFloat(valHPIRP22.replace(",", "")) || 0;
+            var numberInvoiceRP22 = parseFloat(valInvoiceRP22.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP22 - numberHPIRP22
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP22 - numberHPIRP22
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP22).textContent = result;
+            document.getElementById(lblIncomeRP22).textContent = result;
         }
         function calcIDRSummary23() {
             var txtHPIRP23 = '<%= txtHPIRP23.ClientID %>';
-             var txtInvoiceRP23 = '<%= txtInvoiceRP23.ClientID %>'; 
-             var lblIncomeRP23 = '<%= lblIncomeRP23.ClientID %>';
+            var txtInvoiceRP23 = '<%= txtInvoiceRP23.ClientID %>';
+            var lblIncomeRP23 = '<%= lblIncomeRP23.ClientID %>';
 
-             var valHPIRP23 = document.getElementById(txtHPIRP23).value;
-             var valInvoiceRP23 = document.getElementById(txtInvoiceRP23).value;
+            var valHPIRP23 = document.getElementById(txtHPIRP23).value;
+            var valInvoiceRP23 = document.getElementById(txtInvoiceRP23).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP23 = parseFloat(valHPIRP23.replace(",", "")) || 0;
-             var numberInvoiceRP23 = parseFloat(valInvoiceRP23.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP23 = parseFloat(valHPIRP23.replace(",", "")) || 0;
+            var numberInvoiceRP23 = parseFloat(valInvoiceRP23.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP23 - numberHPIRP23
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP23 - numberHPIRP23
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP23).textContent = result;
+            document.getElementById(lblIncomeRP23).textContent = result;
         }
         function calcIDRSummary25() {
             var txtHPIRP25 = '<%= txtHPIRP25.ClientID %>';
-             var txtInvoiceRP25 = '<%= txtInvoiceRP25.ClientID %>'; 
-             var lblIncomeRP25 = '<%= lblIncomeRP25.ClientID %>';
+            var txtInvoiceRP25 = '<%= txtInvoiceRP25.ClientID %>';
+            var lblIncomeRP25 = '<%= lblIncomeRP25.ClientID %>';
 
-             var valHPIRP25 = document.getElementById(txtHPIRP25).value;
-             var valInvoiceRP25 = document.getElementById(txtInvoiceRP25).value;
+            var valHPIRP25 = document.getElementById(txtHPIRP25).value;
+            var valInvoiceRP25 = document.getElementById(txtInvoiceRP25).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP25 = parseFloat(valHPIRP25.replace(",", "")) || 0;
-             var numberInvoiceRP25 = parseFloat(valInvoiceRP25.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP25 = parseFloat(valHPIRP25.replace(",", "")) || 0;
+            var numberInvoiceRP25 = parseFloat(valInvoiceRP25.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP25 - numberHPIRP25
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP25 - numberHPIRP25
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP25).textContent = result;
+            document.getElementById(lblIncomeRP25).textContent = result;
         }
         function calcIDRSummary26() {
             var txtHPIRP26 = '<%= txtHPIRP26.ClientID %>';
-             var txtInvoiceRP26 = '<%= txtInvoiceRP26.ClientID %>'; 
-             var lblIncomeRP26 = '<%= lblIncomeRP26.ClientID %>';
+            var txtInvoiceRP26 = '<%= txtInvoiceRP26.ClientID %>';
+            var lblIncomeRP26 = '<%= lblIncomeRP26.ClientID %>';
 
-             var valHPIRP26 = document.getElementById(txtHPIRP26).value;
-             var valInvoiceRP26 = document.getElementById(txtInvoiceRP26).value;
+            var valHPIRP26 = document.getElementById(txtHPIRP26).value;
+            var valInvoiceRP26 = document.getElementById(txtInvoiceRP26).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP26 = parseFloat(valHPIRP26.replace(",", "")) || 0;
-             var numberInvoiceRP26 = parseFloat(valInvoiceRP26.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP26 = parseFloat(valHPIRP26.replace(",", "")) || 0;
+            var numberInvoiceRP26 = parseFloat(valInvoiceRP26.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP26 - numberHPIRP26
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP26 - numberHPIRP26
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP26).textContent = result;
+            document.getElementById(lblIncomeRP26).textContent = result;
         }
         function calcIDRSummary27() {
             var txtHPIRP27 = '<%= txtHPIRP27.ClientID %>';
-             var txtInvoiceRP27 = '<%= txtInvoiceRP27.ClientID %>'; 
-             var lblIncomeRP27 = '<%= lblIncomeRP27.ClientID %>';
+            var txtInvoiceRP27 = '<%= txtInvoiceRP27.ClientID %>';
+            var lblIncomeRP27 = '<%= lblIncomeRP27.ClientID %>';
 
-             var valHPIRP27 = document.getElementById(txtHPIRP27).value;
-             var valInvoiceRP27 = document.getElementById(txtInvoiceRP27).value;
+            var valHPIRP27 = document.getElementById(txtHPIRP27).value;
+            var valInvoiceRP27 = document.getElementById(txtInvoiceRP27).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP27 = parseFloat(valHPIRP27.replace(",", "")) || 0;
-             var numberInvoiceRP27 = parseFloat(valInvoiceRP27.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP27 = parseFloat(valHPIRP27.replace(",", "")) || 0;
+            var numberInvoiceRP27 = parseFloat(valInvoiceRP27.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP27 - numberHPIRP27
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP27 - numberHPIRP27
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP27).textContent = result;
+            document.getElementById(lblIncomeRP27).textContent = result;
         }
         function calcIDRSummary28() {
             var txtHPIRP28 = '<%= txtHPIRP28.ClientID %>';
-             var txtInvoiceRP28 = '<%= txtInvoiceRP28.ClientID %>'; 
-             var lblIncomeRP28 = '<%= lblIncomeRP28.ClientID %>';
+            var txtInvoiceRP28 = '<%= txtInvoiceRP28.ClientID %>';
+            var lblIncomeRP28 = '<%= lblIncomeRP28.ClientID %>';
 
-             var valHPIRP28 = document.getElementById(txtHPIRP28).value;
-             var valInvoiceRP28 = document.getElementById(txtInvoiceRP28).value;
+            var valHPIRP28 = document.getElementById(txtHPIRP28).value;
+            var valInvoiceRP28 = document.getElementById(txtInvoiceRP28).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP28 = parseFloat(valHPIRP28.replace(",", "")) || 0;
-             var numberInvoiceRP28 = parseFloat(valInvoiceRP28.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP28 = parseFloat(valHPIRP28.replace(",", "")) || 0;
+            var numberInvoiceRP28 = parseFloat(valInvoiceRP28.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP28 - numberHPIRP28
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP28 - numberHPIRP28
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP28).textContent = result;
+            document.getElementById(lblIncomeRP28).textContent = result;
         }
         function calcIDRSummary29() {
             var txtHPIRP29 = '<%= txtHPIRP29.ClientID %>';
-             var txtInvoiceRP29 = '<%= txtInvoiceRP29.ClientID %>'; 
-             var lblIncomeRP29 = '<%= lblIncomeRP29.ClientID %>';
+            var txtInvoiceRP29 = '<%= txtInvoiceRP29.ClientID %>';
+            var lblIncomeRP29 = '<%= lblIncomeRP29.ClientID %>';
 
-             var valHPIRP29 = document.getElementById(txtHPIRP29).value;
-             var valInvoiceRP29 = document.getElementById(txtInvoiceRP29).value;
+            var valHPIRP29 = document.getElementById(txtHPIRP29).value;
+            var valInvoiceRP29 = document.getElementById(txtInvoiceRP29).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP29 = parseFloat(valHPIRP29.replace(",", "")) || 0;
-             var numberInvoiceRP29 = parseFloat(valInvoiceRP29.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP29 = parseFloat(valHPIRP29.replace(",", "")) || 0;
+            var numberInvoiceRP29 = parseFloat(valInvoiceRP29.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP29 - numberHPIRP29
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP29 - numberHPIRP29
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP29).textContent = result;
+            document.getElementById(lblIncomeRP29).textContent = result;
         }
         function calcIDRSummary30() {
             var txtHPIRP30 = '<%= txtHPIRP30.ClientID %>';
-             var txtInvoiceRP30 = '<%= txtInvoiceRP30.ClientID %>'; 
-             var lblIncomeRP30 = '<%= lblIncomeRP30.ClientID %>';
+            var txtInvoiceRP30 = '<%= txtInvoiceRP30.ClientID %>';
+            var lblIncomeRP30 = '<%= lblIncomeRP30.ClientID %>';
 
-             var valHPIRP30 = document.getElementById(txtHPIRP30).value;
-             var valInvoiceRP30 = document.getElementById(txtInvoiceRP30).value;
+            var valHPIRP30 = document.getElementById(txtHPIRP30).value;
+            var valInvoiceRP30 = document.getElementById(txtInvoiceRP30).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP30 = parseFloat(valHPIRP30.replace(",", "")) || 0;
-             var numberInvoiceRP30 = parseFloat(valInvoiceRP30.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP30 = parseFloat(valHPIRP30.replace(",", "")) || 0;
+            var numberInvoiceRP30 = parseFloat(valInvoiceRP30.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP30 - numberHPIRP30
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP30 - numberHPIRP30
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP30).textContent = result;
+            document.getElementById(lblIncomeRP30).textContent = result;
         }
         function calcIDRSummary31() {
             var txtHPIRP31 = '<%= txtHPIRP31.ClientID %>';
-             var txtInvoiceRP31 = '<%= txtInvoiceRP31.ClientID %>'; 
-             var lblIncomeRP31 = '<%= lblIncomeRP31.ClientID %>';
+            var txtInvoiceRP31 = '<%= txtInvoiceRP31.ClientID %>';
+            var lblIncomeRP31 = '<%= lblIncomeRP31.ClientID %>';
 
-             var valHPIRP31 = document.getElementById(txtHPIRP31).value;
-             var valInvoiceRP31 = document.getElementById(txtInvoiceRP31).value;
+            var valHPIRP31 = document.getElementById(txtHPIRP31).value;
+            var valInvoiceRP31 = document.getElementById(txtInvoiceRP31).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP31 = parseFloat(valHPIRP31.replace(",", "")) || 0;
-             var numberInvoiceRP31 = parseFloat(valInvoiceRP31.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP31 = parseFloat(valHPIRP31.replace(",", "")) || 0;
+            var numberInvoiceRP31 = parseFloat(valInvoiceRP31.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP31 - numberHPIRP31
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP31 - numberHPIRP31
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP31).textContent = result;
+            document.getElementById(lblIncomeRP31).textContent = result;
         }
         function calcIDRSummary32() {
             var txtHPIRP32 = '<%= txtHPIRP32.ClientID %>';
-             var txtInvoiceRP32 = '<%= txtInvoiceRP32.ClientID %>'; 
-             var lblIncomeRP32 = '<%= lblIncomeRP32.ClientID %>';
+            var txtInvoiceRP32 = '<%= txtInvoiceRP32.ClientID %>';
+            var lblIncomeRP32 = '<%= lblIncomeRP32.ClientID %>';
 
-             var valHPIRP32 = document.getElementById(txtHPIRP32).value;
-             var valInvoiceRP32 = document.getElementById(txtInvoiceRP32).value;
+            var valHPIRP32 = document.getElementById(txtHPIRP32).value;
+            var valInvoiceRP32 = document.getElementById(txtInvoiceRP32).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP32 = parseFloat(valHPIRP32.replace(",", "")) || 0;
-             var numberInvoiceRP32 = parseFloat(valInvoiceRP32.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP32 = parseFloat(valHPIRP32.replace(",", "")) || 0;
+            var numberInvoiceRP32 = parseFloat(valInvoiceRP32.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP32 - numberHPIRP32
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP32 - numberHPIRP32
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP32).textContent = result;
+            document.getElementById(lblIncomeRP32).textContent = result;
         }
         function calcIDRSummary33() {
             var txtHPIRP33 = '<%= txtHPIRP33.ClientID %>';
-             var txtInvoiceRP33 = '<%= txtInvoiceRP33.ClientID %>'; 
-             var lblIncomeRP33 = '<%= lblIncomeRP33.ClientID %>';
+            var txtInvoiceRP33 = '<%= txtInvoiceRP33.ClientID %>';
+            var lblIncomeRP33 = '<%= lblIncomeRP33.ClientID %>';
 
-             var valHPIRP33 = document.getElementById(txtHPIRP33).value;
-             var valInvoiceRP33 = document.getElementById(txtInvoiceRP33).value;
+            var valHPIRP33 = document.getElementById(txtHPIRP33).value;
+            var valInvoiceRP33 = document.getElementById(txtInvoiceRP33).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP33 = parseFloat(valHPIRP33.replace(",", "")) || 0;
-             var numberInvoiceRP33 = parseFloat(valInvoiceRP33.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP33 = parseFloat(valHPIRP33.replace(",", "")) || 0;
+            var numberInvoiceRP33 = parseFloat(valInvoiceRP33.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP33 - numberHPIRP33
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP33 - numberHPIRP33
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP33).textContent = result;
+            document.getElementById(lblIncomeRP33).textContent = result;
         }
         function calcIDRSummary34() {
             var txtHPIRP34 = '<%= txtHPIRP34.ClientID %>';
-             var txtInvoiceRP34 = '<%= txtInvoiceRP34.ClientID %>'; 
-             var lblIncomeRP34 = '<%= lblIncomeRP34.ClientID %>';
+            var txtInvoiceRP34 = '<%= txtInvoiceRP34.ClientID %>';
+            var lblIncomeRP34 = '<%= lblIncomeRP34.ClientID %>';
 
-             var valHPIRP34 = document.getElementById(txtHPIRP34).value;
-             var valInvoiceRP34 = document.getElementById(txtInvoiceRP34).value;
+            var valHPIRP34 = document.getElementById(txtHPIRP34).value;
+            var valInvoiceRP34 = document.getElementById(txtInvoiceRP34).value;
 
-             // Convert string inputs to floats (fallback to 0 if blank/invalid)
-             var numberHPIRP34 = parseFloat(valHPIRP34.replace(",", "")) || 0;
-             var numberInvoiceRP34 = parseFloat(valInvoiceRP34.replace(",", "")) || 0;
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIRP34 = parseFloat(valHPIRP34.replace(",", "")) || 0;
+            var numberInvoiceRP34 = parseFloat(valInvoiceRP34.replace(",", "")) || 0;
 
-             var total = numberInvoiceRP34 - numberHPIRP34
-             var result = total.toLocaleString('en-US');
+            var total = numberInvoiceRP34 - numberHPIRP34
+            var result = total.toLocaleString('en-US');
 
-             document.getElementById(lblIncomeRP34).textContent = result;
-         }
+            document.getElementById(lblIncomeRP34).textContent = result;
+        }
+
+        function calcUSDSummary1() {
+            var txtHPIUSD1 = '<%= txtHPIUSD1.ClientID %>';
+            var txtInvoiceUSD1 = '<%= txtInvoiceUSD1.ClientID %>'; 
+            var lblIncomeUSD1 = '<%= lblIncomeUSD1.ClientID %>';
+
+            var valHPIUSD1 = document.getElementById(txtHPIUSD1).value;
+            var valInvoiceUSD1 = document.getElementById(txtInvoiceUSD1).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD1 = parseFloat(valHPIUSD1.replace(",", "")) || 0;
+            var numberInvoiceUSD1 = parseFloat(valInvoiceUSD1.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD1 - numberHPIUSD1
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD1).textContent = result;
+        }
+        function calcUSDSummary2() {
+            var txtHPIUSD2 = '<%= txtHPIUSD2.ClientID %>';
+            var txtInvoiceUSD2 = '<%= txtInvoiceUSD2.ClientID %>'; 
+            var lblIncomeUSD2 = '<%= lblIncomeUSD2.ClientID %>';
+
+            var valHPIUSD2 = document.getElementById(txtHPIUSD2).value;
+            var valInvoiceUSD2 = document.getElementById(txtInvoiceUSD2).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD2 = parseFloat(valHPIUSD2.replace(",", "")) || 0;
+            var numberInvoiceUSD2 = parseFloat(valInvoiceUSD2.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD2 - numberHPIUSD2
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD2).textContent = result;
+        }
+        function calcUSDSummary3() {
+            var txtHPIUSD3 = '<%= txtHPIUSD3.ClientID %>';
+            var txtInvoiceUSD3 = '<%= txtInvoiceUSD3.ClientID %>'; 
+            var lblIncomeUSD3 = '<%= lblIncomeUSD3.ClientID %>';
+
+            var valHPIUSD3 = document.getElementById(txtHPIUSD3).value;
+            var valInvoiceUSD3 = document.getElementById(txtInvoiceUSD3).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD3 = parseFloat(valHPIUSD3.replace(",", "")) || 0;
+            var numberInvoiceUSD3 = parseFloat(valInvoiceUSD3.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD3 - numberHPIUSD3
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD3).textContent = result;
+        }
+        function calcUSDSummary4() {
+            var txtHPIUSD4 = '<%= txtHPIUSD4.ClientID %>';
+            var txtInvoiceUSD4 = '<%= txtInvoiceUSD4.ClientID %>'; 
+            var lblIncomeUSD4 = '<%= lblIncomeUSD4.ClientID %>';
+
+            var valHPIUSD4 = document.getElementById(txtHPIUSD4).value;
+            var valInvoiceUSD4 = document.getElementById(txtInvoiceUSD4).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD4 = parseFloat(valHPIUSD4.replace(",", "")) || 0;
+            var numberInvoiceUSD4 = parseFloat(valInvoiceUSD4.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD4 - numberHPIUSD4
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD4).textContent = result;
+        }
+        function calcUSDSummary5() {
+            var txtHPIUSD5 = '<%= txtHPIUSD5.ClientID %>';
+            var txtInvoiceUSD5 = '<%= txtInvoiceUSD5.ClientID %>'; 
+            var lblIncomeUSD5 = '<%= lblIncomeUSD5.ClientID %>';
+
+            var valHPIUSD5 = document.getElementById(txtHPIUSD5).value;
+            var valInvoiceUSD5 = document.getElementById(txtInvoiceUSD5).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD5 = parseFloat(valHPIUSD5.replace(",", "")) || 0;
+            var numberInvoiceUSD5 = parseFloat(valInvoiceUSD5.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD5 - numberHPIUSD5
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD5).textContent = result;
+        }
+        function calcUSDSummary6() {
+            var txtHPIUSD6 = '<%= txtHPIUSD6.ClientID %>';
+            var txtInvoiceUSD6 = '<%= txtInvoiceUSD6.ClientID %>'; 
+            var lblIncomeUSD6 = '<%= lblIncomeUSD6.ClientID %>';
+
+            var valHPIUSD6 = document.getElementById(txtHPIUSD6).value;
+            var valInvoiceUSD6 = document.getElementById(txtInvoiceUSD6).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD6 = parseFloat(valHPIUSD6.replace(",", "")) || 0;
+            var numberInvoiceUSD6 = parseFloat(valInvoiceUSD6.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD6 - numberHPIUSD6
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD6).textContent = result;
+        }
+        function calcUSDSummary7() {
+            var txtHPIUSD7 = '<%= txtHPIUSD7.ClientID %>';
+            var txtInvoiceUSD7 = '<%= txtInvoiceUSD7.ClientID %>'; 
+            var lblIncomeUSD7 = '<%= lblIncomeUSD7.ClientID %>';
+
+            var valHPIUSD7 = document.getElementById(txtHPIUSD7).value;
+            var valInvoiceUSD7 = document.getElementById(txtInvoiceUSD7).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD7 = parseFloat(valHPIUSD7.replace(",", "")) || 0;
+            var numberInvoiceUSD7 = parseFloat(valInvoiceUSD7.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD7 - numberHPIUSD7
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD7).textContent = result;
+        }
+        function calcUSDSummary8() {
+            var txtHPIUSD8 = '<%= txtHPIUSD8.ClientID %>';
+            var txtInvoiceUSD8 = '<%= txtInvoiceUSD8.ClientID %>'; 
+            var lblIncomeUSD8 = '<%= lblIncomeUSD8.ClientID %>';
+
+            var valHPIUSD8 = document.getElementById(txtHPIUSD8).value;
+            var valInvoiceUSD8 = document.getElementById(txtInvoiceUSD8).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD8 = parseFloat(valHPIUSD8.replace(",", "")) || 0;
+            var numberInvoiceUSD8 = parseFloat(valInvoiceUSD8.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD8 - numberHPIUSD8
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD8).textContent = result;
+        }
+        function calcUSDSummary9() {
+            var txtHPIUSD9 = '<%= txtHPIUSD9.ClientID %>';
+            var txtInvoiceUSD9 = '<%= txtInvoiceUSD9.ClientID %>'; 
+            var lblIncomeUSD9 = '<%= lblIncomeUSD9.ClientID %>';
+
+            var valHPIUSD9 = document.getElementById(txtHPIUSD9).value;
+            var valInvoiceUSD9 = document.getElementById(txtInvoiceUSD9).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD9 = parseFloat(valHPIUSD9.replace(",", "")) || 0;
+            var numberInvoiceUSD9 = parseFloat(valInvoiceUSD9.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD9 - numberHPIUSD9
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD9).textContent = result;
+        }
+        function calcUSDSummary10() {
+            var txtHPIUSD10 = '<%= txtHPIUSD10.ClientID %>';
+            var txtInvoiceUSD10 = '<%= txtInvoiceUSD10.ClientID %>'; 
+            var lblIncomeUSD10 = '<%= lblIncomeUSD10.ClientID %>';
+
+            var valHPIUSD10 = document.getElementById(txtHPIUSD10).value;
+            var valInvoiceUSD10 = document.getElementById(txtInvoiceUSD10).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD10 = parseFloat(valHPIUSD10.replace(",", "")) || 0;
+            var numberInvoiceUSD10 = parseFloat(valInvoiceUSD10.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD10 - numberHPIUSD10
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD10).textContent = result;
+        }
+        function calcUSDSummary11() {
+            var txtHPIUSD11 = '<%= txtHPIUSD11.ClientID %>';
+            var txtInvoiceUSD11 = '<%= txtInvoiceUSD11.ClientID %>'; 
+            var lblIncomeUSD11 = '<%= lblIncomeUSD11.ClientID %>';
+
+            var valHPIUSD11 = document.getElementById(txtHPIUSD11).value;
+            var valInvoiceUSD11 = document.getElementById(txtInvoiceUSD11).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD11 = parseFloat(valHPIUSD11.replace(",", "")) || 0;
+            var numberInvoiceUSD11 = parseFloat(valInvoiceUSD11.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD11 - numberHPIUSD11
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD11).textContent = result;
+        }
+        function calcUSDSummary12() {
+            var txtHPIUSD12 = '<%= txtHPIUSD12.ClientID %>';
+            var txtInvoiceUSD12 = '<%= txtInvoiceUSD12.ClientID %>'; 
+            var lblIncomeUSD12 = '<%= lblIncomeUSD12.ClientID %>';
+
+            var valHPIUSD12 = document.getElementById(txtHPIUSD12).value;
+            var valInvoiceUSD12 = document.getElementById(txtInvoiceUSD12).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD12 = parseFloat(valHPIUSD12.replace(",", "")) || 0;
+            var numberInvoiceUSD12 = parseFloat(valInvoiceUSD12.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD12 - numberHPIUSD12
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD12).textContent = result;
+        }
+        function calcUSDSummary13() {
+            var txtHPIUSD13 = '<%= txtHPIUSD13.ClientID %>';
+            var txtInvoiceUSD13 = '<%= txtInvoiceUSD13.ClientID %>'; 
+            var lblIncomeUSD13 = '<%= lblIncomeUSD13.ClientID %>';
+
+            var valHPIUSD13 = document.getElementById(txtHPIUSD13).value;
+            var valInvoiceUSD13 = document.getElementById(txtInvoiceUSD13).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD13 = parseFloat(valHPIUSD13.replace(",", "")) || 0;
+            var numberInvoiceUSD13 = parseFloat(valInvoiceUSD13.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD13 - numberHPIUSD13
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD13).textContent = result;
+        }
+        function calcUSDSummary14() {
+            var txtHPIUSD14 = '<%= txtHPIUSD14.ClientID %>';
+            var txtInvoiceUSD14 = '<%= txtInvoiceUSD14.ClientID %>'; 
+            var lblIncomeUSD14 = '<%= lblIncomeUSD14.ClientID %>';
+
+            var valHPIUSD14 = document.getElementById(txtHPIUSD14).value;
+            var valInvoiceUSD14 = document.getElementById(txtInvoiceUSD14).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD14 = parseFloat(valHPIUSD14.replace(",", "")) || 0;
+            var numberInvoiceUSD14 = parseFloat(valInvoiceUSD14.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD14 - numberHPIUSD14
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD14).textContent = result;
+        }
+        function calcUSDSummary15() {
+            var txtHPIUSD15 = '<%= txtHPIUSD15.ClientID %>';
+            var txtInvoiceUSD15 = '<%= txtInvoiceUSD15.ClientID %>'; 
+            var lblIncomeUSD15 = '<%= lblIncomeUSD15.ClientID %>';
+
+            var valHPIUSD15 = document.getElementById(txtHPIUSD15).value;
+            var valInvoiceUSD15 = document.getElementById(txtInvoiceUSD15).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD15 = parseFloat(valHPIUSD15.replace(",", "")) || 0;
+            var numberInvoiceUSD15 = parseFloat(valInvoiceUSD15.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD15 - numberHPIUSD15
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD15).textContent = result;
+        }
+        function calcUSDSummary16() {
+            var txtHPIUSD16 = '<%= txtHPIUSD16.ClientID %>';
+            var txtInvoiceUSD16 = '<%= txtInvoiceUSD16.ClientID %>'; 
+            var lblIncomeUSD16 = '<%= lblIncomeUSD16.ClientID %>';
+
+            var valHPIUSD16 = document.getElementById(txtHPIUSD16).value;
+            var valInvoiceUSD16 = document.getElementById(txtInvoiceUSD16).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD16 = parseFloat(valHPIUSD16.replace(",", "")) || 0;
+            var numberInvoiceUSD16 = parseFloat(valInvoiceUSD16.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD16 - numberHPIUSD16
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD16).textContent = result;
+        }
+        function calcUSDSummary17() {
+            var txtHPIUSD17 = '<%= txtHPIUSD17.ClientID %>';
+            var txtInvoiceUSD17 = '<%= txtInvoiceUSD17.ClientID %>'; 
+            var lblIncomeUSD17 = '<%= lblIncomeUSD17.ClientID %>';
+
+            var valHPIUSD17 = document.getElementById(txtHPIUSD17).value;
+            var valInvoiceUSD17 = document.getElementById(txtInvoiceUSD17).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD17 = parseFloat(valHPIUSD17.replace(",", "")) || 0;
+            var numberInvoiceUSD17 = parseFloat(valInvoiceUSD17.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD17 - numberHPIUSD17
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD17).textContent = result;
+        }
+        function calcUSDSummary18() {
+            var txtHPIUSD18 = '<%= txtHPIUSD18.ClientID %>';
+            var txtInvoiceUSD18 = '<%= txtInvoiceUSD18.ClientID %>'; 
+            var lblIncomeUSD18 = '<%= lblIncomeUSD18.ClientID %>';
+
+            var valHPIUSD18 = document.getElementById(txtHPIUSD18).value;
+            var valInvoiceUSD18 = document.getElementById(txtInvoiceUSD18).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD18 = parseFloat(valHPIUSD18.replace(",", "")) || 0;
+            var numberInvoiceUSD18 = parseFloat(valInvoiceUSD18.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD18 - numberHPIUSD18
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD18).textContent = result;
+        }
+        function calcUSDSummary19() {
+            var txtHPIUSD19 = '<%= txtHPIUSD19.ClientID %>';
+            var txtInvoiceUSD19 = '<%= txtInvoiceUSD19.ClientID %>'; 
+            var lblIncomeUSD19 = '<%= lblIncomeUSD19.ClientID %>';
+
+            var valHPIUSD19 = document.getElementById(txtHPIUSD19).value;
+            var valInvoiceUSD19 = document.getElementById(txtInvoiceUSD19).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD19 = parseFloat(valHPIUSD19.replace(",", "")) || 0;
+            var numberInvoiceUSD19 = parseFloat(valInvoiceUSD19.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD19 - numberHPIUSD19
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD19).textContent = result;
+        }
+        function calcUSDSummary20() {
+            var txtHPIUSD20 = '<%= txtHPIUSD20.ClientID %>';
+            var txtInvoiceUSD20 = '<%= txtInvoiceUSD20.ClientID %>'; 
+            var lblIncomeUSD20 = '<%= lblIncomeUSD20.ClientID %>';
+
+            var valHPIUSD20 = document.getElementById(txtHPIUSD20).value;
+            var valInvoiceUSD20 = document.getElementById(txtInvoiceUSD20).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD20 = parseFloat(valHPIUSD20.replace(",", "")) || 0;
+            var numberInvoiceUSD20 = parseFloat(valInvoiceUSD20.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD20 - numberHPIUSD20
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD20).textContent = result;
+        }
+        function calcUSDSummary21() {
+            var txtHPIUSD21 = '<%= txtHPIUSD21.ClientID %>';
+            var txtInvoiceUSD21 = '<%= txtInvoiceUSD21.ClientID %>'; 
+            var lblIncomeUSD21 = '<%= lblIncomeUSD21.ClientID %>';
+
+            var valHPIUSD21 = document.getElementById(txtHPIUSD21).value;
+            var valInvoiceUSD21 = document.getElementById(txtInvoiceUSD21).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD21 = parseFloat(valHPIUSD21.replace(",", "")) || 0;
+            var numberInvoiceUSD21 = parseFloat(valInvoiceUSD21.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD21 - numberHPIUSD21
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD21).textContent = result;
+        }
+        function calcUSDSummary22() {
+            var txtHPIUSD22 = '<%= txtHPIUSD22.ClientID %>';
+            var txtInvoiceUSD22 = '<%= txtInvoiceUSD22.ClientID %>'; 
+            var lblIncomeUSD22 = '<%= lblIncomeUSD22.ClientID %>';
+
+            var valHPIUSD22 = document.getElementById(txtHPIUSD22).value;
+            var valInvoiceUSD22 = document.getElementById(txtInvoiceUSD22).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD22 = parseFloat(valHPIUSD22.replace(",", "")) || 0;
+            var numberInvoiceUSD22 = parseFloat(valInvoiceUSD22.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD22 - numberHPIUSD22
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD22).textContent = result;
+        }
+        function calcUSDSummary23() {
+            var txtHPIUSD23 = '<%= txtHPIUSD23.ClientID %>';
+            var txtInvoiceUSD23 = '<%= txtInvoiceUSD23.ClientID %>'; 
+            var lblIncomeUSD23 = '<%= lblIncomeUSD23.ClientID %>';
+
+            var valHPIUSD23 = document.getElementById(txtHPIUSD23).value;
+            var valInvoiceUSD23 = document.getElementById(txtInvoiceUSD23).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD23 = parseFloat(valHPIUSD23.replace(",", "")) || 0;
+            var numberInvoiceUSD23 = parseFloat(valInvoiceUSD23.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD23 - numberHPIUSD23
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD23).textContent = result;
+        }
+        function calcUSDSummary24() {
+            var txtHPIUSD24 = '<%= txtHPIUSD24.ClientID %>';
+            var txtInvoiceUSD24 = '<%= txtInvoiceUSD24.ClientID %>'; 
+            var lblIncomeUSD24 = '<%= lblIncomeUSD24.ClientID %>';
+
+            var valHPIUSD24 = document.getElementById(txtHPIUSD24).value;
+            var valInvoiceUSD24 = document.getElementById(txtInvoiceUSD24).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD24 = parseFloat(valHPIUSD24.replace(",", "")) || 0;
+            var numberInvoiceUSD24 = parseFloat(valInvoiceUSD24.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD24 - numberHPIUSD24
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD24).textContent = result;
+        }
+        function calcUSDSummary25() {
+            var txtHPIUSD25 = '<%= txtHPIUSD25.ClientID %>';
+            var txtInvoiceUSD25 = '<%= txtInvoiceUSD25.ClientID %>'; 
+            var lblIncomeUSD25 = '<%= lblIncomeUSD25.ClientID %>';
+
+            var valHPIUSD25 = document.getElementById(txtHPIUSD25).value;
+            var valInvoiceUSD25 = document.getElementById(txtInvoiceUSD25).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD25 = parseFloat(valHPIUSD25.replace(",", "")) || 0;
+            var numberInvoiceUSD25 = parseFloat(valInvoiceUSD25.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD25 - numberHPIUSD25
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD25).textContent = result;
+        }
+        function calcUSDSummary26() {
+            var txtHPIUSD26 = '<%= txtHPIUSD26.ClientID %>';
+            var txtInvoiceUSD26 = '<%= txtInvoiceUSD26.ClientID %>'; 
+            var lblIncomeUSD26 = '<%= lblIncomeUSD26.ClientID %>';
+
+            var valHPIUSD26 = document.getElementById(txtHPIUSD26).value;
+            var valInvoiceUSD26 = document.getElementById(txtInvoiceUSD26).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD26 = parseFloat(valHPIUSD26.replace(",", "")) || 0;
+            var numberInvoiceUSD26 = parseFloat(valInvoiceUSD26.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD26 - numberHPIUSD26
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD26).textContent = result;
+        }
+        function calcUSDSummary27() {
+            var txtHPIUSD27 = '<%= txtHPIUSD27.ClientID %>';
+            var txtInvoiceUSD27 = '<%= txtInvoiceUSD27.ClientID %>'; 
+            var lblIncomeUSD27 = '<%= lblIncomeUSD27.ClientID %>';
+
+            var valHPIUSD27 = document.getElementById(txtHPIUSD27).value;
+            var valInvoiceUSD27 = document.getElementById(txtInvoiceUSD27).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD27 = parseFloat(valHPIUSD27.replace(",", "")) || 0;
+            var numberInvoiceUSD27 = parseFloat(valInvoiceUSD27.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD27 - numberHPIUSD27
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD27).textContent = result;
+        }
+        function calcUSDSummary28() {
+            var txtHPIUSD28 = '<%= txtHPIUSD28.ClientID %>';
+            var txtInvoiceUSD28 = '<%= txtInvoiceUSD28.ClientID %>'; 
+            var lblIncomeUSD28 = '<%= lblIncomeUSD28.ClientID %>';
+
+            var valHPIUSD28 = document.getElementById(txtHPIUSD28).value;
+            var valInvoiceUSD28 = document.getElementById(txtInvoiceUSD28).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD28 = parseFloat(valHPIUSD28.replace(",", "")) || 0;
+            var numberInvoiceUSD28 = parseFloat(valInvoiceUSD28.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD28 - numberHPIUSD28
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD28).textContent = result;
+        }
+        function calcUSDSummary29() {
+            var txtHPIUSD29 = '<%= txtHPIUSD29.ClientID %>';
+            var txtInvoiceUSD29 = '<%= txtInvoiceUSD29.ClientID %>'; 
+            var lblIncomeUSD29 = '<%= lblIncomeUSD29.ClientID %>';
+
+            var valHPIUSD29 = document.getElementById(txtHPIUSD29).value;
+            var valInvoiceUSD29 = document.getElementById(txtInvoiceUSD29).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD29 = parseFloat(valHPIUSD29.replace(",", "")) || 0;
+            var numberInvoiceUSD29 = parseFloat(valInvoiceUSD29.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD29 - numberHPIUSD29
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD29).textContent = result;
+        }
+        function calcUSDSummary30() {
+            var txtHPIUSD30 = '<%= txtHPIUSD30.ClientID %>';
+            var txtInvoiceUSD30 = '<%= txtInvoiceUSD30.ClientID %>'; 
+            var lblIncomeUSD30 = '<%= lblIncomeUSD30.ClientID %>';
+
+            var valHPIUSD30 = document.getElementById(txtHPIUSD30).value;
+            var valInvoiceUSD30 = document.getElementById(txtInvoiceUSD30).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD30 = parseFloat(valHPIUSD30.replace(",", "")) || 0;
+            var numberInvoiceUSD30 = parseFloat(valInvoiceUSD30.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD30 - numberHPIUSD30
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD30).textContent = result;
+        }
+        function calcUSDSummary31() {
+            var txtHPIUSD31 = '<%= txtHPIUSD31.ClientID %>';
+            var txtInvoiceUSD31 = '<%= txtInvoiceUSD31.ClientID %>'; 
+            var lblIncomeUSD31 = '<%= lblIncomeUSD31.ClientID %>';
+
+            var valHPIUSD31 = document.getElementById(txtHPIUSD31).value;
+            var valInvoiceUSD31 = document.getElementById(txtInvoiceUSD31).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD31 = parseFloat(valHPIUSD31.replace(",", "")) || 0;
+            var numberInvoiceUSD31 = parseFloat(valInvoiceUSD31.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD31 - numberHPIUSD31
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD31).textContent = result;
+        }
+        function calcUSDSummary32() {
+            var txtHPIUSD32 = '<%= txtHPIUSD32.ClientID %>';
+            var txtInvoiceUSD32 = '<%= txtInvoiceUSD32.ClientID %>'; 
+            var lblIncomeUSD32 = '<%= lblIncomeUSD32.ClientID %>';
+
+            var valHPIUSD32 = document.getElementById(txtHPIUSD32).value;
+            var valInvoiceUSD32 = document.getElementById(txtInvoiceUSD32).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD32 = parseFloat(valHPIUSD32.replace(",", "")) || 0;
+            var numberInvoiceUSD32 = parseFloat(valInvoiceUSD32.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD32 - numberHPIUSD32
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD32).textContent = result;
+        }
+        function calcUSDSummary33() {
+            var txtHPIUSD33 = '<%= txtHPIUSD33.ClientID %>';
+            var txtInvoiceUSD33 = '<%= txtInvoiceUSD33.ClientID %>'; 
+            var lblIncomeUSD33 = '<%= lblIncomeUSD33.ClientID %>';
+
+            var valHPIUSD33 = document.getElementById(txtHPIUSD33).value;
+            var valInvoiceUSD33 = document.getElementById(txtInvoiceUSD33).value;
+
+            // Convert string inputs to floats (fallback to 0 if blank/invalid)
+            var numberHPIUSD33 = parseFloat(valHPIUSD33.replace(",", "")) || 0;
+            var numberInvoiceUSD33 = parseFloat(valInvoiceUSD33.replace(",", "")) || 0;
+
+            var total = numberInvoiceUSD33 - numberHPIUSD33
+            var result = total.toLocaleString('en-US');
+
+            document.getElementById(lblIncomeUSD33).textContent = result;
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -969,11 +1531,11 @@
                                             <td>
                                                 <asp:TextBox ID="txtHPIRP1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcIDRSummary1();"></asp:TextBox></td>
                                             <td>
-                                                <asp:TextBox ID="txtHPIUSD1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
+                                                <asp:TextBox ID="txtHPIUSD1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcUSDSummary1()"></asp:TextBox></td>
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceRP1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcIDRSummary1();"></asp:TextBox></td>
                                             <td>
-                                                <asp:TextBox ID="txtInvoiceUSD1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
+                                                <asp:TextBox ID="txtInvoiceUSD1" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcUSDSummary1()"></asp:TextBox></td>
                                             <td>
                                                 <asp:Label ID="lblIncomeRP1" runat="server"></asp:Label></td>
                                             <td>
@@ -989,11 +1551,11 @@
                                             <td>
                                                 <asp:TextBox ID="txtHPIRP2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcIDRSummary2();"></asp:TextBox></td>
                                             <td>
-                                                <asp:TextBox ID="txtHPIUSD2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
+                                                <asp:TextBox ID="txtHPIUSD2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcUSDSummary2()"></asp:TextBox></td>
                                             <td>
                                                 <asp:TextBox ID="txtInvoiceRP2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcIDRSummary2();"></asp:TextBox></td>
                                             <td>
-                                                <asp:TextBox ID="txtInvoiceUSD2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox></td>
+                                                <asp:TextBox ID="txtInvoiceUSD2" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20" oninput="calcUSDSummary2()"></asp:TextBox></td>
                                             <td>
                                                 <asp:Label ID="lblIncomeRP2" runat="server"></asp:Label></td>
                                             <td>

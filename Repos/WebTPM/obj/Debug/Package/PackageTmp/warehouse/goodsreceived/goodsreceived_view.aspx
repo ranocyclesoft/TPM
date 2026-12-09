@@ -19,7 +19,7 @@
 
             $("#datatable").DataTable({
                 "responsive": true,
-                "lengthChange": false,
+                "lengthChange": true,
                 "autoWidth": false,
                 "buttons": [
                     {
@@ -29,7 +29,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -39,7 +39,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3]
                         }
                     },
                     {
@@ -49,7 +49,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4]
+                            columns: [0, 1, 2, 3]
                         }
                     }
                 ]
@@ -146,8 +146,7 @@
                                                 <tr class="text-center">
                                                     <th>GR Date</th>
                                                     <th>Vendor Name</th>
-                                                    <th>Note Code</th>
-                                                    <th>Total Qty</th>
+                                                    <th>Note Code</th> 
                                                     <th>Total Price</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
@@ -159,8 +158,7 @@
                                         <tr>
                                             <td class="text-center"><%# Eval("Date_GoodsReceived", "{0:dd MMM yyyy}") %></td>
                                             <td><%# Eval("Name_Vendor") %></td>
-                                            <td><%# Eval("Code_Note") %></td>
-                                            <td class="text-center"><%# Eval("TotalQty") %></td>
+                                            <td><%# Eval("Code_Note") %></td> 
                                             <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("TotalPrice")) %></td>
                                             <td class="text-center">
                                                 <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_GoodsReceived") %>' CommandName="EditGoodsReceived" />

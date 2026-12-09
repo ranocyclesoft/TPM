@@ -4,15 +4,21 @@
     <!-- Page specific script -->
     <script>    
         $(function () {
-            $('#datePickerDate').datetimepicker({
+            $('#datePickerDateFrom').datetimepicker({
                 format: 'DD MMM yyyy',
                 icons: { time: 'far fa-clock' },
                 defaultDate: new Date()
-            }); 
+            });
+
+            $('#datePickerDateTo').datetimepicker({
+                format: 'DD MMM yyyy',
+                icons: { time: 'far fa-clock' },
+                defaultDate: new Date()
+            });
 
             $("#datatable").DataTable({
                 "responsive": true,
-                "lengthChange": false,
+                "lengthChange": true,
                 "autoWidth": false,
                 "buttons": [
                     {
@@ -92,16 +98,27 @@
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                            <label for="txtDateFrom">Date Salary From</label>
-                                            <div class="input-group date" id="datePickerDate" data-target-input="nearest">
+                                            <label for="txtDateFrom">Date From</label>
+                                            <div class="input-group date" id="datePickerDateFrom" data-target-input="nearest">
                                                 <asp:TextBox runat="server" ID="txtDateFrom" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
-                                                <div class="input-group-append" data-target="#datePickerDate" data-toggle="datetimepicker">
+                                                <div class="input-group-append" data-target="#datePickerDateFrom" data-toggle="datetimepicker">
                                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div> 
                                     <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label for="txtDateTo">Date To</label>
+                                            <div class="input-group date" id="datePickerDateTo" data-target-input="nearest">
+                                                <asp:TextBox runat="server" ID="txtDateTo" CssClass="form-control" data-target="#datePicker"></asp:TextBox>
+                                                <div class="input-group-append" data-target="#datePickerDateTo" data-toggle="datetimepicker">
+                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> 
+                                    <%--<div class="col-md-2">
                                         <div class="form-group">
                                             <label for="ddlGarasi">Garasi</label>
                                             <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;">
@@ -117,12 +134,12 @@
                                             <label for="ddlEmployee">Employee</label>
                                             <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
                                         </div>
-                                    </div>
+                                    </div>--%>
                                     <div class="col-md-1" style="margin-top: 32px">
                                         <div class="form-group">
-                                            <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" />
+                                            <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="btn btn-primary" OnClick="btnSearch_Click" /> 
                                         </div>
-                                    </div>
+                                    </div> 
                                     <div class="col-md-2" style="margin-top: 32px">
                                         <div class="form-group">
                                             <a href="cashadvance_new" class="btn btn-primary" id="btnNew" runat="server">Create</a>

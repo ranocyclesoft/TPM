@@ -82,9 +82,7 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- /.row -->
-                        <asp:HiddenField ID="hdnTotalQty" runat="server" />
-                        <asp:HiddenField ID="hdnTotalPrice" runat="server" />
+                        <!-- /.row --> 
                         <div class="card-header">
                             <h3 class="card-title">Details</h3>
                         </div>

@@ -5,71 +5,77 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\SOURCE\PUBLISH_TPM</_PublishTargetUrl>
-    <History>True|2026-10-28T02:10:28.8911508Z;True|2026-10-21T13:32:12.4874310+07:00;True|2026-10-05T14:58:08.0308223+07:00;True|2026-10-05T13:54:10.4236673+07:00;True|2026-09-30T10:12:48.1002904+07:00;True|2026-09-28T13:52:00.5349370+07:00;False|2026-09-28T13:49:59.1448501+07:00;False|2026-09-28T13:44:57.1475497+07:00;False|2026-09-28T13:43:40.2699164+07:00;True|2026-09-16T16:33:42.5660263+07:00;True|2026-09-16T10:52:28.8599906+07:00;True|2026-09-14T13:19:08.9105580+07:00;False|2026-09-10T15:40:52.6395212+07:00;False|2026-09-10T15:39:50.7405109+07:00;True|2026-09-10T14:37:48.4682593+07:00;</History>
+    <History>True|2026-11-26T06:05:03.7494943Z;True|2026-11-26T11:33:16.7000319+07:00;True|2026-11-25T13:48:26.2218107+07:00;True|2026-11-25T11:46:58.4511168+07:00;False|2026-11-25T11:46:32.6457563+07:00;True|2026-11-25T11:03:25.2887446+07:00;True|2026-10-28T09:10:28.8911508+07:00;True|2026-10-21T13:32:12.4874310+07:00;True|2026-10-05T14:58:08.0308223+07:00;True|2026-10-05T13:54:10.4236673+07:00;True|2026-09-30T10:12:48.1002904+07:00;True|2026-09-28T13:52:00.5349370+07:00;False|2026-09-28T13:49:59.1448501+07:00;False|2026-09-28T13:44:57.1475497+07:00;False|2026-09-28T13:43:40.2699164+07:00;True|2026-09-16T16:33:42.5660263+07:00;True|2026-09-16T10:52:28.8599906+07:00;True|2026-09-14T13:19:08.9105580+07:00;False|2026-09-10T15:40:52.6395212+07:00;False|2026-09-10T15:39:50.7405109+07:00;True|2026-09-10T14:37:48.4682593+07:00;</History>
   </PropertyGroup>
   <ItemGroup>
     <File Include="access_denied.aspx">
       <publishTime>12/29/2025 17:05:04</publishTime>
     </File>
+    <File Include="adminemkl/documentEMKL/documentEMKL_edit.aspx">
+      <publishTime>12/02/2026 13:34:25</publishTime>
+    </File>
+    <File Include="adminemkl/documentEMKL/documentEMKL_view.aspx">
+      <publishTime>12/03/2026 11:00:45</publishTime>
+    </File>
     <File Include="adminemkl/document_import/document_import_edit.aspx">
-      <publishTime>09/10/2026 13:43:35</publishTime>
+      <publishTime>11/09/2026 11:13:01</publishTime>
     </File>
     <File Include="adminemkl/document_import/document_import_view.aspx">
-      <publishTime>09/09/2026 15:52:33</publishTime>
+      <publishTime>11/09/2026 11:23:04</publishTime>
     </File>
     <File Include="admintrucking/cashadvance/cashadvance_edit.aspx">
-      <publishTime>10/22/2026 13:54:04</publishTime>
+      <publishTime>12/01/2026 18:02:58</publishTime>
     </File>
     <File Include="admintrucking/cashadvance/cashadvance_new.aspx">
-      <publishTime>10/22/2026 14:05:21</publishTime>
+      <publishTime>12/01/2026 17:59:16</publishTime>
     </File>
     <File Include="admintrucking/cashadvance/cashadvance_view.aspx">
-      <publishTime>09/07/2026 13:31:01</publishTime>
+      <publishTime>12/02/2026 13:48:39</publishTime>
     </File>
     <File Include="admintrucking/debitnote_truckingcoil/debitnote_truckingcoil_detail.aspx">
-      <publishTime>08/19/2026 17:55:58</publishTime>
+      <publishTime>11/09/2026 11:09:34</publishTime>
     </File>
     <File Include="admintrucking/debitnote_truckingcoil/debitnote_truckingcoil_edit.aspx">
-      <publishTime>08/28/2026 16:40:52</publishTime>
+      <publishTime>11/24/2026 14:29:15</publishTime>
     </File>
     <File Include="admintrucking/debitnote_truckingcoil/debitnote_truckingcoil_new.aspx">
-      <publishTime>08/28/2026 16:40:33</publishTime>
+      <publishTime>11/24/2026 14:29:02</publishTime>
     </File>
     <File Include="admintrucking/debitnote_truckingcoil/debitnote_truckingcoil_view.aspx">
-      <publishTime>08/27/2026 15:02:53</publishTime>
+      <publishTime>12/02/2026 13:48:49</publishTime>
     </File>
     <File Include="admintrucking/driversalary/driversalary_edit.aspx">
-      <publishTime>10/23/2026 16:20:37</publishTime>
+      <publishTime>11/09/2026 11:10:23</publishTime>
     </File>
     <File Include="admintrucking/driversalary/driversalary_new.aspx">
-      <publishTime>10/27/2026 10:02:48</publishTime>
+      <publishTime>11/09/2026 11:10:35</publishTime>
     </File>
     <File Include="admintrucking/driversalary/driversalary_view.aspx">
-      <publishTime>10/27/2026 13:40:34</publishTime>
+      <publishTime>12/02/2026 13:49:09</publishTime>
     </File>
     <File Include="admintrucking/finishing_truckingcoil/finishing_admtruckingcoil_edit.aspx">
-      <publishTime>10/22/2026 11:47:49</publishTime>
+      <publishTime>11/28/2026 11:15:22</publishTime>
     </File>
     <File Include="admintrucking/finishing_truckingcoil/finishing_admtruckingcoil_view.aspx">
-      <publishTime>08/06/2026 11:35:03</publishTime>
+      <publishTime>12/02/2026 13:49:22</publishTime>
     </File>
     <File Include="admintrucking/invoice_truckingcoil/invoice_truckingcoil_detail.aspx">
-      <publishTime>08/19/2026 11:42:50</publishTime>
+      <publishTime>11/09/2026 11:11:30</publishTime>
     </File>
     <File Include="admintrucking/invoice_truckingcoil/invoice_truckingcoil_edit.aspx">
-      <publishTime>10/22/2026 13:42:37</publishTime>
+      <publishTime>11/24/2026 14:02:19</publishTime>
     </File>
     <File Include="admintrucking/invoice_truckingcoil/invoice_truckingcoil_new.aspx">
-      <publishTime>10/22/2026 13:42:55</publishTime>
+      <publishTime>11/28/2026 11:43:29</publishTime>
     </File>
     <File Include="admintrucking/invoice_truckingcoil/invoice_truckingcoil_view.aspx">
-      <publishTime>10/22/2026 13:40:28</publishTime>
+      <publishTime>12/02/2026 13:49:32</publishTime>
     </File>
     <File Include="admintrucking/order_truckingcoil/order_admtruckingcoil_edit.aspx">
-      <publishTime>10/22/2026 10:22:45</publishTime>
+      <publishTime>11/28/2026 10:55:23</publishTime>
     </File>
     <File Include="admintrucking/order_truckingcoil/order_admtruckingcoil_view.aspx">
-      <publishTime>07/29/2026 11:15:38</publishTime>
+      <publishTime>12/02/2026 13:49:41</publishTime>
     </File>
     <File Include="App_Start/RouteConfig.cs">
       <publishTime>09/23/2026 15:01:22</publishTime>
@@ -78,13 +84,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>05/20/2020 21:04:00</publishTime>
     </File>
     <File Include="bin/clsTPM.dll">
-      <publishTime>10/28/2026 09:09:40</publishTime>
+      <publishTime>12/03/2026 17:37:17</publishTime>
     </File>
     <File Include="bin/clsTPM.dll.config">
       <publishTime>09/15/2023 16:53:02</publishTime>
     </File>
     <File Include="bin/clsTPM.pdb">
-      <publishTime>10/28/2026 09:09:40</publishTime>
+      <publishTime>12/03/2026 17:37:17</publishTime>
     </File>
     <File Include="bin/Dapper.dll">
       <publishTime>06/20/2023 19:36:10</publishTime>
@@ -471,13 +477,13 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/27/2018 19:22:12</publishTime>
     </File>
     <File Include="bin/WebTPM.dll">
-      <publishTime>10/28/2026 09:10:19</publishTime>
+      <publishTime>12/03/2026 17:37:21</publishTime>
     </File>
     <File Include="bin/WebTPM.pdb">
-      <publishTime>10/28/2026 09:10:19</publishTime>
+      <publishTime>12/03/2026 17:37:21</publishTime>
     </File>
     <File Include="bin/WebTPM.xml">
-      <publishTime>10/28/2026 09:10:19</publishTime>
+      <publishTime>12/03/2026 17:37:21</publishTime>
     </File>
     <File Include="bin/x64/SqlServerSpatial160.dll">
       <publishTime>10/08/2022 19:58:44</publishTime>
@@ -537,40 +543,40 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>04/30/2026 11:50:20</publishTime>
     </File>
     <File Include="Default.aspx">
-      <publishTime>09/16/2026 10:39:19</publishTime>
+      <publishTime>11/03/2026 15:49:41</publishTime>
     </File>
     <File Include="dispatcher/deliverystatus/deliverystatus_view.aspx">
-      <publishTime>10/26/2026 15:59:35</publishTime>
+      <publishTime>11/09/2026 10:52:08</publishTime>
     </File>
     <File Include="dispatcher/deliverystatus/orderstatus_view.aspx">
-      <publishTime>07/29/2026 11:14:47</publishTime>
+      <publishTime>12/02/2026 13:50:30</publishTime>
     </File>
     <File Include="dispatcher/dispatcherletter/dispatcherletter_edit.aspx">
-      <publishTime>10/21/2026 10:24:51</publishTime>
+      <publishTime>11/09/2026 10:52:30</publishTime>
     </File>
     <File Include="dispatcher/dispatcherletter/dispatcherletter_new.aspx">
-      <publishTime>10/21/2026 09:57:50</publishTime>
+      <publishTime>11/09/2026 10:52:37</publishTime>
     </File>
     <File Include="dispatcher/dispatcherletter/dispatcherletter_view.aspx">
-      <publishTime>09/07/2026 16:16:13</publishTime>
+      <publishTime>12/02/2026 13:50:40</publishTime>
     </File>
     <File Include="dispatcher/finishing_truckingcoil/finishing_truckingcoil_edit.aspx">
-      <publishTime>10/21/2026 15:06:20</publishTime>
+      <publishTime>11/19/2026 17:55:37</publishTime>
     </File>
     <File Include="dispatcher/finishing_truckingcoil/finishing_truckingcoil_update.aspx">
-      <publishTime>10/21/2026 15:05:53</publishTime>
+      <publishTime>11/20/2026 14:08:23</publishTime>
     </File>
     <File Include="dispatcher/finishing_truckingcoil/finishing_truckingcoil_view.aspx">
-      <publishTime>08/03/2026 11:14:17</publishTime>
+      <publishTime>12/02/2026 13:50:59</publishTime>
     </File>
     <File Include="dispatcher/order_truckingcoil/order_truckingcoil_edit.aspx">
-      <publishTime>10/26/2026 16:46:38</publishTime>
+      <publishTime>11/30/2026 11:10:12</publishTime>
     </File>
     <File Include="dispatcher/order_truckingcoil/order_truckingcoil_new.aspx">
-      <publishTime>10/26/2026 16:45:49</publishTime>
+      <publishTime>11/30/2026 11:09:43</publishTime>
     </File>
     <File Include="dispatcher/order_truckingcoil/order_truckingcoil_view.aspx">
-      <publishTime>08/06/2026 15:27:26</publishTime>
+      <publishTime>12/02/2026 13:51:26</publishTime>
     </File>
     <File Include="dist/css/adminlte.css">
       <publishTime>11/18/2025 11:35:17</publishTime>
@@ -679,6 +685,9 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="dist/img/boxed-bg.png">
       <publishTime>02/08/2022 03:33:09</publishTime>
+    </File>
+    <File Include="dist/img/cargo.jpg">
+      <publishTime>10/28/2019 17:40:52</publishTime>
     </File>
     <File Include="dist/img/credit/american-express.png">
       <publishTime>02/08/2022 03:33:09</publishTime>
@@ -810,25 +819,25 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>11/05/2025 15:09:13</publishTime>
     </File>
     <File Include="home/dashboard.aspx">
-      <publishTime>09/08/2026 13:37:18</publishTime>
+      <publishTime>11/09/2026 10:51:54</publishTime>
     </File>
     <File Include="import/orderemkl_edit.aspx">
-      <publishTime>10/27/2026 23:24:48</publishTime>
+      <publishTime>11/09/2026 13:35:06</publishTime>
     </File>
     <File Include="import/orderemkl_new.aspx">
-      <publishTime>10/27/2026 23:27:38</publishTime>
+      <publishTime>11/09/2026 13:35:48</publishTime>
     </File>
     <File Include="import/orderemkl_view.aspx">
-      <publishTime>09/24/2026 11:31:11</publishTime>
+      <publishTime>12/02/2026 13:51:53</publishTime>
     </File>
     <File Include="mechanic/repair/repair_edit.aspx">
-      <publishTime>10/21/2026 17:39:00</publishTime>
+      <publishTime>12/03/2026 17:37:02</publishTime>
     </File>
     <File Include="mechanic/repair/repair_new.aspx">
-      <publishTime>10/21/2026 17:38:19</publishTime>
+      <publishTime>12/03/2026 15:17:28</publishTime>
     </File>
     <File Include="mechanic/repair/repair_view.aspx">
-      <publishTime>10/22/2026 08:59:10</publishTime>
+      <publishTime>12/02/2026 13:52:12</publishTime>
     </File>
     <File Include="mechanic/sparepartrequest/sparepartrequest_approval_detail.aspx">
       <publishTime>07/03/2026 16:25:59</publishTime>
@@ -837,373 +846,373 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>07/03/2026 16:23:52</publishTime>
     </File>
     <File Include="mechanic/sparepartrequest/sparepartrequest_edit.aspx">
-      <publishTime>10/21/2026 14:11:59</publishTime>
+      <publishTime>12/02/2026 10:28:33</publishTime>
     </File>
     <File Include="mechanic/sparepartrequest/sparepartrequest_new.aspx">
-      <publishTime>10/22/2026 09:50:58</publishTime>
+      <publishTime>12/02/2026 10:52:20</publishTime>
     </File>
     <File Include="mechanic/sparepartrequest/sparepartrequest_view.aspx">
-      <publishTime>10/21/2026 14:41:48</publishTime>
+      <publishTime>12/02/2026 13:52:26</publishTime>
     </File>
     <File Include="parameter/activity/activity_edit.aspx">
-      <publishTime>04/27/2026 14:06:36</publishTime>
+      <publishTime>11/09/2026 09:34:10</publishTime>
     </File>
     <File Include="parameter/activity/activity_new.aspx">
-      <publishTime>04/27/2026 14:06:35</publishTime>
+      <publishTime>11/09/2026 09:34:20</publishTime>
     </File>
     <File Include="parameter/activity/activity_view.aspx">
-      <publishTime>09/15/2026 15:56:54</publishTime>
+      <publishTime>11/09/2026 09:34:29</publishTime>
     </File>
     <File Include="parameter/approvalschema/approvalschema_edit.aspx">
-      <publishTime>09/15/2026 15:56:54</publishTime>
+      <publishTime>11/09/2026 09:34:46</publishTime>
     </File>
     <File Include="parameter/approvalschema/approvalschema_new.aspx">
-      <publishTime>09/15/2026 15:56:54</publishTime>
+      <publishTime>11/09/2026 09:34:56</publishTime>
     </File>
     <File Include="parameter/approvalschema/approvalschema_view.aspx">
-      <publishTime>07/29/2026 11:08:36</publishTime>
+      <publishTime>11/09/2026 09:35:06</publishTime>
     </File>
     <File Include="parameter/bank/bank_edit.aspx">
-      <publishTime>03/17/2026 09:38:09</publishTime>
+      <publishTime>11/09/2026 09:35:22</publishTime>
     </File>
     <File Include="parameter/bank/bank_new.aspx">
-      <publishTime>03/17/2026 09:37:58</publishTime>
+      <publishTime>11/09/2026 09:35:29</publishTime>
     </File>
     <File Include="parameter/bank/bank_view.aspx">
-      <publishTime>09/14/2026 10:53:05</publishTime>
+      <publishTime>11/09/2026 09:35:43</publishTime>
     </File>
     <File Include="parameter/behandle_emklprice/behandle_emklprice_edit.aspx">
-      <publishTime>09/28/2026 10:46:30</publishTime>
+      <publishTime>11/09/2026 09:35:58</publishTime>
     </File>
     <File Include="parameter/behandle_emklprice/behandle_emklprice_new.aspx">
-      <publishTime>09/28/2026 10:46:18</publishTime>
+      <publishTime>11/09/2026 09:36:07</publishTime>
     </File>
     <File Include="parameter/behandle_emklprice/behandle_emklprice_view.aspx">
-      <publishTime>09/15/2026 15:56:54</publishTime>
+      <publishTime>11/09/2026 09:36:16</publishTime>
     </File>
     <File Include="parameter/branch/branch_edit.aspx">
-      <publishTime>03/17/2026 09:37:40</publishTime>
+      <publishTime>11/09/2026 09:36:28</publishTime>
     </File>
     <File Include="parameter/branch/branch_new.aspx">
-      <publishTime>03/17/2026 09:37:33</publishTime>
+      <publishTime>11/09/2026 09:36:36</publishTime>
     </File>
     <File Include="parameter/branch/branch_view.aspx">
-      <publishTime>07/29/2026 11:09:03</publishTime>
+      <publishTime>11/09/2026 09:36:47</publishTime>
     </File>
     <File Include="parameter/brand/brand_edit.aspx">
-      <publishTime>03/17/2026 09:37:10</publishTime>
+      <publishTime>11/09/2026 09:36:56</publishTime>
     </File>
     <File Include="parameter/brand/brand_new.aspx">
-      <publishTime>03/17/2026 09:37:04</publishTime>
+      <publishTime>11/09/2026 09:37:04</publishTime>
     </File>
     <File Include="parameter/brand/brand_view.aspx">
-      <publishTime>07/29/2026 11:09:11</publishTime>
+      <publishTime>11/09/2026 09:37:13</publishTime>
     </File>
     <File Include="parameter/coa/coa_edit.aspx">
-      <publishTime>04/15/2026 13:52:02</publishTime>
+      <publishTime>11/09/2026 09:37:25</publishTime>
     </File>
     <File Include="parameter/coa/coa_new.aspx">
-      <publishTime>06/02/2026 11:19:34</publishTime>
+      <publishTime>11/09/2026 09:37:36</publishTime>
     </File>
     <File Include="parameter/coa/coa_view.aspx">
-      <publishTime>09/15/2026 15:56:54</publishTime>
+      <publishTime>11/09/2026 09:37:49</publishTime>
     </File>
     <File Include="parameter/coilprice/coilprice_edit.aspx">
-      <publishTime>03/17/2026 09:36:54</publishTime>
+      <publishTime>11/09/2026 09:37:58</publishTime>
     </File>
     <File Include="parameter/coilprice/coilprice_new.aspx">
-      <publishTime>03/17/2026 09:36:48</publishTime>
+      <publishTime>11/09/2026 09:38:10</publishTime>
     </File>
     <File Include="parameter/coilprice/coilprice_view.aspx">
-      <publishTime>09/15/2026 15:56:53</publishTime>
+      <publishTime>11/09/2026 09:40:16</publishTime>
     </File>
     <File Include="parameter/commission/commission_edit.aspx">
-      <publishTime>04/13/2026 16:30:15</publishTime>
+      <publishTime>11/09/2026 09:40:34</publishTime>
     </File>
     <File Include="parameter/commission/commission_new.aspx">
-      <publishTime>04/13/2026 17:29:34</publishTime>
+      <publishTime>11/09/2026 09:40:42</publishTime>
     </File>
     <File Include="parameter/commission/commission_view.aspx">
-      <publishTime>09/15/2026 15:56:53</publishTime>
+      <publishTime>11/09/2026 09:40:51</publishTime>
     </File>
     <File Include="parameter/companyinfo/companyinfo_edit.aspx">
-      <publishTime>03/31/2026 17:18:05</publishTime>
+      <publishTime>11/09/2026 09:41:06</publishTime>
     </File>
     <File Include="parameter/companyinfo/companyinfo_new.aspx">
-      <publishTime>03/31/2026 17:18:16</publishTime>
+      <publishTime>11/09/2026 09:41:14</publishTime>
     </File>
     <File Include="parameter/companyinfo/companyinfo_view.aspx">
-      <publishTime>07/29/2026 11:09:45</publishTime>
+      <publishTime>11/09/2026 09:41:22</publishTime>
     </File>
     <File Include="parameter/container/container_edit.aspx">
-      <publishTime>03/17/2026 09:36:30</publishTime>
+      <publishTime>11/09/2026 09:41:33</publishTime>
     </File>
     <File Include="parameter/container/container_new.aspx">
-      <publishTime>06/18/2026 15:16:45</publishTime>
+      <publishTime>11/09/2026 09:41:55</publishTime>
     </File>
     <File Include="parameter/container/container_view.aspx">
-      <publishTime>07/29/2026 11:09:51</publishTime>
+      <publishTime>11/09/2026 09:42:06</publishTime>
     </File>
     <File Include="parameter/counter/counter_edit.aspx">
-      <publishTime>03/17/2026 17:05:12</publishTime>
+      <publishTime>11/09/2026 09:42:19</publishTime>
     </File>
     <File Include="parameter/counter/counter_new.aspx">
-      <publishTime>03/17/2026 11:30:26</publishTime>
+      <publishTime>11/09/2026 09:42:25</publishTime>
     </File>
     <File Include="parameter/counter/counter_view.aspx">
-      <publishTime>08/19/2026 16:53:26</publishTime>
+      <publishTime>11/09/2026 09:42:34</publishTime>
     </File>
     <File Include="parameter/customer/customer_edit.aspx">
-      <publishTime>09/30/2026 14:16:23</publishTime>
+      <publishTime>11/09/2026 11:56:13</publishTime>
     </File>
     <File Include="parameter/customer/customer_new.aspx">
-      <publishTime>08/11/2026 23:14:31</publishTime>
+      <publishTime>11/09/2026 11:44:48</publishTime>
     </File>
     <File Include="parameter/customer/customer_view.aspx">
-      <publishTime>09/30/2026 14:33:55</publishTime>
+      <publishTime>11/09/2026 11:43:22</publishTime>
     </File>
     <File Include="parameter/custom_emklprice/custom_emklprice_edit.aspx">
-      <publishTime>10/08/2026 09:53:08</publishTime>
+      <publishTime>11/09/2026 09:42:49</publishTime>
     </File>
     <File Include="parameter/custom_emklprice/custom_emklprice_new.aspx">
-      <publishTime>10/08/2026 09:53:12</publishTime>
+      <publishTime>11/09/2026 09:42:57</publishTime>
     </File>
     <File Include="parameter/custom_emklprice/custom_emklprice_view.aspx">
-      <publishTime>09/15/2026 15:56:53</publishTime>
+      <publishTime>11/09/2026 09:43:06</publishTime>
     </File>
     <File Include="parameter/depo/depo_edit.aspx">
-      <publishTime>04/15/2026 15:56:04</publishTime>
+      <publishTime>11/09/2026 09:44:25</publishTime>
     </File>
     <File Include="parameter/depo/depo_new.aspx">
-      <publishTime>04/15/2026 15:56:27</publishTime>
+      <publishTime>11/09/2026 09:44:33</publishTime>
     </File>
     <File Include="parameter/depo/depo_view.aspx">
-      <publishTime>07/29/2026 11:10:20</publishTime>
+      <publishTime>11/09/2026 09:44:44</publishTime>
     </File>
     <File Include="parameter/destination/destination_edit.aspx">
-      <publishTime>03/17/2026 09:34:20</publishTime>
+      <publishTime>11/09/2026 09:44:59</publishTime>
     </File>
     <File Include="parameter/destination/destination_new.aspx">
-      <publishTime>03/17/2026 09:34:07</publishTime>
+      <publishTime>11/09/2026 09:45:07</publishTime>
     </File>
     <File Include="parameter/destination/destination_view.aspx">
-      <publishTime>07/29/2026 11:10:26</publishTime>
+      <publishTime>11/09/2026 09:45:15</publishTime>
     </File>
     <File Include="parameter/driver/driver_edit.aspx">
-      <publishTime>04/21/2026 13:43:59</publishTime>
+      <publishTime>11/09/2026 09:45:24</publishTime>
     </File>
     <File Include="parameter/driver/driver_new.aspx">
-      <publishTime>04/21/2026 13:43:45</publishTime>
+      <publishTime>11/09/2026 09:45:35</publishTime>
     </File>
     <File Include="parameter/driver/driver_view.aspx">
-      <publishTime>07/29/2026 11:10:33</publishTime>
+      <publishTime>11/09/2026 09:45:45</publishTime>
     </File>
     <File Include="parameter/employee/employee_edit.aspx">
-      <publishTime>09/15/2026 16:23:46</publishTime>
+      <publishTime>11/09/2026 09:45:59</publishTime>
     </File>
     <File Include="parameter/employee/employee_new.aspx">
-      <publishTime>09/15/2026 16:24:07</publishTime>
+      <publishTime>11/09/2026 09:46:11</publishTime>
     </File>
     <File Include="parameter/employee/employee_view.aspx">
-      <publishTime>09/15/2026 16:54:41</publishTime>
+      <publishTime>11/09/2026 09:46:25</publishTime>
     </File>
     <File Include="parameter/goods/goods_edit.aspx">
-      <publishTime>04/07/2026 10:30:13</publishTime>
+      <publishTime>11/09/2026 09:46:38</publishTime>
     </File>
     <File Include="parameter/goods/goods_new.aspx">
-      <publishTime>04/07/2026 10:28:48</publishTime>
+      <publishTime>11/09/2026 09:46:50</publishTime>
     </File>
     <File Include="parameter/goods/goods_view.aspx">
-      <publishTime>09/22/2026 09:52:07</publishTime>
+      <publishTime>11/09/2026 09:47:01</publishTime>
     </File>
     <File Include="parameter/item/item_edit.aspx">
-      <publishTime>09/21/2026 20:33:28</publishTime>
+      <publishTime>11/09/2026 09:47:14</publishTime>
     </File>
     <File Include="parameter/item/item_new.aspx">
-      <publishTime>09/21/2026 17:44:05</publishTime>
+      <publishTime>11/09/2026 09:47:30</publishTime>
     </File>
     <File Include="parameter/item/item_view.aspx">
-      <publishTime>09/22/2026 09:28:13</publishTime>
+      <publishTime>11/09/2026 09:47:44</publishTime>
     </File>
     <File Include="parameter/itemcategory/itemcategory_edit.aspx">
-      <publishTime>03/17/2026 09:32:30</publishTime>
+      <publishTime>11/09/2026 09:48:02</publishTime>
     </File>
     <File Include="parameter/itemcategory/itemcategory_new.aspx">
-      <publishTime>03/17/2026 11:27:40</publishTime>
+      <publishTime>11/09/2026 09:48:10</publishTime>
     </File>
     <File Include="parameter/itemcategory/itemcategory_view.aspx">
-      <publishTime>07/29/2026 11:10:59</publishTime>
+      <publishTime>11/09/2026 09:48:21</publishTime>
     </File>
     <File Include="parameter/loadingunloading/loadingunloading_edit.aspx">
-      <publishTime>08/11/2026 17:16:17</publishTime>
+      <publishTime>11/09/2026 09:49:18</publishTime>
     </File>
     <File Include="parameter/loadingunloading/loadingunloading_new.aspx">
-      <publishTime>09/15/2026 17:27:54</publishTime>
+      <publishTime>11/09/2026 09:49:32</publishTime>
     </File>
     <File Include="parameter/loadingunloading/loadingunloading_view.aspx">
-      <publishTime>09/15/2026 15:56:52</publishTime>
+      <publishTime>11/09/2026 09:50:14</publishTime>
     </File>
     <File Include="parameter/location/location_edit.aspx">
-      <publishTime>03/17/2026 09:28:41</publishTime>
+      <publishTime>11/09/2026 09:51:09</publishTime>
     </File>
     <File Include="parameter/location/location_new.aspx">
-      <publishTime>03/17/2026 09:27:37</publishTime>
+      <publishTime>11/09/2026 09:51:19</publishTime>
     </File>
     <File Include="parameter/location/location_view.aspx">
-      <publishTime>07/29/2026 11:11:19</publishTime>
+      <publishTime>11/09/2026 09:51:37</publishTime>
     </File>
     <File Include="parameter/pettycash/pettycash_edit.aspx">
-      <publishTime>04/16/2026 10:20:04</publishTime>
+      <publishTime>11/09/2026 09:51:51</publishTime>
     </File>
     <File Include="parameter/pettycash/pettycash_new.aspx">
-      <publishTime>04/16/2026 10:19:56</publishTime>
+      <publishTime>11/09/2026 09:52:02</publishTime>
     </File>
     <File Include="parameter/pettycash/pettycash_view.aspx">
-      <publishTime>09/15/2026 15:56:52</publishTime>
+      <publishTime>11/09/2026 09:52:14</publishTime>
     </File>
     <File Include="parameter/pibemkl/pibemkl_edit.aspx">
-      <publishTime>04/22/2026 09:47:45</publishTime>
+      <publishTime>11/09/2026 09:56:22</publishTime>
     </File>
     <File Include="parameter/pibemkl/pibemkl_new.aspx">
-      <publishTime>04/22/2026 09:47:34</publishTime>
+      <publishTime>11/09/2026 09:56:30</publishTime>
     </File>
     <File Include="parameter/pibemkl/pibemkl_view.aspx">
-      <publishTime>09/15/2026 15:56:52</publishTime>
+      <publishTime>11/09/2026 09:56:36</publishTime>
     </File>
     <File Include="parameter/position/position_edit.aspx">
-      <publishTime>03/17/2026 10:03:53</publishTime>
+      <publishTime>11/09/2026 09:57:02</publishTime>
     </File>
     <File Include="parameter/position/position_new.aspx">
-      <publishTime>03/17/2026 10:04:21</publishTime>
+      <publishTime>11/09/2026 09:57:13</publishTime>
     </File>
     <File Include="parameter/position/position_view.aspx">
-      <publishTime>07/29/2026 11:11:40</publishTime>
+      <publishTime>11/09/2026 09:57:24</publishTime>
     </File>
     <File Include="parameter/salary/salary_edit.aspx">
-      <publishTime>04/15/2026 10:42:40</publishTime>
+      <publishTime>11/09/2026 09:57:37</publishTime>
     </File>
     <File Include="parameter/salary/salary_new.aspx">
-      <publishTime>04/16/2026 10:47:56</publishTime>
+      <publishTime>11/09/2026 09:57:45</publishTime>
     </File>
     <File Include="parameter/salary/salary_view.aspx">
-      <publishTime>09/15/2026 15:56:51</publishTime>
+      <publishTime>11/09/2026 09:57:54</publishTime>
     </File>
     <File Include="parameter/ship/ship_edit.aspx">
-      <publishTime>03/17/2026 10:10:56</publishTime>
+      <publishTime>11/09/2026 09:58:19</publishTime>
     </File>
     <File Include="parameter/ship/ship_new.aspx">
-      <publishTime>03/17/2026 10:08:30</publishTime>
+      <publishTime>11/09/2026 09:58:28</publishTime>
     </File>
     <File Include="parameter/ship/ship_view.aspx">
-      <publishTime>07/29/2026 11:11:56</publishTime>
+      <publishTime>11/09/2026 09:58:38</publishTime>
     </File>
     <File Include="parameter/shippingcompany/shippingcompany_edit.aspx">
-      <publishTime>04/15/2026 17:12:51</publishTime>
+      <publishTime>11/09/2026 09:58:52</publishTime>
     </File>
     <File Include="parameter/shippingcompany/shippingcompany_new.aspx">
-      <publishTime>04/15/2026 17:17:02</publishTime>
+      <publishTime>11/09/2026 09:59:01</publishTime>
     </File>
     <File Include="parameter/shippingcompany/shippingcompany_view.aspx">
-      <publishTime>07/29/2026 11:12:03</publishTime>
+      <publishTime>11/09/2026 09:59:12</publishTime>
     </File>
     <File Include="parameter/taxinvoice/taxinvoice_edit.aspx">
-      <publishTime>04/07/2026 14:50:54</publishTime>
+      <publishTime>11/09/2026 09:59:45</publishTime>
     </File>
     <File Include="parameter/taxinvoice/taxinvoice_new.aspx">
-      <publishTime>04/07/2026 14:50:59</publishTime>
+      <publishTime>11/09/2026 09:59:35</publishTime>
     </File>
     <File Include="parameter/taxinvoice/taxinvoice_view.aspx">
-      <publishTime>07/29/2026 11:12:10</publishTime>
+      <publishTime>11/09/2026 09:59:57</publishTime>
     </File>
     <File Include="parameter/trailer/trailer_edit.aspx">
-      <publishTime>09/17/2026 11:13:10</publishTime>
+      <publishTime>11/09/2026 10:00:20</publishTime>
     </File>
     <File Include="parameter/trailer/trailer_new.aspx">
-      <publishTime>09/17/2026 11:13:01</publishTime>
+      <publishTime>11/09/2026 10:00:29</publishTime>
     </File>
     <File Include="parameter/trailer/trailer_view.aspx">
-      <publishTime>09/21/2026 13:39:14</publishTime>
+      <publishTime>11/09/2026 10:02:38</publishTime>
     </File>
     <File Include="parameter/truckingprice/truckingprice_edit.aspx">
-      <publishTime>04/15/2026 14:31:08</publishTime>
+      <publishTime>11/09/2026 10:07:14</publishTime>
     </File>
     <File Include="parameter/truckingprice/truckingprice_new.aspx">
-      <publishTime>04/15/2026 14:31:01</publishTime>
+      <publishTime>11/09/2026 10:07:42</publishTime>
     </File>
     <File Include="parameter/truckingprice/truckingprice_view.aspx">
-      <publishTime>09/15/2026 15:56:51</publishTime>
+      <publishTime>11/09/2026 10:05:27</publishTime>
     </File>
     <File Include="parameter/trucking_emklprice/trucking_emklprice_edit.aspx">
-      <publishTime>10/07/2026 14:39:53</publishTime>
+      <publishTime>11/09/2026 10:03:01</publishTime>
     </File>
     <File Include="parameter/trucking_emklprice/trucking_emklprice_new.aspx">
-      <publishTime>10/07/2026 14:41:53</publishTime>
+      <publishTime>11/09/2026 10:03:17</publishTime>
     </File>
     <File Include="parameter/trucking_emklprice/trucking_emklprice_view.aspx">
-      <publishTime>10/07/2026 14:55:02</publishTime>
+      <publishTime>11/09/2026 10:03:30</publishTime>
     </File>
     <File Include="parameter/trucking_vendorprice/trucking_vendorprice_edit.aspx">
-      <publishTime>04/15/2026 14:31:25</publishTime>
+      <publishTime>11/09/2026 10:06:03</publishTime>
     </File>
     <File Include="parameter/trucking_vendorprice/trucking_vendorprice_new.aspx">
-      <publishTime>04/15/2026 14:31:17</publishTime>
+      <publishTime>11/09/2026 10:04:14</publishTime>
     </File>
     <File Include="parameter/trucking_vendorprice/trucking_vendorprice_view.aspx">
-      <publishTime>09/15/2026 15:56:50</publishTime>
+      <publishTime>11/09/2026 10:04:33</publishTime>
     </File>
     <File Include="parameter/ujcoil/ujcoil_edit.aspx">
-      <publishTime>04/15/2026 17:00:55</publishTime>
+      <publishTime>11/09/2026 10:10:36</publishTime>
     </File>
     <File Include="parameter/ujcoil/ujcoil_new.aspx">
-      <publishTime>04/15/2026 17:00:44</publishTime>
+      <publishTime>11/09/2026 10:10:14</publishTime>
     </File>
     <File Include="parameter/ujcoil/ujcoil_view.aspx">
-      <publishTime>09/15/2026 15:56:50</publishTime>
+      <publishTime>11/09/2026 10:10:56</publishTime>
     </File>
     <File Include="parameter/ujngepok/ujngepok_edit.aspx">
-      <publishTime>04/15/2026 17:00:31</publishTime>
+      <publishTime>11/09/2026 10:12:23</publishTime>
     </File>
     <File Include="parameter/ujngepok/ujngepok_new.aspx">
-      <publishTime>04/15/2026 17:00:15</publishTime>
+      <publishTime>11/09/2026 10:13:25</publishTime>
     </File>
     <File Include="parameter/ujngepok/ujngepok_view.aspx">
-      <publishTime>09/15/2026 15:56:50</publishTime>
+      <publishTime>11/09/2026 10:12:51</publishTime>
     </File>
     <File Include="parameter/ujtrucking/ujtrucking_edit.aspx">
-      <publishTime>04/15/2026 17:00:02</publishTime>
+      <publishTime>11/09/2026 10:13:45</publishTime>
     </File>
     <File Include="parameter/ujtrucking/ujtrucking_new.aspx">
-      <publishTime>04/15/2026 16:59:37</publishTime>
+      <publishTime>11/09/2026 10:14:58</publishTime>
     </File>
     <File Include="parameter/ujtrucking/ujtrucking_view.aspx">
-      <publishTime>09/15/2026 15:56:50</publishTime>
+      <publishTime>11/09/2026 10:15:34</publishTime>
     </File>
     <File Include="parameter/uom/uom_edit.aspx">
-      <publishTime>04/02/2026 11:39:48</publishTime>
+      <publishTime>11/09/2026 10:16:12</publishTime>
     </File>
     <File Include="parameter/uom/uom_new.aspx">
-      <publishTime>03/17/2026 11:03:08</publishTime>
+      <publishTime>11/09/2026 10:16:32</publishTime>
     </File>
     <File Include="parameter/uom/uom_view.aspx">
-      <publishTime>07/29/2026 11:13:03</publishTime>
+      <publishTime>11/09/2026 10:16:57</publishTime>
     </File>
     <File Include="parameter/vehicle/vehicle_edit.aspx">
-      <publishTime>09/21/2026 11:49:57</publishTime>
+      <publishTime>11/09/2026 10:18:02</publishTime>
     </File>
     <File Include="parameter/vehicle/vehicle_new.aspx">
-      <publishTime>09/21/2026 11:49:53</publishTime>
+      <publishTime>11/09/2026 10:19:28</publishTime>
     </File>
     <File Include="parameter/vehicle/vehicle_view.aspx">
-      <publishTime>07/29/2026 11:13:07</publishTime>
+      <publishTime>11/09/2026 10:19:42</publishTime>
     </File>
     <File Include="parameter/vendor/vendor_edit.aspx">
-      <publishTime>04/07/2026 15:48:51</publishTime>
+      <publishTime>11/09/2026 10:20:18</publishTime>
     </File>
     <File Include="parameter/vendor/vendor_new.aspx">
-      <publishTime>04/07/2026 15:48:36</publishTime>
+      <publishTime>11/09/2026 10:20:43</publishTime>
     </File>
     <File Include="parameter/vendor/vendor_view.aspx">
-      <publishTime>09/14/2026 14:18:41</publishTime>
+      <publishTime>11/09/2026 10:21:01</publishTime>
     </File>
     <File Include="plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.css">
       <publishTime>02/08/2022 03:33:09</publishTime>
@@ -7158,40 +7167,40 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>02/08/2022 03:33:09</publishTime>
     </File>
     <File Include="security/audittrail/accessaudittrail_view.aspx">
-      <publishTime>04/30/2026 11:15:48</publishTime>
+      <publishTime>11/09/2026 10:26:57</publishTime>
     </File>
     <File Include="security/audittrail/transactionaudittrail_view.aspx">
-      <publishTime>04/30/2026 11:15:41</publishTime>
+      <publishTime>11/09/2026 10:27:05</publishTime>
     </File>
     <File Include="security/loginpolicy/loginpolicy_edit.aspx">
-      <publishTime>03/27/2026 10:44:34</publishTime>
+      <publishTime>11/09/2026 10:27:13</publishTime>
     </File>
     <File Include="security/loginpolicy/loginpolicy_view.aspx">
-      <publishTime>04/30/2026 11:15:43</publishTime>
+      <publishTime>11/09/2026 10:27:20</publishTime>
     </File>
     <File Include="security/myaccount/myaccount.aspx">
-      <publishTime>04/30/2026 17:19:57</publishTime>
+      <publishTime>11/09/2026 10:27:29</publishTime>
     </File>
     <File Include="security/user/user_edit.aspx">
-      <publishTime>04/30/2026 17:20:10</publishTime>
+      <publishTime>11/09/2026 10:27:48</publishTime>
     </File>
     <File Include="security/user/user_new.aspx">
-      <publishTime>04/07/2026 13:29:04</publishTime>
+      <publishTime>11/09/2026 10:28:02</publishTime>
     </File>
     <File Include="security/user/user_view.aspx">
-      <publishTime>07/29/2026 11:13:27</publishTime>
+      <publishTime>11/09/2026 10:28:16</publishTime>
     </File>
     <File Include="security/usergroup/usergroup_edit.aspx">
-      <publishTime>04/07/2026 13:40:26</publishTime>
+      <publishTime>11/17/2026 13:14:52</publishTime>
     </File>
     <File Include="security/usergroup/usergroup_new.aspx">
-      <publishTime>03/11/2026 11:31:36</publishTime>
+      <publishTime>11/17/2026 13:14:59</publishTime>
     </File>
     <File Include="security/usergroup/usergroup_view.aspx">
-      <publishTime>07/29/2026 11:13:42</publishTime>
+      <publishTime>11/09/2026 10:31:38</publishTime>
     </File>
     <File Include="security/userlock/userlock_view.aspx">
-      <publishTime>04/30/2026 11:15:48</publishTime>
+      <publishTime>11/09/2026 10:32:06</publishTime>
     </File>
     <File Include="Site.Mobile.Master">
       <publishTime>09/10/2026 15:50:20</publishTime>
@@ -7203,16 +7212,16 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>09/10/2026 15:50:20</publishTime>
     </File>
     <File Include="SiteMasterPage.Master">
-      <publishTime>10/12/2026 10:31:26</publishTime>
+      <publishTime>12/02/2026 13:43:21</publishTime>
     </File>
     <File Include="vehiclechecker/vehiclechecker_edit.aspx">
-      <publishTime>10/19/2026 16:21:09</publishTime>
+      <publishTime>11/26/2026 16:37:25</publishTime>
     </File>
     <File Include="vehiclechecker/vehiclechecker_new.aspx">
-      <publishTime>09/30/2026 17:49:01</publishTime>
+      <publishTime>11/26/2026 16:37:22</publishTime>
     </File>
     <File Include="vehiclechecker/vehiclechecker_view.aspx">
-      <publishTime>10/08/2026 13:54:36</publishTime>
+      <publishTime>12/02/2026 13:52:42</publishTime>
     </File>
     <File Include="ViewSwitcher.ascx">
       <publishTime>09/10/2026 15:50:19</publishTime>
@@ -7224,28 +7233,28 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>09/10/2026 15:50:19</publishTime>
     </File>
     <File Include="warehouse/goodsreceived/goodsreceived_edit.aspx">
-      <publishTime>09/15/2026 15:56:53</publishTime>
+      <publishTime>11/30/2026 10:59:56</publishTime>
     </File>
     <File Include="warehouse/goodsreceived/goodsreceived_new.aspx">
-      <publishTime>09/15/2026 15:56:52</publishTime>
+      <publishTime>11/28/2026 00:58:39</publishTime>
     </File>
     <File Include="warehouse/goodsreceived/goodsreceived_view.aspx">
-      <publishTime>07/29/2026 11:13:51</publishTime>
+      <publishTime>12/02/2026 13:52:58</publishTime>
     </File>
     <File Include="warehouse/stocksparepart/stocksparepart_detail.aspx">
-      <publishTime>09/15/2026 15:56:51</publishTime>
+      <publishTime>11/17/2026 10:11:35</publishTime>
     </File>
     <File Include="warehouse/stocksparepart/stocksparepart_edit.aspx">
-      <publishTime>06/29/2026 13:27:39</publishTime>
+      <publishTime>11/09/2026 10:35:13</publishTime>
     </File>
     <File Include="warehouse/stocksparepart/stocksparepart_new.aspx">
-      <publishTime>06/29/2026 13:27:46</publishTime>
+      <publishTime>11/09/2026 10:35:27</publishTime>
     </File>
     <File Include="warehouse/stocksparepart/stocksparepart_view.aspx">
-      <publishTime>09/16/2026 14:55:17</publishTime>
+      <publishTime>12/02/2026 13:53:11</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>10/28/2026 09:10:21</publishTime>
+      <publishTime>12/03/2026 16:36:43</publishTime>
     </File>
     <File Include="x64/SqlServerSpatial160.dll">
       <publishTime>10/08/2022 19:58:44</publishTime>

@@ -564,7 +564,7 @@
                                 </a>
                                 <ul class="nav nav-treeview">
                                     <li class="nav-item">
-                                        <a href="<%=ResolveUrl("~") %>adminemkl/document_import/document_import_view" class="nav-link">
+                                        <a href="<%=ResolveUrl("~") %>adminemkl/documentEMKL/documentEMKL_view" class="nav-link">
                                             <i class="far fa-circle nav-icon"></i>
                                             <p>Doc. Import</p>
                                         </a>

@@ -680,7 +680,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group text-right">
-                                    <label for="lblTotalLO">Total LO Price :</label>
+                                    <label for="lblTotalLO">Total Debit Note Price :</label>
                                 </div>
                             </div>
                             <div class="col-md-2">

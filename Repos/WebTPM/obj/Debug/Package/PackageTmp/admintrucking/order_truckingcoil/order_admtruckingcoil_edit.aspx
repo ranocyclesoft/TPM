@@ -311,8 +311,7 @@
 
                                         <ItemTemplate>
                                             <tr>
-                                                <td><%# Eval("No") %>
-                                                <td>
+                                                <td><%# Eval("No") %></td>
                                                 <td><%# Eval("Container_No") %></td>
                                                 <td><%# Eval("Size") %></td>
                                             </tr>

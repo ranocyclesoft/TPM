@@ -23,16 +23,13 @@
 
         function retrieveChecker() {
             var ddlVehicleChecker = document.getElementById('<%= ddlVehicleChecker.ClientID %>');
-            var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
             var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
             if (ddlVehicleChecker.value !== '0') {
                 $("#chbChecker").prop("checked", true);
-                ddlVehicle.disabled = true;
                 ddlVehicleChecker.disabled = false;
                 ddlGarasi.disabled = true;
             } else {
                 $("#chbChecker").prop("checked", false);
-                ddlVehicle.disabled = false;
                 ddlVehicleChecker.disabled = true;
                 ddlGarasi.disabled = false;
             }
@@ -51,6 +48,7 @@
                 $("#chbChecker").prop("checked", true);
             }
             else {
+                $('#<%= ddlVehicleChecker.ClientID %>').val('0').change();
                 ddlVehicleChecker.disabled = true;
                 ddlGarasi.disabled = false;
                 ddlVehicle.disabled = false
@@ -189,7 +187,7 @@
                                 <div class="form-group">
                                     <label for="Location">Location</label><br />
                                     <asp:RadioButton ID="rbWorkshop" runat="server" Text="&nbsp Workshop" value="Workshop" GroupName="Gender" Checked="true" />&nbsp&nbsp&nbsp&nbsp
-                                    <asp:RadioButton ID="rbStoring" runat="server" Text="&nbsp Storing" value="Storing" GroupName="Gender"/>
+                                    <asp:RadioButton ID="rbStoring" runat="server" Text="&nbsp Storing" value="Storing" GroupName="Gender" />
                                 </div>
                             </div>
                             <div class="col-md-6">

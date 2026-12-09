@@ -6,7 +6,7 @@
         $(function () {
             $("#datatable").DataTable({
                 "responsive": true,
-                "lengthChange": false,
+                "lengthChange": true,
                 "autoWidth": false,
                 "buttons": [
                     {
@@ -65,9 +65,9 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Stock Sparepart</h1>
-                    </div> 
-                </div> 
-            </div> 
+                    </div>
+                </div>
+            </div>
         </div>
         <!-- /.content-header -->
         <!-- Main content -->
@@ -76,7 +76,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card table-responsive">
-                            <div class="card-header"> 
+                            <div class="card-header">
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -113,8 +113,8 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr class="text-center">
-                                                    <th>Item Code</th> 
-                                                    <th>Item Name</th> 
+                                                    <th>Item Code</th>
+                                                    <th>Item Name</th>
                                                     <th>Remaining Qty</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
@@ -123,16 +123,17 @@
                                     </HeaderTemplate>
 
                                     <ItemTemplate>
-                                        <tr> 
-                                            <td><%# Eval("Code_Item") %></td>  
-                                            <td><%# Eval("Name_Item") %></td>  
+                                        <tr>
+                                            <td><%# Eval("Code_Item") %></td>
+                                            <td><%# Eval("Name_Item") %></td>
                                             <td class="text-center"><%# Eval("Qty") %></td>
                                             <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnDetail" Text="Detail" CommandArgument='<%# Eval("Pk_StockSparepart") %>' CommandName="DetailStockSparepart" />
+                                                <asp:LinkButton runat="server" ID="btnDetail" Text="Detail" CommandArgument='<%# Eval("Pk_Item") %>' CommandName="DetailStockSparepart" />
+                                                <%--    | 
+                                            <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_StockSparepart") %>' CommandName="EditStockSparepart" />
                                                 | 
-                                             <%--   <asp:LinkButton runat="server" ID="btnEdit" Text="Edit" CommandArgument='<%# Eval("Pk_StockSparepart") %>' CommandName="EditStockSparepart" />
-                                                | --%>
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_StockSparepart") %>','<%# Eval("Name_Item") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_Item") %>','<%# Eval("Name_Item") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                --%>
                                             </td>
                                         </tr>
                                     </ItemTemplate>

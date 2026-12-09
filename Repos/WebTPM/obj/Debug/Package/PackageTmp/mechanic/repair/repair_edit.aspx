@@ -14,16 +14,13 @@
 
         function retrieveSparepart() {
             var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>');
-            var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
             var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
             if (ddlSparepartRequest.value !== '0') {
                 $("#chbSparepart").prop("checked", true);
-                ddlVehicle.disabled = true;
                 ddlSparepartRequest.disabled = false;
                 ddlGarasi.disabled = true;
             } else {
                 $("#chbSparepart").prop("checked", false);
-                ddlVehicle.disabled = false;
                 ddlSparepartRequest.disabled = true;
                 ddlGarasi.disabled = false;
             }
@@ -33,18 +30,25 @@
             var ddlSparepartRequest = document.getElementById('<%= ddlSparepartRequest.ClientID %>');
             var ddlVehicle = document.getElementById('<%= ddlVehicle.ClientID %>');
             var ddlGarasi = document.getElementById('<%= ddlGarasi.ClientID %>');
+            var rbWorkshop = document.getElementById('<%= rbWorkshop.ClientID %>');
+            var rbStoring = document.getElementById('<%= rbStoring.ClientID %>');
             var chk = $("#chbSparepart");
             var IsChecked = chk[0].checked;
             if (IsChecked) {
                 ddlSparepartRequest.disabled = false;
                 ddlVehicle.disabled = true;
                 ddlGarasi.disabled = true;
+                rbWorkshop.disabled = true;
+                rbStoring.disabled = true;
                 $("#chbSparepart").prop("checked", true);
             }
             else {
+                $('#<%= ddlSparepartRequest.ClientID %>').val('0').change();
                 ddlSparepartRequest.disabled = true;
-                ddlVehicle.disabled = false
-                ddlGarasi.disabled = false
+                ddlVehicle.disabled = false;
+                ddlGarasi.disabled = false;
+                rbWorkshop.disabled = false;
+                rbStoring.disabled = false;
                 $("#chbSparepart").prop("checked", false);
             }
         }
@@ -99,6 +103,17 @@
             };
         };
 
+        function showMsgWarningHeader(msg) {
+            document.getElementById('pnlWarning').style.display = 'block';
+            document.getElementById('lblWarning').innerHTML = msg;
+            $('.select2').select2();
+        }
+        function hideMsgWarningHeader() {
+            document.getElementById('pnlWarning').style.display = 'none';
+            document.getElementById('lblWarning').innerHTML = '';
+            $('.select2').select2();
+        }
+
         function showMsgWarning(msg) {
             document.getElementById('pnlWarningDetail').style.display = 'block';
             document.getElementById('lblWarningDetail').innerHTML = msg;
@@ -134,16 +149,20 @@
                     </div>
                     <!-- /.card-header -->
                     <div class="card-body">
-                        <div class="alert alert-danger alert-dismissible" id="pnlAlert" runat="server" visible="false">
-                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h5><i class="icon fas fa-ban"></i>Alert!</h5>
-                            <asp:Label runat="server" ID="lblAlert"></asp:Label>
-                        </div>
-                        <div class="alert alert-warning alert-dismissible" id="pnlWarning" runat="server" visible="false">
-                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
-                            <asp:Label runat="server" ID="lblWarning"></asp:Label>
-                        </div>
+                        <asp:UpdatePanel ID="UpdatePanelMessageHeader" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <div class="alert alert-danger alert-dismissible" id="pnlAlert" runat="server" visible="false">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h5><i class="icon fas fa-ban"></i>Alert!</h5>
+                                    <asp:Label runat="server" ID="lblAlert"></asp:Label>
+                                </div>
+                                <div class="alert alert-warning alert-dismissible" id="pnlWarning" runat="server" visible="false">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h5><i class="icon fas fa-exclamation-triangle"></i>Warning!</h5>
+                                    <asp:Label runat="server" ID="lblWarning"></asp:Label>
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -217,18 +236,26 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="lblDriver">Driver</label><br />
-                                    <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;">
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelDriver" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="lblDriver">Driver</label><br />
+                                            <asp:DropDownList runat="server" ID="ddlDriver" CssClass="form-control select2" Style="width: 100%;">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ddlEmployee">Mechanic</label>
-                                    <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
-                                    </asp:DropDownList>
-                                </div>
+                                <asp:UpdatePanel ID="UpdatePanelMechanic" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <div class="form-group">
+                                            <label for="ddlEmployee">Mechanic</label>
+                                            <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;">
+                                            </asp:DropDownList>
+                                        </div>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
                             </div>
                         </div>
                         <div class="row">
@@ -237,7 +264,7 @@
                                     <ContentTemplate>
                                         <div class="form-group">
                                             <label for="Location">Location</label><br />
-                                            <asp:RadioButton ID="rbWorkshop" runat="server" Text="&nbsp Workshop" value="Workshop" GroupName="Gender" Checked="true" />&nbsp&nbsp&nbsp&nbsp
+                                            <asp:RadioButton ID="rbWorkshop" runat="server" Text="&nbsp Workshop" value="Workshop" GroupName="Gender" />&nbsp&nbsp&nbsp&nbsp
                                             <asp:RadioButton ID="rbStoring" runat="server" Text="&nbsp Storing" value="Storing" GroupName="Gender" />
                                         </div>
                                     </ContentTemplate>
@@ -343,8 +370,12 @@
                             </asp:UpdatePanel>
                         </asp:Panel>
                         <!-- /.row -->
-                        <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                        <a href="repair_view" class="btn btn-secondary">Back</a>
+                        <asp:UpdatePanel ID="UpdatePanelSave" runat="server" UpdateMode="Conditional">
+                            <ContentTemplate>
+                                <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
+                                <a href="repair_view" class="btn btn-secondary">Back</a>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
                     </div>
                 </div>
             </div>

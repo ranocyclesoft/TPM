@@ -8,7 +8,7 @@
                 //minDate: Edit Date(),
                 ignoreReadonly: true,
                 format: 'DD MMM yyyy',
-                defaultDate: Edit Date()
+                defaultDate: Date()
             });
         });
     </script>
@@ -22,7 +22,7 @@
                 <div class="row mb-2">
                     <div class="col-sm-6">
                         <h1 class="m-0">Kasbon</h1>
-                    </div> 
+                    </div>
                 </div>
                 <!-- /.row -->
             </div>
@@ -62,22 +62,31 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="ddlGarasi">Garasi</label>
-                                            <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Value="TPM">TPM</asp:ListItem>
-                                                <asp:ListItem Value="TPE">TPE</asp:ListItem>
-                                                <asp:ListItem Value="COIL">COIL</asp:ListItem>
-                                            </asp:DropDownList>
-                                        </div>
+                                        <asp:UpdatePanel ID="UpdatePanelGarasi" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="form-group">
+                                                    <label for="ddlGarasi">Garasi</label>
+                                                    <asp:DropDownList runat="server" ID="ddlGarasi" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlGarasi_OnSelectedIndexChanged">
+                                                        <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
+                                                        <asp:ListItem Value="TPM">TPM</asp:ListItem>
+                                                        <asp:ListItem Value="TPE">TPE</asp:ListItem>
+                                                        <asp:ListItem Value="COIL">COIL</asp:ListItem>
+                                                    </asp:DropDownList>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="ddlEmployee">Employee</label>
-                                            <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
-                                        </div>
+                                        <asp:UpdatePanel ID="UpdatePanelEmployee" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="form-group">
+                                                    <label for="ddlEmployee">Employee</label>
+                                                    <asp:DropDownList runat="server" ID="ddlEmployee" CssClass="form-control select2" Style="width: 100%;"></asp:DropDownList>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -88,35 +97,49 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="ddlTypePaymemt">Type Payment</label>
-                                            <asp:DropDownList runat="server" ID="ddlTypePaymemt" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Value="Cash">Cash</asp:ListItem>
-                                                <asp:ListItem Value="Installment">Installment/Cicil</asp:ListItem>
-                                            </asp:DropDownList>
-                                        </div>
+                                        <asp:UpdatePanel ID="UpdatePanelTypePayment" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="form-group">
+                                                    <label for="ddlTypePayment">Type Payment</label>
+                                                    <asp:DropDownList runat="server" ID="ddlTypePayment" CssClass="form-control select2" Style="width: 100%;" AutoPostBack="true" OnSelectedIndexChanged="ddlTypePayment_OnSelectedIndexChanged">
+                                                        <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
+                                                        <asp:ListItem Value="Cash">Cash</asp:ListItem>
+                                                        <asp:ListItem Value="Installment">Installment/Cicil</asp:ListItem>
+                                                    </asp:DropDownList>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="ddlTypeInstallment">Type Installment</label>
-                                            <asp:DropDownList runat="server" ID="ddlTypeInstallment" CssClass="form-control select2" Style="width: 100%;">
-                                                <asp:ListItem Value="Manual">Manual</asp:ListItem>
-                                                <asp:ListItem Value="Automatic">Automatic</asp:ListItem>
-                                            </asp:DropDownList>
-                                        </div>
+                                        <asp:UpdatePanel ID="UpdatePanelTypeInstallment" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="form-group">
+                                                    <label for="ddlTypeInstallment">Type Installment</label>
+                                                    <asp:DropDownList runat="server" ID="ddlTypeInstallment" CssClass="form-control select2" Style="width: 100%;" Enabled="false" AutoPostBack="true" OnSelectedIndexChanged="ddlTypeInstallment_OnSelectedIndexChanged">
+                                                        <asp:ListItem Value="0" Selected="True">Please Select</asp:ListItem>
+                                                        <asp:ListItem Value="Manual">Manual</asp:ListItem>
+                                                        <asp:ListItem Value="Automatic">Automatic</asp:ListItem>
+                                                    </asp:DropDownList>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="txtInstallmentAmount">Installment Amount</label>
-                                            <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control text-right" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
-                                        </div>
+                                        <asp:UpdatePanel ID="UpdatePanelInstallmentAmount" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <div class="form-group">
+                                                    <label for="txtInstallmentAmount">Installment Amount</label>
+                                                    <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control text-right" Enabled="false" onkeypress='return $.common.isNumberKey(event)' onblur="return $.common.formatCurrency(this);" MaxLength="20"></asp:TextBox>
+                                                </div>
+                                            </ContentTemplate>
+                                        </asp:UpdatePanel>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="txtOutStanding">Outstanding</label>
-                                            <asp:TextBox ID="txtOutStanding" runat="server" CssClass="form-control text-right"></asp:TextBox>
+                                            <label for="txtOutStanding">Sisa Kasbon</label>
+                                            <asp:TextBox ID="txtOutStanding" runat="server" CssClass="form-control text-right" Enabled="false"></asp:TextBox>
                                         </div>
                                     </div>
                                 </div>
@@ -124,7 +147,7 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label for="chbPaidOff">Paid Off / Lunas</label><br />
-                                            <input type="checkbox" runat="server" id="chbPaidOff">
+                                            <input type="checkbox" runat="server" id="chbPaidOff" disabled>
                                         </div>
                                     </div>
                                 </div>
@@ -138,7 +161,7 @@
 
                                 <asp:Repeater runat="server" ID="rptData" OnItemDataBound="rptData_ItemDataBound">
                                     <HeaderTemplate>
-                                        <table id="datatable" class="table table-striped table-bordered" style="margin-top: 10px">
+                                        <table id="datatable" class="table table-striped table-bordered" style="margin-top: 20px">
                                             <thead>
                                                 <tr class="text-center">
                                                     <th>No</th>
@@ -171,10 +194,9 @@
                                             </tr>
                                         </table>
                                     </FooterTemplate>
-                                </asp:Repeater>
-                                <br />
-                                <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" />
-                                <a href="cashadvance_view" class="btn btn-secondary">Back</a>
+                                </asp:Repeater> 
+                                <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="btn btn-primary" OnClick="btnSave_Click" style="margin-top: 20px"/>
+                                <a href="cashadvance_view" class="btn btn-secondary" style="margin-top: 20px">Back</a>
                             </div>
                         </div>
                     </div>

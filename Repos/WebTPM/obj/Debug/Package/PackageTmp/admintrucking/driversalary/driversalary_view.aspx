@@ -19,7 +19,7 @@
 
             $("#datatable").DataTable({
                 "responsive": true,
-                "lengthChange": false,
+                "lengthChange": true,
                 "autoWidth": false,
                 "buttons": [
                     {
@@ -29,7 +29,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -39,7 +39,7 @@
                             modifier: {
                                 page: 'all'
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     },
                     {
@@ -49,7 +49,7 @@
                             modifier: {
                                 page: 'all',
                             },
-                            columns: [0, 1, 2, 3, 4, 5]
+                            columns: [0, 1, 2, 3, 4]
                         }
                     }
                 ]
@@ -162,8 +162,7 @@
                                         <table id="datatable" class="table table-striped table-bordered">
                                             <thead>
                                                 <tr class="text-center">
-                                                    <th>Code</th>
-                                                    <th>Driver Name</th>
+                                                    <th>Code</th> 
                                                     <th>Garasi</th>
                                                     <th>Start Date</th>
                                                     <th>End Date</th>
@@ -177,14 +176,13 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td><%# Eval("Code") %></td>
-                                            <td><%# Eval("Name_Employee") %></td>
-                                            <td class="text-center"><%# Eval("Garasi") %></td>
+                                            <td><%# Eval("Garasi") %></td> 
                                             <td class="text-center"><%# Eval("StartDate", "{0:dd MMM yyyy}") %></td>
                                             <td class="text-center"><%# Eval("FinishDate", "{0:dd MMM yyyy}") %></td>
                                             <td class="text-right"><%# String.Format("{0, 0:n0}", Eval("NetSalary")) %></td>
                                             <td class="text-center">
-                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Update Process |" CommandArgument='<%# Eval("IDJoin") %>' CommandName="EditDriverSalary" />
-                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_DriverSalary") %>','<%# Eval("Name_Employee") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
+                                                <asp:LinkButton runat="server" ID="btnEdit" Text="Update Process" CommandName="EditDriverSalary" /> |
+                                                <a href="#modal-delete" onclick="InitConfirmModal('<%# Eval("Pk_DriverSalary") %>','<%# Eval("Garasi") %>')" data-animation="blur" data-plugin="custommodal" data-overlayspeed="100" data-overlaycolor="#36404a" data-toggle="modal">Delete</a>
                                             </td>
                                         </tr>
                                     </ItemTemplate>

@@ -18,7 +18,7 @@
             });
 
             $("#datatable").DataTable({
-                "lengthChange": false,
+                "lengthChange": true,
                 "autoWidth": true,
                 "buttons": [
                     {
